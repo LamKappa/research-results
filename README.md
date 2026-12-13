@@ -6,14 +6,18 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 
 ## Steiner forests
 
-[Compare the two models](results/steiner-forests/README.md)
+**[Witness Exchanges for Steiner Forests with Component or Facility Budgets](results/steiner-forests/paper/README.md)**
+
+[Read the paper (PDF, 15 pages)](results/steiner-forests/paper/paper.pdf) · [LaTeX source](results/steiner-forests/paper/paper.tex) · [Compare the models](results/steiner-forests/README.md)
 
 | Research note | Problem and contribution |
 | --- | --- |
 | [k-Sum-of-Steiner (minimum q-Steiner forest)](results/steiner-forests/k-sum/README.md) | Find a minimum-cost Steiner forest with exactly k components covering all terminals, with a terminal in each component and no prescribed demand pairs. The approximation algorithm also returns a dual lower bound. |
-| [k-median Steiner forest](results/steiner-forests/k-median/README.md) | Open at most k facilities and connect every client to an open site. A grouped exchange preserves the facility budget during local search. |
+| [k-median Steiner forest](results/steiner-forests/k-median/README.md) | Facility location with a strict facility budget and opening costs. Every client must reach an open facility through the purchased network. |
 
 In clustering terms, the first problem partitions the terminals into k nonempty groups to minimize the sum of the minimum Steiner tree costs. The name *minimum weight k-Steiner forest* here refers to the component-count version.
+
+The facility model extends the zero-opening-cost setting in [Lai and Xu, *Improved algorithms for joint optimization of facility locations and network connections*](https://doi.org/10.1016/j.ejor.2015.10.003).
 
 ## How to read a note
 
