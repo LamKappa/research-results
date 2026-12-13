@@ -15,9 +15,9 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 | [k-Sum-of-Steiner (minimum q-Steiner forest)](results/steiner-forests/k-sum/README.md) | Find a minimum-cost Steiner forest with exactly k components covering all terminals, with a terminal in each component and no prescribed demand pairs. The approximation algorithm also returns a dual lower bound. |
 | [k-median Steiner forest](results/steiner-forests/k-median/README.md) | Facility location with a strict facility budget and opening costs. Every client must reach an open facility through the purchased network. |
 
-**[Lean 4 proofs for k-Sum-of-Steiner](results/steiner-forests/k-sum/formal/README.md)** · [Exact statements](results/steiner-forests/k-sum/formal/KSum.lean) · [Verification record](results/steiner-forests/k-sum/verification.md)
+**[Lean 4 proofs for both problems](results/steiner-forests/paper/formal/README.md)** · [Main statements](results/steiner-forests/paper/formal/Steiner.lean) · [Verification record](results/steiner-forests/paper/verification.md)
 
-The Lean project covers the output guarantee of a K1 algorithm variant and the K2 integrality-gap bound. It does not cover K1's bit-time bound or the facility results.
+The paper’s v2 release covers K1, K2, F1 and F2. For the two approximation algorithms, the Lean proofs count steps from the input bits to the complete output. The [guide](results/steiner-forests/paper/formal/README.md#how-the-proofs-differ-from-the-manuscript) explains where the algorithms and proofs differ from the manuscript.
 
 In clustering terms, the first problem partitions the terminals into k nonempty groups to minimize the sum of the minimum Steiner tree costs. The name *minimum weight k-Steiner forest* here refers to the component-count version.
 
@@ -31,6 +31,6 @@ Start with the exact claim and model. Each entry links to a complete argument, a
 
 A model's output alone cannot establish correctness or originality. How quickly it produced an argument says little about the difficulty of the problem or the value of earlier work. No priority claim is intended.
 
-Cite the specific note and version. The repository citation describes the catalog. [Reuse terms](LICENSE.md) vary by material.
+Cite the specific note and version. The repository citation describes the catalog. [Reuse terms](LICENSE.md) vary by material. See each entry for the license covering its Lean sources and build files.
 
 Please [report an error or missing reference](https://github.com/LamKappa/research-results/issues) with the tag, claim ID and first disputed step. For sensitive matters, request a private channel without posting details. Substantive corrections will be linked from the affected problem page and recorded in the release history.

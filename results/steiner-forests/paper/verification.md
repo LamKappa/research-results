@@ -1,68 +1,101 @@
-# Verification of steiner-forests/paper v1
+# Verification of steiner-forests/paper v2
 
-**AI research candidate · 13 December 2026 · K1, K2, F1, F2**
+**AI research candidate · K1, K2, F1, F2**
 
-No human proof review is claimed. OpenAI models working through Codex carried out the research and the checks described here. The originating Codex session reviewed the revised files identified below. Feedback on an earlier draft prompted revisions. The checks reported here are informal and may share blind spots. The manuscript has had no formal peer review or end-to-end Lean verification.
+No human proof review is claimed. OpenAI models working through Codex carried out the research, formalization and review. These are local checks on one host, with shared tooling and potentially correlated model judgments. There has been no formal peer review.
 
-## Fixed inputs and outputs
+## Scope
 
-SHA-256 of the two files in this edition
+The [claim map](formal/README.md) and [statement file](formal/Steiner.lean) identify the Lean results supporting the four main statements. The [paper](paper.pdf) and [source](paper.tex) are the original [v1 files](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper). Their historical disclosure describes v1. This evidence release checks the conclusions using the variants documented in the guide. It does not certify every intermediate assertion or figure in the manuscript.
+
+| Claim | Coverage |
+| --- | --- |
+| K1 | One deterministic machine and one polynomial degree for all legal precisions. The output gives infeasibility or a physical forest of exactly the requested count, a feasible chain dual, its recomputed value and the full LP comparison. |
+| K2 | The attained unrestricted real partition relaxation and the optimum physical forest on any feasible instance with nonnegative real costs, including zero optimum. |
+| F1 | A deterministic polynomial bound at each fixed precision. The budget remains an input. The decoded network serves all clients with at most that many sites. The total-price inequality uses both charges from the same optimum. |
+| F2 | A partition of all prescribed blocks and a partition of all old edges. Every individual exchange against the original tree preserves size and red count. The group size is at most $p+1$ blocks. |
+
+The computational claims concern explicitly listed vertices and edges with binary rational data. The machines start with the raw input on one tape and three blank tapes. A step can inspect and write one cell and move its head by at most one position. The time bound counts transitions through a halt with the complete answer on the first tape. Its numerical value supplies neither an input field nor a stopping signal. The proofs establish the existence of fixed finite transition tables. The release contains no materialized solver table and makes no performance claim for native Lean evaluation, compressed inputs or malformed words.
+
+## Builds and review
+
+The [replay command](formal/README.md#replay) uses Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The checks used macOS arm64, the nine pinned public dependencies and an empty project build directory. No research workspace or private Lean import is part of the distribution. The 17 Lean sources from [k-Sum-of-Steiner v3](https://github.com/LamKappa/research-results/tree/8a85d59cc5c37a9ad2bc7a1e7e98277c08f94094/results/steiner-forests/k-sum/formal) are unchanged. The additional 25 modules include the facility results and the time proofs for both models.
+
+Three AI reviewers who had not implemented these proofs performed different checks.
+
+- One wrote a checklist from the original manuscript before inspecting the implementation. The reviewer then froze 53 targets, including the 28 earlier checks and new checks for facilities, balanced exchanges and time. The targets included a separate integer-coordinate description of tape cells, one-step correspondence and preservation of input, output and halting. The local judge accepted the single-file projection and the reviewer repeated the check with the same frozen target and source. The 105 distinct theorem names in the audit had the same axiom reports after substituting the modular import for the single-file import.
+- A second reviewer rebuilt the proposed modules in clean project directories and checked independent definitions for physical solutions, full LP and dual, service, total costs and grouped exchanges. The offline Lake build used isolated local copies of the pinned public packages and their compiled dependency cache. No project object files were supplied. The reviewer checked 2,869 source-indexed declarations. A separate model with four integer head positions and absolute cell addresses reproduced the transitions and halting configuration, including the final answer and the same bound on the number of steps.
+- A third reviewer compared the source with the paper, looking for hidden computational advice, timing cutoffs, weaker quantifiers and mismatched cost or connectivity statements. That review concerned semantics alone.
+
+The direct Lean and Lake builds used identical source bytes. The object files differed when the direct invocation omitted Lake's package identification. Type and declaration-body fingerprints and axiom sets agreed across 7,586 imported entries, covering all 2,869 source-indexed declarations. A third clean build by the implementation team supplied the module and package names to Lean. All 42 resulting object files then matched Lake byte for byte.
+
+Only `propext`, `Quot.sound` and `Classical.choice` appeared as axioms. The source and the natural-language claims were compared by AI review. Kernel checks establish the formal declarations under the stated assumptions.
+
+## Additional kernel checks
+
+The implementation team used Lean's exporter on the 30 distinct named entry checks and their dependencies. lean4lean reported 31,981 checked declarations. The same stream passed `leanchecker`, `leanchecker-paranoid`, Nanoda and lean4lean. A second replay included the frozen targets and an independent set of definitions. A final replay also included the absolute-address tape simulation. This last export had 173 named roots, and lean4lean reported 32,337 checked declarations. All four tools accepted each intact export. They share an exporter and the Lean environment.
+
+In a separate negative test, a copy of the export retained the type of `Paper.K1_original` but replaced its proof with that of `Paper.K1`. Neither Lean checker accepted it. Nanoda failed its definitional-equality assertion. On this malformed copy lean4lean encountered an error while displaying the failure. Its default diagnostic also reported the expected declaration type mismatch. None of the original source, positive export or project inputs was modified.
+
+## Execution checks and practical limits
+
+Small tests of the Lean word functions covered isolated terminals, duplicate names, a path of zero price, parallel physical edges, disconnected inputs, no clients and zero or large budgets. The positive-price facility seed test covered attainable and unattainable red counts and a feasible tree with two red edges naming one site.
+
+The tests exercised parsing, selected branches, initialization and readback. The full positive-cost search was not run in these tests and the finite tables in the existence proofs were not extracted. Even the smallest precision height can produce impractical candidate lists. The general time and approximation claims depend on the mathematical proofs.
+
+## Fixed files
+
+The source paper was rebuilt with three passes of pdfTeX 1.40.29. The resulting 15-page PDF matched v1 byte for byte. All pages were rendered with Poppler and inspected. We checked the embedded fonts, destinations, metadata, figure paths and final build log. The [v1 verification record](https://github.com/LamKappa/research-results/blob/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper/verification.md) documents the original manuscript checks.
+
+SHA-256 values for the manuscript, statement file and proof project follow.
 
 ```text
 9abd36f4acc2e3ecf392a0cc54378491779ba7d494bd812cfb0a880134425824  paper.tex
 1e950959a83a3be161ef6d8cbfb43843854e82ddaef19d665628a714d93c65f6  paper.pdf
+009be6bd75f2f0f00a755cc8fd617e2664d2abc01154fc34f2656293d81cacad  formal/Steiner.lean
+ec9eafc0c08d7717224e25fe6f12dbee3fbcf65b9764a0e71e93aad7b8b0a9f3  42 Lean sources
+eeb60877ceee8e7f38537aec439dc1f068d638e8e3b4f959cbd84416d2ab1c04  three Lake inputs
+7b2a67b142ab3bdf804a26e9c99a3edef72bfc4f82082989d104ce947ba884a5  all 45 build inputs
+2f37ad7ea95070efedfa240310ee5533e5541005988dd46089a070755120f7ea  single-file review projection
 ```
 
-The mathematical sources are the following published versions. Links are pinned to their respective commits.
+To reproduce the three aggregate digests, sort the relative paths under `formal/` as complete ASCII strings, with slash separators. For each path write its lowercase file hash, two spaces, the path and LF. Hash the resulting bytes. The three Lake inputs are `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`. The documentation and any build directory are excluded.
 
-| Claim | Note and fixed version | Location here |
-|---|---|---|
-| K1 | [A partition certificate for k-Sum-of-Steiner, v1](https://github.com/LamKappa/research-results/blob/d81f9b1c5907b02ae3832c5c0d539a9af8f33d51/results/steiner-forests/k-sum/proof.md) | Statement on p. 1, Sections 2–5 |
-| K2 | Same note, `steiner-forests/k-sum/v1` | Corollary on p. 1, Section 5.2 |
-| F1 | [Balanced tree exchanges for k-median Steiner forest, v1](https://github.com/LamKappa/research-results/blob/dcefc381887b9737ac42cf1a87d886029a02fdc6/results/steiner-forests/k-median/proof.md) | Statement on p. 1, Sections 2, 6 and 7 |
-| F2 | Same note, `steiner-forests/k-median/v1` | Statement on p. 2, Section 6 |
+For the single-file projection the review assembled the Lean modules in dependency order and removed internal imports. The modular checks used the actual source files. No private reviewer code is required for the public build.
 
-The local copies of the source proofs used for comparison had these SHA-256 digests.
+<details>
+<summary>Recompute the four project hashes with Python 3 from the formal directory</summary>
 
-```text
-2a47d17d6ad262a72a98665af9a1fc1fae8648b2bcf84fb7f719fb555d8f41f7  k-sum v1 proof.md
-8fc3e2325aa99589177e1efc5c16155e753a1d9b03f6b6505432f2b762a91ee8  k-median v1 proof.md
+```python
+from hashlib import sha256
+from pathlib import Path
+import re
+
+base = """Network Physical Trees Exchange Relaxation Gap Routing Coloring
+Witness Truncation Moves LocalSearch Partition Tape Readback Output""".split()
+added = """Balance GroupedSearch ClientTrees RedMST SiteSolver SiteFormat
+Scalars Language Lists Sizes Sets GraphTime Postorder Serialization ColorTables
+ComponentTime FacilityTime Control BitStrings BitArithmetic Instructions
+Stack Turing Transfer""".split()
+
+def files(root, children):
+    return [f"{root}/{c}.lean" for c in children] + [root + ".lean"]
+
+def hash_set(paths):
+    lines = (sha256(Path(p).read_bytes()).hexdigest() + "  " + p + "\n"
+             for p in sorted(paths))
+    return sha256("".join(lines).encode()).hexdigest()
+
+def body(p):
+    text = Path(p).read_bytes()
+    return re.sub(rb"^import (?:KSum|Steiner)(?:\.[A-Za-z0-9_]+)*\n",
+                  b"", text, flags=re.M).lstrip(b"\n")
+
+src = files("KSum", base) + files("Steiner", added)
+cfg = ["lean-toolchain", "lakefile.toml", "lake-manifest.json"]
+for paths in (src, cfg, src + cfg):
+    print(hash_set(paths))
+print(sha256(b"\n".join(map(body, src))).hexdigest())
 ```
 
-## Mathematical review of the files above
-
-- **K1.** Checked that leaves are fixed at the vertices they label and ordinary search pieces have at least two leaves and height at most $h$. Checked the cutting argument, path charges, quota truncation, table compatibility, refund approximation and the bit cost of the search.
-- **K2.** Equation (9) is first proved only for eligible small pieces. Lemma 4 then uses the depth cuts to reach all LP columns. Checked the zero-tail case, the common truncation interval, the capped rank inequality and the limit for a fixed LP.
-- **F2.** Checked the complementary minors, the counting argument for (13), both principal determinants and the lifting of individual exchanges after contraction.
-- **F1.** Checked the two client leaf-count ranges in Sections 7.1 and 7.3, the height bound and the restriction to admissible sites. Rechecked initialization at tied prices, the common-state exchange bound (15), the iteration cap and cancellation of the same optimal opening cost. The bound concerns total cost.
-
-No unresolved mathematical error was identified in this self-check. Reviews of earlier files do not certify these bytes. Bibliographic links follow the source records. External destinations and priority were not independently checked online for this edition.
-
-## Checks on the rendered figures
-
-The source review inspected the drawn paths in the final PDF as well as the formulas. For Figure 2 on page 6, the axis ticks determine the coordinate transformation. Reading the horizontal strokes from the PDF with pdfplumber 0.11.9 and comparing them with counts computed from the old forest gave the following values.
-
-| Interval | Dashed demand | Solid refund |
-|---|---:|---:|
-| $[0,1)$ | 4 | 3 |
-| $[1,2)$ | 3 | 2 |
-| $[2,4)$ | 2 | 2 |
-| $[4,6)$ | 1 | 1 |
-| Integral | 13 | 11 |
-
-The solid path falls at $t=4$ from 2 to 1 and reaches zero at 6. The curves coincide on $[2,6)$. Integrating the extracted coordinates before rounding gave 10.9999982 for the refund. The difference from 11 is below 0.00001 in chart units. The same check detected the missing drop in an earlier drawing. The current caption explains the overlap.
-
-The drawn edges in Figure 1 were checked against the original tree and the two pieces with common label $b$. In Figure 3 the two edge sets were reconstructed from the drawn segments. Exchanging the indicated groups in either direction gives a connected acyclic graph with three red edges.
-
-## Finite checks and build
-
-The scripts below were rerun on the corresponding local copies using macOS and Python 3.14.4. From each script's own directory run the indicated command. Each row lists the observed case counts for 2, 3, 4 and 5 vertices in that order.
-
-| Source diagnostic | Command | Cases, all passed |
-|---|---|---|
-| [Refund identity](https://github.com/LamKappa/research-results/blob/d81f9b1c5907b02ae3832c5c0d539a9af8f33d51/results/steiner-forests/k-sum/refund.py) | `python3 -BI refund.py` | 3, 144, 6435, 351780 |
-| [Two-way exchange](https://github.com/LamKappa/research-results/blob/dcefc381887b9737ac42cf1a87d886029a02fdc6/results/steiner-forests/k-median/exchange.py) | `python3 -BI exchange.py` | 2, 51, 3726, 557816 |
-
-The first script compares exhaustive feasible deletions for a star insertion with (5) for weights in $\{0,1,3\}$. The second tests existence of a two-way group by enumeration. Neither implements the full approximation algorithm. They do not validate general claims or running times.
-
-The [build commands](README.md#build-and-cite) were run in two clean directories with pdfTeX 1.40.29 from TeX Live 2026. The resulting PDFs were byte-identical on this installation. The last passes reported no missing references or overfull boxes. Every page of the revised 15-page PDF was rendered with Poppler and inspected. The checks also covered equation and figure references, bibliography entries, embedded fonts, text extraction, internal link destinations and PDF metadata. Other TeX distributions can produce different bytes.
+</details>

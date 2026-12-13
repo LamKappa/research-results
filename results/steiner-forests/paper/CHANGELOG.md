@@ -1,3 +1,7 @@
+## v2 · evidence · 2026-12-13
+
+Added a [Lean project](formal/README.md) for K1, K2, F1 and F2. The K1 and F1 proofs bound the number of steps to deliver the complete answer on a four-tape machine. The [verification record](verification.md) documents the algorithm variants, frozen statements, clean rebuilds, axiom checks and kernel replays. The v1 PDF, LaTeX and mathematical claims are unchanged.
+
 ## v1 · initial · 2026-12-13
 
 First integrated edition of the two Steiner notes. The manuscript gives shared lemmas, the proofs of K1, K2, F1 and F2, and three vector figures. A further AI reader checked the revised LaTeX source. The four mathematical statements are unchanged.
