@@ -6,7 +6,7 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 
 | Problem | Read the current results |
 | --- | --- |
-| Steiner forests | [Choosing k terminal groups](results/steiner-forests/README.md) |
+| Steiner forests | [Component counts and facility budgets](results/steiner-forests/README.md) |
 
 ## How to read a note
 
