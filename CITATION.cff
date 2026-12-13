@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+type: dataset
+title: "Research notes in theoretical computer science and combinatorial optimization"
+message: "Use this citation for the catalog only. For a result or a diagnostic script, cite the note title, claim ID and release tag listed on its page."
+authors:
+  - name: "LamKappa (catalog maintainer)"
+repository-code: "https://github.com/LamKappa/research-results"
