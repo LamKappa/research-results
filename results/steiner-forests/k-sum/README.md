@@ -1,10 +1,10 @@
 # A partition certificate for k-Sum-of-Steiner
 
-**steiner-forests/k-sum · v1 · note · AI research candidate**
+**steiner-forests/k-sum · v2 · note · AI research candidate**
 
 [Proof](proof.md) · [Model](model.md) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
 
-Given an undirected graph with nonnegative rational costs, minimize the total cost of a forest with exactly $k$ trees that covers all $n$ terminals. Each tree must contain a terminal. The input specifies $k$ but leaves the groups free. The algorithm returns both the edges it buys and a lower bound on what any solution must pay.
+The minimum q-Steiner forest problem and k-Sum-of-Steiner have the same optimum when $q=k$. In an undirected graph with nonnegative rational edge costs, cover all $n$ terminals at minimum total cost. The groups are free and there are no prescribed demand pairs. This note requires exactly $k$ components, each containing a terminal. Starting with at most $q$ trees, discard any without terminals. While fewer than $k$ remain, cut an edge on a path between two terminals in the same tree. Both sides contain a terminal and the cost cannot increase. The algorithm returns the purchased edges and a lower bound on the optimum.
 
 **K1.** For every rational $0<\varepsilon\le1$, the deterministic algorithm detects infeasibility or returns a forest of cost $C$ and a feasible dual solution of value $D$ for the [capped partition LP](proof.md#1-statement). Its support is a chain of at most $n-k$ partitions.
 
@@ -22,13 +22,15 @@ At each price threshold, the old forest induces a partition. If the new piece to
 
 ## Comparison and credit
 
-[Ravi (1994), Theorem 1](https://doi.org/10.1016/0020-0190(94)00034-4) gives $2(1-1/(n-k+1))$ in this notation for the minimum $q$-Steiner forest problem with at most $q=k$ trees. A solution with fewer than $k$ trees can be split without increasing cost. Ravi's bound tends to 2 as $n-k$ grows and can be smaller for small $n-k$. K1 gives a uniform bound and an instance-specific lower bound. This comparison was checked on 13 December 2026. No priority claim is made.
+[Ravi (1994), Theorem 1](https://doi.org/10.1016/0020-0190(94)00034-4) gives $2(1-1/(n-k+1))$ in this notation for at most $q=k$ trees. Ravi's bound tends to 2 as $n-k$ grows and can be smaller for small $n-k$. K1 gives a uniform bound and an instance-specific lower bound. This comparison was checked on 13 December 2026. No priority claim is made.
+
+[Vygen’s lecture notes](https://www.or.uni-bonn.de/~vygen/files/tokyo.pdf#page=48) use the name minimum weight k-Steiner forest for this component-count model. Here $k$ counts trees, with no cluster capacity or quota of demand pairs.
 
 The proof combines the restricted-component idea of Borchers and Du with harmonic witnesses and local search for ordinary Steiner tree. It adapts the partition formulation to a variable component count. See the [references and attribution](proof.md#references). The case $k=1$ includes ordinary Steiner tree. Prescribed demand pairs are outside the model.
 
 ## Citation and reports
 
-Cite [*A partition certificate for k-Sum-of-Steiner* (2026), tag `steiner-forests/k-sum/v1`](https://github.com/LamKappa/research-results/tree/steiner-forests/k-sum/v1/results/steiner-forests/k-sum), claim K1 or K2. The [refund diagnostic](refund.py) belongs to that version.
+Cite [*A partition certificate for k-Sum-of-Steiner* (2026), tag `steiner-forests/k-sum/v2`](https://github.com/LamKappa/research-results/tree/steiner-forests/k-sum/v2/results/steiner-forests/k-sum), claim K1 or K2. The [refund diagnostic](refund.py) belongs to that version.
 
 OpenAI Codex sessions developed the arguments, wrote the note and performed the checks. LamKappa maintains the release and claims no authorship. [AI disclosure](AI.md) · [Text and code licenses](LICENSE.md)
 

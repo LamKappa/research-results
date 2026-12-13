@@ -1,6 +1,6 @@
 # AI disclosure
 
-**steiner-forests/k-sum · v1 · December 2026**
+**steiner-forests/k-sum · v2 · December 2026**
 
 OpenAI Codex sessions developed the rank-constrained search, its precision analysis and the partition certificate. A separate Codex session prepared the English note, simplified the refund argument and the search over tree shapes, and wrote [refund.py](refund.py).
 

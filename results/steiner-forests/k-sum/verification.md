@@ -1,4 +1,4 @@
-# Verification of steiner-forests/k-sum v1
+# Verification of steiner-forests/k-sum v2
 
 **AI research candidate · K1 and K2 · 13 December 2026**
 
@@ -32,6 +32,6 @@ This checks one replacement identity on small inputs. It does not implement the 
 SHA-256 digests for this check
 
 ```text
-2a47d17d6ad262a72a98665af9a1fc1fae8648b2bcf84fb7f719fb555d8f41f7  proof.md
+c61c0c536875e7009ab4b9b4c5a7db8cca840abfc849d43436e07261056bff1c  proof.md
 a96c2fdd1f7fac4aacbe4f1fb2c0e8229e941e7de6ed52f664bcd5b577128d2d  refund.py
 ```

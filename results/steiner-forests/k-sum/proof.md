@@ -1,6 +1,6 @@
 # A partition certificate for k-Sum-of-Steiner
 
-**AI research candidate · steiner-forests/k-sum/v1**  
+**AI research candidate · steiner-forests/k-sum/v2**  
 [Statement and status](README.md) · [Verification](verification.md) · [References](#references)
 
 The key observation is that the price of replacing part of a forest can be read off from one chain of partitions. We use this twice. A small collection of sampled thresholds lets us find a useful move without enumerating every terminal subset. At termination the same chain, with an initial interval removed, supplies a dual lower bound.

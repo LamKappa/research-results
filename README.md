@@ -4,9 +4,16 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 
 **Review status** · These are AI research candidates. OpenAI models working through Codex developed the arguments and wrote the notes. LamKappa curates this collection. The checks recorded here are model reviews and bounded computations. No human proof review or peer review is claimed.
 
-| Problem | Read the current results |
+## Steiner forests
+
+[Compare the two models](results/steiner-forests/README.md)
+
+| Research note | Problem and contribution |
 | --- | --- |
-| Steiner forests | [Component counts and facility budgets](results/steiner-forests/README.md) |
+| [k-Sum-of-Steiner (minimum q-Steiner forest)](results/steiner-forests/k-sum/README.md) | Find a minimum-cost Steiner forest with exactly k components covering all terminals, with a terminal in each component and no prescribed demand pairs. The approximation algorithm also returns a dual lower bound. |
+| [k-median Steiner forest](results/steiner-forests/k-median/README.md) | Open at most k facilities and connect every client to an open site. A grouped exchange preserves the facility budget during local search. |
+
+In clustering terms, the first problem partitions the terminals into k nonempty groups to minimize the sum of the minimum Steiner tree costs. The name *minimum weight k-Steiner forest* here refers to the component-count version.
 
 ## How to read a note
 
