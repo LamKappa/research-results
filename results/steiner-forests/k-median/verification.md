@@ -1,4 +1,4 @@
-# Verification of steiner-forests/k-median v1
+# Verification of steiner-forests/k-median v2
 
 **AI research candidate · F1 and F2 · 13 December 2026**
 
@@ -31,7 +31,7 @@ The search tests existence. It does not execute the determinant-based block sele
 SHA-256 digests for this check
 
 ```text
-8fc3e2325aa99589177e1efc5c16155e753a1d9b03f6b6505432f2b762a91ee8  proof.md
+e7291a3141603bf1e8fc9f72e806c980e1755f59378a0d36005d0e2478d4b9c9  proof.md
 d89f51821f6870fea3f00855166328a8b03f4df9489c18f733c7e9f5d5a80023  exchange.py
 2a47d17d6ad262a72a98665af9a1fc1fae8648b2bcf84fb7f719fb555d8f41f7  companion k-sum v1 proof.md
 ```

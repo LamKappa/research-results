@@ -1,6 +1,6 @@
 # Balanced tree exchanges for k-median Steiner forest
 
-**AI research candidate · steiner-forests/k-median/v1**  
+**AI research candidate · steiner-forests/k-median/v2**  
 [Statement and status](README.md) · [Verification](verification.md) · [References](#references)
 
 A virtual root converts facility choice into a count of marked edges. An ordinary spanning-tree exchange can change this count. We show that small connected blocks can be grouped into bounded-size exchanges preserving the count exactly. This lets a harmonic local search charge each facility opening once in the comparison.
@@ -12,10 +12,10 @@ A virtual root converts facility choice into a count of marked edges. An ordinar
 For each fixed rational $0<\varepsilon\le1$ a deterministic polynomial-bit-time algorithm detects infeasibility or outputs a physical network $F$ and open set $O$ with
 
 $$
-|O|\le k,\qquad c(F)+\phi(O)\le(\ln4+\varepsilon)C^*+F^*.
+|O|\le k,\qquad c(F)+\phi(O)\le(\ln4+\varepsilon)C^\ast+F^\ast.
 $$
 
-Here $C^*,F^*$ are the edge and opening costs of the **same** optimum. The inequality bounds the sum. It gives no separate upper bound on $\phi(O)$.
+Here $C^\ast,F^\ast$ are the edge and opening costs of the **same** optimum. The inequality bounds the sum. It gives no separate upper bound on $\phi(O)$.
 
 Assume $n=|J|>0$ and $k\ge1$, since no clients require no purchases and a zero budget with clients is infeasible. Each graph component containing clients must contain a possible facility, and the number of these components must be at most $k$. These tests suffice. Work with finite shortest-path distances $\ell$ in each component, retaining their paths.
 
@@ -81,15 +81,15 @@ Set $h=\lceil8/\varepsilon\rceil$ and $p=2^h$. Ordinary pieces are the binary cl
 
 At each fork join the two child anchors as in the companion note. Only the top fork can create a facility witness. Rename its facility endpoint $o$ and mark the edge red with name $f$. Each piece gives a connected block with at most $p$ edges and at most one red edge. With harmonic numbers $H_j$ and path loads $m_e$, fair downward anchors give expected harmonic cost $\sum_e\ell_e H_{m_e}$ at most $\ln4$ times the piece price, including the stem. The extra level changes only the finite truncation of the geometric sum. Enumerate the choices to obtain this bound deterministically.
 
-Root each normalized optimal tree at its site. Retain the stem from the site to the first client or branching point, possibly of length zero. Attach co-located client leaves and binarize the customer subtree as in the companion note. Apply its depth-residue cuts to that subtree only. The top piece keeps the stem and the unique facility leaf. A single client needs only its stem. The total price is at most $(1+1/h)C^*$. Every cut duplicates one label and creates one more piece. Hence a tree with $j$ clients contributes exactly $j$ witnesses including its red one. They connect the clients to $o$ by the shared labels. Over all trees the $n$ witnesses form a spanning tree $Y$ with exactly $q$ red edges. Its total insertion potential, including opening charges, is at most
+Root each normalized optimal tree at its site. Retain the stem from the site to the first client or branching point, possibly of length zero. Attach co-located client leaves and binarize the customer subtree as in the companion note. Apply its depth-residue cuts to that subtree only. The top piece keeps the stem and the unique facility leaf. A single client needs only its stem. The total price is at most $(1+1/h)C^\ast$. Every cut duplicates one label and creates one more piece. Hence a tree with $j$ clients contributes exactly $j$ witnesses including its red one. They connect the clients to $o$ by the shared labels. Over all trees the $n$ witnesses form a spanning tree $Y$ with exactly $q$ red edges. Its total insertion potential, including opening charges, is at most
 
 $$
-(\ln4)(1+1/h)C^*+F^*. \tag{5}
+(\ln4)(1+1/h)C^\ast+F^\ast. \tag{5}
 $$
 
 ## 4. Initialization, search and cost
 
-**Initialization.** Make all finite client-distance edges blue and for every finite site-client distance add a red copy from $o$ to the client at cost $\ell(f,j)+\phi_f$. Find a least-cost tree with exactly $q$ red edges, skipping infeasible branches. For the correct guess a doubled walk from each optimal facility, shortcut to clients in order of first visit, gives one red edge followed by blue edges. It costs at most $2C^*+F^*$ over all components.
+**Initialization.** Make all finite client-distance edges blue and for every finite site-client distance add a red copy from $o$ to the client at cost $\ell(f,j)+\phi_f$. Find a least-cost tree with exactly $q$ red edges, skipping infeasible branches. For the correct guess a doubled walk from each optimal facility, shortcut to clients in order of first visit, gives one red edge followed by blue edges. It costs at most $2C^\ast+F^\ast$ over all components.
 
 Here is a direct polynomial algorithm for the specified count. Add the same parameter $\lambda$ to every red weight. Sweep from below to above all red-blue crossing values. At ties move from red-first to blue-first by adjacent swaps within each tied group, keeping same-color orders fixed. Run Kruskal at each intermediate order. All these orders give minimum trees for the modified weights. A swap changes the red count by at most one, since the partition after the swapped pair is the same in either order. The extreme orders attain the maximum and minimum possible red counts by the greedy rank rule. The sweep visits every feasible count, and the common term $\lambda q$ cancels among trees of that count. There are at most as many swaps as red-blue pairs. With no crossings, a single order suffices.
 
@@ -108,10 +108,10 @@ Then $\sum_jw_j=B+A\le\Phi$. The initial paths each have load one. If a red witn
 For the correct guess apply F2 to the current tree and a fresh copy of $Y$. Every single group is an enumerated move. Deleting $a$ users from a load $m$ saves at least the fraction $a/m$ of its edge price in the potential, and a deleted red edge saves its entire site charge. Thus summing the available decreases separately at the **same** state and using (5), the largest nonnegative decrease $g$ satisfies
 
 $$
-ng\ge B+A-(\ln4)(1+1/h)C^*-F^*.
+ng\ge B+A-(\ln4)(1+1/h)C^\ast-F^\ast.
 $$
 
-There are at most $n$ groups, and every old share is counted once. If the decoded solution violates F1, then $ng>(\varepsilon-\ln(4)/h)C^*>C^*/h$ for $C^*>0$. But all states are feasible after decoding, so $\Phi\ge C^*+F^*$, while initially $\Phi\le 2C^*+F^*$. The total decrease is at most $C^*$. The prescribed number of moves suffices. When $C^*=0$ initialization is already optimal in this branch. Taking the cheapest output across guesses proves F1.
+There are at most $n$ groups, and every old share is counted once. If the decoded solution violates F1, then $ng>(\varepsilon-\ln(4)/h)C^\ast>C^\ast/h$ for $C^\ast>0$. But all states are feasible after decoding, so $\Phi\ge C^\ast+F^\ast$, while initially $\Phi\le 2C^\ast+F^\ast$. The total decrease is at most $C^\ast$. The prescribed number of moves suffices. When $C^\ast=0$ initialization is already optimal in this branch. Taking the cheapest output across guesses proves F1.
 
 For fixed precision each move involves at most $p(p+1)$ witnesses on each side. Enumerating shapes, placements, site names, anchor choices and deletion sets takes polynomial time with degree depending on $\varepsilon$. At most $n$ purchases remain live. Each load is at most the edge depth, hence at most $h+1$. Clear input denominators by their product and harmonic denominators by $(h+1)!$. Recomputing loads keeps all working integers of polynomial bit length. No uniform precision speedup is asserted here.
 

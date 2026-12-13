@@ -1,6 +1,6 @@
 # Balanced tree exchanges for k-median Steiner forest
 
-**steiner-forests/k-median · v1 · note · AI research candidate**
+**steiner-forests/k-median · v2 · note · AI research candidate**
 
 [Proof](proof.md) · [Model](model.md) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
 
@@ -9,10 +9,10 @@ Choose at most $k$ facilities and buy edges so that each client can reach an ope
 **F1.** On finite undirected graphs with nonnegative rational edge and opening costs, for every fixed rational $0<\varepsilon\le1$ the proposed deterministic algorithm detects infeasibility or returns a network $F$ and open set $O$ satisfying
 
 $$
- |O|\le k,\qquad c(F)+\phi(O)\le(\ln4+\varepsilon)C^*+F^*.
+ |O|\le k,\qquad c(F)+\phi(O)\le(\ln4+\varepsilon)C^\ast+F^\ast.
 $$
 
-Here $C^*$ and $F^*$ come from the same minimum-total-cost solution. The coefficient one on opening costs is part of this combined inequality. It does not bound the output's opening costs separately. The bit running time is polynomial for fixed precision. Its degree depends on $\varepsilon$, while $k$ is part of the input.
+Here $C^\ast$ and $F^\ast$ come from the same minimum-total-cost solution. The coefficient one on opening costs is part of this combined inequality. It does not bound the output's opening costs separately. The bit running time is polynomial for fixed precision. Its degree depends on $\varepsilon$, while $k$ is part of the input.
 
 **F2.** [The balanced exchange lemma](proof.md#2-a-balanced-exchange-lemma) concerns two spanning trees on the same vertices with disjoint edge identities. They have equal numbers of red edges, all incident to a common root. Give the second tree a partition into connected blocks of at most $p$ edges with at most one red edge each. The blocks can be grouped, at most $p+1$ per group, and paired with a partition of the first tree's edges. Each individual replacement in the original first tree preserves the tree and its red count.
 
@@ -30,7 +30,7 @@ The harmonic search builds on [Traub and Zenklusen, Section 3](https://arxiv.org
 
 ## Citation and reports
 
-Cite [*Balanced tree exchanges for k-median Steiner forest* (2026), tag `steiner-forests/k-median/v1`](https://github.com/LamKappa/research-results/tree/steiner-forests/k-median/v1/results/steiner-forests/k-median), claim F1 or F2. The [exchange diagnostic](exchange.py) belongs to that version.
+Cite [*Balanced tree exchanges for k-median Steiner forest* (2026), tag `steiner-forests/k-median/v2`](https://github.com/LamKappa/research-results/tree/steiner-forests/k-median/v2/results/steiner-forests/k-median), claim F1 or F2. The [exchange diagnostic](exchange.py) belongs to that version.
 
 OpenAI Codex sessions developed the arguments, wrote the note and performed the checks. LamKappa maintains the release and claims no authorship. [AI disclosure](AI.md) · [Text and code licenses](LICENSE.md)
 

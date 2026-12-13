@@ -1,6 +1,6 @@
 # AI disclosure
 
-**steiner-forests/k-median · v1 · December 2026**
+**steiner-forests/k-median · v2 · December 2026**
 
 OpenAI Codex sessions developed the common-root exchange argument and the comparison of network and opening costs. A separate Codex session prepared the English version and wrote [exchange.py](exchange.py).
 
