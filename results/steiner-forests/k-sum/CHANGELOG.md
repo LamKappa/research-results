@@ -1,3 +1,7 @@
+## v3 · evidence · 2026-12-13
+
+Added the [Lean 4 project](formal/README.md) for the output guarantee of a K1 variant and the K2 gap bound. This release includes the source, pinned dependencies and [verification scope](verification.md). The bit-time analysis remains a paper argument. The mathematical note and its diagnostic script retain their v2 contents.
+
 ## v2 · editorial · 2026-12-13
 
 Added the names minimum q-Steiner forest and minimum weight k-Steiner forest (component-count version), together with the equivalence of the two component-count conventions. The mathematical claims, argument and code are unchanged.

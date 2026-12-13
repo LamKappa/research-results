@@ -1,20 +1,22 @@
 # A partition certificate for k-Sum-of-Steiner
 
-**steiner-forests/k-sum · v2 · note · AI research candidate**
+**steiner-forests/k-sum · v3 · note · AI research candidate**
 
-[Proof](proof.md) · [Model](model.md) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
+[Proof](proof.md) · [Model](model.md) · [Lean project](formal/README.md) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
 
 The minimum q-Steiner forest problem and k-Sum-of-Steiner have the same optimum when $q=k$. In an undirected graph with nonnegative rational edge costs, cover all $n$ terminals at minimum total cost. The groups are free and there are no prescribed demand pairs. This note requires exactly $k$ components, each containing a terminal. Starting with at most $q$ trees, discard any without terminals. While fewer than $k$ remain, cut an edge on a path between two terminals in the same tree. Both sides contain a terminal and the cost cannot increase. The algorithm returns the purchased edges and a lower bound on the optimum.
 
-**K1.** For every rational $0<\varepsilon\le1$, the deterministic algorithm detects infeasibility or returns a forest of cost $C$ and a feasible dual solution of value $D$ for the [capped partition LP](proof.md#1-statement). Its support is a chain of at most $n-k$ partitions.
+This edition adds [Lean proofs](formal/KSum.lean) for K1’s output guarantee using a variant of the search and for the gap bound K2. **The Lean project does not cover the bit-time analysis.** The [mathematical note](proof.md) retains its v2 identifier because its text is unchanged.
+
+**K1.** For every rational $0<\varepsilon\le1$, the deterministic algorithm detects infeasibility or returns a forest of cost $C$ and a feasible dual solution of value $D$ for the [capped partition LP](proof.md#1-statement). The support of the dual is a chain of at most $n-k$ partitions.
 
 $$
 D\le\mathrm{LP}_k\le\mathrm{OPT}\le C\le(\ln 4+\varepsilon)D.
 $$
 
-The bit bound is $2^{2^{O(1/\varepsilon)}}\operatorname{poly}(L)$ for total input length $L$. The polynomial degree is independent of precision. The leading factor can be very large.
+For the algorithm in the [note](proof.md#6-bit-complexity), the bit bound is $2^{2^{O(1/\varepsilon)}}\operatorname{poly}(L)$ for total input length $L$. The polynomial degree is independent of precision. The leading factor can be very large.
 
-**K2.** On each fixed feasible instance, K1 gives $\mathrm{OPT}\le(\ln4)\mathrm{LP}_k$ by taking $\varepsilon$ to zero. This upper bound on the integrality gap provides neither a matching lower bound nor an algorithm with zero accuracy parameter.
+**K2.** On each fixed feasible instance, K1 gives $\mathrm{OPT}\le(\ln4)\mathrm{LP}_k$ by taking $\varepsilon$ to zero. The formal proof obtains this bound directly from a minimum-potential state. A matching lower bound and a zero-tolerance algorithm remain outside both arguments.
 
 ## Why the lower bound is available
 
@@ -30,7 +32,7 @@ The proof combines the restricted-component idea of Borchers and Du with harmoni
 
 ## Citation and reports
 
-Cite [*A partition certificate for k-Sum-of-Steiner* (2026), tag `steiner-forests/k-sum/v2`](https://github.com/LamKappa/research-results/tree/steiner-forests/k-sum/v2/results/steiner-forests/k-sum), claim K1 or K2. The [refund diagnostic](refund.py) belongs to that version.
+Cite [*A partition certificate for k-Sum-of-Steiner* (2026), tag `steiner-forests/k-sum/v3`](https://github.com/LamKappa/research-results/tree/steiner-forests/k-sum/v3/results/steiner-forests/k-sum), claim K1 or K2. For the formal proof, also give the declaration name in the [claim map](formal/README.md). The [refund diagnostic](refund.py) is unchanged.
 
 OpenAI Codex sessions developed the arguments, wrote the note and performed the checks. LamKappa maintains the release and claims no authorship. [AI disclosure](AI.md) · [Text and code licenses](LICENSE.md)
 

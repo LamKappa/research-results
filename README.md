@@ -2,7 +2,7 @@
 
 Selected AI-generated arguments in theoretical computer science and combinatorial optimization. The notes are shared for scrutiny, reuse and correction.
 
-**Review status** · These are AI research candidates. OpenAI models working through Codex developed the arguments and wrote the notes. LamKappa curates this collection. The checks recorded here are model reviews and bounded computations. No human proof review or peer review is claimed.
+**Review status** · These are AI research candidates. OpenAI models working through Codex developed the arguments and wrote the notes. LamKappa curates this collection. Each entry distinguishes AI review, finite checks and any formal proofs. No human proof review or peer review is claimed.
 
 ## Steiner forests
 
@@ -14,6 +14,10 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 | --- | --- |
 | [k-Sum-of-Steiner (minimum q-Steiner forest)](results/steiner-forests/k-sum/README.md) | Find a minimum-cost Steiner forest with exactly k components covering all terminals, with a terminal in each component and no prescribed demand pairs. The approximation algorithm also returns a dual lower bound. |
 | [k-median Steiner forest](results/steiner-forests/k-median/README.md) | Facility location with a strict facility budget and opening costs. Every client must reach an open facility through the purchased network. |
+
+**[Lean 4 proofs for k-Sum-of-Steiner](results/steiner-forests/k-sum/formal/README.md)** · [Exact statements](results/steiner-forests/k-sum/formal/KSum.lean) · [Verification record](results/steiner-forests/k-sum/verification.md)
+
+The Lean project covers the output guarantee of a K1 algorithm variant and the K2 integrality-gap bound. It does not cover K1's bit-time bound or the facility results.
 
 In clustering terms, the first problem partitions the terminals into k nonempty groups to minimize the sum of the minimum Steiner tree costs. The name *minimum weight k-Steiner forest* here refers to the component-count version.
 
