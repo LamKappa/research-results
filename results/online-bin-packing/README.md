@@ -4,14 +4,14 @@ In **Online Bin Packing with Dispatch Deadlines (OBP-DD)** an item reveals its s
 
 | Paper | Model | Status |
 | --- | --- | --- |
-| [Optimal Rules for Online Bin Packing with Dispatch Deadlines](dispatch-deadlines/README.md) | Deterministic rules with no advance knowledge of input length | v2 · AI research candidate |
+| [Optimal Rules for Online Bin Packing with Dispatch Deadlines](dispatch-deadlines/README.md) | Deterministic rules with no advance knowledge of input length | v3 web display · [v2 paper and Lean proofs](https://github.com/LamKappa/research-results/releases/tag/online-bin-packing/dispatch-deadlines/v2) · AI research candidate |
 
 ## Bounded item sizes
 
 Suppose every item has size at most $\eta$, where $0<\eta\le 1$. The **same First-Fit rule** attains the best possible absolute and asymptotic competitive ratios at every cap. Theorem 7 gives their common value
 
 $$
-R(\eta)=2+\frac{r}{r^2+r+1},\qquad r=\max\{2,\lfloor 1/\eta\rfloor\}.
+R(\eta)=2+\frac{r}{r^2+r+1},\qquad r=\max(2,\lfloor 1/\eta\rfloor).
 $$
 
 | Cap on every item | Optimal deterministic ratio |

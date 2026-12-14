@@ -1,6 +1,8 @@
 # Optimal Rules for Online Bin Packing with Dispatch Deadlines
 
-**online-bin-packing/dispatch-deadlines · v2 · AI research candidate · 14 December 2026**
+**online-bin-packing/dispatch-deadlines · v3 · AI research candidate · 14 December 2026**
+
+**Web display update (v3).** This revision fixes the display of the parameter formula. Cite v2 for the unchanged paper and Lean proofs. Theorem 7 was added in v2.
 
 In Online Bin Packing with Dispatch Deadlines (OBP-DD), First-Fit attains the optimal deterministic competitive ratio **16/7**. The same optimum holds for the absolute and asymptotic ratios. Version 2 adds a **parametric analysis for bounded item sizes**, with a sharp result for every size cap.
 
@@ -8,7 +10,7 @@ In Online Bin Packing with Dispatch Deadlines (OBP-DD), First-Fit attains the op
 
 ## What changes when all items are small?
 
-Fix a real cap $0<\eta\le 1$ and require every size to be at most $\eta$. Put $r=\max\{2,\lfloor1/\eta\rfloor\}$. The optimal factor for both measures is
+Fix a real cap $0<\eta\le 1$ and require every size to be at most $\eta$. Put $r=\max(2,\lfloor 1/\eta\rfloor)$. The optimal factor for both measures is
 
 $$R_\eta=2+\frac{r}{r^2+r+1}.$$
 

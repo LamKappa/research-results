@@ -1,6 +1,8 @@
-# Verification of online-bin-packing/dispatch-deadlines · v2
+# Verification of online-bin-packing/dispatch-deadlines · v3
 
 **AI research candidate · 14 December 2026. No human proof review is claimed.**
+
+**Web display update (v3).** This revision fixes the display of the parameter formula. Cite v2 for the unchanged paper and Lean proofs. Theorem 7 was added in v2. The build and replay results below are from v2.
 
 For Online Bin Packing with Dispatch Deadlines (OBP-DD), the [19-page paper](paper.pdf) gives self-contained mathematical arguments. [Candidate.lean](formal/Candidate.lean) imports all seven results and includes direct statements of strict gaps and simultaneous realizability. [Audit.lean](formal/Audit.lean) prints definitions, theorem types and 81 transitive axiom lists. All named results below refer to this version. The physical interpretation of the formal definitions is a separate semantic judgment.
 
@@ -48,7 +50,7 @@ In `OBP.BF`, [Statement](formal/BF/Statement.lean) requires the fullest feasible
 
 ### Theorem 7 · #parametric · pp. 13, 17–18
 
-The new **parametric result for bounded item sizes** is in `OBP.Param`. Fix any real cap $0<\eta\le1$. The input promise is on **every item**, whereas the cutoff in Theorem 3 restricts the algorithm on some arrivals and permits larger ones. For $r=\max\{2,\lfloor1/\eta\rfloor\}$ the ratio is $R_\eta=2+r/(r^2+r+1)$. Both notions of optimality use the original offline minimum and a fixed, unknown-length online input model.
+The new **parametric result for bounded item sizes** is in `OBP.Param`. Fix any real cap $0<\eta\le1$. The input promise is on **every item**, whereas the cutoff in Theorem 3 restricts the algorithm on some arrivals and permits larger ones. For $r=\max(2,\lfloor 1/\eta\rfloor)$ the ratio is $R_\eta=2+r/(r^2+r+1)$. Both notions of optimality use the original offline minimum and a fixed, unknown-length online input model.
 
 - [Statement](formal/Param/Statement.lean) defines `Input`, `Policy`, `Policy.First`, `Upper`, `Lower` and `Exact`. Each rule may depend on the cap. The rule's step is required only on valid capped prefixes. [Policy](formal/Param/Policy.lean) completes it after the first violation. `Policy.agree` preserves all bins on every promised prefix and `Policy.packing` proves feasibility. `restrict_first` uses the single First-Fit procedure of Theorem 1 for every cap. `band_floor`, `Band.index`, `curve_unique` and `curve_formula` cover the open lower and closed upper endpoints.
 - For $\eta>1/3$, [above_third](formal/OBP/Lower.lean) makes the original grid fine enough for $1/3+6q\le\eta$. It calls the grid lemma with the maximum of the requested factor and $16/7-2(\eta-1/3)$. The proof bounds opening items, stock items and the final points. It does not restrict the domain of an already established unrestricted lower bound. The upper bound uses `OBP.ff_charge`.
