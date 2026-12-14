@@ -4,6 +4,16 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 
 **Review status** · These are AI research candidates curated by LamKappa. Each entry describes how the argument was developed, what AI reviewers checked and which claims have formal proofs. No human proof review or peer review is claimed.
 
+## 3SUM on the additive Real RAM
+
+**[Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)**
+
+**Additive Real RAM only.** Exact real addition, subtraction and comparison have unit cost. Control and addresses use short words. Every doubling is charged, yet a real register can hold a coefficient of polynomial bit length. The proof gives no such bounds on the Word RAM or under coefficient-length costs.
+
+For every target in a third list, find a pair from the first two real lists with that sum. Return the original indices or report that no pair exists. On this Real RAM, the Las Vegas algorithm takes $n^{3/2}\exp(O(\sqrt{\log n}))$ expected time per input and the deterministic algorithm takes $n^{5/3}\exp(O(\sqrt{\log n}))$ worst-case time.
+
+[Paper (PDF, 18 pages)](results/3sum/real-ram/paper.pdf) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lean statements](results/3sum/real-ram/formal/RealT4.lean) · [Real-All-Nums-3SUM and the cost model](results/3sum/README.md)
+
 ## Online bin packing
 
 **[Optimal Rules for Online Bin Packing with Dispatch Deadlines](results/online-bin-packing/dispatch-deadlines/README.md)**
