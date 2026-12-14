@@ -4,6 +4,14 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 
 **Review status** · These are AI research candidates. OpenAI models working through Codex developed the arguments and wrote the notes. LamKappa curates this collection. Each entry distinguishes AI review, finite checks and any formal proofs. No human proof review or peer review is claimed.
 
+## Steiner tree
+
+**[A 1.385-Approximation for Steiner Tree](results/steiner-tree/approximation/README.md)**
+
+The Steiner problem in graphs asks for a minimum-cost tree connecting a specified set of terminals. Other vertices may be used. For undirected graphs with nonnegative rational costs, the paper gives a deterministic polynomial-time algorithm with a guarantee strictly below 1.385 at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
+
+[Paper (PDF, 24 pages)](results/steiner-tree/approximation/paper.pdf) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Lean theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Model and verification](results/steiner-tree/README.md)
+
 ## Steiner forests
 
 **[Witness Exchanges for Steiner Forests with Component or Facility Budgets](results/steiner-forests/paper/README.md)**

@@ -1,0 +1,81 @@
+A 1.385-Approximation for Steiner Tree
+steiner-tree/approximation/v1, 2026
+
+OpenAI models working through Codex developed the manuscript and code.
+LamKappa is the release maintainer. See LICENSE.md for scope and terms.
+
+Series and code provenance
+
+Witness Exchanges for Steiner Forests with Component or Facility Budgets
+AI research candidate, 2026. LamKappa maintains the release.
+
+The document uses the series layout of steiner-forests/paper/v1, adapted
+under CC BY 4.0. The title block, headings and theorem identifiers have
+been adjusted. The figures and mathematical exposition are new.
+https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
+https://creativecommons.org/licenses/by/4.0/
+
+The Lean sources of steiner-forests/paper/v2 supply graph, partition,
+tree, arithmetic and bit-machine libraries under Apache-2.0. The same
+paths below its formal/ directory identify the unchanged files below.
+https://github.com/LamKappa/research-results/tree/steiner-forests/paper/v2/results/steiner-forests/paper
+https://www.apache.org/licenses/LICENSE-2.0
+
+One additional file, formal/ST/Absolute.lean, adapts two arguments
+from that project under Apache-2.0. ST.InputSize selects the component
+record length results from the upstream formal/Steiner.lean. ST.Concrete
+adapts the absolute-coordinate tape argument developed for checks of
+the same formalization. It is included here as source. This second
+argument was separate from the upstream public module distribution.
+The imports, namespaces and selection of declarations have changed.
+
+The following SHA-256 digests cover each adapted namespace in the
+distributed file from its namespace line through the closing end line,
+including that line's final LF.
+
+9cf57adbdf7276e666613fa0117af357ab248a6ba8ce742adbf027585ffe0cd1  ST.Concrete
+6c4d27ed781413838a7207552c248bf9a609555c3687c1732a13d66ac4872ce0  ST.InputSize
+
+Unchanged distribution files, SHA-256 and path
+
+a2df8d3b908b1504f61377a89a91a431bf90ee3df33405f93e700c34e77776f8  formal/KSum.lean
+f95fbe4905ceb22b782056dfe435e305096c19c91c5da2263b813b7e93358ccb  formal/KSum/Coloring.lean
+7363a058b32ae9b541cb4930feb0fb4a894f4e0db19f97edd9aac52be12aeeba  formal/KSum/Exchange.lean
+2790af4a2582914a02ae6ca3999978d3d8efbae333f2275832ac5439491ee74b  formal/KSum/Gap.lean
+27e6153dde416b3800c006b4b3c8384fbb9402f7b8f106dbafc22587a1b5f29e  formal/KSum/LocalSearch.lean
+30b98f06edb9a8695aed7b02f6a1ce59bf1a25ab86b638347556986b0d4c6b61  formal/KSum/Moves.lean
+db95c011fb8f16d9af04904d8f507953edb90c6334d2bd780b2b1d6a975f196f  formal/KSum/Network.lean
+5b06f521690726fc704b90872f6a7df85293fcdaf67fb83208d6a863f0954ac2  formal/KSum/Output.lean
+a323427b661b4608bae0f785bc7dfc503a3d4cd27bf683cebd5fd20cbf29bf31  formal/KSum/Partition.lean
+10c2875507fc69434456cf367eed0a139ade019a8773e5ddfab1a4bd092fea4e  formal/KSum/Physical.lean
+be59fbc0cb30283efb6c272739f4c23993cbcb461e9e2954f10210b043e6b5a9  formal/KSum/Readback.lean
+9af5bc79339b003c7d9addfcdd4a810e83fab4371e9378eec015243f165527ee  formal/KSum/Relaxation.lean
+1d137bdc189898993e5379df49c5037d3f71093be8205d7074491dbd2088fc4d  formal/KSum/Routing.lean
+de53a6c614ee5680e4c9ca62c35681ce479621b9ef74f1b4290fedc79d0df9d5  formal/KSum/Tape.lean
+61aed138c6dc3954448529aaffcb3d6605ccbd32ff47e07f590d06d02f4b0278  formal/KSum/Trees.lean
+655775d28cfe8ca79da3c92e1f99bcfd869ffa0972e62fb70683707fac58f6c6  formal/KSum/Truncation.lean
+1ceae8176009f042ccc2b3f54740c79fb39e99c3d90a0cdf62064add5c4f6f45  formal/KSum/Witness.lean
+8f1871a4585d132e768d6ca61d7d5aa5439f04270ede94dc123a8ec9cf87c525  formal/Steiner/Balance.lean
+07e2c13f2e4767ed513e73f2aac54df1a8a132007c7a8f8c8cfee6e8d6f60b58  formal/Steiner/BitArithmetic.lean
+26d7d0ddfe7be64dca5620260f5a5a92e80a4be56000917ff1498c8e2764769a  formal/Steiner/BitStrings.lean
+cefb2da7a1f921bd3a2fbc6abdb215a7c324ab366f8b04b1174949aff9b6b29f  formal/Steiner/ClientTrees.lean
+7a4b17972b11f8357b3077efa5b4fc456a24b1873cf46758d96f6792795f0d5f  formal/Steiner/ColorTables.lean
+d306ac2090bfb9b9bf869709325ab2fa87b5d6ea185ddaa1b38b8a01df1ca11f  formal/Steiner/ComponentTime.lean
+afbcbf1f430cbd7fc63b28cd0abb3dbae9966940e25cc7a23dc8121176245bfa  formal/Steiner/Control.lean
+ac58482d9c4087f69bd7ff8a5800e7b556bd0eaf6e4024f43e411ad56303e1cc  formal/Steiner/FacilityTime.lean
+90a8915a590f3998c1d3e6455f40f2f08c0b484d50fe065865bfdfb67343ea67  formal/Steiner/GraphTime.lean
+75367f38f2f794f3949779ebe74b2e1d90ca7b59e6cad77156d6ab6cf1f26b61  formal/Steiner/GroupedSearch.lean
+6f9ea199711622a4bcd01434c616dfca96f68acb04f76aca7ef180fd663ac23d  formal/Steiner/Instructions.lean
+da91ddd00f2e4be96a06f9387a5374e013349fc36580763f67fc13e3fec85d9d  formal/Steiner/Language.lean
+90174d32946c2977163236e7b7227850fbf2533765af221f652d88f4828f5767  formal/Steiner/Lists.lean
+df5ab2fb29c460876d851a24e7c3fc4a0e2fd3cba9e2037079a235475c23d50b  formal/Steiner/Postorder.lean
+aae45ae959b224b2b76c7b28aa1c0cf9e0d708e4811d0b79288b95a0eca44a0d  formal/Steiner/RedMST.lean
+2554d5554cf1b5d7758e9bb71138cc22fe7a32076a5317899e2f587781195995  formal/Steiner/Scalars.lean
+ed2670ebe9c949bb3d23b89d59ffabf455af1648895e047a24e253eff430b395  formal/Steiner/Serialization.lean
+ce3f04d41df1153e68f6caab7193e61aeba3fb701981bac7d48c885e30ff67e1  formal/Steiner/Sets.lean
+901ea2e49dcbf0d572115144c02ea0eb694c77e1987ad2352975403f2915e9a2  formal/Steiner/SiteFormat.lean
+279edd1bffee88d0624d74e2e6e642db14867881c9aaea155d211f98e0fb45cc  formal/Steiner/SiteSolver.lean
+eddb61f31553dad6e2244aa961e06750476813ad1f981735227de71f26d30604  formal/Steiner/Sizes.lean
+c214a90f46ecc35bdfded0ba00b53f3aa2863eb09e3678d8276a3226c16ecf4d  formal/Steiner/Stack.lean
+67976b179fb880e21aafddca1d404a87a1b0baa05f8c53bb8f984c42590662b5  formal/Steiner/Transfer.lean
+abded79c49b10d17c57f4a8c4791bda2bb824332f820e69e1220984135a660b7  formal/Steiner/Turing.lean

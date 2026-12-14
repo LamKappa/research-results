@@ -1,0 +1,1853 @@
+% CC BY 4.0. AI-generated research manuscript, steiner-tree/approximation/v1.
+% Compile three times with pdfLaTeX. All illustrations are drawn below.
+% Series layout adapted from Witness Exchanges for Steiner Forests with
+% Component or Facility Budgets, steiner-forests/paper/v1, CC BY 4.0.
+% https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
+% https://creativecommons.org/licenses/by/4.0/
+% Changes include the title block, running heads and theorem numbering.
+% The mathematical text and the three vector figures were written afresh.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
+            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm}
+% All figures are native TikZ. No external conversion is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\linespread{1.025}
+\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\definecolor{ink}{HTML}{153F54}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{rust}{HTML}{A33A27}
+\definecolor{slate}{HTML}{485761}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A 1.385-Approximation for Steiner Tree},
+  pdfauthor={AI-generated research manuscript},
+  pdfsubject={AI research candidate. Deterministic approximation and the hypergraphic partition LP.},
+  pdfkeywords={Steiner Tree, Steiner problem in graphs, approximation algorithms, hypergraphic partition LP}}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+\ifdefined\pdftrailerid \pdftrailerid{} \fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\input{glyphtounicode}
+% Unicode for the large delimiters and operators used by the math font.
+% These mappings affect text extraction only.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationtext.1}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationdisplay.1}{2211}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniontext.1}{22C3}
+\pdfglyphtounicode{hatwide}{02C6}
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A 1.385-approximation for Steiner Tree}
+\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=1em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\nextpage}[1]{\clearpage\markright{#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\figtext}[2]{\begingroup\captionof{figure}{#2}\label{#1}\endgroup\smallskip}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\lkA}{\mathsf A}
+\newcommand{\lkB}{\mathsf B}
+\newcommand{\lkC}{\mathsf C}
+\newcommand{\lkE}{\mathsf E}
+\newcommand{\ph}{\widehat w}
+\newcommand{\tax}{\theta}
+\newcommand{\tc}{\Theta}
+\newcommand{\rc}{\rho}
+\newcommand{\arm}[1]{\mathsf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hyphenation{hy-per-graph-ic Stei-ner}
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A 1.385-Approximation for Steiner Tree\par}
+\vspace{10pt}
+{\large AI-generated research manuscript\par}
+\vspace{3pt}
+{\small AI research candidate \enspace$\cdot$\enspace Version 1
+ \enspace$\cdot$\enspace 14 December 2026\par}
+\end{center}
+\begin{abstract}
+We give a deterministic $1.385$-approximation for Steiner Tree in finite
+undirected graphs with nonnegative rational edge costs. The running time
+is polynomial in the binary input length. The cost bound holds against
+the hypergraphic partition LP. The search maintains a tree of auxiliary
+links between terminals. An edge serving $t$ links contributes the
+$t$th harmonic number times its cost to the usual potential. We
+subtract a rebate for groups of links whose ends can be moved together.
+A three-stage exchange pays these rebates even when a single insertion
+displaces links in many groups. To price insertions, we coordinate
+local choices in a binary tree. A finite rational certificate and a
+bound for all depths save $0.001306$ per unit cost relative to $\ln4$,
+before the losses from cutting the tree and stopping the search.
+The algorithm needs neither random bits nor an LP solution.
+\end{abstract}
+
+\section{Problem and result}
+In the \emph{Steiner problem in graphs} \cite{DW}, the input specifies
+a subset of vertices called terminals. The task is to find a minimum-cost
+tree containing them. The tree may also use any other vertices of the
+input graph. Write $\OPT$ for its cost. Write $L$ for the minimum of the
+partition LP in Section~\ref{sec:lp}, with a column for every subset of at
+least two terminals, priced at its minimum connection cost.
+
+\begin{theorem}\label{thm:main}
+There is a fixed deterministic polynomial bit-time algorithm for the
+following problem. Given a finite undirected graph, nonnegative rational
+edge costs and any terminal set, it reports infeasibility exactly when
+no connection exists. Otherwise it outputs a tree of original edge IDs,
+each charged once. Its cost $C$ satisfies
+\begin{equation}\label{eq:main}
+ C\ \le\ \lambda L\ \le\ \lambda\,\OPT,\qquad
+ \lambda=\left(\ln 4-\frac{1306}{10^6}\right)
+          \frac{1+10^{-6}}{1-10^{-6}}
+ <1.38499114<\frac{277}{200}.
+\end{equation}
+Thus $C<1.385\,\OPT$ for $\OPT>0$, and $C=0$ for $\OPT=0$.
+For every feasible fractional solution of cost $z$, including one
+using physical full components, the same tree satisfies $C\le\lambda z$.
+\end{theorem}
+
+\noindent
+Parallel edges, loops, repeated terminal names and isolated vertices are
+allowed. With no terminals the output is empty, and with one terminal it
+is that vertex alone. Since $\OPT\le C$, the theorem also gives
+$\OPT\le\lambda L$, including when $L=0$. The constants are fixed
+independently of the input and far too large for practical computation.
+
+\lead{Proof outline}
+We maintain a tree on the terminals. Its edges, called \emph{links},
+are routed through the input graph. A replacement can move the ends
+of old links as well as add new ones. We prove that each link has a
+price that can be collected even if other links are removed in the
+same step (Section~\ref{sec:trade}). At the stopping state these prices
+define a lower bound from the partition LP
+(Sections~\ref{sec:lp}--\ref{sec:fit}). To bound the cost of an insertion,
+we choose where to claim rebates on a binary tree and show that all
+the choices can be realized together
+(Sections~\ref{sec:binary}--\ref{sec:joint}). Section~\ref{sec:time}
+gives the bit bound and Section~\ref{sec:checks} describes the checks.
+
+\nextpage{The gain}
+\section{Where the gain comes from}\label{sec:intuition}
+
+Consider one priced copy of a physical edge of cost $c$, used by
+$t$ links of a tree on the terminals. Charging $c/t$ to each link
+recovers the cost. Giving
+the edge potential $cH_t$, where $H_t=\sum_{i=1}^t 1/i$ and $H_0=0$,
+pays this charge whenever a link is removed. Removing two links together
+pays an extra amount over their two shares
+\begin{equation}\label{eq:extra}
+ c\left(\frac{1}{t-1}-\frac1t\right).
+\end{equation}
+The question is how to spend it before knowing which links
+will be removed. Paying it only on a joint deletion is of little use when
+the final comparison calls for \emph{individual} link prices.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,link/.style={line width=1.15pt,ink},vtx/.style={circle,draw=ink,
+ fill=white,inner sep=1pt,minimum size=5.2mm,font=\small},note/.style={font=\small\itshape,text=slate}]
+ \foreach \k/\labeltext in {0/Current,5/After the request,10/After moving a link}{
+  \begin{scope}[shift={(\k,0)}]
+   \node[note] at (0,1.66) {\labeltext};
+   \draw[link] (0,0)--(1.52,0);
+   \ifnum\k=0 \draw[rust,line width=1.5pt] (0,0)--(-1.52,0);
+   \else \draw[sea,dashed,line width=1.3pt] (0,1.03)--(-1.52,0);\fi
+   \ifnum\k=10 \draw[sea,line width=1.4pt] (0,1.03)--(1.52,0);
+   \else \draw[link] (0,1.03)--(0,0);\fi
+   \node[vtx] at (-1.52,0) {$x$};\node[vtx] at (0,0) {$y$};
+   \node[vtx] at (1.52,0) {$z$};\node[vtx] at (0,1.03) {$o$};
+  \end{scope}}
+ \foreach \a/\b in {2.0/2.9,7.0/7.9}
+   \draw[-{Stealth[length=2mm]},slate] (\a,.48)--(\b,.48);
+\end{tikzpicture}
+\end{center}
+\figtext{fig:mini}{Insert $ox$ (dashed) and remove $xy$. The retained link
+$oy$ can now end at $z$ because $yz$ survives. In the old record a cut
+isolating $y$ loses two of its three users. The new link $ox$ is billed separately.}
+
+For a cost-one cut isolating $y$ in Figure~\ref{fig:mini}, the harmonic
+drop after both changes is $H_3-H_1=5/6$. The requested link alone was
+priced at $1/3$. The difference of $1/2$ consists of one extra share of
+$1/3$ and the joint saving of $1/6$ in~\eqref{eq:extra}. A cut isolating $z$ can gain a user, so we cannot safely promise all
+this to $xy$ in advance.
+
+We give a rebate when a connection is inserted. Its value accounts
+for the cost of the extra user and for the possibility that we must
+move a different link. Figure~\ref{fig:fork} gives the configuration.
+Figure~\ref{fig:pivot} works out a case in which the choice depends on
+which side of a cut must be reconnected.
+
+\subsection{Relation to earlier work}
+Byrka, Grandoni, Rothvo\ss{} and Sanit\`a \cite[Section 5]{BGRS}
+used a random witness tree in their analysis of iterative randomized
+rounding, obtaining an expected ratio of $\ln 4+\varepsilon$ for
+each fixed $\varepsilon>0$.
+Goemans, Olver, Rothvo\ss{} and Zenklusen \cite[Theorem 2.5]{GORZ}
+used splitting sets and matroids to round a given fractional solution
+deterministically at a cost of at most $\ln4$ times its value. Traub and
+Zenklusen \cite[Sections 3.2--3.3]{TZ} obtained the
+$\ln 4+\varepsilon$ guarantee by non-oblivious local search.
+We use their terminal tree, equal shares, harmonic potential and
+whole-component insertions. Our search can also replace old records
+whose links change endpoints. Its price argument uses the full set of
+partition rows.
+
+Hyatt-Denesik, Jabal Ameli and Sanit\`a \cite[Theorem 8]{HJS}
+proved that the static Edge Witness Tree objective has a laminar
+minimizer. Our insertion bound concerns the harmonic cost \emph{minus}
+rebates that can be honored in subsequent exchanges. Such a rebate
+may change as unrelated links disappear.
+
+The component-budget problem of~\cite{SF} includes Steiner Tree at
+budget one. We use its method of converting terminal tree prices into
+partition bounds, its height reduction and its graph and machine
+libraries. Here some prices can be negative. We avoid requesting such
+links by pruning comparison trees before inserting them.
+
+\nextpage{The relaxation}
+\section{The hypergraphic partition LP}\label{sec:lp}
+Write $G=(V,E)$ for the input graph, $c_e$ for edge costs and $T$ for
+the terminal set. Edges have distinct IDs and two specified ends. For
+$F\subseteq E$, let $c(F)=\sum_{e\in F}c_e$. A tree on $Q\subseteq V$
+may use additional vertices. We take its vertex set to consist of $Q$
+and the endpoints of its edges. It must be connected and acyclic, with
+the empty and singleton conventions of Theorem~\ref{thm:main}.
+
+For now assume $T$ can be connected. Put
+$\cc=\{Q\subseteq T:|Q|\ge2\}$ and let $c(Q)$, with a vertex-set
+argument, be the minimum cost of a tree on $Q$. This tree may pass
+through other terminals. For a partition $\pi$ of $T$ into nonempty
+blocks define
+\[
+ \rho_\pi(Q)=\max\{0,\,|\{D\in\pi:D\cap Q\ne\varnothing\}|-1\}.
+\]
+We use the partition inequalities of K\"onemann, Pritchard and Tan
+\cite{KPT}, in the unbounded form of Chakrabarty, K\"onemann and
+Pritchard \cite[Fig.~4]{CKP}. The LP imposes no total-rank equality.
+\begin{equation}\label{eq:lp}
+ L=\min_{x\ge0}\left\{\sum_{Q\in\cc} c(Q)x_Q:
+  \sum_{Q\in\cc}\rc_\pi(Q)x_Q\ge\rc_\pi(T)
+  \quad\text{for every partition }\pi\right\}.
+\end{equation}
+The variables are real. If $|T|\ge2$, the column $T$ alone gives
+$L\le\OPT$. A minimum is attained. Indeed, capping every coordinate at
+$|T|$ preserves feasibility since each nonzero coefficient is at least
+one, and cannot increase cost. If $|T|\le1$ the empty vector suffices
+and $L=0$.
+
+\begin{proposition}\label{prop:full}
+In~\eqref{eq:lp} one may instead take a column for each \emph{full
+component}, a physical tree with at least two leaves, all leaves in $T$
+and no internal vertex in $T$. Use its actual cost and the rank of its
+leaf set. Each formulation admits a conversion to the other without
+increasing cost, and the minima coincide.
+\end{proposition}
+\begin{proof}
+Combine full columns with identical leaf sets and reprice them at
+$c(Q)$. The row sums are unchanged. This direction also works for a
+finite list with repetitions or arbitrary connected supports for the
+stated leaf sets.
+
+Conversely, take a cheapest tree for $Q$ and prune leaves outside
+$Q$. If a terminal $v\in T$ has degree at least two, split off one
+incident branch, keeping its edge to $v$. Both resulting trees contain
+$v$ and have strictly fewer edges. Their edge sets partition the old
+one. Give each side its old requirements and $v$. For the new sets
+$X,Y$, we have $Q\subseteq X\cup Y$ and $v\in X\cap Y$, so
+$\rho_\pi(Q)\le\rho_\pi(X)+\rho_\pi(Y)$ for every $\pi$.
+Recurse, pruning as needed and discarding pieces with at most one
+requirement. Each remaining piece is full. Using this same decomposition
+in every row and multiplying by $x_Q$ proves the other direction. Applying
+it at an optimum proves attainment on the full side.
+\end{proof}
+\lead{The comparison we will use}
+For a sequence of partitions $\pi_i$ and nonnegative numbers $\ell_i$,
+put $A(Q)=\sum_i\ell_i\rho_{\pi_i}(Q)$. If $A(Q)\le b\,c(Q)$ for each
+$Q\in\cc$ and $b\ge0$, then multiplying the partition rows by $\ell_i$
+and summing gives
+\begin{equation}\label{eq:weak}
+ \sum_i\ell_i\rho_{\pi_i}(T)\ \le\ \sum_{Q\in\cc}x_Q A(Q)
+ \ \le\ b\sum_{Q\in\cc}x_Qc(Q).
+\end{equation}
+This holds for every feasible vector. We will exhibit the partitions at
+the final state of the search. The argument concerns the hypergraphic
+relaxation. We make no corresponding claim for the bidirected cut
+relaxation \cite{PT}.
+
+\nextpage{Records and the search}
+\section{Searching over records}\label{sec:search}
+
+Remove unmentioned isolated vertices and test whether all terminals
+are connected. In the rest of the proof the instance is feasible and
+$s=|T|-1\ge1$. Fix
+\begin{equation}\label{eq:constants}
+ H_\ast=10^6,\quad M=2^{H_\ast+1},\quad
+ \eta=10^{-6},\quad\gamma=1306/10^6,\quad \alpha=\ln 4-\gamma .
+\end{equation}
+A component of height at most $H_\ast$ will fit in $M$ positions.
+We enumerate a larger class of tables on these positions. Some
+describe trees and others just certify how links can be routed.
+Their only role is to define a finite menu. Searching the menu lets us
+reuse parts of an old purchase without reconstructing its history.
+
+\subsection{Templates and physical realization}
+Use a fixed alphabet of $M$ symbols, with separate tables for node
+names, link IDs, row IDs and rebate sites. The same symbol may occur in
+different tables. A template specifies the following data.
+\begin{itemize}
+\item A subset of the node names serves as the set of terminal ports. Each live link ID
+has an ordered pair of ports as its endpoints. Their order records
+the roles of the two ends in a move. Connectivity always ignores the order.
+\item A row $e$ has two node names as physical ends and a bit at every
+node name. A link \emph{uses} $e$ if the bits at its two ports differ.
+Write $U_e$ for its set of live users and $t_e=|U_e|$.
+\item A \emph{site} identifies a small group of links, a region of rows
+and the data for one rebate. Different sites have disjoint regions.
+Section~\ref{sec:trade} specifies the fields and tests.
+\end{itemize}
+For every pair of ports require that the physical ends of the rows
+separating them form a subgraph in which those ports are connected.
+One graph scan per port pair suffices. The row bits need not describe
+cuts of the input graph.
+
+Assign each node name to a vertex of $G$, with ports assigned to
+terminals. The assignment need not be injective. Require every row's
+ends to be mutually reachable, and distinct live IDs in the record to
+give distinct ordered terminal pairs. Realize each row by a fixed
+shortest path between its assigned ends, allowing the empty path.
+Write $c_e$ for this distance when $e$ denotes a row. Different rows
+may use the same input edge.
+
+\lead{The menu}
+For each legal template and assignment, keep only the record
+\[
+  (S_i,F_i,P_i,B_i),\qquad
+  B_i=\sum_{e:t_e>0}c_e,\qquad
+  P_i=\sum_e c_eH_{t_e}-\sum_{v} f_v .
+\]
+Here $S_i$ is the set of ordered terminal pairs, $F_i$ is the union of
+the original edge IDs on all used rows, and $f_v\ge0$ is the rebate
+of site $v$. All quantities are exact. The menu is the set of these
+records, with identical tuples identified. Every link has its ends
+connected in $F_i$, and $c(F_i)\le B_i$. A record can have no live
+links, in which case it has no active site and zero bill and potential.
+
+A binary tree gives a useful example of a template. Use an occurrence
+name for every node, a row for each edge, and the descendants of its
+lower endpoint for the one bits. The rows separating two leaves are
+exactly their path. In a later state the leaf links may have changed,
+but this test for routing them has not. This is why we can check the
+physical ends once for all choices of links.
+
+\nextpage{Two properties of the menu}
+\subsection{The algorithm}\label{sec:algorithm}
+
+A state is a subset of the menu. Its pair sets must be disjoint and their
+union $S$ must connect $T$ with exactly $s$ links. Thus $S$ is a tree even
+if we regard opposite orders as parallel edges. A loop or two parallel
+edges would violate the count. Write $P=\sum_i P_i$, $B=\sum_i B_i$ and
+$F=\bigcup_i F_i$. Then $F$ connects $T$ and $c(F)\le B$. We will
+prove that $P_i\ge B_i$ for each record.
+
+\begin{enumerate}
+\item Construct a minimum spanning tree of the terminal distance graph
+by Kruskal's algorithm \cite{Kruskal}. Store one separate record for
+each selected pair, with one separating row of that length and no
+rebate sites. This is the terminal metric initialization of
+\cite{KMB}. Doubling and traversing any optimal tree and shortcutting
+between successive terminals gives $P=B\le 2\,\OPT$ initially.
+\item In each round, delete at most $M$ records and add at most $M+1$
+records from the menu, in all possible ways. Keep only states passing
+the tree test. Include the unchanged state. Choose one minimizing $P$
+with fixed tie breaking. Move only if the decrease is strictly greater
+than
+\begin{equation}\label{eq:threshold}
+ \tau=\eta B/s
+\end{equation}
+computed in the current state. Run $2\cdot10^6s$ rounds.
+\item Scan $F$ to obtain a spanning forest and discard any edge that
+can be removed while preserving terminal connectivity. A single pass
+suffices since an indispensable edge stays indispensable under further
+deletions. Return the surviving original IDs.
+\end{enumerate}
+
+At every step $P\ge B\ge\OPT$. A failed improvement test leaves a
+state fixed forever. If $\OPT>0$, changing state in every round would
+decrease $P$ by more than $2\,\OPT$. If $\OPT=0$ the initial potential
+is already zero. Hence the output comes from a state where no neighbor
+improves by more than $\tau$. Pruning leaves no extraneous component.
+Section~\ref{sec:time} specifies the bit implementation.
+
+\subsection{What the menu must guarantee}
+A \emph{comparison tree} is a rooted full binary tree with distinct
+terminal labels at the leaves. Every node has a position in $G$,
+with the leaf positions given by the labels. Internal positions may
+repeat. Each edge represents a walk between the positions of its ends.
+Its length is the walk cost, counting repetitions. This allows
+concatenation. Height counts edges from the root. The cost $c(K)$ of
+such a tree is the sum of its edge lengths.
+
+\begin{lemma}[Insertion]\label{lem:insert}
+Every comparison tree $K$ of height at most $H_\ast$ with at least two
+leaves admits a menu record $J$ whose links form a tree on exactly
+those leaves and whose potential is at most $\alpha c(K)$.
+\end{lemma}
+
+\noindent
+The second property must price every request with the same prices.
+In unions used for analysis we give all links distinct IDs, even when
+a new pair has already appeared.
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+For each state there are real, possibly signed, prices $\ph_i$ on the
+links $i$ of $S$, with $\ph(S)\ge B$. Let $J$ be any menu record forming
+a tree on a subset of $T$ with at least two vertices. For every
+$D\subseteq S$ for which $(S\setminus D)\cup J$ is a tree on $T$,
+some neighbor has potential at most
+\begin{equation}\label{eq:promise}
+ P-\ph(D)+P(J),\qquad \ph(D)=\sum_{i\in D}\ph_i .
+\end{equation}
+\end{lemma}
+
+\nextpage{From local prices to partitions}
+\noindent
+Here $J$ also denotes its fresh link set, and $P(J)$ its record
+potential. The neighbor may change which old links survive.
+The quantifier order matters. At the stopping state, \emph{one} price
+vector satisfies, for all the indicated $J,D$,
+\begin{equation}\label{eq:stop}
+                    \ph(D)\le P(J)+\tau .
+\end{equation}
+
+\section{A partition bound from signed prices}\markright{Signed prices}\label{sec:fit}
+Set $p_i=\max\{\ph_i-\tau,0\}$. Let $0<\theta_1<\cdots<\theta_b$
+be their distinct positive values and put $\theta_0=0$.
+For $\pi_j$ take the components of the links of price $p_i<\theta_j$
+on $T$, with $\ell_j=\theta_j-\theta_{j-1}$. Because $S$ is a tree,
+\begin{equation}\label{eq:layer}
+  \sum_j\ell_j\rho_{\pi_j}(T)=\sum_{i\in S}p_i
+  \ge\ph(S)-s\tau\ge(1-\eta)B.
+\end{equation}
+Empty sums cause no problem. We bound $A(Q)$ of~\eqref{eq:weak}
+on each column. The shift makes it essential to control the requested
+set at price zero.
+
+\begin{lemma}\label{lem:rep}
+For the leaf set $Q$ of a comparison tree $K$ of height at most
+$H_\ast$, one has $A(Q)\le\alpha c(K)$.
+\end{lemma}
+\begin{proof}
+In each component of the zero-price links that meets $Q$, retain one
+representative in $Q$. Every $\pi_j$ coarsens this partition, so all
+ranks of $Q$ are preserved. With fewer than two representatives the
+claim follows. Otherwise prune $K$ to the representatives and
+suppress unary vertices, concatenating their walks. Take $J$ from
+Lemma~\ref{lem:insert} on this tree.
+
+Start with all links of $J$ and scan $S$ by increasing $p_i$, taking
+links joining different components. Every zero-price link can be kept,
+since contracting the zero-price forest leaves the representatives
+distinct. At level $j$, the light old forest alone has $|\pi_j|$
+components. Adding $J$ merges exactly the blocks it meets, decreasing
+that count by $\rho_{\pi_j}(Q)$. The scan preserves the components of all
+links seen so far. Thus it will still take $|\pi_j|-1-\rho_{\pi_j}(Q)$
+old links at or above $\theta_j$, out of $|\pi_j|-1$ available there.
+
+This argument also explains the use of representatives. Without
+pruning, two terminals joined by zero-price links could be
+connected by $J$, forcing a rejection with $\ph_i<\tau$.
+Such a link would not pay the shift subtracted from its price.
+
+Let $D$ consist of the old links rejected by the scan. Summing their
+counts at each level against $\ell_j$, and using $|D|=|J|\ge1$, gives
+\[
+ A(Q)=\sum_{i\in D}p_i=\ph(D)-|D|\tau
+ \le P(J)+(1-|D|)\tau\le\alpha c(K).
+\]
+The second equality holds because every rejected link has positive
+price. The first inequality is~\eqref{eq:stop}. In particular $D$ supplies
+enough copies of the shift to pay the stopping tolerance, even for
+a comparison involving only two representatives.
+\end{proof}
+
+\nextpage{Cutting comparison trees}
+\subsection{Removing the height restriction}\label{sec:height}
+The bounded-component reduction of Borchers and Du \cite{BD} controls
+the cost of restricting component size. We prove the height version
+needed here, following the depth decomposition in \cite{SF}. The choice
+of pieces must work for all partition rows.
+
+\begin{lemma}\label{lem:bands}
+For every $Q\in\cc$ and integer $h\ge1$ there are comparison trees
+$K_i$ of height at most $h$, with leaf sets $Q_i\subseteq Q$, satisfying
+\[
+  \sum_i c(K_i)\le (1+1/h)c(Q),\qquad
+  \rho_\pi(Q)\le\sum_i\rho_\pi(Q_i)\quad\text{for every }\pi .
+\]
+\end{lemma}
+\begin{proof}
+Take a cheapest tree for $Q$, remove leaves outside $Q$, and root it.
+For an internal required vertex use a new leaf at the same position
+with a zero-length edge. Replace high degrees by binary branching at
+the same position. Suppress unary vertices, discarding any unary stem
+at the root. We obtain a comparison tree with one leaf per member of
+$Q$, at no additional cost.
+
+For each node $v$, write $n_v,m_v$ for the shortest and longest
+distances to descendant leaves. For children $u,w$ reached by edges
+of lengths $a,b$,
+\[
+  n_v+m_v\le a+m_u+b+m_w .
+\]
+Indeed the maximum of the two far distances is $m_v$ and their
+minimum is at least $n_v$. Summing cancels all nonroot far distances.
+As the leaf distances are zero, this gives
+\[
+ \sum_v n_v+m_{\rm root}\le c(Q),\qquad
+ \sum_{v\ne{\rm root}} n_v\le c(Q).
+\]
+The second sum bounds the total charge for trying every cut residue.
+
+Choose a residue modulo $h$ and cut at every positive depth in this
+residue. At a cut node $v$ start a new piece. In the piece above,
+replace the incoming edge by that edge followed by a path of length
+$n_v$ to a closest descendant leaf. Use the same closest leaf
+recursively, breaking ties by a fixed order on leaves. Thus the
+chosen leaf also occurs in the piece below. If another cut intervenes
+on its path, the same leaf is closest with the same tie rule there.
+Within one piece, extensions are into disjoint subtrees. No label
+repeats, and the replacing path counts as just one edge. Cuts at
+leaves may create singletons of cost and rank zero.
+
+The cost added by a residue is the sum of its cut distances $n_v$.
+Some residue adds at most $c(Q)/h$. For any partition, the rank of
+a union of two sets sharing a leaf is at most the sum of their ranks.
+Joining the pieces from the bottom up proves the second inequality
+for the same residue.
+\end{proof}
+
+\lead{Closing the comparison}
+By Lemmas~\ref{lem:rep} and~\ref{lem:bands} with $h=H_\ast$ we have
+$A(Q)\le\alpha(1+1/H_\ast)c(Q)$ for every $Q$. Consequently
+\[
+ (1-\eta)C\le(1-\eta)B\le\sum_j\ell_j\rho_{\pi_j}(T)
+ \le \alpha(1+1/H_\ast)L
+\]
+by~\eqref{eq:layer} and~\eqref{eq:weak}. This proves~\eqref{eq:main}
+once the two menu lemmas, $P\ge B$ and the numerical bound are established.
+
+\nextpage{The four distinguished links}
+\section{Paying a request by changing old links}\markright{Changing old links}\label{sec:trade}
+
+Here we specify the rebate sites in a template. A site reserves
+four distinct link IDs, called its \emph{keys}. Their ordered ends are
+\[
+  \lkA=yz,\qquad \lkB=oy,\qquad \lkC=yx,\qquad \lkE=zu .
+\]
+The first three must be live. The last may be absent, with its ID
+reserved but unused and $u$ ignored. Keys of distinct sites are
+disjoint. In a state, live keys at one site form a subtree of the
+terminal tree. Thus the displayed ports map to distinct terminals,
+omitting $u$ if absent.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ pt/.style={circle,draw=ink,fill=white,inner sep=1pt,minimum size=5.4mm,font=\small},
+ branch/.style={draw=ink,line width=.92pt},slot/.style={font=\small,fill=white,inner sep=1.4pt,text=sea},
+ keylabel/.style={font=\small,fill=white,inner sep=1.6pt,text=rust},
+ tag/.style={font=\small\itshape,text=ink}]
+\node[tag] at (2.7,3.47) {Row classes};
+\node[tag] at (10.15,3.47) {Keys in the terminal tree};
+\coordinate (v) at (2.7,2.85);
+\coordinate (l) at (1.18,1.76);
+\coordinate (r) at (4.22,1.76);
+\draw[branch] (l) --node[slot]{$p$} (v) --node[slot]{$q$} (r);
+\foreach \w in {v,l,r} \fill[ink] (\w) circle (2.1pt);
+\foreach \t/\px/\top/\labelx in {x/0/l/X,y/1.8/l/L,z/3.6/r/R,u/5.4/r/U}{
+ \draw[branch] (\top)--node[slot]{$\arm{\labelx}$}(\px,.4);
+ \node[pt] at (\px,.4) {$\t$};}
+\node[above right,inner sep=3pt] at (v) {$v$};
+\draw[slate!50] (6.55,.18)--(6.55,3.05);
+\coordinate (X) at (7.38,.4);
+\coordinate (Y) at (9.22,.4);
+\coordinate (Z) at (11.06,.4);
+\coordinate (U) at (12.9,.4);
+\coordinate (O) at (9.22,2.65);
+\draw[branch] (X) --node[keylabel]{$\lkC$} (Y) --node[keylabel]{$\lkA$} (Z) --node[keylabel]{$\lkE$} (U);
+\draw[branch] (O) --node[keylabel]{$\lkB$} (Y);
+\foreach \t/\w in {x/X,y/Y,z/Z,u/U,o/O} \node[pt] at (\w) {$\t$};
+\end{tikzpicture}
+\end{center}
+\figtext{fig:fork}{Each sloping arm may represent a chain of physical
+rows. For example, the $\arm L$ rows separate $y$ from the other
+named ports and have three key users. An incoming link $\lkB$ may
+also use rows outside the site.}
+
+A site owns a region of rows, disjoint from all other regions.
+Classify its rows by the following table. The bit column specifies
+\emph{exactly} the named ports with bit one, including the convention
+that the bit at $o$ is zero. Other ports are unrestricted.
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Class&Bit one&Key users&Other users\\
+\midrule
+$p$ & $y,x$ & $\lkA,\lkB$ & none\\
+$q$ & $z,u$ & $\lkA$ & none\\
+$\arm L$ & $y$ & $\lkA,\lkB,\lkC$ & allowed\\
+$\arm R$ & $z$ & $\lkA,\lkE$ & allowed\\
+$\arm X$ & $x$ & $\lkC$ & allowed\\
+$\arm U$ & $u$ & $\lkE$ & allowed\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $\lkE$ is absent there are no $\arm R,\arm U$ rows.
+Outside the region, no row may separate the ends of a live
+$\lkA,\lkC$ or $\lkE$. The table gives tests on bits, so even a
+template without an underlying binary tree is well defined.
+
+Finally choose an integer $3\le d\le9$ and a set $G_v$ of at most
+$d-3$ guards. Each guard must use some row in the region. Give each
+regional row a fixed integer floor $1\le m_e\le4$, no larger than the
+number of current users in the union of keys and guards. These data
+complete the structural tests. A guard can be shared. A key also
+listed as a guard is charged in both capacities.
+
+\nextpage{Rebates and bids}
+\subsection{The rebate}
+In a site let $p,q$ also denote the total cost of the two head classes.
+For $Y\in\{L,R,X,U\}$ put $Y_0=\sum_{e\in\arm Y}c_e/t_e$. Use
+$Y_1=\sum_{e\in\arm Y}c_e/(t_e-1)$ for $Y=L,R$ and
+$Y_\ast=\sum_{e\in\arm Y}c_e/m_e$ for $Y=X,U$.
+Thus $X_\ast\ge X_0$ and $U_\ast\ge U_0$ even after some users leave,
+provided the floor is still covered.
+
+Only $\arm R$ rows carry a tax. Put $z(t)=1/\max(3,t)$.
+For $t\le3$ set $\tax_d(t)=\delta_d(t)=0$. For $t\ge4$ set
+\begin{equation}\label{eq:tax}
+ \delta_d(t)=\frac{\tax_d(t-1)+1/[t(t-1)]}{d+t-2},\qquad
+ \tax_d(t)=(t-2)\delta_d(t).
+\end{equation}
+Write $Z=\sum_{\arm R} c_e z(t_e)$ and
+$\tc=\sum_{\arm R}c_e\tax_d(t_e)$. The following quantities are in
+units of cost.
+\begin{align*}
+ a&=p/2+q,& g&=L_1-L_0,& g_R&=R_1-R_0,\\
+ \sigma&=(p-q)/2+L_1-Z,&
+ \Gamma_X&=a+R_1-X_\ast,&\Gamma_U&=a+L_1-U_\ast,\\
+ \Gamma_A&=g+R_1-U_\ast,&
+ \Gamma_X^\circ&=a+R_1-X_0,&\Gamma_U^\circ&=a+L_1-U_0 .
+\end{align*}
+A circle indicates use of the current load instead of the floor.
+The \emph{rebate} subtracted from the potential is
+\begin{equation}\label{eq:rebate}
+ f=\left[\min\left\{
+ \frac{g-\tc}{d},\
+ \frac{\sigma-\tc}{d+1},\
+ \frac{\Gamma_X-\tc}{d},\
+ \frac{\Gamma_U+g_R-\tc}{d},\
+ \frac{\max(\Gamma_U,\Gamma_A)-\tc}{d}
+ \right\}\right]_+ .
+\end{equation}
+Here $[z]_+=\max(0,z)$. Each term protects a different response to a
+deletion. The maximum permits either of two ways to pay for losing
+$\lkA$. The tax reserves funds for changes in the rebate itself.
+
+\begin{lemma}\label{lem:bill}
+Every menu record satisfies $P_i\ge B_i$.
+\end{lemma}
+\begin{proof}
+All taxes are nonnegative, so $0\le f\le g/d$. An $\arm L$ row has
+$t_e\ge3$. Its contribution to $g/d$ is at most
+$c_e/[3t_e(t_e-1)]\le c_e(H_{t_e}-1)$. Regions are disjoint. The
+harmonic potential of every other used row covers at least its cost.
+\end{proof}
+
+\subsection{Prices fixed before the request}
+Start each live link $i$ at $w_i=\sum_{e:i\in U_e} c_e/t_e$, so the
+initial sum is $B$. For each site with $f>0$, set
+\begin{equation}\label{eq:split}
+ b=(d+1)f+\tc,\qquad b_C=\max(0,\min(b,\Gamma_U^\circ+f)),\qquad b_A=b-b_C .
+\end{equation}
+Add $b_A,b_C$ to $\lkA,\lkC$, respectively. Subtract $f$ for every live
+key and again for every guard. On each $\arm R$ row subtract
+$c_e\delta_d(t_e)$ from each nonkey user. Add all adjustments to obtain
+$\ph_i$. No adjustment comes from a zero-rebate site.
+
+There are at most $4+(d-3)=d+1$ deductions of $f$, counting
+multiplicities. Each $\arm R$ row has precisely $t_e-2$ nonkey users,
+so its total deduction is $c_e\tax_d(t_e)$. The two additions sum
+to $b$. It follows that
+\begin{equation}\label{eq:total}
+                            \ph(S)\ge B .
+\end{equation}
+These prices need not be stored. For each projected record fix one
+legal realization, once for the entire pricing argument. We use its
+internal IDs, prefixed by the record name. All later requests are
+priced using these same realizations.
+
+\nextpage{Simultaneous retirements}
+\subsection{Losing users without losing the keys}\label{sec:batch}
+Call the links in a request $D$ the requested retirements. We first
+compute what is owed by a site, leaving the question of realizing all
+endpoint changes in one tree to Section~\ref{sec:global}.
+For a row of initial load $t$, let $j$ be the number of its users
+in $D$ and $u$ its final load. Per unit cost the drop of the harmonic
+term in excess of the basic prices is
+\begin{equation}\label{eq:residual}
+                    H_t-H_u-j/t .
+\end{equation}
+For unchanged unused rows take this as zero. Directly retiring the
+requested users gives $u=t-j$ and a nonnegative excess.
+
+Close a site if any key or guard is requested, even if a later repair
+restores a link. Otherwise keep the site and recompute its rebate using
+the new loads. If no key is requested the local action is direct
+retirement. We will verify that the other sites leave exactly these
+user sets in this region. If a guard is requested, the loss of $f$ on
+closing is covered by its deduction in the price. If $f=0$, direct
+retirement suffices whether or not the site remains active.
+
+\begin{lemma}\label{lem:tax}
+If no key or guard is requested, any decrease in $f$ is at most the
+sum of the tax deductions on the requested users and the harmonic
+excess~\eqref{eq:residual} in the region, with row costs included.
+\end{lemma}
+\begin{proof}
+It suffices to consider $f>0$. A right row drops from $t$ to $u\ge2$.
+For $i\ge3$ the recurrence~\eqref{eq:tax} gives
+\[
+ z(i-1)-z(i)+\tax_d(i-1)-\tax_d(i)=d\,\delta_d(i).
+\]
+For $i=3$ both sides vanish. Inductively $0\le\delta_d(i)\le
+1/[i(i+1)]$. Indeed, for $i\ge4$ the numerator in~\eqref{eq:tax}
+is at most $(i-2)/[i(i-1)]$, and $d+i-2\ge i+1$.
+For $i<t$ this implies $\delta_d(i)-\delta_d(t)\le1/i-1/t$.
+Summing, including $i=t$ with equality, gives
+\[
+ \sum_{i=u+1}^t \delta_d(i)
+ \le (t-u)\delta_d(t)+H_t-H_u-(t-u)/t .
+\]
+The first term on the right is exactly the tax deducted on the
+retirements per unit cost.
+
+Let $R'$ denote the sum of these right-hand sides times row costs.
+The increase in $Z+\tc$ is at most $d R'$ by the telescoping identity.
+Since $Z$ cannot decrease, the same upper bound holds for the increase
+in $\tc$. The two heads stay fixed. Both floors on the side arms are
+preserved, and $L_1,R_1,g,g_R$ cannot decrease. Thus each affine term
+in~\eqref{eq:rebate}, including both alternatives of the last term,
+can decrease by at most $R'$. The minimum, maximum and positive part
+preserve that one-sided bound. The other rows have nonnegative excess.
+\end{proof}
+
+\markright{Key retirements}
+\subsection{Which link may change?}\label{sec:response}
+
+Suppose $f>0$ and a nonempty set $D_0$ of live keys is requested.
+The site closes. By~\eqref{eq:split}, after allowing for the lost
+rebate and the deductions on the requested keys, it suffices to earn
+the following amount beyond the basic prices.
+\begin{equation}\label{eq:need}
+  \one_{\lkA\in D_0}b_A+\one_{\lkC\in D_0}b_C-(|D_0|-1)f .
+\end{equation}
+Dropping the guard and tax deductions can only increase this
+obligation. From~\eqref{eq:rebate} we have
+\begin{equation}\label{eq:live}
+ b\le \sigma,\qquad
+ b-f\le\min\big\{g,\Gamma_X,\Gamma_U+g_R,\max(\Gamma_U,\Gamma_A)\big\}.
+\end{equation}
+
+The following table specifies changes to direct retirement. Restoring
+a key means undoing its requested retirement. The right column gives
+a lower bound on the available harmonic excess, proved in Section~\ref{sec:excess}. In a row with two alternatives either one must suffice.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.247\linewidth}Yl@{}}
+\toprule
+Requested keys&Action&Excess at least\\
+\midrule
+At least two of $\lkA,\lkB,\lkC$ & No change & $g$\\[2pt]
+$\lkC$ only & Move $\lkB$ from $oy$ to $oz$ & $\sigma$\\[2pt]
+$\lkC,\lkE$ only & Retire $\lkA$, restore $\lkC$ & $\Gamma_X^\circ$\\
+ & or retire $\lkA$, restore $\lkE$ & $\Gamma_U^\circ$\\[2pt]
+$\lkA,\lkE$ only & No change & $g_R$\\[2pt]
+$\lkA$ only & Retain the ID of $\lkE$ as $yz$ & $U_0-a-L_0$\\
+ & or retain that ID as $yu$ & $R_1-a-L_0$\\[2pt]
+Neither $\lkA$ nor $\lkC$ & No change & $0$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For the two-alternative rows, do nothing beyond direct retirement if
+$b_C=0$ in the $\lkC,\lkE$ row or $b_A=0$ in the $\lkA$ row.
+The required excess is then nonpositive.
+
+\lead{Checking the promises}
+For the first row, \eqref{eq:need} is at most $b-f\le g$. For $\lkC$
+alone we have $b_C\le b\le\sigma$. For $\lkC,\lkE$ with $b_C>0$,
+$b_C-f\le b-f\le\Gamma_X\le\Gamma_X^\circ$ and
+$b_C-f\le\Gamma_U^\circ$ by the split.
+
+If $b_A>0$, then $b_C<b$ and $\Gamma_U^\circ+f\le b_C$. Hence
+$\Gamma_U\le\Gamma_U^\circ<b-f$ and $b-f\le\Gamma_A$. It follows that
+\[
+ b_A\le b-f-\Gamma_U^\circ\le
+ \min\{g,\Gamma_A,\Gamma_U+g_R\}-\Gamma_U^\circ .
+\]
+The three terms after subtraction are respectively $U_0-a-L_0$,
+at most $R_1-a-L_0$, and at most $g_R$. This pays for both rows
+involving $\lkA$ that remain to check. Moreover $U_0>0$ forces
+$\lkE$ to exist, so its ID is available in the single-retirement case.
+This explains why the last constraint in~\eqref{eq:rebate} uses a maximum.
+
+\markright{Physical accounting}
+\subsection{Verifying the excess, row by row}\label{sec:excess}
+
+For a row of positive load, write $\Delta=t-u-j$. This is the
+additional net number of users lost beyond the request. Only one
+extra user can be added to any row by the responses. Whenever
+$u\le t+1$,
+\begin{equation}\label{eq:gain}
+ H_t-H_u-j/t\ \ge\ \Delta/t+
+ \begin{cases}
+  1/(t-1)-1/t,& t-u\ge2,\\
+  0,& t-u<2 .
+ \end{cases}
+\end{equation}
+For $u\le t$ this follows by keeping the second decrement separately.
+For $u=t+1$ use $-1/(t+1)\ge-1/t$.
+
+The table gives $\Delta$ for each changed response, relative to the
+\emph{original} request. A superscript $+$ means at least two users
+are actually lost. Entries follow by counting separated pairs in
+Figure~\ref{fig:fork} and the bit table. Retirements of nonkeys
+are included in $j$ as well as in $t-u$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Response & $p$ & $q$ & $\arm L$ & $\arm R$ & $\arm X$ & $\arm U$\\
+\midrule
+$oy\to oz$ & $1$ & $-1$ & $1^{+}$ & $-1$ & $0$ & $0$\\
+Restore $\lkC$ & $1$ & $1$ & $0$ & $1^{+}$ & $-1$ & $0$\\
+Restore $\lkE$ & $1$ & $1$ & $1^{+}$ & $0$ & $0$ & $-1$\\
+$\lkE\to yz$ & $-1$ & $-1$ & $-1$ & $0$ & $0$ & $1$\\
+$\lkE\to yu$ & $-1$ & $-1$ & $-1$ & $1^{+}$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first response the two heads contribute exactly $(p-q)/2$.
+On $\arm L$, inequality~\eqref{eq:gain} yields $1/(t-1)$ per unit
+cost. On $\arm R$ it yields at least $-1/t$ for $t\ge3$. When $t=2$
+the two users are the retained keys $\lkA,\lkE$, so the load rises
+from two to three and the exact loss is $1/3$. These bounds give
+$\sigma$.
+
+For the two restorations the heads contribute $a=p/2+q$.
+The right or left arm with the second decrement contributes at least
+$R_1$ or $L_1$. Keeping the side user that would have retired costs
+at most $X_0$ or $U_0$ respectively. For the last two responses the
+heads contribute $-a$, the left arm contributes at least $-L_0$,
+and the saving comes from $\arm U$ or $\arm R$ as indicated.
+
+With direct retirement $\Delta=0$. Losing at least two of
+$\lkA,\lkB,\lkC$ earns at least $g$ on $\arm L$. Losing $\lkA,\lkE$
+earns at least $g_R$ on $\arm R$. These arguments prove every
+entry in the response table even with arbitrary simultaneous nonkey
+retirements. It remains to justify two points. The chosen responses
+must fit together in a tree, and on every row the nonkey changes must
+indeed coincide with the original request.
+
+\markright{One simultaneous exchange}
+\subsection{Making all changes in one tree}\label{sec:global}
+
+\noindent\textit{Proof of Lemma~\ref{lem:exchange}.}\enspace
+Use the prices of Section~\ref{sec:trade}, fixed from one realization
+per record. Equation~\eqref{eq:total} proves the sum bound. Starting
+with the tree $(S\setminus D)\cup J$, perform the following three
+stages. Every decision about which instruction to issue is based on
+$D$. Only the choice between two permitted outcomes is deferred.
+
+\lead{1. Restore one of two requested keys}
+Process all sites requesting the $\lkC,\lkE$ exchange, in any order.
+Throughout this stage the tree is a subset of the original old links
+together with the whole connected $J$. Remove $\lkA$. If neither
+$\lkC$ nor $\lkE$ crosses the resulting cut, then $y,x$ lie on one
+side and $z,u$ on the other. The path from $y$ to $x$ on its side
+must contain a link of $J$. Otherwise it would be a path in the old
+tree $S$ avoiding its unique $yx$ link, which is absent. The same
+argument applies to $z,u$. This would put links of the connected $J$
+on both sides with no link between them, a contradiction. Restore
+a crossing key. The invariant holds for the next site.
+
+\lead{2. Retarget a surviving key}
+Now handle each single-$\lkA$ request with $b_A>0$. Its $\lkE=zu$
+still survives, by disjointness of keys. Remove $\lkE$ from the
+current tree. The vertex $y$ lies on one side of the cut, so $yz$ or
+$yu$ crosses. Give $\lkE$ that pair of endpoints. This stage can
+create new old-record pairs. It uses only the current cut and no
+longer needs the old-subset invariant.
+
+\lead{3. Slide an incoming end}
+For each single-$\lkC$ instruction replace $oy$ by $oz$. The link
+$yz$ used for the slide is still present. Deleting $oy$ puts $y,z$
+on the same side, so $oz$ reconnects the tree. No stage changes $J$.
+
+\lead{Compatibility across regions}
+Off its own region, the two ends of each live $\lkA,\lkC,\lkE$ agree
+in every row bit. This also holds for a replacement $yu$, by the
+equalities for $yz$ and $zu$. Restorations and retargetings therefore
+change no user there. Moving $\lkB$ from $oy$ to $oz$ leaves its bit
+test unchanged there. It follows that on each row every user other
+than that site's keys behaves exactly as in the request. Outside all
+regions, this holds for every user.
+
+Consequently a surviving site preserves its named keys and their bits,
+and every guard remains a user of a regional row. All its floors
+remain covered. Deactivation changes no other site's reserve of IDs.
+Thus the local user calculations apply simultaneously.
+For example, a guard may be the incoming key of another site. If that
+key slides, its membership in the guarded rows is preserved by the
+off-region bit equality. A key restored or retargeted in the first two
+stages cannot be such a guard, since it did not use a row there.
+
+\nextpage{Two possible outcomes}
+\subsection{Returning to the actual neighborhood}
+
+\noindent
+\textit{Conclusion of the exchange proof.}\enspace
+A region of a surviving site pays its share by Lemma~\ref{lem:tax}.
+A closed site pays its loss and its net bid adjustment by
+\eqref{eq:need} and the response bounds, or by a guard deduction if
+only a guard was requested. All remaining rows pay the basic prices.
+Thus the sum of potentials of the old records drops by at least
+$\ph(D)$. Adding $J$ costs $P(J)$.
+
+Modify endpoints at the ports in the fixed realizations and then take
+their images. All replacement ends are named ports, so the original
+routing condition still applies. The resulting terminal tree cannot
+have repeated nonempty pairs or loops. Thus each record passes the
+injectivity test, and the nonempty pair sets are disjoint across
+records. If some empty records project to identical tuples, identifying
+them cannot increase potential. Unrequested records are unchanged.
+The number of touched records is at most $|D|=|J|\le M$. Replacing
+them by their successors and adding $J$ is a tested neighbor. This
+gives~\eqref{eq:promise} for the projected search.\hfill\qedsymbol
+
+\subsection{Why both reconnections are needed}
+Consider Figure~\ref{fig:fork} with one row per class, no nonkey users
+in the region, all floors one, no guards and $d=3$. In the order
+$p,q,\arm L,\arm R,\arm X,\arm U$, take row costs $(2,0,6,6,1,5)$.
+Use the depicted tree as the row network, adding a unit edge
+from $o$ to $v$ outside the region. Take the five ports as terminals.
+Here $a=1$, $g=1$, $g_R=3$, $\sigma=2$, $\Gamma_X=6$,
+$\Gamma_U=-1$, $\Gamma_A=2$ and $\tc=0$. Thus $f=1/3$,
+$b_C=0$ and $b_A=4/3$. The price promised for $\lkA$ is
+$6+4/3-1/3=7$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ nodept/.style={circle,draw=ink,fill=white,inner sep=1pt,minimum size=5.4mm,font=\small},
+ retained/.style={ink,line width=1pt},
+ newlink/.style={sea,line width=1.5pt,densely dashed},
+ replace/.style={rust,line width=1.5pt},
+ tag/.style={font=\small\itshape,text=ink}]
+ \foreach \s/\j/\a in {0/u/z,7.2/z/u}{
+  \begin{scope}[shift={(\s,0)}]
+  \coordinate (x) at (0,0);\coordinate (y) at (1.55,0);
+  \coordinate (o) at (1.55,1.02);\coordinate (z) at (3.48,1.02);\coordinate (u) at (3.48,0);
+  \draw[retained] (x)--(y)--(o);
+  \draw[newlink] (y)--(\j);
+  \draw[replace] (y)--(\a);
+  \foreach \k in {x,y,o,z,u} \node[nodept] at (\k) {$\k$};
+  \node[tag] at (1.89,1.74) {Insert $y\j$, retarget $\lkE$ to $y\a$};
+  \end{scope}}
+ \draw[slate!50] (5.48,-.27)--(5.48,1.91);
+\end{tikzpicture}
+\end{center}
+\figtext{fig:pivot}{Both requests retire $\lkA=yz$. Dashed links belong
+to the insertion. The heavy solid link from $y$ to the right
+carries the old ID $\lkE$ after the cut test. Thin solid links
+are unchanged.}
+\noindent
+On the left, after removing $zu$ the new link $yu$ leaves $z$
+isolated. On the right, the new $yz$ leaves $u$ isolated. Thus the two
+cases force different outcomes of the cut test. We can check both
+against the same initial bid by counting users in the old record.
+The last column gives the harmonic charge inside the region, before
+any rebate.
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lccccccr@{}}
+\toprule
+Old record & $p$ & $q$ & $\arm L$ & $\arm R$ & $\arm X$ & $\arm U$ & Charge\\
+\midrule
+Before the request & 2 & 1 & 3 & 2 & 1 & 1 & 29\\
+Retarget $\lkE$ to $yz$ & 2 & 1 & 3 & 1 & 1 & 0 & 21\\
+Retarget $\lkE$ to $yu$ & 2 & 1 & 3 & 0 & 1 & 1 & 20\\
+\bottomrule
+\end{tabular*}
+\end{center}
+On the left the old record effectively loses $zu$, saving
+$R_0+U_0=8$. On the right it loses both uses of the right arm,
+saving $6H_2=9$. Each saving pays the lost $1/3$ rebate and the bid
+of $7$. The new record has its own charge in~\eqref{eq:promise}.
+Using just $\Gamma_U$ in place of the final maximum in
+\eqref{eq:rebate} would have erased the rebate in this example.
+
+\nextpage{The cost of a binary fork}
+\section{Improving the harmonic bound}\label{sec:binary}
+
+Consider a comparison tree of any height. Give each node its own
+name, even if several nodes occupy the same input vertex. Use the
+tree rows of Section~\ref{sec:search} with lengths repriced at shortest
+path distances. This cannot increase the comparison cost. For the
+insertion proof allow arbitrary nonnegative real row lengths
+and as many occurrence names as there are nodes. We impose the size
+bound when placing the result in the menu.
+
+\subsection{Ordinary links and a star}
+At every fork choose a preferred child. Following preferred children to
+a leaf gives the \emph{anchor}. Each fork owns a link joining the anchors
+of its two children, preferred end first. These links form a tree on
+the leaves, by induction. An ordinary fork receiving $k$ external links
+ending at its anchor sends $k+1$ to the preferred child and one to the
+other. At the root $k=0$.
+
+At a fork $v$, fix the preferred paths starting at its grandchildren.
+Together with the two child edges they form a \emph{window}.
+The latter edges are the heads at relative depth one. Each arm starts
+with a grandchild edge at relative depth two and continues down the
+frozen path. A missing pair of arms is empty. Orient the two levels
+as in Figure~\ref{fig:fork}, with $y$ on the preferred arm of the
+preferred child and $z$ on the preferred arm of the other child.
+Then $\lkA=yz$, and the child links, when present, are
+$\lkC=yx$ and $\lkE=zu$.
+
+Besides the ordinary orientation we can form a \emph{star} by changing
+$zu$ to $yu$, retaining $yz$. This moves one end along a surviving
+link, hence preserves the tree. The preferred head now has load
+$k+2$ and the other head has load two. In particular \emph{both}
+heads gain a user. The two links $yz,yu$ each enter one grandchild
+subtree on the other side. Neither continues a second time along
+the $z$ arm.
+
+For a chosen arm $Y$ with lengths $y_h$ put
+\[
+ D_k(Y)=\sum_{h\ge2}y_h\big(H_{h+k}-H_{h-1}\big).
+\]
+Subtract a common baseline, load one on each head and $h-1$ on
+each arm edge of depth $h$. With chosen arms $Y,Z'$ on the preferred
+and other side, the relative costs are
+\begin{align}
+ O_k&=(H_{k+1}-1)p+D_k(Y)+D_0(Z'),\label{eq:ordinary}\\
+ S_k&=(H_{k+2}-1)p+q/2+D_{k+1}(Y).\label{eq:star}
+\end{align}
+Indeed, the four ordinary arm loads, in the order
+$\arm L,\arm R,\arm X,\arm U$, are $h+k,h,h-1,h-1$.
+For the star they are $h+k+1,h-1,h-1,h-1$.
+If $zu$ is absent, the two right arms vanish and the same-direction
+ordinary cost is at most the formal star cost. It is safe to include
+this star in a minimum.
+
+\markright{A local inequality}
+\subsection{Two gains and a uniform target}\label{sec:gain}
+There are eight ordinary choices, counting duplicates for missing
+arms, and four star costs. The ordinary mean $\overline O_k$ has
+coefficient $(H_{k+1}-1)/2$ on each head and
+\[
+                 \frac1{2h}+\frac{H_{h+k}-H_h}{4}
+\]
+on each arm edge at depth $h$. This follows by averaging the two
+possible roles of each side and the two choices within it.
+
+When $k=1$ we allow an ordinary choice to receive the rebate
+\eqref{eq:rebate}. For each $i,j\in\{0,1,2,3\}$ use
+\begin{equation}\label{eq:locks}
+ d=3+i+j,\qquad
+ m_{\arm X,h}=\min(i+1,h-1),\quad m_{\arm U,h}=\min(j+1,h-1).
+\end{equation}
+All other floors are one. Evaluate with the ordinary loads above.
+If the preferred child is a leaf then $g=0$ and the rebate is zero.
+Section~\ref{sec:joint} will verify that the floors are supported by
+actual guards and that the incoming link has the right orientation.
+
+Let $K_k$ be $\overline O_k$ minus the least of all allowed relative
+costs. We use $k=1,3$. For $k=1$ take the minimum over ordinary costs,
+star costs and ordinary costs less any one of the 16 rebates for that
+orientation. For $k=3$ take only ordinary and star costs. Hence
+$K_k\ge0$. The gains depend on the window but are invariant under
+reordering its two levels.
+
+\begin{lemma}[Window inequality]\label{lem:window}
+Set $r=218772100/10^9$ and $t=12491160/10^9$.
+For each nonnegative window of arbitrary finite depth,
+\begin{equation}\label{eq:window}
+ r K_1 + t K_3 \ \ge\ \sum_{e\text{ in the window}} c_e b(h_e),
+ \qquad b(h)=\frac{\beta_{\min(h,12)}}{10^9}-\frac{(h-12)_+}{156},
+\end{equation}
+where $h_e$ is relative depth and the signed integers $\beta$ are
+\end{lemma}
+\vspace{-4pt}
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$h$&1&2&3&4&5&6\\
+$\beta_h$&$-500$&$1686724$&$-32196$&$-451891$&$-675063$&$-952971$\\
+\midrule
+$h$&7&8&9&10&11&12\\
+$\beta_h$&$-1253605$&$-1475381$&$-1677901$&$-2001858$&$-2185390$&$-2340674$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The positive coefficient at depth two is deliberate. Under a
+fair orientation an edge is seen by all windows one or two levels
+above it. Its chance of appearing farther up then halves at each level.
+Consequently, the negative deep coefficients can be paid for by the
+depth-two gain. The rates are chosen to satisfy $4r+10t=1$, which
+will make the scheduling rule in Section~\ref{sec:joint} a probability
+distribution.
+
+\markright{Encoding the window inequality}
+\subsection{The finite calculation}\label{sec:finite}
+First suppose all depths are at most 12. Use a nonnegative vector $v$
+of length 48. Its first 46 coordinates are the two heads, then four
+arms per level in the fixed order $\arm L,\arm R,\arm X,\arm U$ at
+levels $2,\ldots,12$. A coordinate contains the sum of all costs at
+that position, zero if absent. The last two coordinates are
+$K_1,K_3$. The desired inequality is $\zeta\cdot v\le0$, where the cost
+entries of $\zeta$ are $\beta_h/10^9$ and its last entries are $-r,-t$.
+
+Number the four arms $0,1,2,3$ in the fixed order.
+For $n=4a_0+2a_1+a_2$ with $a_i\in\{0,1\}$, prefer side $a_0$,
+choosing arms $a_0+2a_1$ and $1-a_0+2a_2$, in that order. The other two are
+their partners on the respective sides. Write $D_{k,n}$ for
+$\overline O_k-O_k$ in this orientation. Extend $D_{k,n}$ to
+$n=8,\ldots,11$ by using $\overline O_k-S_k$ with preferred arm
+$0,2,1,3$ respectively.
+Relabel the two sides and their arms so that $D_{1,0}$ is largest
+among the eight ordinary $D_{1,n}$. This merely permutes positions at
+each depth and permutes the available choices for both gains.
+
+All row numbers start at zero. An available row represents a linear
+form known to be nonpositive at $v$.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Row&Linear form\\
+\midrule
+$n,\ 12+n$ for $0\le n<12$ & $D_{1,n}-K_1$ and $D_{3,n}-K_3$, respectively\\
+$23+n$ for $1\le n\le7$ & $D_{1,n}-D_{1,0}$\\
+$31+6a+m$ & $D_{1,n}-K_1+F_m(n,i,j)$ with $a=32i+8j+n$,
+$0\le n<8$ and $0\le m<6$\\
+$799$ & Zero, used for padding\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For the specified ordinary choice and floors~\eqref{eq:locks},
+$F_0,\ldots,F_3$ are the first four fractions in~\eqref{eq:rebate}.
+The last two are $(\Gamma_U-\tc)/d$ and $(\Gamma_A-\tc)/d$.
+
+Initially rows $0$ through $30$ and row $799$ are available.
+For each $0\le a<128$ at least one of the following five alternatives
+is valid. With $j_0=31+6a$, we may add
+\begin{equation}\label{eq:branches}
+ \{j_0\},\quad\{j_0+1\},\quad\{j_0+2\},\quad
+ \{j_0+3\},\quad\{j_0+4,j_0+5\}.
+\end{equation}
+Indeed $K_1\ge D_{1,n}+f$. Take any minimizer of the five terms before
+the positive part. If the maximum is the minimizing term, \emph{both}
+of its entries are at most $f$. This handles ties, zero prices and
+negative minima. A proof tree may choose a different $a$ at each
+node, provided it proves all five children. No region of the price
+space is discarded.
+
+\markright{An exact certificate}
+\subsection{Checking the finite proof tree}\label{sec:treecheck}
+Let $A_i$ be row $i$ and take
+\[
+     D=3519823507200,\qquad W=10^{12}.
+\]
+Every entry of $D A_i$ is integral. At a leaf we exhibit nonnegative
+integer weights $w_i$ supported on the available rows and verify
+\begin{equation}\label{eq:leaf}
+  \sum_i w_i=W,\qquad
+  \sum_i w_i(D A_i)_j \ \ge\ DW \zeta_j\qquad(0\le j<48).
+\end{equation}
+Since $v\ge0$, this gives $DW \zeta\cdot v\le\sum_i w_i D A_i\cdot v\le0$.
+Induction using~\eqref{eq:branches} proves the claim at the root.
+
+\lead{The data and a reproducible check}
+The accompanying sources include the whole tree, split into 3,669
+subtrees in \code{ST/Verified/} joined by 917 more branch nodes in
+\code{ST/Checked.lean}. The root is \code{step916}. A node
+$\code{split}(a)$ has its five children in the order~\eqref{eq:branches}.
+A leaf $\code{done}(x)$ stores up to 18 consecutive 50-bit blocks,
+least significant first. Each block is $i+2^{10}w_i$. Repeated indices,
+if any, contribute additively. A row-availability set is stored as an
+integer whose bit $i$ indicates membership.
+
+The following verification is part of the computer-assisted proof.
+The companion \code{check\_certificate.py} implements it using rational
+coefficients and signed integer dot products. It requires no optimizer.
+\begin{enumerate}
+\item Evaluate the displayed window formulas on the unit vectors to
+obtain the 800 rows. Include the indicated coefficients of the two
+gain variables. Check the common denominator.
+\item Start with the initial available rows. At each branch check
+$0\le a<128$ and recurse on all five children, carrying forward the
+current set plus the selected rows. Verify the availability mask on
+each referenced subtree.
+\item Decode each leaf. Check its indices and weights, then all of
+\eqref{eq:leaf} without rounding.
+\end{enumerate}
+This gives 20,214 branch nodes, 80,857 leaves and 3,881,136 coordinate
+comparisons. All pass. There are 69,254 distinct leaf codes. We count
+each occurrence because eligibility depends on the path. The maximum
+branch depth is 18.
+
+\lead{A separate arithmetic implementation}
+The Lean proof derives the rational rows in \code{ST/Rows.lean} and
+uses packed integer addition. In base $2^{92}$, a row has low digit
+one and digit $j+1$ equal to $2^{43}+(D A_i)_j$. All shifted entries
+lie in $[0,2^{44}]$. Even 18 products by weights below $2^{40}$
+cannot cause a carry. The low digit checks the weight sum. With this
+sum fixed, adding $2^{91}-W2^{43}-DW\zeta_j$ to digit $j+1$ sets its high
+bit exactly when the corresponding comparison holds. Indeed $|DW\zeta_j|<2^{82}$
+and $W2^{43}<2^{83}$. The offset is positive, and even with the
+products, whose sum is below $2^{89}$, the digit is less than
+$2^{92}$. This certifies the finite inequality without assuming the
+companion program correct.
+
+\nextpage{From twelve levels to all depths}
+\subsection{Extending the window inequality}\label{sec:fold}
+
+\noindent\textit{Completion of the proof of Lemma~\ref{lem:window}.}\enspace
+Fold each arm onto its first eleven positions. That is, add all its
+costs below depth 12 to its depth-12 cost. The heads are unchanged.
+We compare the gains before and after this operation by following
+one unit of cost \emph{outwards}, from depth $h$ to $h+1$, with $h\ge12$.
+The comparison is of coefficients, so a unit can be replaced by any
+nonnegative amount.
+
+\lead{Ordinary and star offers}
+For $l\ge h$ the decrement of $1/l$ is at most $1/156$.
+The ordinary mean on this arm is a sum of half the first reciprocal
+and at most three further reciprocals with weight $1/4$. Its
+decrement is at most $2/156$. The charge of any particular ordinary
+or star choice in~\eqref{eq:ordinary}--\eqref{eq:star} is itself
+nonincreasing, being a sum of consecutive reciprocals. Thus any
+difference between the mean and one of these charges decreases by
+at most $2/156$.
+
+\lead{Rebates}
+The floors in~\eqref{eq:locks} are constant here. The decrement of
+$1/(h-1)$ is at most $1/(11\cdot12)<2/156$. For $k=1$ the left arm has load
+$h+1$, so the coefficient of $g$ is $1/h-1/(h+1)$.
+On the right the coefficient of $g_R$ is $1/(h-1)-1/h$. Both are between 0 and $2/156$. The
+coefficient of $Z$ cannot increase. Inspecting~\eqref{eq:rebate},
+each numerator before tax involves at most two such downward changes,
+including when the two alternatives in the maximum are considered
+separately. Its decrease is at most $4/156$.
+
+The tax can increase. By the identity used in
+Lemma~\ref{lem:tax},
+\[
+ \tax_d(h+1)-\tax_d(h)
+ =\frac1{h(h+1)}-d\,\delta_d(h+1)\le\frac1{156}.
+\]
+Every divisor in~\eqref{eq:rebate} is at least three. Each of the
+six fractions therefore loses at most $5/(3\cdot156)$ per unit.
+Minima, maxima and positive parts preserve a common
+one-sided bound. Including the ordinary charge, the loss for every
+offer is at most $4/156$.
+
+\lead{Unfolding}
+The same bound holds for the maximum gain. If $K'_k$ denotes the gain
+in the folded window, summing these changes gives
+\[
+ K'_k\le K_k+\frac4{156}\sum_e c_e(h_e-12)_+ \qquad (k=1,3).
+\]
+This uses the same list of algebraic choices at all depths, with
+zero costs in unused positions. Apply the finite calculation to
+$r K'_1+t K'_3$. Since $4(r+t)\le 1$, subtracting the error gives
+precisely~\eqref{eq:window}.\hfill\qedsymbol
+
+\section{One insertion on the whole tree}\label{sec:joint}
+
+Optimizing every window separately would count some savings twice.
+It could also present a window with the wrong number of incoming
+links. We select windows with a rule that sees only the path from the
+root. We will need both its distribution and its behavior on
+\emph{each} realization.
+
+\nextpage{Selecting the windows}
+\subsection{A rule on paths}\label{sec:phase}
+First choose a preferred child independently and uniformly at every
+fork. Call these the raw preferences. A step to a preferred child
+is a hit, and the other step a miss. Along any fixed downward path,
+the steps are independent fair bits. Starting at zero at the root,
+the incoming load increases by one on a hit and resets to one on a
+miss. In particular, a miss followed by two hits gives load three.
+
+Write $a=r+t$ in this section. At the root draw a phase from the
+mass column below. Propagate phases to both children using the raw
+step to that child and a fresh independent draw where indicated.
+A pick of type $k$ enters phase $B_2$. Run the transitions even at
+depths one and two but suppress the picks there. Only picks at forks
+of depth at least three select windows.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Phase & Mass & Hit & Miss\\
+\midrule
+Free & $2a$ & Free & Draw\\
+$B_1$ (blocked for one step) & $a$ & Free & Free\\
+$B_2$ (blocked for two steps) & $a$ & $B_1$ & $B_1$\\
+$W_2$ (needs two hits) & $4t$ & $W_1$ & Draw\\
+$W_1$ (needs one hit) & $2t$ & Pick 3 & Draw\\
+\bottomrule
+\end{tabular*}
+\end{center}
+A draw picks type 1 with probability $2r/(1-2a)$ and otherwise
+enters $W_2$, with probability $8t/(1-2a)$. The probabilities sum to
+one by $4r+10t=1$. This identity also normalizes the mass column.
+
+For a fixed child the probability of a draw is $(1-2a)/2$. Thus the
+inflows to a type-1 pick and to $W_2$ are $r$ and $4t$. From $W_2$
+the hit mass $2t$ goes to $W_1$, whose hit mass $t$ picks type 3.
+The combined pick mass $a$ passes through $B_2$ and $B_1$ to Free,
+which also retains half its mass. This proves stationarity along each
+path. Suppression near the root prevents an initial waiting phase from
+producing a selection of spurious load.
+
+At each fork of depth at least three the selection probabilities are
+therefore $r,t$ for types $1,3$. The last step for type 1 is a miss.
+For type 3 the final two hits must follow a miss, since no earlier
+waiting phase can still be pending after those three steps. Thus
+every pick has the stated raw incoming load.
+
+The event at this fork is independent of preferences at the fork
+and below it. We use this assertion one fork at a time. Conditioning
+on the set of all selected windows could destroy the independence.
+
+\markright{Simultaneous realization}
+\subsection{Realizing all the local minima}\label{sec:realize}
+
+\begin{lemma}\label{lem:sim}
+Fix the raw preferences and any outcome of the phase rule. There is
+one legal template on this tree with potential equal to the ordinary
+raw potential minus
+\begin{equation}\label{eq:claimed}
+ \sum_{\text{selected }v}
+ \left(K_{k_v}(v)+O^{\rm raw}_{k_v}(v)-\overline O_{k_v}(v)\right),
+\end{equation}
+where the gains and the two ordinary costs use the raw windows
+and $k_v$ is the type picked at $v$.
+\end{lemma}
+
+\begin{proof}
+After a selection the two blocked steps forbid a selection at a
+child or grandchild. At the end of the second step the phase is
+Free. Along each of the four arms, all subsequent steps are hits.
+There can be no new selection on that arm. Every selected descendant
+must first take a step off these paths. The windows are therefore
+edge-disjoint, including the full lengths of their arms.
+
+\nextpage{Realizing the choices}
+\noindent
+Work from the bottom up. At a selected fork the two child choices
+are still ordinary, and every preferred path starting at a grandchild
+is intact. To see exactly what can be changed, consider a subtree
+whose preferred path to its anchor is intact, with path lengths
+$c_1,c_2,\ldots$. If the number of external links to this anchor
+changes from $k$ to $m$, the change within the subtree is
+\begin{equation}\label{eq:spine}
+             \sum_{j\ge1} c_j (H_{m+j}-H_{k+j}).
+\end{equation}
+Indeed the $j$th edge carries the incoming links and one link from
+each of the first $j$ ordinary forks. All other edges are unaffected.
+Any earlier change off this path retains both its loads and its
+rebate. With no incoming links the choice at the first ordinary fork
+does not affect cost, as both children then receive one link.
+
+Thus we can choose either child at the selected fork and either arm
+on each side. At a star the two links into the other side are $yz$
+and $yu$. Its child link has been used for $yu$. The two arms on
+that side have one incoming link each, exactly as they would under
+an ordinary child with zero external load, while the head has two.
+This gives~\eqref{eq:star} even in the presence of lower changes.
+Equation~\eqref{eq:spine} likewise gives~\eqref{eq:ordinary}.
+Use an ordinary choice in place of any unavailable minimizing star.
+It is no dearer, and hence also minimizing.
+
+An ordinary reorientation connects the two child trees by a single
+link. A star attaches the two grandchild trees on one side separately
+to the other side. Both constructions yield a tree on the leaves.
+When an anchor changes, the ordinary incoming links are understood
+to end at the new anchor. The exceptional child of a star receives
+two distinct ends, one at each of its children's anchors, as above.
+Equivalently, first choose all orientations, then construct the links
+from the resulting anchors and perform the star replacements. A
+replacement slides one end along the retained $yz$, which no other
+star can change. Higher changes reach only their own arms, preserving
+the incoming count of every selected descendant. This proves the cost
+calculation, subject to realizing each positive rebate.
+
+\lead{Installation of the sites}
+Name each link by its owning fork, including the link moved in a
+star. Use one row per nonroot node, with the bit of a name set
+exactly when it belongs to that node's subtree. At each selected fork
+taking a positive rebate the choice is ordinary, its type is 1, and
+its incoming step was a miss. Neither its parent nor its grandparent was
+selected. Its parent is ordinary, with this fork as its nonpreferred
+child. In particular the parent's link has ordered
+ends $oy$, with $o$ outside this subtree. It is the only incoming
+link. A change in the sibling subtree may change $o$, but $o$
+remains outside.
+
+Take the keys $\lkA,\lkB,\lkC,\lkE$ from the fork, its parent and its
+two children in that order. The preferred child must be a fork, since
+otherwise $g=0$. If the other child is a leaf, reserve its unused
+name for $\lkE$. Distinct such sites have disjoint key sets. Indeed,
+on one path their centers are at least three steps apart, while two
+siblings cannot both have been reached by a miss. The regions are
+the disjoint windows. In particular all rows separating the ends
+of $\lkA,\lkC$ or a live $\lkE$ lie in the region.
+
+The paths of these links give exactly the table in
+Section~\ref{sec:trade}. On the heads the loads are two and one.
+At depth $h\ge2$ of an arm, in addition to its indicated keys, the
+users are precisely the first $h-2$ forks along the path starting at
+the grandchild. This follows from the same path count
+as~\eqref{eq:spine}. For the $\arm X$ arm take the first $i$ such
+forks as guards, or all of them if there are fewer. Take the analogous
+prefix of length at most $j$ on $\arm U$. Each chosen fork uses the
+next row along its path. The two prefixes contain at most $i+j=d-3$
+IDs. On $\arm X$ the key and prefix together cover
+$1+\min(i,h-2)$ users at depth $h$, exactly the floor in
+\eqref{eq:locks}, and likewise on $\arm U$. Other floors equal one.
+Thus the realized rebate is exactly the one used in the minimum.
+
+\nextpage{Average cost at each depth}
+\noindent
+All window changes have now been accounted for on disjoint sets of
+rows. If $m_k$ is the least local relative cost including any rebate,
+the saving there is
+\[
+    O^{\rm raw}_k-m_k=K_k+O^{\rm raw}_k-\overline O_k .
+\]
+This proves~\eqref{eq:claimed}.
+\end{proof}
+
+\lead{Size convention}
+A binary tree of height at most $H_\ast$ has at most $2^{H_\ast+1}-1$
+nodes.
+Its names fit the fixed alphabet of Section~\ref{sec:search}. If there
+are unused names, give them any fixed position and zero bits.
+
+\subsection{The saving on a fixed edge}\label{sec:average}
+
+\noindent\textit{Proof of Lemma~\ref{lem:insert}.}\enspace
+At one selected fork, condition on the type, the preferences above
+the fork and the paths starting at its grandchildren. The three raw
+choices at the fork and its children are still fair and independent,
+using dummy choices for leaves. Thus the deviation
+$O^{\rm raw}_k-\overline O_k$ in~\eqref{eq:claimed} has mean zero.
+The gains are invariant under these choices. Averaging the two
+selection events, the expected saving attributed to a fork at depth
+at least three is $\EE[r K_1+t K_3]$. Lemma~\ref{lem:window} applies
+to each realization of its paths.
+
+Fix an edge whose lower node has depth $l\ge1$. Its ordinary load is
+at least one. For $0\le i<l$ it is at least $i+1$ with probability
+$2^{-i}$, since this requires the last $i$ steps to be hits. Its
+expected harmonic multiplier is therefore
+\[
+     \alpha_l=\sum_{i=0}^{l-1}\frac{2^{-i}}{i+1},
+     \qquad \lim_{l\to\infty}\alpha_l=2\ln 2=\ln 4 .
+\]
+In the window of its ancestor at distance $h$ it appears with
+probability $2^{-(h-2)_+}$. Both first levels are included, and only
+the subsequent steps must be hits. Count the union of the arms once.
+The eligible ancestors have $1\le h\le(l-3)_+$. After summing over
+forks the expected potential is at most the sum of edge costs times
+\begin{equation}\label{eq:depth}
+ \alpha_l-E((l-3)_+),\qquad
+ E(n)=\sum_{h=1}^{n}2^{-(h-2)_+}b(h).
+\end{equation}
+
+All terms after the second in $E$ are negative. For $m\ge0$,
+\begin{equation}\label{eq:limit}
+ E(12+m)+2^{-10-m}
+ \left(\frac{\beta_{12}}{10^9}-\frac{m+2}{156}\right)
+ =\frac{408312323}{312000000000}>\gamma .
+\end{equation}
+Indeed, direct substitution gives the identity at zero. The change
+in the second term cancels the next summand of $E$. Thus for every
+$n\ge2$ we have $E(n)>\gamma$. For $l\le4$ the first omitted term
+$2^{-l}/(l+1)$ in $\alpha_l$ exceeds $\gamma+500/10^9$, enough even
+when $E(1)$ is negative. In every case~\eqref{eq:depth} is at most
+$\alpha=\ln4-\gamma$.
+
+There is consequently one realization with potential at most $\alpha$
+times the repriced cost. Map the occurrence names to their original
+positions. The ports have distinct terminal labels, so none of the
+tree links coincide under this map. Each position is reachable from a terminal, so it is among the
+retained vertices. All rows have routes and the projection retains
+this potential. The repriced cost is at most
+$c(K)$. This proves the insertion bound.\hfill\qedsymbol
+
+\nextpage{Bit representation}
+\section{A deterministic bit implementation}\label{sec:time}
+
+Here we specify the input and output and account for the entire
+algorithm. Neither comparison trees nor their orientations need to
+be constructed by the search. It tries a fixed finite collection of
+templates on the vertices that occur in the input.
+
+\subsection{Graph records and the returned word}
+Number vertices and edges from zero. The input is the vertex count
+$n$, an ordered list of $m$ edges $(u,v,a,b)$ of cost $a/b$, then a
+list of $z$ terminal indices. All numbers are nonnegative integers,
+endpoints and terminals are below $n$, and each $b$ is positive.
+Fractions need not be reduced. Each position in the edge list is
+a separate ID. Every finite graph of the stated kind can be supplied
+in any numbering. The guarantee is for valid inputs.
+
+Let $w(a)$ be the binary width with $w(0)=1$. Write an integer as
+$1^{w(a)}0$ followed by its $w(a)$ bits, least significant first.
+A list of length $j$ starts with $1^j0$ and then its entries. For
+the input word $x$, putting
+\[
+ N=1+w(n)+m+z+\sum_{(u,v,a,b)}(w(u)+w(v)+w(a)+w(b))
+                    +\sum_{\text{terminal entries }u}w(u)
+\]
+gives $|x|=2N+3m+1$, between $N$ and $5N$.
+Work with the set of all mentioned labels, of size at most $2m+z$.
+Discarding the other isolated vertices preserves the original IDs,
+connectivity of every edge set on the remaining vertices, and all
+partition rows and prices. No loop over the numerical value of $n$
+is needed.
+
+Reject with the single bit 0. On success write 1 followed by the
+encoded list of distinct original edge IDs. With at most one distinct
+terminal this is the empty list. The list decoder must exhaust the
+word. The length prefixes and the bijection on edge IDs imply that
+there is only one ordered list for this successful word. Its edge
+set is exactly the one priced in Theorem~\ref{thm:main}.
+
+\subsection{Routes and ordering}
+Use a shortest-path recurrence \cite{Bellman} from each mentioned
+source. Start with the zero quote and empty walk there. In each of
+$m$ passes, keep all previous entries and append, in edge order and
+both directions, each one-edge extension of the cheapest previous
+quote at its tail, if present. Keep the earlier entry on ties.
+Each quote records its price and the walk in reverse order. Induction
+on the pass number gives shortest prices among walks up to that
+length. Nonnegativity permits deletion of repeated-vertex segments,
+so $m$ passes suffice. A cheapest walk chosen by this rule is simple
+by the preference for earlier entries. The table has at most $1+2m^2$
+entries per source.
+
+\noindent
+In the initial scan use all reachable ordered pairs from the terminal
+list, ordered by distance with deterministic tie breaking. Loops
+and duplicates cannot contribute twice to a forest. For the set
+operations, use fixed injective binary codes for tuples and reduced
+rationals. Represent a set by its members sorted on their codes.
+To select a neighbor start with the old state and scan the sorted
+candidate set, replacing the current best only for a strictly smaller
+potential. Use the sorted union of original IDs for the final forest
+scan and prune it in a fixed order. None of the estimates requires a
+special tie breaking rule.
+
+\nextpage{Polynomial bit time}
+\subsection{Bounding the work}
+Let $v\le 2m+z$ be the number of mentioned vertices. All structural
+tables in a template have fixed finite domains. The disjointness,
+routing, bit, guard and floor tests are finite loops. One can
+enumerate these tables and keep the passing ones once and for all,
+or generate them from their bounded tuples. Even the harmonic
+numbers and taxes up to the largest possible load are fixed rational
+constants. For a fixed template there are at most $v^M$ assignments.
+For each, all required distances come from the route tables. Projection
+and elimination of duplicate records take polynomial time. In
+particular the menu size $R$ is polynomial in $|x|$.
+
+A state takes at most the space of the entire menu. To enumerate sets
+of at most $k$ records, begin with the empty set and repeat $k$ times
+the operation of adjoining one element in every way, retaining also
+the empty set. Duplicate removal and a scan of all resulting sets
+take polynomial time for fixed $k$. Thus we inspect at most
+$(R+1)^{2M+1}$ pairs of deletion and insertion sets per round.
+Testing each state requires only list comparisons and connectivity
+scans. There are $2\cdot10^6s$ rounds.
+
+A walk price is a sum of at most $m$ input fractions. Multiplying
+denominators and adding the scaled numerators gives polynomial bit
+length, also for intermediate sums. The number of operations to
+price any record from these distances is bounded in terms of $M$.
+Potential and bill sums for a state can be recomputed from at most
+$R$ such records. No fraction is carried through a succession of
+recursive price updates. Exact comparisons by cross multiplication,
+integer arithmetic and reduction by the Euclidean algorithm use
+polynomial bit time. The constants and the exponent are enormous.
+
+All lists can be delimited and scanned on tapes. A fixed number of
+work lists can share a tape by delimiting fields and shifting a
+polynomial length suffix when necessary. Replacing indexed accesses
+and each such edit by full scans still takes polynomial time. Fixed
+blocks encode work symbols over bits and blank. Thus one deterministic
+finite program and one integer $d$ suffice for at most $(|x|+2)^d$
+steps, including writing the answer. The program takes no numerical
+advice, accuracy parameter or LP vector.
+
+\subsection{Completing the proof of Theorem~\ref{thm:main}}
+The initial connectivity scan tests feasibility on all edges.
+For zero or one terminal the empty edge list gives the required tree.
+Otherwise, Lemma~\ref{lem:bill} bounds the bill throughout the search.
+Lemmas~\ref{lem:insert} and~\ref{lem:exchange} apply at its stopping
+state and justify the partition argument of Section~\ref{sec:fit}.
+In particular, that argument bounds the bill of the state from which
+the final edge list is extracted. Proposition~\ref{prop:full} gives
+the same bound for physical columns.
+
+For the strict comparison in~\eqref{eq:main}, expand
+$\ln4=4\operatorname{atanh}(1/3)$ and bound the remaining terms by
+a geometric series. With $J=\sum_{i=0}^{11}4/((2i+1)3^{2i+1})$,
+\[
+  J<\ln4<J+\frac9{2\cdot 3^{25}},\qquad
+  \left(J+\frac9{2\cdot 3^{25}}-\gamma\right)
+  \frac{1000001}{999999}<\frac{138499114}{10^8}.
+\]
+The last comparison is between rationals. Nonnegativity gives zero
+cost when $\OPT=0$, and strictness relative to $277/200$ follows
+when $\OPT>0$.\hfill\qedsymbol
+
+\nextpage{Scope of verification}
+\section{Scope of verification}\label{sec:checks}
+\lead{Finite arithmetic}
+The computer-assisted step is the finite inequality in
+Section~\ref{sec:treecheck}. The proof data consist of integer linear
+combinations at the leaves and instructions for combining the cases.
+They are included as Lean source files. Running
+\code{python3 -BI check\_certificate.py} from the entry directory
+checks all branches and also recomputes the rational tail constant
+and final comparison. This check takes seconds on the test machine.
+It verifies the finite data, leaving the exchange and the reduction
+from arbitrary graphs to the arguments above.
+
+\lead{Formal statement}
+In the accompanying Lean project, start with
+\code{ST.Bare.with\_full\_columns} in \code{ST/Addendum/Readback.lean}.
+It fixes a deterministic four-tape machine and an exponent before
+quantifying over inputs. Its execution and comparison predicates
+use the same answer word. The proof includes the enumeration, the
+trade and insertion bounds, both LP minima and the final extraction.
+It also treats renumbering back to the original graph. A map of
+the argument follows. File names are relative to \code{formal/ST/},
+with the suffix \code{.lean} omitted.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{.43\linewidth}Y@{}}
+\toprule
+Statement or step & Selected source files\\
+\midrule
+Theorem~\ref{thm:main}, input and readback &
+\code{Addendum/Specification}, \code{Addendum/Readback}\\[2pt]
+Proposition~\ref{prop:full}, both LP minima &
+\code{Addendum/Decompose}, \code{Addendum/FullEquality}\\[2pt]
+Menu and stopping test &
+\code{FiniteCheck}, \code{ListAll}, \code{Stop}\\[2pt]
+Signed prices and partition rows &
+\code{Prune}, \code{LP}, \code{Closed}\\[2pt]
+Lemma~\ref{lem:exchange}, simultaneous changes &
+\code{Perform}, \code{Concert}, \code{ExchangeTheorem}\\[2pt]
+Lemma~\ref{lem:window}, coverage and arithmetic &
+\code{Rows}, \code{Sound}, \code{Checked}, \code{Translate}, \code{Window}\\[2pt]
+Lemma~\ref{lem:insert}, joint choice and cost &
+\code{Joint}, \code{Initial}, \code{Activate}, \code{Seed}, \code{Tail}\\[2pt]
+Bit cost of the same answer &
+\code{SearchTime}, \code{SparseTime}, \code{Addendum/Binary}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lead{How the arguments correspond}
+For Lemma~\ref{lem:insert}, the formal proof fixes the raw preferences
+and chooses successors attaining at least their conditional average
+saving. Lemma~\ref{lem:sim} here describes the saving for each
+realization. Both arguments keep the same protected anchor paths.
+The signed price comparison is expressed partly using vertex labels
+for blocks. Any partition admits such labels by taking one
+representative per block. The final statement uses the actual nonempty
+blocks.
+
+For the machine, the input has only the three fields in
+Section~\ref{sec:time}. Internally it appends a fixed nine-bit string
+to reuse an older decoder. This step is included in the time bound.
+A transition reads one selected tape, may rewrite that symbol and
+moves its head by at most one cell. The alphabet consists of two bits
+and blank. Input and output are on the first tape. The other three
+start and finish blank. The proof establishes existence of finite
+control. No transition table or practical solver is distributed.
+
+The accompanying verification record specifies the pinned build and
+the checks of proof terms. Those checks concern precise formal
+statements. They do not certify the transcription into mathematical
+prose or the figures.
+
+\nextpage{Disclosure and references}
+\lead{Disclosure}
+This is an AI research candidate. OpenAI models working through Codex
+developed the arguments, wrote the manuscript and code, and performed
+checks. Model checks can share blind spots. No human proof review is
+claimed. There is no claim of peer review, priority or institutional
+endorsement. LamKappa serves solely as release maintainer.
+
+\lead{Reuse}
+The original text, figures and \LaTeX{} source are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The original code is licensed under Apache-2.0. See the accompanying
+notice for reused materials from~\cite{SF} and their terms.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{13}
+\raggedright
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Bellman} R.~Bellman.
+On a routing problem.
+\emph{Quarterly of Applied Mathematics} 16(1), 87--90 (1958).
+\doi{10.1090/qam/102435}.
+
+\bibitem{BD} A.~Borchers and D.-Z.~Du.
+The $k$-Steiner ratio in graphs.
+\emph{SIAM Journal on Computing} 26(3), 857--869 (1997).
+\doi{10.1137/S0097539795281086}.
+
+\bibitem{BGRS} J.~Byrka, F.~Grandoni, T.~Rothvo{\ss} and L.~Sanit\`a.
+Steiner tree approximation via iterative randomized rounding.
+\emph{Journal of the ACM} 60(1) (2013).
+\doi{10.1145/2432622.2432628}.
+See Section~5 and Theorem~21 of the
+\href{https://people.idsia.ch/~grandoni/Pubblicazioni/BGRS12jacm.pdf}{authors' version}.
+
+\bibitem{CKP} D.~Chakrabarty, J.~K\"onemann and D.~Pritchard.
+Hypergraphic LP relaxations for Steiner trees.
+\emph{SIAM Journal on Discrete Mathematics} 27(1), 507--533 (2013).
+\doi{10.1137/110845793}. See also \arxiv{0910.0281v2}, Figure~4.
+
+\bibitem{DW} S.~E.~Dreyfus and R.~A.~Wagner.
+The Steiner problem in graphs.
+\emph{Networks} 1(3), 195--207 (1971).
+\doi{10.1002/net.3230010302}.
+
+\bibitem{GORZ} M.~X.~Goemans, N.~Olver, T.~Rothvo{\ss} and R.~Zenklusen.
+Matroids and integrality gaps for hypergraphic Steiner tree relaxations.
+In \emph{STOC}, 1161--1176 (2012).
+\doi{10.1145/2213977.2214081}.
+See also \arxiv{1111.7280v2}, Theorem~2.5.
+
+\bibitem{HJS} D.~Hyatt-Denesik, A.~Jabal Ameli and L.~Sanit\`a.
+Finding almost tight witness trees.
+\emph{Mathematical Programming} (2026).
+\doi{10.1007/s10107-026-02328-2}. See also
+\emph{ICALP} (2023), Theorem~8, \doi{10.4230/LIPIcs.ICALP.2023.79}.
+
+\bibitem{KPT} J.~K\"onemann, D.~Pritchard and K.~Tan.
+A partition-based relaxation for Steiner trees.
+\emph{Mathematical Programming} 127(2), 345--370 (2011).
+\doi{10.1007/s10107-009-0289-2}.
+
+\bibitem{KMB} L.~Kou, G.~Markowsky and L.~Berman.
+A fast algorithm for Steiner trees.
+\emph{Acta Informatica} 15(2), 141--145 (1981).
+\doi{10.1007/BF00288961}.
+
+\bibitem{Kruskal} J.~B.~Kruskal, Jr.
+On the shortest spanning subtree of a graph and the traveling salesman
+problem. \emph{Proceedings of the American Mathematical Society} 7(1),
+48--50 (1956). \doi{10.1090/S0002-9939-1956-0078686-7}.
+
+\bibitem{PT} P.~Paschmanns and V.~Traub.
+The bidirected cut relaxation for Steiner Tree: better integrality
+gap bounds and the limits of moat growing.
+\arxiv{2602.19879v1} (2026).
+
+\bibitem{TZ} V.~Traub and R.~Zenklusen.
+Local search for weighted tree augmentation and Steiner tree.
+In \emph{SODA}, 3253--3272 (2022).
+\doi{10.1137/1.9781611977073.128}.
+See also \arxiv{2107.07403v1}, Sections~3.2--3.3.
+
+\bibitem{SF} \emph{Witness Exchanges for Steiner Forests with Component
+or Facility Budgets}. AI research candidate (2026).
+\href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{Manuscript v1},
+Sections~2--5, and
+\href{https://github.com/LamKappa/research-results/tree/steiner-forests/paper/v2/results/steiner-forests/paper}{formal sources in \texttt{steiner-forests/paper/v2}}.
+\end{thebibliography}
+\endgroup
+\end{document}
