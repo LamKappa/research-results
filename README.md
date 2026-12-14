@@ -2,7 +2,15 @@
 
 Selected AI-generated arguments in theoretical computer science and combinatorial optimization. The notes are shared for scrutiny, reuse and correction.
 
-**Review status** · These are AI research candidates. OpenAI models working through Codex developed the arguments and wrote the notes. LamKappa curates this collection. Each entry distinguishes AI review, finite checks and any formal proofs. No human proof review or peer review is claimed.
+**Review status** · These are AI research candidates curated by LamKappa. Each entry describes how the argument was developed, what AI reviewers checked and which claims have formal proofs. No human proof review or peer review is claimed.
+
+## Online bin packing
+
+**[Optimal Rules for Online Bin Packing with Dispatch Deadlines](results/online-bin-packing/dispatch-deadlines/README.md)**
+
+In OBP-DD, a single urgent item can force a bin to leave almost empty. First-Fit achieves the optimal deterministic competitive ratio of **16/7**. The paper shows why the smallest item in each bin matters and gives an optimal rule with three priority classes.
+
+[Paper (PDF, 16 pages)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Lean theorems](results/online-bin-packing/dispatch-deadlines/formal/Candidate.lean) · [Results and prior work](results/online-bin-packing/README.md)
 
 ## Steiner tree
 

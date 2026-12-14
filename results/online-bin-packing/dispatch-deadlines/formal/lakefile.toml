@@ -1,0 +1,25 @@
+name = "obpdd"
+version = "1.0.0"
+defaultTargets = ["Candidate"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "OBP"
+# These proof files use Lean's ordinary import syntax.
+allowNonModules = true
+
+[[lean_lib]]
+name = "EF"
+allowNonModules = true
+
+[[lean_lib]]
+name = "Candidate"
+allowNonModules = true
+
+[[lean_lib]]
+name = "BF"
+allowNonModules = true

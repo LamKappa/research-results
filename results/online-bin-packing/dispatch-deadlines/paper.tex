@@ -1,0 +1,1223 @@
+% Optimal Rules for Online Bin Packing with Dispatch Deadlines
+% online-bin-packing/dispatch-deadlines/v1. LamKappa is the release maintainer only.
+% Original text, LaTeX source, figures, tables and documentation: CC BY 4.0
+% https://creativecommons.org/licenses/by/4.0/legalcode.en
+% Original companion code, Lean and project configuration: Apache-2.0.
+% Third-party materials retain their own terms. See LICENSE.md.
+% The generic page design is adapted from steiner-forests/paper/v1,
+% Witness Exchanges for Steiner Forests with Component or Facility Budgets,
+% https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
+% under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ .
+% Changed title, metadata, running heads, mathematical content, figures
+% and references. The template license pertains to the borrowed design.
+% Compile three times with pdfLaTeX. All figures are native TikZ.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
+            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm}
+% All figures are native TikZ. No external conversion is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\linespread{1.025}
+\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{153F54}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{rust}{HTML}{A33A27}
+\definecolor{slate}{HTML}{485761}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Optimal Rules for Online Bin Packing with Dispatch Deadlines},
+  pdfauthor={AI-generated research manuscript},
+  pdfsubject={AI research candidate. Deterministic competitive analysis.},
+  pdfkeywords={OBP-DD, online bin packing, dispatch deadlines, First-Fit, Best-Fit, Earliest-Fit}}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+\ifdefined\pdftrailerid \pdftrailerid{} \fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Packing with dispatch deadlines}
+\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=1em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\FF}{\mathrm{FF}}
+\newcommand{\BF}{\mathrm{BF}}
+\newcommand{\EF}{\mathrm{EF}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cut}[1]{\par\newpage\markright{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Optimal Rules for Online Bin Packing\\[3pt]
+with Dispatch Deadlines\par}
+\vspace{10pt}
+{\large AI-generated research manuscript\par}
+\vspace{3pt}
+{\small AI research candidate \enspace$\cdot$\enspace Version 1
+ \enspace$\cdot$\enspace 14 December 2026\par}
+\end{center}
+\begin{abstract}
+In Online Bin Packing with Dispatch Deadlines (OBP-DD), a small item can force a
+nearly empty bin to leave. We prove that the optimal deterministic
+competitive ratio is \(16/7\), even with voluntary openings and early
+dispatch. For Any-Fit rules with fixed pairwise comparisons of sizes
+and relative opening order, we characterize optimality by a test on
+ordinary bin packing. Whenever the bin minima sum to at most one, the
+total load of \(k\) bins must be at least \(7(k-1)/9\). We turn any
+violation into a strict asymptotic gap by supplying tiny items that fill
+the offline packing. Three priority classes based on the minimum item
+suffice for optimality with arbitrary tie-breaking. Earliest-Fit has
+ratio \(7/3\). We also give a self-contained proof of the Best-Fit
+ratio \(27/10\). A contributor recalls that Chiang et al.\ announced
+this value at ISAAC 2026.
+\end{abstract}
+
+\section{Introduction}
+A truck with space left can still be forced to leave by a single urgent
+package. An offline planner might put several such packages on one truck
+and keep the rest of the fleet available. For an online rule, the cost of
+these early departures depends on how it distributes its smallest items.
+
+Consider ordinary bin packing with capacity \(1000\) and arrival order
+\(500,5,510,5,520,5\). First-Fit uses the oldest bin with enough room.
+Best-Fit uses the fullest such bin. Both rules use three bins.
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Rule & First bin & Second bin & Third bin & Sum of minima\\
+\midrule
+First-Fit & \(500+5+5+5\) & \(510\) & \(520\) & \(1035\)\\
+Best-Fit & \(500+5\) & \(510+5\) & \(520+5\) & \(15\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+If all items arrive together and the three items of size 5 are due
+immediately, Best-Fit loses all three bins. First-Fit loses one. For
+First-Fit, even the cheapest choice of one item from each bin exceeds
+the capacity of an offline bin. We will show that the small difference
+between \(1545/1000\) and \(14/9\) makes this example decisive.
+
+\step{Prior bounds and announcement}
+In ordinary online bin packing, both rules have ratio \(17/10\)
+\cite{ff,bf,johnson}. Chiang, Hon, Iwama and Yang~\cite{chiy}
+introduced OBP-DD. Their Theorems~2, 4 and 5 give \(16/7\) as the
+Any-Fit lower bound and First-Fit ratio, and \(11/5\) as a general
+deterministic lower bound. Section~6 of the conference paper asked
+whether Best-Fit matches First-Fit and left its exact ratio undetermined.
+
+A contributor recalls that Chiang et al.\ subsequently announced the tight
+Best-Fit ratio \(27/10\) at the ISAAC 2026 Best Paper Award Presentation.
+The program~\cite{program} identifies the talk but does not record this
+value. Knowing the value, we derived a proof and checked it in Lean.
+We claim neither priority for the value nor a difference from their proof.
+
+\step{Our focus}
+We raise the general deterministic lower bound to \(16/7\), characterize
+optimality for fixed comparisons and identify families of optimal rules. A reserve of tiny
+items turns the cost of simultaneous departures into a strict asymptotic gap.
+
+\cut{Model and results}
+\section{Model and results}\label{sec:model}
+An input \(I\) is a finite list of items in order of nondecreasing arrival
+time. An item reveals its real arrival time \(a\), real deadline \(d\ge a\)
+and real size \(s\in(0,1]\) on arrival. The rule knows the prefix through
+this item, with no advance knowledge of the length. It must immediately
+and irrevocably assign the item to a new unit bin or to an undeparted bin
+with enough space. Each bin must leave by the earliest deadline of its
+contents. At a tie, process all arrivals in list order before dispatches.
+A departed bin cannot be used again. A \emph{point item} has \(a=d\).
+
+Write \(A(I)\) for the number of bins used by rule \(A\), \(V\) for the
+total volume, and \(\OPT(I)\) for the least offline cost. Offline, it is
+equivalent to partition the occurrences into bins of load at most one
+with a common time in the closed windows \([a,d]\) of each bin. A dispatch
+provides this time. Conversely, assign each occurrence to its designated
+bin on arrival and dispatch at the common time. In particular
+\(V\le\OPT\).
+
+An absolute factor \(r\) gives \(A(I)\le r\OPT(I)\) for every \(I\).
+An asymptotic factor permits an additive constant uniform in \(I\).
+We take the infimum of the admissible factors in each case. All rules
+are deterministic. The lower bounds below witness failure of any smaller
+factor on inputs of arbitrarily large optimum.
+
+\step{Representing early departures}
+Keep a permanent record of each bin, ordered by first use. An item may
+enter an old record only if the new load is at most one and all earlier
+items in the record have deadlines at least the current time. The rule
+may always start a new record. An early-dispatch rule can simulate its
+clock and departures internally, ignoring any record it considers
+departed. Conversely, a prefix rule obeying these tests can dispatch
+each physical bin at its earliest deadline. The tests forbid later
+reuse. This preserves the assignment and the number of bins used.
+
+\begin{theorem}[Deterministic optimum]\label{th:opt}
+For every online rule \(A\), reals \(r<16/7\) and \(C\), and integer \(m\ge0\),
+there is a finite input with \(\OPT\ge m\) and \(A>r\OPT+C\), even if the
+rule can open bins voluntarily or dispatch early. First-Fit satisfies
+\(7\FF\le7\OPT+9V\le16\OPT\). Hence both optimal factors are \(16/7\).
+\end{theorem}
+
+\step{Rules}
+Outside the general lower bound we require Any-Fit. Reuse a feasible
+bin whenever one exists, and dispatch each bin at its earliest deadline. Best-Fit breaks equal loads by opening order.
+Earliest-Fit picks the feasible bin of smallest current deadline
+\emph{before} insertion, breaking ties arbitrarily. Write \(\FF,\BF,\EF\) for the respective costs.
+
+\step{A common observation}
+A cut at \(t\) is taken after arrivals and before dispatches at \(t\).
+Call bins present at the cut simultaneous. Two simultaneous Any-Fit bins
+have loads summing to more than one. The first item of the newer bin
+did not fit the older bin, and loads only increase.
+
+In a fixed optimum, mark one earliest-deadline item per online bin and
+group the bins by the offline bin containing their marked occurrences.
+At its dispatch time \(t\), the entire group is simultaneous and all its
+marks have arrived. Their sizes sum to at most one. Thus a bound
+\(7(k-1)\le9S\) on each nonempty group of \(k\) bins with combined
+load \(S\) at its cut proves \(7A\le7\OPT+9V\). The cuts may differ,
+but each bin is counted once.
+
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Rule & Choice among feasible bins & Both ratios\\
+\midrule
+First-Fit & Oldest bin & \(16/7\)\\
+Three classes (Theorem~\ref{th:classes}) & Lowest class of minimum size & \(16/7\)\\
+Earliest-Fit (Theorem~\ref{th:ef}) & Earliest current deadline & \(7/3\)\\
+Best-Fit (Theorem~\ref{th:bf}) & Greatest load, then oldest & \(27/10\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\cut{The ordinary packing test}
+\section{A test on ordinary bin packing}\label{sec:test}
+Fix a comparison \(P(s,B,D)\). Here \(s\) is the arriving size and
+\(B,D\) are the multisets of sizes in two feasible bins, with \(B\)
+the newer bin. If \(P\) holds, prefer \(B\). Otherwise prefer \(D\).
+Assume that an actual Any-Fit rule \(A\) realizes the comparison. At
+each reuse its chosen bin must win against every other feasible bin.
+The comparison is fixed for the whole run, with no access to deadlines,
+absolute times, discarded bins or third alternatives. We require no
+consistency on unreachable states. A comparison that admits no such
+algorithm is outside the theorem.
+
+First-Fit uses the constantly false comparison. For Best-Fit,
+\(P(s,B,D)\) holds when the load of \(B\) strictly exceeds that of \(D\).
+In ordinary bin packing use the same comparisons, starting empty with
+no departures. All these ordinary runs can be realized by putting the
+whole sequence at a single arrival time with common later deadline.
+
+\begin{theorem}[Bin minima]\label{th:test}
+For every such \(P\) and \(A\), the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(A\) admits asymptotic factor \(16/7\) in OBP-DD.
+\item \(7A\le7\OPT+9V\) on every OBP-DD input.
+\item On every finite ordinary run ending with \(k\) bins of loads \(L_i\)
+and minimum item sizes \(m_i\),
+\begin{equation}\label{eq:test}
+  \sum_{i=1}^k m_i\le1
+  \qquad\Longrightarrow\qquad
+  9\sum_{i=1}^k L_i\ge7(k-1).
+\end{equation}
+\end{enumerate}
+If \eqref{eq:test} fails, some fixed \(r>16/7\) fails even with any
+additive constant and any prescribed lower bound on \(\OPT\).
+\end{theorem}
+
+Condition (iii) is a test on the rule, quantified over all finite
+ordinary inputs. Choosing one item per bin with total size at most one
+is possible precisely when the sum of the minima is at most one. We can
+therefore work with specific marked occurrences, counting equal-sized
+copies separately. The conclusion of the test charges one bin to the
+dispatch and the rest to the volume of the entire group.
+
+\step{Projection}
+Fix any subset of the online bins present at a cut. Retain, in input
+order, exactly the items in these bins through the cut. An ordinary run
+on this subsequence reproduces their contents. Indeed, at every retained
+arrival the selected bins that have already opened are still present.
+If a new bin opened, none of these bins could have received the item.
+If a retained bin won, all comparisons against retained alternatives
+are unchanged. The winner is unique since two different winners would
+have to beat each other. In particular, even if some pairwise comparisons
+form a cycle, the original winner is retained at every relevant step. This proves the assertion by induction, also
+for simultaneous arrivals.
+
+Apply projection to each group of Section~\ref{sec:model}. Each minimum
+is at most its mark. Hence (iii) implies (ii), which implies (i) by
+volume. The argument will also allow us to transport a weighted estimate
+for Best-Fit in Section~\ref{sec:bf}.
+
+The opening example violates \eqref{eq:test} for Best-Fit with
+\(k=3\) and total load \(S=1.545\), since \(15/1000\le1\) and
+\(9S=13.905<14\). To turn this into a lower bound one must still
+pack the unmarked items efficiently. For example, two of those items
+are already larger than half a bin. The following construction accounts
+for this obstruction.
+
+\cut{Amplifying a violation}
+\subsection{Turning one violation into a strict gap}\label{sec:amplify}
+Suppose a run violates \eqref{eq:test}. Its volume \(S\) satisfies
+\(9S<7(k-1)\). Mark one minimum item per bin, and let \(d\) be the
+number of unmarked items. Present the list at one time, making the
+marks due immediately and all other items due at a common late time.
+With no previous bins present, each decision is reproduced by induction on arrivals, since
+the same pairs of feasible bins are compared on the same arriving size. All \(k\)
+bins then leave. The marks fit in one offline bin. Each unmarked item
+is strictly smaller than one because it shared a bin with a mark.
+
+\step{Auxiliary batches}
+Choose an integer \(J>3(d+1)\). For a large integer \(h\ge13\) take
+\(q=1/(3h)\) so small that each unmarked item fits in \(1-q\).
+A round consists of \(J\) auxiliary batches followed by one copy of
+the violating batch. Give all batches distinct increasing times.
+Throughout this construction an urgent item is due at its arrival time,
+and all long items have a common deadline after the final arrivals.
+
+In units of \(q\), with capacity \(3h\), each auxiliary batch consists
+of the following sequence. Give \(2h-1\) long items of size \(1\)
+and one urgent item of size \(3\). Repeat twice the pair consisting of a long \(h+3\) followed by an
+urgent \(h-1\). End with one more urgent \(h-1\).
+Since \(2h+2+(h-1)>3h\), every Any-Fit rule produces loads
+\[
+                2h+2,\quad 2h+2,\quad 2h+2,\quad h-1 .
+\]
+All four bins leave. This adapts the four-bin pattern of
+\cite[Theorem~2]{chiy}. The batch volume is \(V_q=7/3+5q\).
+
+Offline, all urgent items of one auxiliary batch fill a bin. Pair the
+two long \(h+3\) items and add \(h-7\) tiny items to reach \(1-q\)
+in unit-capacity notation. The remaining \(h+6\) tiny items have
+volume greater than \(1/3\). Thus each round supplies more than \(d+1\)
+units of tiny stock.
+
+\step{Completing the packing}
+Fill the marked bin of each violating batch to within \(q\) of one
+with earlier tiny items. Put each unmarked item in its own late bin
+and fill to within \(q\) of \(1-q\), never exceeding the target.
+After \(B\) rounds pack all remaining tiny items to capacity \(1-q\),
+except possibly the last bin. If \(R\) is the number of late bins,
+the early bins waste at most \(Bq\). Relative to \(1-q\), the late bins
+waste at most \(Bdq+1\). Subtract the \(B(J+1)\) early capacities
+from the total volume, allowing for both losses, to get
+\[
+ R(1-q)\le B\big(JV_q+S-J-1+(d+1)q\big)+1 .
+\]
+Give \(R\) point items of size \(q\) at distinct later times, one per
+late bin offline. The online cost is \(B(4J+k)+R\) and
+\(\OPT\le B(J+1)+R\). Consequently
+\[
+ \frac{7A-16\OPT}{B}
+ \ge 12J+7k-16-\frac9{1-q}
+ \left(JV_q+S-J-1+(d+1)q+\frac1B\right).
+\]
+The right side tends to \(7(k-1)-9S>0\) as \(q\to0\) and \(B\to\infty\).
+Fix \(q\) small, then take \(B\) large.
+For some \(c>0\), \(7A-16\OPT\ge cB\). There is an urgent point
+window in each batch, and the bound on \(R\) is linear in \(B\).
+Hence \(B\le\OPT\le DB\) for some constant \(D>0\). Thus
+\(r=16/7+c/(14D)\) gives \(A-r\OPT\ge cB/14\), proving the theorem.
+
+\cut{Arbitrary deterministic rules}
+\section{A lower bound for arbitrary deterministic rules}\label{sec:lower}
+A rule that knows the arriving deadline need not reproduce any ordinary
+packing. It can also decline a feasible placement, potentially cutting a
+four-bin batch short. We now prove the lower bound in
+Theorem~\ref{th:opt} against such a rule. The key is to make the early
+items fit in one offline bin in \emph{every} branch and keep enough
+stock to pay for the shorter branches.
+
+\subsection{Choosing deadlines without changing the past}
+Fix a rule \(A\), reals \(r<16/7\) and \(C\), and a natural number \(m\).
+Use the deadline bisection of Chiang et al.~\cite[Section~5, Algorithm~2
+and Lemma~12]{chiy}. We give the timing explicitly since a rule can
+use both elapsed time and the exact deadline values.
+
+A phase starts with a gap \((l,u)\). All previous arrivals are at most
+\(l\). Every online bin used so far contains an item due by \(l\), while
+every item in offline stock has a window containing \([l,u]\).
+Initially take \((0,1)\) and empty stock. Set
+\[
+     t=(l+u)/2,\qquad a_0=l,\qquad (i,j)=(t,u).
+\]
+For each size requested by the phase, bring item \(h\) at
+\(a_h=(a_{h-1}+t)/2\) and reveal the deadline \(d=(i+j)/2\).
+After observing the assignment, update
+\[
+ (i,j)\longleftarrow
+ \begin{cases}
+   (d,j) &\text{if the item is first in a new bin},\\
+   (i,d) &\text{if it joins an old bin}.
+ \end{cases}
+\]
+Call these \emph{first items} and \emph{reuse items}, respectively.
+All arrivals are strictly before \(t\). Inductively \(t\le i<j\le u\),
+first items are due by \(i\), and reuse items are due no earlier than
+\(j\). No disclosed value changes.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[sea!10] (9.25,-.13) rectangle (10.75,1.8);
+\draw[slate,-{Stealth[length=2mm]}] (0,0)--(13.2,0);
+\foreach \x/\z in {0.25/l,6.25/t,9.25/i,10.75/j,12.25/u}{
+ \draw[ink] (\x,-.10)--(\x,.11);
+ \node[below] at (\x,-.10) {\(\z\)};
+}
+\foreach \x in {3.25,4.75}{\fill[ink] (\x,0) circle (1.9pt);}
+\draw[slate,densely dashed] (6.25,.1)--(6.25,1.73);
+\draw[rust,line width=1pt] (3.25,.59)--(9.25,.59);
+\fill[rust] (9.25,.59) circle (2pt);
+\node[anchor=east] at (3.08,.59) {First item};
+\draw[sea,line width=1pt] (4.75,1.12)--(10.75,1.12);
+\fill[sea] (10.75,1.12) circle (2pt);
+\node[anchor=east] at (4.58,1.12) {Reuse item};
+\draw[ink,line width=.75pt] (0.25,1.64)--(12.25,1.64);
+\node[fill=white,inner sep=1.5pt] at (2.25,1.64) {Old stock};
+\node[font=\footnotesize] at (10,.38) {Gap};
+\end{tikzpicture}
+\captionof{figure}{Two updates, first an opening and then a reuse.
+The dots on the axis are arrivals. The two right endpoints become
+\(i\) and \(j\), respectively. Every retained window covers the shaded gap.}
+\label{fig:gap}
+\end{center}
+
+No old online bin survives until the first new arrival. Every bin
+opened in the phase therefore has a first item and must leave before
+the next arrival after \(i\). Offline we may dispatch the first items
+at \(t\) with any old stock that fits. Retained items span \([i,j]\).
+We continue with gap \((i,j)\). The stock is a description of the
+unfinished offline partition. Its final destinations are fixed in
+advance when realizing that partition.
+
+In particular, the next gap is chosen only after the last observed
+placement in the phase. No estimate on the number of future phases
+is needed to schedule it. Every finite sequence of these updates leaves
+positive space, which is where the real time model is used.
+
+\cut{The four outcomes}
+\subsection{Initial stock and the four possible outcomes}\label{sec:outcomes}
+Choose integers \(M\ge m\) and \(N\ge\max\{M,13\}\), in this order, with
+\[
+ M\ge40+7\max\{C,0\},\qquad
+ q=\frac1{3N},\qquad \rho=\frac{16}{7}-12q>r .
+\]
+In particular \(3Mq\le1\), \(q\le1/39\), and \(\rho>1\). Use only sizes
+on the \(q\)-grid. In the initial phase present \(3NM\) tiny items of
+size \(q\). Their volume is \(M\), and they all cover \(t\). Hence the
+prefix has optimum \(M\). Let \(K\) be the number of online openings.
+If \(K\ge3M\), stop immediately since \((3-r)M>C\).
+
+Otherwise \(M\le K<3M\). All first items have combined size \(Kq\le1\).
+Fill a single offline bin with them and \(3N-K\) reuse items. Dispatch
+it at \(t\). The remaining reuse items give stock of volume \(M-1\).
+
+\step{Starting a further phase}
+Write \(F\) for the tiny volume in stock, \(n\) for the number of
+medium items in stock and \(W\) for the total stock volume. Put
+\(J=F-n/6\). Start a phase only when \(J\ge2\). This ensures at least
+one unit of old tiny stock is available.
+
+Present tiny items up to a volume of \(X=2/3+4q\), at most \(2N+4\)
+items. Stop the phase as soon as the second bin opens, even on the last
+tiny item. This is outcome E, with volume \(2q\le x\le X\).
+Otherwise one bin holds all of \(X\).
+
+Now use as much as needed of \(b,y,b,z,c\), where
+\[
+ b=\tfrac13-2q,\qquad y=\tfrac13+6q,\qquad
+ z=\tfrac13,\qquad c=\tfrac13+3q .
+\]
+Since \(X+b=1+2q\), the first \(b\) opens a bin. If \(y\) opens one,
+stop (Y). Otherwise \(X+y>1\) forces \(y\) to join \(b\), bringing this
+bin to \(b+y=X\). The next \(b\) must open another bin. If \(z\) opens
+one, stop (Z). Otherwise \(X+z>1\) forces \(z\) into the newest bin.
+Finally \(c\) opens a bin because \(X+c>1\) and \(b+z+c=1+q\).
+Stop (C). Voluntary dispatch can only remove reuse options.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Outcome & Openings & First load \(D\) & Retained sizes & \(\Delta F\) & \(\Delta W\) & \(\Delta J\)\\
+\midrule
+E & 2 & \(2q\) & none & \(x-1\) & \(x-1\) & \(x-1\)\\
+Y & 3 & \(2/3+5q\) & none & \(1/3+8q\) & \(1/3+8q\) & \(1/3+8q\)\\
+Z & 4 & \(1-3q\) & \(y\) & \(2/3\) & \(1+6q\) & \(1/2\)\\
+C & 4 & \(1\) & \(y,z\) & \(2/3+3q\) & \(4/3+9q\) & \(1/3+3q\)\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Every outcome uses one early offline bin. The medium
+items listed are the only new medium items retained for later use.}
+\label{tab:outcomes}
+\end{center}
+
+\step{Updating the stock}
+The first items have total size \(D\) as shown. For Y, Z and C these
+totals are \(q+b+y,\ q+2b+z,\ q+2b+c\), respectively.
+Use \((1-D)/q\) old tiny items to fill their bin and dispatch it at
+\(t\). Retain all reuse items. Thus \(\Delta F\) equals the new tiny
+inflow, \(x-2q\) in E and \(X-q\) otherwise, minus \(1-D\).
+For example, in Z we spend \(3q\) and receive
+\(X-q\) in tiny volume. The net gain is \(2/3\). Retaining \(y\) as well
+raises \(W\) by \(1+6q\) and yields \(\Delta J=2/3-1/6=1/2\).
+Only E can decrease \(J\), by less than one.
+
+\cut{Stopping and completion}
+\subsection{Why the construction stops in time}\label{sec:pot}
+Let \(a\) count online bins so far and \(B\) early offline bins.
+Charge the stock according to how many late bins it will need. To allow
+one point item per late bin, use target capacity \(1-q\). The inequality
+\(\rho-1\le(9/7)(1-q)\) suggests the potentials
+\begin{equation}\label{eq:pots}
+ \Phi=a-\rho B-\tfrac97 W,\qquad \Psi=\Phi+\tfrac37 J.
+\end{equation}
+The first potential measures the cost difference after allowing for
+stock, up to rounding. The second controls how far the stock can fall
+before we have earned the required difference.
+
+\step{Progress}
+Since \(\Delta B=1\), substituting Table~\ref{tab:outcomes} into
+\eqref{eq:pots} gives the following lower bounds, with equality in the
+last three columns.
+\[
+\begin{array}{c|cccc}
+ &\mathrm E&\mathrm Y&\mathrm Z&\mathrm C\\ \hline
+\rule{0pt}{2.6ex} 7\Delta\Phi\text{ at least}&1+48q&2+12q&3+30q&3q
+\end{array}
+\]
+Here E uses \(x\le X\). In C the leading terms cancel because
+\(4-16/7-(9/7)(4/3)=0\). Thus every phase gains at least \(3q/7\).
+In Y, Z and C we also have \(\Delta J>0\), so \(\Psi\) increases.
+In E,
+\[
+  \Delta\Psi=2-\rho+\tfrac67(1-x)
+  \ \ge\ 2-\rho+\tfrac67(\tfrac13-4q)=\tfrac{60}{7}q .
+\]
+After initialization, \(a=K\ge M,\ B=1,\ J=W=M-1\). Hence
+\[
+ \Psi_0\ge M-\rho-\tfrac67(M-1)\ge(M-10)/7\ge C+3 .
+\]
+While \(\Phi<C+2\), the inequality \(3J/7=\Psi-\Phi>1\) makes another
+phase legal. For fixed \(q>0\) the progress bound forces a finite stop
+with \(\Phi\ge C+2\). At that point \(J\ge1\) because a single phase
+decreases \(J\) by less than one.
+
+\step{Late bins}
+We have \(F\ge n/6+1\). Pair the medium items arbitrarily.
+Each pair fits in capacity \(1-q\) since \(2(1/3+6q)\le1-q\).
+Each pair requires at most \(1/3\) of tiny volume to reach this capacity. A possible singleton takes at most \(2/3\). Together they
+require at most \(n/6+1/2\). Exact filling is possible on the grid.
+Pack the rest of the tiny stock to this capacity except for a possible
+partial bin. This yields \(R=\lceil W/(1-q)\rceil\) bins.
+
+Give one point item of size \(q\) at each of \(R\) distinct increasing
+times inside the last gap. Each costs a fresh online bin. Each late
+offline bin receives one, since all retained windows cover these times.
+Using \(R(1-q)<W+1-q\) and \(\OPT\le B+R\), we obtain
+\[
+ a+R-\rho(B+R)
+ =\Phi+\tfrac97 W-(\rho-1)R
+ \ge\Phi-\tfrac97(1-q)>C .
+\]
+The initial volume gives \(\OPT\ge M\ge m\). Since \(r<\rho\) and
+\(\rho>0\), the claimed inequality follows. All the choices above construct one fixed finite input
+for the specified rule. On replay, every prefix reveals the same
+sizes, times and deadlines, so determinism gives the same placement
+and the same intervening actions. No decision uses an announcement
+that a prefix will be the last one. This proves the lower half of Theorem~\ref{th:opt}.
+
+\cut{Small-item priorities}
+\section{What First-Fit preserves}\label{sec:ff}
+
+Theorem~\ref{th:test} reduces optimality for fixed comparisons to a
+load estimate in ordinary packing. For First-Fit, opening order gives
+the estimate directly. We then weaken the ordering requirement enough
+to let the rule use deadlines and other information for many choices.
+
+\subsection{The First-Fit bound}
+We include a proof of the known ratio~\cite[Theorem~4]{chiy}.
+Consider any group of Section~\ref{sec:model}, and write its bins in
+opening order as \(B_0,\ldots,B_k\). Use \(L_i\) for the load of \(B_i\)
+through the common cut, \(w_i\) for the size of its mark and
+\(S=\sum_i L_i\). Every item of size \(s\) in \(B_j\) through the cut
+was refused by every \(B_i\) with \(i<j\), since the older bin was
+open when that item arrived. In particular
+\begin{equation}\label{eq:refuse}
+                     L_i+w_j>1\qquad(i<j).
+\end{equation}
+
+Here a group has \(k+1\) bins, so we need \(9S\ge7k\). This is immediate for \(k=0\) and follows from
+\eqref{eq:refuse} for \(k=1\). Suppose \(k=2\) and \(S\le5/3\).
+Every pair of loads sums to more than one, so each load is less than
+\(2/3\). Every item in \(B_1\) at the cut has size above \(1/3\),
+having been refused by \(B_0\). Thus \(B_1\) contains only its mark
+at this cut. Equation~\eqref{eq:refuse} gives \(w_1+w_2>1\), although
+both marks belong to one offline bin. Hence \(9S>15>14\).
+
+For \(k\ge3\), write \(w=w_k\). Sum rejections of successive marks by
+their immediate predecessors, and then sum rejections of the newest
+mark by all older bins. In symbols,
+\[
+   k<\sum_{i=0}^{k-1} L_i+\sum_{j=1}^{k}w_j,\qquad
+   k<\sum_{i=0}^{k-1} L_i+kw .
+\]
+The first sum of loads is \(S-L_k\), and likewise in the second
+inequality. Since \(L_k\ge w\) and \(\sum_i w_i\le1\), we have
+\[
+              k\le S-w+1,\qquad k\le S-w+kw .
+\]
+Multiply the first by \(k-1\) and add the second. This yields
+\(kS\ge k+(k-1)^2\), and
+\[
+       9\bigl(k+(k-1)^2\bigr)-7k^2=(k-3)(2k-3)\ge0.
+\]
+Summing over the groups gives \(7\FF\le7\OPT+9V\), completing
+Theorem~\ref{th:opt}. Equality in the last arithmetic comparison at
+\(k=3\) explains the role of four-bin batches in both lower bounds.
+
+\subsection{How much opening order is needed?}\label{sec:micro}
+Fix \(0\le\theta\le1\). Require an Any-Fit rule to choose the oldest
+feasible bin on items of size at most \(\theta\). Allow arbitrary
+feasible reuse for larger items.
+\begin{theorem}[Small items]\label{th:micro}
+The class has a uniform absolute guarantee of \(16/7\)
+exactly for \(\theta\ge1/3\). Below this threshold there is a single
+rule in the class whose asymptotic ratio strictly exceeds \(16/7\).
+\end{theorem}
+
+For \(u>0\), call a bin \emph{exposed at \(u\)} if it contains an item
+of size at most \(u\) and still has room for \(u\). At any cut and any
+\(u\le\theta\), at most one bin is exposed at \(u\). If two were, consider the arrival
+of an item of size at most \(u\) in the newer one. The older bin had
+at least its current space then and was still available. Thus some
+older feasible bin would have been chosen instead.
+
+\cut{The sharp size threshold}
+\begin{lemma}\label{lem:exposed}
+If at most one bin is exposed at each of \(2/9,5/18,1/3\) at every
+cut, an Any-Fit rule satisfies \(7A\le7\OPT+9V\).
+\end{lemma}
+\begin{proof}
+Consider a group at its cut. We seek \(S\ge7(k-1)/9\) for \(k\) bins
+of total load \(S\). Remove any bin with load at least \(7/9\), as it
+pays for itself. Use \(k,S\) for the remaining count and load.
+Every remaining bin has more than \(2/9\) space. At most one has a
+mark of size at most \(2/9\), so \(k\le5\) by the sum of the marks.
+
+For \(k\le2\) use nonnegativity and the pairwise load bound. For
+\(k=3,4\), any bin of load at most \(2/3\) with at least two items is
+exposed at \(1/3\). There is also at most one singleton, as two such
+marks could not fit together. Thus at least \(k-2\) loads exceed
+\(2/3\). The remaining two sum to more than one, so
+\[
+ S>1+\tfrac23(k-2)=
+ \begin{cases}5/3&\text{if } k=3,\\7/3&\text{if } k=4.\end{cases}
+\]
+
+For \(k=5\), at least four marks exceed \(2/9\). If two exceeded \(5/18\), there would
+still be two others exceeding \(2/9\), giving a sum greater than
+\(2(5/18)+2(2/9)=1\). Among bins with marks
+of size at most \(5/18\), at most one has load at most \(13/18\).
+Thus \(S>1+3(13/18)=19/6>28/9\). Restore the removed bins and sum
+over the groups.
+\end{proof}
+
+\step{Sharpness in Theorem~\ref{th:micro}}
+The lemma proves sufficiency. For \(\theta<1/3\), consider the rule
+that uses First-Fit through size \(\theta\) and the newest feasible
+bin above it. Fix \(N\ge8\) so large that \((N-5)/(3N)>\theta\).
+In units of \(1/(3N)\), let \(a=N-5,\ b=N+3\). For any positive integer
+\(K\), give \(S=K(3N-1)\) separate batches. Each batch arrives at a
+single time. Underlined sizes are urgent and the rest are long, as in
+Section~\ref{sec:amplify}.
+\[
+ \underbrace{1,\ldots,1}_{2N-9},\
+ \underline{7},\ b,\ \underline a,\ b,\ \underline a,\ \underline b .
+\]
+The first \(2N-9\) items and the urgent 7 together give the first bin load \(X=2N-2\). Each \(b\) opens a bin because
+\(X+b=3N+1\). Each \(a\) joins the newest bin, giving \(b+a=X\).
+The resulting loads are
+\[
+           X,\qquad X,\qquad X,\qquad b .
+\]
+In particular, each \(a\) could also have joined the first bin.
+The rule bypasses it twice, preserving the same space in three bins.
+All four depart. Offline the urgent items fill one bin since
+\(7+2a+b=3N\).
+
+After the batches give \(R=K(4N-3)\) point items of size one at distinct
+later times. Each needs a new online bin. Offline, each pair of long
+\(b\)'s takes \(N-7\) unit items and one point item, filling a bin.
+The \(S(N-2)\) remaining units pack \(3N-1\) at a time with the remaining
+\(K(N-2)\) point items. All bins are full, so
+\[
+  \frac{A}{\OPT}=\frac{4S+R}{S+R}
+       =\frac{16N-7}{7N-4}
+       =\frac{16}{7}+\frac{15}{7(7N-4)}.
+\]
+Holding \(N\) fixed and increasing \(K\) proves the asymptotic claim.
+The necessity concerns a guarantee for the whole class.
+
+The cutoff is effective even though the decisions above it need not
+be consistent under deletion of bins. The proof of the guarantee
+uses only the three exposure conditions, so those remaining decisions
+can take account of clocks, deadlines and the full history.
+
+\cut{Minimum-size priorities}
+\subsection{Three priority classes suffice}\label{sec:classes}
+First-Fit enforces a restriction on small items by ordering bins in
+time. We can enforce a related restriction by looking at what is already
+in a bin. Classify each bin by its current minimum item, give smaller
+classes priority, and pick any feasible bin in the first feasible class.
+We ask for a guarantee uniform over all deterministic tie-breaking
+rules.
+
+\begin{theorem}[Minimum-size priorities]\label{th:classes}
+The three classes
+\[
+    (0,2/9],\qquad (2/9,1/3],\qquad (1/3,1]
+\]
+give \(7A\le7\OPT+9V\). For every single cutoff \(p\) defining two
+classes, some tie-breaking rule fails to attain \(16/7\) even
+asymptotically.
+\end{theorem}
+
+Write \(p_0=2/9,\ v=5/18,\ u=1/3\). For either \(s=p_0\) or \(s=u\),
+consider two simultaneous bins that both contain an item of size at
+most \(s\). Order the bins by the first receipt of such an item. The
+second bin's first such item was too large for the first bin. Indeed,
+before insertion the second bin was either unopened or of strictly
+lower priority. The first bin was still available. This proves the
+exposure bound at both \(p_0\) and \(u\). It also identifies an actual
+item that was refused.
+
+Only the five-bin case in Lemma~\ref{lem:exposed} needs a new argument.
+Again remove loads at least \(7/9\). At most one of the five bins
+contains any item of size at most \(p_0\). At least four marks
+exceed \(p_0\), so all marks are smaller than \(u\) and at most one
+exceeds \(v\). At most one bin has load at most \(2/3\), since each contains a mark below \(u\).
+
+\step{Recovering the middle threshold}
+At most one bin can meet all three conditions
+\[
+ 2/3<L\le13/18,\qquad
+ \text{all items exceed }p_0,\qquad \text{the mark is at most }v .
+\]
+In such a bin every item of size at most \(u\) has size at most \(v\).
+Otherwise that item and the mark are distinct and sum to at most
+\(u+v<2/3\). There must be a third item, making the load greater
+than \(v+2p_0=13/18\). If two bins met all three conditions, the later
+first receipt at threshold \(u\) would have size at most \(v\) and
+would have fit in the other bin, a contradiction.
+
+\step{Adding the loads}
+If all loads are at least \(4/9\), their sum is at least
+\(4/9+4(2/3)=28/9\). Otherwise take a bin of load \(m<4/9\).
+If it has no item at most \(p_0\) and its mark is at most \(v\), it
+is a singleton, so all other loads exceed \(1-v=13/18\). Pair it with
+one other bin and use \(1+3(13/18)>28/9\).
+
+In the remaining case it uses up at least one of the two exceptions,
+an item at most \(p_0\) or a mark above \(v\). Of the other four bins,
+all exceed \(2/3\), at most one uses the other exception, and at most
+one meets the three displayed conditions. Hence two exceed \(13/18\).
+The total is greater than \(1+2/3+2(13/18)=28/9\). This proves the
+upper bound. Appendix~\ref{app:binary} proves sharpness in the
+number of classes.
+
+\step{Freedom within a class}
+For instance, give \(0.45,0.60,0.05,0.10\) at time zero with respective
+deadlines \(10,5,10,10\). Both bins are in the last class when the
+third item arrives. Breaking ties by earliest deadline puts it in
+the second bin, which now also receives the fourth item. First-Fit
+puts both small items in the first bin. Thus an optimal rule can
+make genuinely different choices without consulting bin age.
+
+\cut{Earliest-Fit}
+\section{Giving priority to deadlines}\label{sec:ef}
+Earliest-Fit uses information excluded by Theorem~\ref{th:test}. A new
+bin can acquire priority over all older bins in one step.
+\begin{theorem}[Earliest-Fit]\label{th:ef}
+For any tie-breaking, \(3\EF\le3\OPT+4V\). Both ratios are \(7/3\).
+\end{theorem}
+
+\step{Lower bound}
+Fix \(n\ge2\), \(\eps=1/(6n+1)\), \(H=5n+3\). Give \(2n\) batches at
+times \(t=2,4,\ldots,4n\). At each time give the following items in
+column order.
+\begin{center}
+\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Size & \(x=1/2-\eps/2\) & \(2\eps\) & \(b=1/2-\eps\) & \(3\eps\) & \(b\)\\
+Deadline & \(H\) & \(t+1\) & \(t\) & \(H\) & \(t\)\\
+EF bin & 1 & 1 & 2 & 2 & 3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first load reaches \(1/2+3\eps/2\), forcing the third item to open
+a bin. The fourth item fits both bins. In particular \(x+5\eps\le1\) since
+\(\eps\le1/13\). The second bin is due earlier, so it gets that item
+and reaches \(1/2+2\eps\). Neither bin can now take the
+last \(b\). First-Fit would have sent the fourth item to the first bin,
+letting the two \(b\)'s share the second.
+
+All bins leave before the next batch. Give \(n+1\) point items of size
+\(\eps\) at consecutive integer times starting at \(4n+2\). Offline, the
+second, third and fifth items of each batch fill one bin at \(t\).
+Pair the \(x\)'s with one point item per pair. All fourth items and the
+last point item fill one bin. Indeed,
+\[
+            2b+2\eps=2x+\eps=6n\eps+\eps=1 .
+\]
+By volume \(\OPT=3n+1\), versus
+\(\EF=7n+1\).
+
+\step{Upper bound}
+Let \(T\) be the distinct offline dispatch times. Assign each EF bin
+to the last \(t\in T\) no later than its earliest deadline. Such a
+\(t\) exists by the offline placement of a minimum-deadline item.
+For this group let \(t^+\) be the next time in \(T\), or \(+\infty\).
+Mark the first item in each bin that takes its deadline strictly below
+\(t^+\), allowing the opening item. Each mark is sent offline at a time
+\(\tau\le t\). All group bins are present at \(t\).
+
+Let \(L_B\) be final load and \(D_B=(3-4L_B)_+\). For each offline
+time \(v\) let \(h(v)\) be the minimum of \(1/2\) and the final loads
+of EF bins present at \(v\). Each offline bin at \(v\) provides
+\(3-4h(v)\) for the group at \(v\), plus \(4h(v)s\) for each of its
+items of size \(s\). This costs at most three per offline bin.
+
+Within a group process bins in order of marking. Keep the first.
+Let \(C\) be the next bin and \(B\) the bin retained so far.
+When the mark of \(C\) arrived, \(B\) was already open and due before
+\(t^+\). Either the mark opened \(C\) or, just before insertion, \(C\)
+was due no earlier than \(t^+\). In either case the mark could not fit
+in \(B\). Its size \(s\) satisfies \(s>1-L_B\). At the mark's offline
+time \(\tau\le t\), both bins are present. Put \(z=\min(1-L_B,1-L_C)\). The pairwise load bound
+gives \(z<1/2\), and each of \(L_B,L_C\) exceeds \(z\). Every third bin
+present at \(\tau\) has final load above \(1-L_B\ge z\). Thus
+\(h(\tau)\ge z\). Hence the new mark pays
+\[
+        4h(\tau)s\ge4z^2\ge(4z-1)_+=\min(D_B,D_C).
+\]
+Retain the bin with larger deficit. Its last surviving deficit is at
+most \(3-4h(t)\). A mark can use its own allowance at an earlier
+offline time, but never uses it twice. Each group uses just one group
+allowance at its own time. Hence \(3\EF\le4V+\sum_B D_B\le4V+3\OPT\).
+
+\cut{Best-Fit}
+\section{The price of preferring fuller bins}\label{sec:bf}
+A contributor recalls that Chiang et al.\ announced \(27/10\) at ISAAC 2026.
+Knowing that value, we derived the proof below and verified it in Lean.
+The tie convention below applies only to our analysis. We claim neither priority
+nor a difference from their proof.
+
+\begin{theorem}[Best-Fit]\label{th:bf}
+Best-Fit, with equal loads resolved in opening order, has absolute and
+asymptotic competitive ratio \(27/10\).
+\end{theorem}
+
+\step{Weights}
+Use the capped version of the classical weighting function
+\cite{bf,johnson}, in units of one tenth. Put
+\[
+   b(s)=\min\{1,\max\{0,6s-1\}\},\qquad
+   w(s)=
+   \begin{cases}
+     12s+b(s) & 0<s\le1/2,\\
+     10 & 1/2<s\le1 .
+   \end{cases}
+\]
+Thus the bonus starts at \(1/6\) and reaches one at \(1/3\).
+Write \(W(B)\) for the sum of weights in a bin. An offline bin has
+weight at most 17. Without an item above \(1/2\), use \(w(s)\le15s\).
+Otherwise the remaining volume is below \(1/2\). At most two remaining
+items have positive bonuses. If two do, their combined bonus is at most
+six times their total size minus two, hence at most one. The weight
+is at most \(10+6+1=17\).
+
+\step{Deficient bins}
+For a nonempty set of items of load \(L\), all of size at least \(m\),
+we claim
+\begin{equation}\label{eq:heavy}
+                L+m>1\quad\Longrightarrow\quad W\ge10 .
+\end{equation}
+An item above \(1/2\) suffices. Otherwise there must be at least two
+items. The strict inequality matters for a single item of size \(1/2\). For \(m\le1/3\), use \(W\ge12L+2(6m-1)>10\). For \(m>1/3\)
+each weight exceeds five.
+
+Consider an ordinary Best-Fit run. A bin is deficient if \(W<10\).
+If \(B\) is deficient and \(D\) older, then every item in \(B\)
+was refused by \(D\). Indeed this holds at opening. If it holds at
+a prefix and \(B\) is still deficient, let \(m_B\) be its minimum.
+Then \(L_B+m_B\le1<L_D+m_B\). Thus \(D\) is strictly fuller and
+the next item sent to \(B\) cannot fit in \(D\). Any increase of the older
+load preserves the rejections. Since all weights are nonnegative,
+deficiency at the end implies deficiency at every preceding step.
+
+\step{Disjoint intervals}
+Associate to each deficient bin the interval
+\[
+        \big(w(m_B),\, w(m_B)+10-W(B)\big]\subseteq[0,10].
+\]
+For two deficient bins \(D,B\) in this order, \(L_D+m_B>1\) and
+\(L_D+m_D\le1\). Replace one \(m_D\) in \(D\) by \(m_B\) for the weight
+calculation. Every size remains at least \(m_D\). The new load plus
+\(m_D\) exceeds one, so \eqref{eq:heavy} gives
+\(w(m_D)+10-W(D)\le w(m_B)\). This is precisely the inequality
+placing the older interval entirely to the left of the newer one.
+The use of a half-open interval handles equality.
+
+The lengths are the deficits, so their sum is at most ten.
+Thus \(k\) ordinary Best-Fit bins have total weight at least
+\(10k-10\). Project each marked group at its cut as in
+Section~\ref{sec:test}, applying this inequality separately to each
+ordinary run. As each item is counted at most once, we obtain
+\[
+          10\BF\le 10\OPT+\sum_{x\in I}w(s_x)
+                 \le 10\OPT+17\OPT .
+\] Appendix~\ref{app:bf} proves the matching
+lower bound.
+
+\appendix
+\cut{Two classes}
+\section{Why two classes cannot leave all ties free}\label{app:binary}
+
+This completes Theorem~\ref{th:classes}. Use capacity \(1000\) throughout
+this appendix. For any cutoff \(P\) in these units give priority to
+feasible bins containing an item of size at most \(P\). Within the
+preferred feasible class take the oldest bin on an arrival of size at
+most one and the newest otherwise. This is a single tie-breaking rule
+for all cutoffs. The following inputs use batches at distinct successive
+times. In a batch, all items arrive together in the indicated order.
+An urgent item is due immediately. Every long item has a common deadline
+after all point items in the block.
+
+\subsection{Cutoff at least 249}
+At one time repeat \(498,249,\underline{10}\) one hundred times.
+Only the 10 in each triple is urgent. Each completed bin
+has load 757 and cannot take either long item. After a new pair has been
+packed, its bin is in the preferred class because of the 249. The urgent
+10 goes there by the newest-bin tie-break. All 100 bins leave. Now give
+75 point items of size four at distinct later times. The cost is 175.
+
+The urgent items fill one offline bin. Fifty bins take
+\(498+249+249+4\), and 25 take \(498+498+4\). This accounts for every
+item, with no unused capacity. Thus \(\OPT=76\) and \(7A-16\OPT=9\).
+
+\subsection{Cutoff below 249}
+Start with 1998 batches of the following type, underlining urgent items.
+\[
+  \underbrace{1,\ldots,1}_{667},\
+  \underline{1},\ 335,\ \underline{333},\ 335,\ \underline{333},\
+  \underline{333}.
+\]
+All Any-Fit rules produce \(668,668,668,333\) because \(668+333>1000\).
+Next give 999 batches of a second type,
+\[
+    320,\ 320,\ 370,\ \underline{270},\
+    370,\ \underline{270},\ \underline{370},\ \underline{1}.
+\]
+Until the last arrival all bins are in the same class. Every 370
+forces a new bin and each 270 joins the newest. The loads are now
+\(640,640,640,370\). The last unit goes to the oldest bin. Every bin
+in both types departs in its batch. Finally give 3965 point items of
+size one at distinct later times. The cost is \(4(1998+999)+3965=15953\).
+
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Dispatch & Contents before adding long units & Bins & Units per bin\\
+\midrule
+First type & \(1+3\cdot333\) & 1998 & 0\\
+Second type & \(2\cdot270+370+1\) & 999 & 89\\
+Point time & \(2\cdot335+1\) & 1998 & 329\\
+Point time & \(3\cdot320+1\) & 666 & 39\\
+Point time & \(2\cdot370+1\) & 999 & 259\\
+Point time & \(1\) & 302 & 999\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Offline packing for the lower cutoff. The long units
+in the last column all come from the first type.}\label{tab:two}
+\end{center}
+
+Table~\ref{tab:two} uses exactly \(1998\cdot667=1332666\) long units.
+All bins are full, so \(\OPT=6962\) and \(7A-16\OPT=279\).
+In either case concatenate translated copies of the entire block
+in disjoint time intervals. Both costs add, defeating any additive
+constant. This proves the claim.
+
+\cut{Best-Fit construction}
+\section{A matching family for Best-Fit}\label{app:bf}
+The ordinary lower bounds use items near \(1/2,1/3,1/6\) and perturb
+them on different scales \cite{bf,johnson}. We use these size ranges
+to obtain groups of one, two and five ordinary items, with a single
+exceptional group of six. The dispatch problem adds two requirements.
+Each group must attract its own urgent item, and all ordinary items
+must still admit an efficient joint packing with point items.
+
+\subsection{Reconciling the two groupings}
+Fix an integer \(j\ge1\), put \(\eps=1/(1000\cdot10^j)\), and set
+\[
+ B=\tfrac12+\eps,\qquad M=\tfrac13+\eps,\qquad
+ d_0=3\eps,\qquad S_i=\tfrac16-d_i .
+\]
+For \(i=1,\ldots,j\), write \(d=d_{i-1}\) in the definitions
+\[
+ \begin{aligned}
+ H_i&=\tfrac16+5d+\eps, & L_i&=\tfrac13-5d-3\eps,\\
+ U_i&=\tfrac13+10d+7\eps, & d_i&=10d+9\eps .
+ \end{aligned}
+\]
+Since \(d_i+\eps=4\cdot10^i\eps\le1/250\), all sizes are positive
+and \(1/7<S_i<1/6\). These are nominal sizes. In particular
+\begin{equation}\label{eq:triples}
+ B+M+S_0 = B+L_i+H_i = B+U_i+S_i = 1-\eps.
+\end{equation}
+Let \(n_i=6\cdot4^{j-i}\), including \(i=0\). Take \(n_0\) triples of
+the first kind and \(n_i\) of each other kind at level \(i\).
+Their total number is
+\[
+           T=n_0+2\sum_{i=1}^j n_i=10\cdot4^j-4 .
+\]
+These triples specify the future offline bins. Present the same ordinary
+items grouped as in Table~\ref{tab:groups}. The four copies of \(S_{i-1}\)
+per group use exactly \(4n_i=n_{i-1}\) items. Only the six copies
+of \(S_j\) remain at the end.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Nominal group & Range & Copies & Load plus smallest size\\
+\midrule
+\(B\) & once & \(T\) & \(1+2\eps\)\\
+\(M,M\) & once & \(n_0/2\) & \(1+3\eps\)\\
+\(L_i,U_i\) & \(1\le i\le j\) & \(n_i\) & \(1+\eps\)\\
+\(S_{i-1},S_{i-1},S_{i-1},S_{i-1},H_i\) & \(1\le i\le j\) & \(n_i\) & \(1+\eps\)\\
+Six \(S_j\)'s & once & 1 & \(7S_j>1\)\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{One batch per group type and per level. The last
+column excludes every ordinary item of that batch from a completed bin.}
+\label{tab:groups}
+\end{center}
+
+The nominal loads in the two indexed rows are \(2/3+5d+4\eps\)
+and \(5/6+d+\eps\). Each load in the table is at most \(1-\eps\),
+including the last one since \(6S_j=1-6d_j\).
+In particular the five-item row has both the slack needed for an
+urgent item and a strict refusal margin, even at the smallest scale.
+
+\cut{Best-Fit construction}
+\subsection{Forcing one immediate dispatch per group}\label{sec:force}
+Use \(F=2j+3\) distinct integer batch times \(0,\ldots,F-1\).
+All ordinary items have common deadline \(F+T\). For a batch of
+\(m\) copies with nominal load \(L\), put
+\[
+                         q=\frac{\eps}{1000m}.
+\]
+In copy \(i=1,\ldots,m\), increase the size of one designated ordinary
+item by \(2iq\), leave the others unchanged, then immediately follow
+this copy with an urgent item of size \(q\) due at the batch time.
+All copies within the batch arrive at that same time in the prescribed
+order. The final load of a copy is at most
+\(L+2\eps/1000+\eps/1000<1\).
+
+Every completed copy rejects all ordinary items of the next copy, by
+the last column of Table~\ref{tab:groups}. Hence the ordinary items
+go together in a new bin. When its urgent item arrives, the new bin
+has load \(L+2iq\), whereas any earlier bin in the batch has load at most
+\(L+2(i-1)q+q=L+2iq-q\). The new bin is strictly fullest and feasible.
+Thus it receives the urgent item. Induction over copies and batches
+now gives exactly one online bin per copy, and no bin survives its batch.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \row/\id/\shift in {2/{i-2}/0,1/{i-1}/2,0/i/4}{
+ \node[anchor=east] at (2.05,\row*.82) {Copy \(\id\)};
+ \draw[fill=ink!10,draw=ink] (2.3,\row*.82-.2) rectangle (5.2,\row*.82+.2);
+ \node at (3.75,\row*.82) {\(L\)};
+ \draw[fill=sea!25,draw=sea] (5.2,\row*.82-.2) rectangle (6.8+\shift*.81,\row*.82+.2);
+}
+\foreach \row/\shift in {2/0,1/2}{
+ \draw[fill=rust!15,draw=rust] (6.8+\shift*.81,\row*.82-.2) rectangle
+ (7.61+\shift*.81,\row*.82+.2);
+ \node at (7.205+\shift*.81,\row*.82) {\(q\)};
+}
+\draw[slate,densely dashed] (9.23,-.43)--(9.23,1.30);
+\draw[slate,densely dashed] (10.04,-.43)--(10.04,1.30);
+\draw[ink,{Stealth[length=1.1mm]}-{Stealth[length=1.1mm]}] (9.23,.78)--(10.04,.78);
+\node[right] at (10.16,.78) {Lead \(q\)};
+\draw[rust,densely dashed] (10.04,-.2) rectangle (10.85,.2);
+\node at (10.445,0) {\(q\)};
+\node[right] at (10.88,0) {Arriving};
+\end{tikzpicture}
+\captionof{figure}{Three successive copies. The region after \(L\) is the
+ordinary size increase. Previous urgent items have solid outlines.
+The next one, dashed, goes to the newest bin. Only differences are to scale.}\label{fig:lead}
+\end{center}
+
+\step{Offline schedule}
+All urgent items in a batch have total size \(mq=\eps/1000\) and
+share one bin. Give \(T\) point items of size \(\eps/2\) at times
+\(F,\ldots,F+T-1\). Assign one point item to each triple of
+\eqref{eq:triples} and dispatch the triple's bin at that point. Every
+ordinary window covers the chosen dispatch, and the load is at most
+\[
+                 1-\eps+3\cdot\frac{\eps}{500}+\frac{\eps}{2}<1 .
+\]
+There is a point window at each of \(F+T\) distinct times, so the
+offline cost is exactly \(F+T\).
+
+\step{Counting}
+The number of medium pairs is \(n_0/2+\sum_{i=1}^j n_i=5\cdot4^j-2\).
+The five-item groups and the exceptional group contribute
+\(\sum_{i=1}^j n_i+1=2\cdot4^j-1\). Together with the \(T\) large
+singletons and \(T\) final point items this gives
+\[
+             \BF=27\cdot4^j-11,\qquad
+             \OPT=10\cdot4^j+2j-1 .
+\]
+The ordinary items contribute asymptotically \(17/10\) times \(T\)
+online bins. The point items add exactly \(T\) online bins, while
+offline they use the slack in the triples. The number of separate
+urgent batches is only linear in \(j\). Thus the ratio tends to
+\(27/10\) with unbounded optimum, proving Theorem~\ref{th:bf}.
+
+\cut{Sources and references}
+\section*{Sources and scope of verification}
+\markright{Sources and references}
+This project grew out of the ISAAC 2026 Best Paper Award Presentation
+and draws extensively on Chiang et al.~\cite{chiy}. Their paper gives
+the First-Fit and Any-Fit bounds, deadline bisection, grouping of first
+items, four-bin batches and final point windows. Our stock argument
+handles voluntary openings and amplifies violations of the bin-minimum
+test. The Best-Fit proof uses classical weights and size ranges
+\cite{bf,johnson}.
+
+A contributor recalls that Chiang et al.\ announced the tight Best-Fit
+value \(27/10\) in that talk. The program~\cite{program} documents the
+occasion only. We derived the proof knowing the value and may have
+been influenced by the talk. We claim neither priority nor a distinct proof.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Statement & Scope & Lean entry point\\
+\midrule
+Theorem~\ref{th:opt} & General lower bound and First-Fit & \texttt{OBP.sharp}\\
+Theorem~\ref{th:test} & Realizable fixed comparisons & \texttt{Batch.minima\_characterization}\\
+Theorem~\ref{th:micro} & Oldest-bin cutoff & \texttt{threshold}, \texttt{threshold\_absolute}\\
+Theorem~\ref{th:classes} & Uniformity over ties & \texttt{minimum\_classes}\\
+Theorem~\ref{th:ef} & Earliest-Fit & \texttt{exact\_EF}\\
+Theorem~\ref{th:bf} & Best-Fit & \texttt{OBP.BF.exact\_BF}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Names without the \texttt{OBP.} prefix are relative to \texttt{OBP.EF}.
+The accompanying Lean~4 project checks the stated results on finite lists
+with real data. The representation of physical dispatch by prefix
+assignments is justified in Section~\ref{sec:model}. The formal results
+concern bin counts. They make no claim about a machine implementation
+of real comparisons or about randomized algorithms.
+
+\step{Disclosure}
+A contributor suggested using deadline bisection and studying
+Earliest-Fit and the role of opening order. ChatGPT (GPT-6 Pro, as identified by the contributor)
+was used for the initial stock and Best-Fit arguments. Codex was used
+for the structural and Earliest-Fit arguments, proof revision, writing,
+formalization and AI checks. No human proof review or peer review is
+claimed. LamKappa serves solely as release maintainer.
+
+\step{Reuse}
+Original text, \LaTeX{}, figures, tables and documentation are licensed
+under \href{https://creativecommons.org/licenses/by/4.0/}{CC~BY~4.0}.
+Original code, Lean sources and project configuration are licensed under
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache-2.0}.
+We adapted the \href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{steiner-forests/paper/v1 layout} under CC~BY~4.0.
+Third-party terms still apply. See the README for reporting channels.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{chiy} P.-L.~Chiang, W.-K.~Hon, K.~Iwama and L.-T.~Yang.
+Online Bin Packing with Dispatch Deadlines.
+\emph{ISAAC 2026}, LIPIcs 399, 24:1--24:14 (2026).
+\doi{10.4230/LIPIcs.ISAAC.2026.24}. Full version, \arxiv{2611.08792v1}.
+
+\bibitem{ff} G.~D\'osa and J.~Sgall.
+First Fit bin packing: A tight analysis.
+\emph{STACS 2013}, LIPIcs 20, 538--549 (2013).
+\doi{10.4230/LIPIcs.STACS.2013.538}.
+
+\bibitem{bf} G.~D\'osa and J.~Sgall.
+Optimal analysis of Best Fit bin packing.
+\emph{ICALP 2014}, LNCS 8572, 429--441 (2014).
+\doi{10.1007/978-3-662-43948-7_36}.
+See also the \href{https://iuuk.mff.cuni.cz/~sgall/ps/BF.pdf}{authors' version}, Sections 2--3.
+
+\bibitem{johnson} D.~S.~Johnson, A.~Demers, J.~D.~Ullman, M.~R.~Garey and R.~L.~Graham.
+Worst-case performance bounds for simple one-dimensional packing algorithms.
+\emph{SIAM Journal on Computing} 3(4), 299--325 (1974).
+\doi{10.1137/0203025}.
+
+\bibitem{program} ISAAC 2026.
+\href{https://www.algo-door.com/isaac2026/program.html}{Conference program},
+Best Paper Award Presentation, Hangzhou, 9 December 2026, 11:00--11:30.
+P.-L.~Chiang, W.-K.~Hon, K.~Iwama and L.-T.~Yang,
+\emph{Online Bin Packing with Dispatch Deadlines}.
+\end{thebibliography}
+\endgroup
+
+\end{document}
