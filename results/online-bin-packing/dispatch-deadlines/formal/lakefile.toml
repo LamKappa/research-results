@@ -1,5 +1,6 @@
+# Version 2 adds the library for bounds under a size promise.
 name = "obpdd"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["Candidate"]
 
 [[require]]
@@ -22,4 +23,8 @@ allowNonModules = true
 
 [[lean_lib]]
 name = "BF"
+allowNonModules = true
+
+[[lean_lib]]
+name = "Param"
 allowNonModules = true

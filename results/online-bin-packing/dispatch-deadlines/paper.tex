@@ -1,5 +1,7 @@
 % Optimal Rules for Online Bin Packing with Dispatch Deadlines
-% online-bin-packing/dispatch-deadlines/v1. LamKappa is the release maintainer only.
+% Version 2 adds Theorem 7, its proof and the graph of the parametric ratio.
+% Updated introduction, references to prior bounds, scope and verification.
+% online-bin-packing/dispatch-deadlines/v2. LamKappa is the release maintainer only.
 % Original text, LaTeX source, figures, tables and documentation: CC BY 4.0
 % https://creativecommons.org/licenses/by/4.0/legalcode.en
 % Original companion code, Lean and project configuration: Apache-2.0.
@@ -34,8 +36,8 @@
             pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
 \hypersetup{pdftitle={Optimal Rules for Online Bin Packing with Dispatch Deadlines},
   pdfauthor={AI-generated research manuscript},
-  pdfsubject={AI research candidate. Deterministic competitive analysis.},
-  pdfkeywords={OBP-DD, online bin packing, dispatch deadlines, First-Fit, Best-Fit, Earliest-Fit}}
+  pdfsubject={AI research candidate. Deterministic and parametric competitive analysis.},
+  pdfkeywords={Online Bin Packing with Dispatch Deadlines, OBP-DD, parametric, bounded item sizes, First-Fit, Best-Fit, Earliest-Fit}}
 \ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
 \ifdefined\pdftrailerid \pdftrailerid{} \fi
 \ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
@@ -86,23 +88,22 @@ with Dispatch Deadlines\par}
 \vspace{10pt}
 {\large AI-generated research manuscript\par}
 \vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 1
+{\small AI research candidate \enspace$\cdot$\enspace Version 2
  \enspace$\cdot$\enspace 14 December 2026\par}
 \end{center}
 \begin{abstract}
-In Online Bin Packing with Dispatch Deadlines (OBP-DD), a small item can force a
-nearly empty bin to leave. We prove that the optimal deterministic
-competitive ratio is \(16/7\), even with voluntary openings and early
-dispatch. For Any-Fit rules with fixed pairwise comparisons of sizes
-and relative opening order, we characterize optimality by a test on
-ordinary bin packing. Whenever the bin minima sum to at most one, the
-total load of \(k\) bins must be at least \(7(k-1)/9\). We turn any
-violation into a strict asymptotic gap by supplying tiny items that fill
-the offline packing. Three priority classes based on the minimum item
-suffice for optimality with arbitrary tie-breaking. Earliest-Fit has
-ratio \(7/3\). We also give a self-contained proof of the Best-Fit
-ratio \(27/10\). A contributor recalls that Chiang et al.\ announced
-this value at ISAAC 2026.
+In Online Bin Packing with Dispatch Deadlines (OBP-DD), the optimal
+deterministic competitive ratio is \(16/7\), even with voluntary openings
+and early dispatch. We also obtain the exact parametric ratio for
+bounded item sizes. With size cap \(0<\eta\le1\), it is \(2+r/(r^2+r+1)\) for
+\(r=\max\{2,\lfloor1/\eta\rfloor\}\). First-Fit is optimal at every cap.
+For Any-Fit rules with fixed pairwise comparisons of sizes and relative
+opening order, we characterize optimality on unrestricted inputs by a
+test on ordinary packings. If the minima in \(k\) bins sum to at most
+one, their total load must be at least \(7(k-1)/9\). A rule with three priority classes based on
+bin minima is optimal for any tie-breaking. Earliest-Fit has ratio \(7/3\).
+We give a self-contained proof of the Best-Fit ratio \(27/10\), a value
+that a contributor recalls Chiang et~al.\ announced at ISAAC 2026.
 \end{abstract}
 
 \section{Introduction}
@@ -146,9 +147,10 @@ value. Knowing the value, we derived a proof and checked it in Lean.
 We claim neither priority for the value nor a difference from their proof.
 
 \step{Our focus}
-We raise the general deterministic lower bound to \(16/7\), characterize
-optimality for fixed comparisons and identify families of optimal rules. A reserve of tiny
-items turns the cost of simultaneous departures into a strict asymptotic gap.
+We close the deterministic gap and identify which placement rules
+retain the optimum. A reserve of tiny items amplifies inefficient ordinary
+packings and gives sharp lower bounds for every size cap
+(Theorem~\ref{th:parametric}).
 
 \cut{Model and results}
 \section{Model and results}\label{sec:model}
@@ -193,7 +195,7 @@ rule can open bins voluntarily or dispatch early. First-Fit satisfies
 \end{theorem}
 
 \step{Rules}
-Outside the general lower bound we require Any-Fit. Reuse a feasible
+Except in lower bounds for arbitrary rules, we require Any-Fit. Reuse a feasible
 bin whenever one exists, and dispatch each bin at its earliest deadline. Best-Fit breaks equal loads by opening order.
 Earliest-Fit picks the feasible bin of smallest current deadline
 \emph{before} insertion, breaking ties arbitrarily. Write \(\FF,\BF,\EF\) for the respective costs.
@@ -592,7 +594,7 @@ having been refused by \(B_0\). Thus \(B_1\) contains only its mark
 at this cut. Equation~\eqref{eq:refuse} gives \(w_1+w_2>1\), although
 both marks belong to one offline bin. Hence \(9S>15>14\).
 
-For \(k\ge3\), write \(w=w_k\). Sum rejections of successive marks by
+For any \(k\ge1\), write \(w=w_k\). Sum rejections of successive marks by
 their immediate predecessors, and then sum rejections of the newest
 mark by all older bins. In symbols,
 \[
@@ -604,14 +606,14 @@ inequality. Since \(L_k\ge w\) and \(\sum_i w_i\le1\), we have
 \[
               k\le S-w+1,\qquad k\le S-w+kw .
 \]
-Multiply the first by \(k-1\) and add the second. This yields
-\(kS\ge k+(k-1)^2\), and
+Multiply the first by \(k-1\) and add the second. This recovers
+\(kS\ge k+(k-1)^2\) from the proof of \cite[Claim~11]{chiy}. For \(k\ge3\),
 \[
        9\bigl(k+(k-1)^2\bigr)-7k^2=(k-3)(2k-3)\ge0.
 \]
 Summing over the groups gives \(7\FF\le7\OPT+9V\), completing
 Theorem~\ref{th:opt}. Equality in the last arithmetic comparison at
-\(k=3\) explains the role of four-bin batches in both lower bounds.
+\(k=3\) explains the four-bin batches in Sections~\ref{sec:test} and~\ref{sec:lower}.
 
 \subsection{How much opening order is needed?}\label{sec:micro}
 Fix \(0\le\theta\le1\). Require an Any-Fit rule to choose the oldest
@@ -918,6 +920,81 @@ ordinary run. As each item is counted at most once, we obtain
 \] Appendix~\ref{app:bf} proves the matching
 lower bound.
 
+\cut{Bounded item sizes}
+\section{Parametric analysis of First-Fit}\label{sec:parametric}
+Fix \(0<\eta\le1\). The algorithm may know that every item has size
+at most \(\eta\). In Theorem~\ref{th:micro}, the threshold governs
+the rule's choice on small items and larger items may still arrive.
+Here the promise restricts the entire input.
+
+\begin{theorem}[Bounded item sizes]\label{th:parametric}
+Put \(r=\max\{2,\lfloor1/\eta\rfloor\}\) and
+\(R_\eta=2+r/(r^2+r+1)\). Then
+\[
+        \FF\le\OPT+(R_\eta-1)V\le R_\eta\OPT .
+\]
+For every deterministic rule \(A\), reals \(p<R_\eta\) and \(C\), and
+integer \(m_0\ge0\), there is a finite input respecting the cap with
+\(\OPT\ge m_0\) and \(A>p\,\OPT+C\), even with voluntary openings and
+early dispatch. Thus \(R_\eta\) is optimal both absolutely and asymptotically.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1.09cm,y=1.22cm,font=\small]
+\draw[slate,line width=.4pt,-{Stealth[length=2mm]}] (-.25,0)--(12.65,0)
+ node[right,ink] {\(\eta\)};
+\foreach \x/\lab/\height in {0/7/.47,1.1111/6/.82,2.6667/5/1.29,5/4/1.93,8.8889/3/2.81}{
+ \draw[slate!60,densely dashed] (\x,0)--(\x,\height);
+ \draw[slate] (\x,.06)--(\x,-.06) node[below,ink] {\(1/\lab\)};
+}
+\draw[slate!60,densely dashed] (12,0)--(12,2.81);
+\draw[slate] (12,.06)--(12,-.06) node[below,ink] {\(2/5\)};
+\foreach \a/\b/\h/\upn/\dnn in {0/1.1111/.4726/92/43,1.1111/2.6667/.8206/67/31,2.6667/5/1.2876/46/21,5/8.8889/1.9323/29/13,8.8889/12/2.8114/16/7}{
+ \draw[sea,line width=1.1pt] (\a,\h)--(\b,\h) node[midway,above=2pt,ink]{\(\upn/\dnn\)};
+ \draw[sea,fill=white,line width=.85pt] (\a,\h) circle (2pt);
+ \fill[sea] (\b,\h) circle (2.2pt);
+}
+\end{tikzpicture}
+\captionof{figure}{The optimal ratio on \(1/7<\eta\le2/5\).
+An open circle excludes an endpoint and a solid dot includes it. The top step continues to \(\eta=1\).}
+\label{fig:parametric}
+\end{center}
+
+A rule need only act legally on prefixes respecting the cap.
+It extends to all inputs by switching to First-Fit from the current
+packing at the first violation. This leaves every promised run unchanged.
+
+\step{Above one third}
+For \(\eta>1/3\), \(r=2\) and \(R_\eta=16/7\). Theorem~\ref{th:opt}
+gives the upper bound. For the lower bound choose \(N\) in
+Section~\ref{sec:outcomes} also large enough that \(1/3+6q\le\eta\).
+This bounds every size in that construction, including the seed and
+final points. All gain estimates still hold. At the endpoint \(\eta=1/3\), the optimum drops to \(29/13\).
+
+\step{At or below one third}
+Now \(r\ge3\) and \(1/(r+1)<\eta\le1/r\). Put \(\tau=1/(r+1)\).
+For \(k+1\ge2\) bins at a common cut in Section~\ref{sec:ff}, the
+two rejection sums give \(S\ge k-1+1/k\), as in the proof of
+\cite[Claim~11]{chiy}. The cap supplies a second bound.
+Every bin before the last rejected the newest mark \(w_k\) and hence has
+load above \(1-1/r\). Thus each contains at least \(r\) items.
+
+If one such bin has load at most \(1-\tau\), every item in a later
+bin at the cut is larger than \(\tau\). Each later bin before the last
+therefore has load above \(r\tau=1-\tau\). Pair the sole possible
+exception, or any earlier bin, with the last. The pair has load above
+one, giving \(S\ge1+(k-1)(1-\tau)\). Hence
+\[
+  \frac Sk\ge\max\left\{1-\frac1k+\frac1{k^2},\
+                1-\tau+\frac{\tau}k\right\}
+  \ge 1-\tau+\tau^2=\frac1{R_\eta-1}.
+\]
+For \(k\le r+1\) use the second term. For \(k\ge r+1\), subtracting
+\(1-\tau+\tau^2\) from the first gives \((\tau-1/k)(1-\tau-1/k)\ge0\).
+The two terms meet in a group of \(r+2\) bins. Summing as in
+Section~\ref{sec:model} proves the bound. Appendix~\ref{app:cap}
+constructs a matching adversary using blocks of \(r\) items.
+
 \appendix
 \cut{Two classes}
 \section{Why two classes cannot leave all ties free}\label{app:binary}
@@ -1126,21 +1203,172 @@ offline they use the slack in the triples. The number of separate
 urgent batches is only linear in \(j\). Thus the ratio tends to
 \(27/10\) with unbounded optimum, proving Theorem~\ref{th:bf}.
 
+\cut{The parametric lower bound}
+\section{A matching adversary for bounded sizes}\label{app:cap}
+Fix \(r\ge3\) and \(1/(r+1)<\eta\le1/r\). We prove the remaining
+part of Theorem~\ref{th:parametric}. The two load estimates in
+Section~\ref{sec:parametric} point to a group of \(r+2\) bins. To
+produce such a group we use a tiny prefix, \(r\) blocks of \(r\) items each,
+and a final item. If the algorithm opens a bin prematurely, we stop
+the phase and exploit the reduced amount of stock left to pack.
+
+\subsection{The blocks and the possible stops}
+Fix \(A,p,C,m_0\) as in the theorem and increase \(C\) to zero if it
+is negative. Put
+\[
+ \tau=\frac1{r+1},\qquad Q=r^2+r+1,\qquad c=R_\eta-1=\frac{(r+1)^2}{Q}.
+\]
+Choose \(\max\{p,2\}<\rho<R_\eta\) and set \(\delta=R_\eta-\rho\).
+Take an integer \(M\ge\max\{m_0,Q(C+7)\}\), then an integer \(N\ge M\)
+so large that the grid size \(u=\tau/N\) satisfies
+\[
+ u<\min\left\{\frac{\eta-\tau}{3},\frac{\tau}{3r+1},
+                 \frac{\delta}{6cr^2}\right\}.
+\]
+Put \(H=1-u\). Use only tiny items of size \(u\) and items of sizes \(b=\tau-2u\)
+and \(y=\tau+3u\). All three sizes lie in \((0,\eta]\) and are integer
+multiples of \(u\), as is the unit capacity. For the target load
+\(X=b+(r-1)y=1-\tau+(3r-5)u\), we have
+\[
+   X<1,\qquad X+b=1+(3r-7)u>1,\qquad X+y>1,\qquad ry\le H .
+\]
+
+\step{Timing and initial stock}
+Use the nested gaps of Section~\ref{sec:lower}, with \(u\) here denoting
+item size. The deadline bisection of Chiang et al.~\cite[Section~5,
+Algorithm~2]{chiy} lets us dispatch opening items at the common time
+\(t\) and keep reuse items for later phases.
+Give \(M/u\) items of size \(u\) in one phase. Their volume is \(M\) and
+they pack into \(M\) bins at \(t\), so the prefix optimum is \(M\).
+If the rule uses \(K\ge3M\) bins, stop with \(K>\rho M+C\).
+Otherwise \(M\le K<3M\) and \(Ku<3Mu\le3\tau<1\). Pack all opening items
+and enough other items into one full early bin at \(t\).
+The rest give tiny stock of volume \(M-1\).
+
+\step{A further phase}
+Let \(F\) be the volume of stock of size \(u\), \(n\) the number of
+stock items of size \(y\), and \(W=F+ny\). Start only if
+\(J=F-n\tau/r\ge2\). Give tiny items up to volume \(X\). End the
+phase immediately if a second bin opens, even on the last tiny item.
+Call this outcome E and write \(x\le X\) for the volume given.
+
+Otherwise there is one bin of load \(X\), possibly departed.
+Give \(r\) blocks, each consisting of \(b\) followed by \(r-1\) copies
+of \(y\). Stop the phase if any \(y\) opens a bin (outcome \(\mathrm{Y}_i\)
+in block \(i\)). If all blocks finish without such an opening, give one
+last \(b\) and stop (outcome L). Each \(b\) must open a bin. The tiny prefix
+and all completed blocks have load \(X\), so neither size fits there.
+A \(y\) placed in an existing bin must join its own block's \(b\).
+That bin reaches \(X\) when all \(r-1\) copies join it.
+Early dispatch can only remove a reuse option.
+
+\step{Outcomes}
+Let \(A,B\) count online bins and early offline bins. Write \(D\)
+for the total size of opening items in a phase and \(q=\Delta n\)
+for the number of \(y\)'s that join existing bins.
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Outcome & \(\Delta A\) & \(D\) & \(q\) & \(\Delta F\)\\
+\midrule
+E & \(2\) & \(2u\) & \(0\) & \(x-1\)\\
+\(\mathrm{Y}_i\) & \(i+2\) & \(u+ib+y\) & \(\le i(r-1)-1\)
+    & \(i\tau+(3r-2-2i)u\)\\
+L & \(r+2\) & \(u+(r+1)b\) & \(r(r-1)\) & \(r\tau+(r-7)u\)\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Changes in the stock. An opening \(y\) goes into the
+early bin, so it does not contribute to \(q\).}\label{tab:cap}
+\end{center}
+
+\cut{Stock for bounded sizes}
+\subsection{Accounting for the remaining stock}
+If the \(j\)-th \(y\) in block \(i\) opens a bin, then
+\(q=(i-1)(r-1)+j-1\), with \(1\le j\le r-1\).
+In \(\mathrm{Y}_i\), \(D\le u+rb+y=1+(4-2r)u\le1\), and in L,
+\(D=1-(2r+1)u\). Fill one early bin with the opening items and
+\((1-D)/u\) old tiny items, available since \(F\ge J\ge2\).
+Send it at the phase's original \(t\), so \(\Delta B=1\).
+The last column of Table~\ref{tab:cap} adds the tiny volume placed in existing bins
+(\(x-2u\) or \(X-u\)) and subtracts \(1-D\). For example, in
+\(\mathrm{Y}_i\) this yields \(X+ib+y-1\).
+In \(\mathrm{Y}_i\), \(\Delta J=\Delta F-q\tau/r\ge(i+1)\tau/r\).
+In L, \(\Delta J=\tau+(r-7)u>0\). Only E lowers \(J\), by less than one.
+
+\step{Two potentials}
+Put \(\gamma=(\rho-1)/H\), \(\alpha=r(r+1)/Q=1-1/Q\) and
+\(\lambda=\gamma-\alpha\). Then \(1<\gamma\le c\) since \(\rho>2\)
+and \(cu<\delta\), and \(0<\lambda\le(r+1)/Q<1\). Set
+\[
+  \Phi=A-\rho B-\gamma W,\qquad \Psi=\Phi+\lambda J .
+\]
+The coefficient \(\gamma\) charges each unit of stock for its share
+of a late bin of capacity \(H\), up to rounding. The second potential
+reduces the charge on tiny stock to \(\alpha\). In E,
+\(\Delta W=\Delta J=x-1\). Since \(\alpha\tau=R_\eta-2\),
+\[
+ \Delta\Phi\ge\Delta\Psi=2-\rho+\alpha(1-x)
+ \ge\delta-\alpha(3r-5)u>\delta/2 .
+\]
+For the other outcomes use \(i=r\) in L and put \(e=i(r-1)-q\).
+As \(\Delta F\le i\tau+3ru\) and \(q\le r(r-1)\), we have
+\(\Delta W=\Delta F+qy\le(ir-e)\tau+3r^2u\). Consequently
+\[
+\begin{aligned}
+ \Delta\Psi\ge\Delta\Phi
+ &\ge i+2-\rho-c\bigl((ir-e)\tau+3r^2u\bigr)\\
+ &=\delta-3cr^2u+\frac{i-r+(r+1)e}{Q}.
+\end{aligned}
+\]
+In L, \(i=r\) and \(e=0\). In \(\mathrm{Y}_i\), the opening \(y\)
+ensures \(e\ge1\), so the numerator is at least \(i+1\).
+Both potentials gain more than \(\delta/2\) in every further phase.
+
+\step{Finite stopping}
+After initialization \(B=1\), \(A=K\), \(W=J=M-1\), so
+\(\Psi\ge M/Q+\alpha-\rho>C+4\).
+While \(\Phi<C+2\), we have \(\lambda J>2\), hence \(J>2\) and
+another phase is legal. The uniform gain forces a finite stop with
+\(\Phi\ge C+2\). At this point \(J\ge1\), since initially \(J=M-1\)
+and the last phase, if any, lowered \(J\) by less than one.
+
+\step{Completion}
+Reserve space \(u\) in each late bin. Batch the \(y\)'s in
+groups of \(r\) with at most one shorter group. Each fits since \(ry\le H\).
+Filling every such group to \(H\) needs tiny volume
+\[
+  \lceil n/r\rceil H-ny\le n(1/r-\tau)+1=n\tau/r+1\le F .
+\]
+All deficits lie on the grid. Pack the remaining tiny items to \(H\)
+except possibly in the last bin. This uses exactly \(T=\lceil W/H\rceil\)
+late bins. Give \(T\) items of size \(u\) with arrival equal to deadline
+at distinct increasing times inside the final gap. All previous online
+bins have left, so each point costs a fresh bin. Every stock window
+covers every point. Offline, assign one point to each late bin and
+dispatch there. Hence \(\OPT\le B+T\). Since \(0\le T-W/H<1\) and
+\(\rho<3\),
+\[
+ A+T-\rho(B+T)=\Phi-(\rho-1)(T-W/H)>C .
+\]
+Thus \(A+T>p\,\OPT+C\), and the initial volume forces
+\(\OPT\ge M\ge m_0\). Each release uses only earlier placements.
+The resulting list is finite. On replay, determinism reproduces the
+same actions, completing Theorem~\ref{th:parametric}.
+
 \cut{Sources and references}
 \section*{Sources and scope of verification}
 \markright{Sources and references}
-This project grew out of the ISAAC 2026 Best Paper Award Presentation
-and draws extensively on Chiang et al.~\cite{chiy}. Their paper gives
-the First-Fit and Any-Fit bounds, deadline bisection, grouping of first
-items, four-bin batches and final point windows. Our stock argument
-handles voluntary openings and amplifies violations of the bin-minimum
-test. The Best-Fit proof uses classical weights and size ranges
-\cite{bf,johnson}.
+The ISAAC 2026 Best Paper Award Presentation inspired this work.
+We draw extensively on Chiang et al.~\cite{chiy} for the Any-Fit and
+First-Fit bounds, the load estimate in Claim~11, deadline bisection,
+grouping of first items, four-bin batches and point windows.
+The Best-Fit proof uses classical weights and size ranges \cite{bf,johnson}.
 
 A contributor recalls that Chiang et al.\ announced the tight Best-Fit
-value \(27/10\) in that talk. The program~\cite{program} documents the
-occasion only. We derived the proof knowing the value and may have
-been influenced by the talk. We claim neither priority nor a distinct proof.
+value \(27/10\) in the talk. The program~\cite{program} documents only
+the occasion. We derived our proof knowing the value and may have been
+influenced by the talk. We claim neither priority nor a distinct proof.
 
 \begin{center}
 \small
@@ -1154,24 +1382,26 @@ Theorem~\ref{th:micro} & Oldest-bin cutoff & \texttt{threshold}, \texttt{thresho
 Theorem~\ref{th:classes} & Uniformity over ties & \texttt{minimum\_classes}\\
 Theorem~\ref{th:ef} & Earliest-Fit & \texttt{exact\_EF}\\
 Theorem~\ref{th:bf} & Best-Fit & \texttt{OBP.BF.exact\_BF}\\
+Theorem~\ref{th:parametric} & Bounded item sizes & \texttt{OBP.Param.parametric}\\
 \bottomrule
 \end{tabular*}
 \end{center}
 
-Names without the \texttt{OBP.} prefix are relative to \texttt{OBP.EF}.
-The accompanying Lean~4 project checks the stated results on finite lists
-with real data. The representation of physical dispatch by prefix
-assignments is justified in Section~\ref{sec:model}. The formal results
-concern bin counts. They make no claim about a machine implementation
-of real comparisons or about randomized algorithms.
+Unprefixed names are relative to \texttt{OBP.EF}.
+The Lean~4 entry \texttt{OBP.all\_results} collects the main ratio statements
+for all seven theorems on finite lists of real data. Section~\ref{sec:model} justifies the
+representation of physical dispatch by prefix assignments. The claims
+concern bin counts, with no guarantee for machine arithmetic, running
+time or randomized algorithms.
 
 \step{Disclosure}
-A contributor suggested using deadline bisection and studying
-Earliest-Fit and the role of opening order. ChatGPT (GPT-6 Pro, as identified by the contributor)
-was used for the initial stock and Best-Fit arguments. Codex was used
-for the structural and Earliest-Fit arguments, proof revision, writing,
-formalization and AI checks. No human proof review or peer review is
-claimed. LamKappa serves solely as release maintainer.
+A contributor suggested deadline separation and Earliest-Fit, and relayed
+the bounded-size conjecture and block construction. ChatGPT (GPT-6 Pro,
+as identified by the contributor) was used for the initial stock and
+Best-Fit arguments. Codex was used for the structural, Earliest-Fit
+and parametric proofs, revisions, writing, formalization and AI checks.
+No human proof review or peer review is claimed. LamKappa serves only
+as release maintainer.
 
 \step{Reuse}
 Original text, \LaTeX{}, figures, tables and documentation are licensed

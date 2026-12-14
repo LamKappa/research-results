@@ -29,18 +29,17 @@ private theorem from_replicate {e : Bin} {q : ℝ} {a : ℕ}
     exact eq_of_mem_replicate hs
   · rw [vol, he, sum_replicate, nsmul_eq_mul]
 
-theorem seed (A : Online) (r C : ℝ) (m N M : ℕ) (q : ℝ)
-    (hq : 0 < q) (hu : q ≤ 1/39) (hn : 1/3 = (N:ℝ)*q)
-    (hgrid : (3*(M:ℝ))*q ≤ 1) (hr : r < rate q) (hm : m ≤ M)
-    (hc : 40 + 7 * max C 0 ≤ (M:ℝ)) :
-    Win A r C m ∨ ∃ w : State A q, (m:ℝ) ≤ vol (w.xs : Bin) ∧
-      1 ≤ w.J ∧ C+3 ≤ w.Q := by
-  have hM : 40 ≤ (M:ℝ) := by linarith [le_max_right C 0]
-  have unit : (↑(3*N) : ℝ)*q = 1 := by push_cast; linarith
+/-- Version 2 uses the same initial tiny stock for both size ranges. -/
+theorem seed (A : Online) {d : Plan} (h : d.Bounds) (r C : ℝ) (m G M : ℕ)
+    (unit : (G:ℝ)*d.u = 1) (hgrid : (3*(M:ℝ))*d.u ≤ 1)
+    (hm : m ≤ M) (hM : 2 ≤ (M:ℝ)) (stop : r*M+C < 3*(M:ℝ)) :
+    WinAt A d.cap r C m ∨ ∃ w : State A d, (m:ℝ) ≤ vol (w.xs : Bin) ∧
+      1 ≤ w.J ∧ (M:ℝ)-d.ρ-(d.γ-d.bonus)*(M-1) ≤ w.Q := by
+  have hq := h.pos
   have g : Gap A [] 0 1 :=
     ⟨trivial, le_rfl, zero_lt_one, by simp, by simp [A.nil]⟩
-  obtain ⟨L,a,b,h,hk⟩ := phaseSeed _ g.start g.moves q (M*(3*N)) hq (by linarith)
-  obtain ⟨xs,e,o,t,i,j,gx,_,hti,_,hcost,hpart,he,ho,hte,hto⟩ := g.finish h
+  obtain ⟨L,a,b,hh,hk⟩ := phaseSeed _ g.start g.moves d.u (M*G) hq (h.small.trans h.unit)
+  obtain ⟨xs,e,o,t,i,j,gx,_,hti,_,hcost,hpart,he,ho,hte,hto⟩ := g.finish hh
   simp [cost, A.nil] at hcost
   change cost A xs = a at hcost
   simp only [coe_nil, zero_add] at hpart
@@ -54,9 +53,14 @@ theorem seed (A : Online) (r C : ℝ) (m N M : ℕ) (q : ℝ)
     rcases mem_add.mp hx with hx | hx
     · exact hte x hx
     exact ⟨(hto x hx).1, hti.trans (gx.lt.le.trans (hto x hx).2)⟩
+  have cap : ∀ x ∈ xs, x.s ≤ d.cap := by
+    intro x hx
+    change x ∈ (xs : Bin) at hx
+    rw [hpart] at hx
+    exact ((mem_add.mp hx).elim (heq x) (hoq x)).le.trans h.small
   by_cases many : 3*(M:ℝ) ≤ (a:ℝ)
   · left
-    have allq : ∀ x ∈ (xs : Bin), x.s = q := by
+    have allq : ∀ x ∈ (xs : Bin), x.s = d.u := by
       rw [hpart]
       intro x hx
       exact (mem_add.mp hx).elim (heq x) (hoq x)
@@ -65,20 +69,19 @@ theorem seed (A : Online) (r C : ℝ) (m N M : ℕ) (q : ℝ)
       rw [hvol] at hl
       exact le_antisymm (opt_le (tiny_pack allq hq ⟨_,unit.symm⟩ hvol hcov))
         (by exact_mod_cast hl)
-    refine ⟨xs,gx.valid,hopt.symm ▸ hm,?_⟩
+    refine ⟨xs,gx.valid,cap,hopt.symm ▸ hm,?_⟩
     rw [hopt,hcost]
-    have hrate : r < 16/7 := by unfold rate at hr; linarith
-    linarith [mul_lt_mul_of_pos_right hrate (show 0 < (M:ℝ) by linarith), le_max_left C 0]
+    exact stop.trans_le many
   right
-  have haq : (a:ℝ)*q ≤ 1 :=
+  have haq : (a:ℝ)*d.u ≤ 1 :=
     (mul_le_mul_of_nonneg_right (le_of_not_ge many) hq.le).trans hgrid
-  have hak : a ≤ 3*N := by
+  have hak : a ≤ G := by
     exact_mod_cast (le_of_mul_le_mul_right (haq.trans unit.ge) hq)
-  have hfill : (↑(3*N-a) : ℝ)*q = 1 - vol e := by
+  have hfill : (↑(G-a) : ℝ)*d.u = 1 - vol e := by
     rw [Nat.cast_sub hak, sub_mul, unit, hev]
   have htotal := hvol
   rw [hpart,vol_add] at htotal
-  obtain ⟨fill,s,rfl,hf⟩ := tiny_split hoq hq (k := 3*N-a) (by linarith)
+  obtain ⟨fill,s,rfl,hf⟩ := tiny_split hoq hq (k := G-a) (by linarith)
   have hone : vol (e+fill) = 1 := by rw [vol_add,hf,hfill]; ring
   have hfit : Fits (e+fill) := by
     refine ⟨hone.le,t,?_⟩
@@ -86,8 +89,8 @@ theorem seed (A : Online) (r C : ℝ) (m N M : ℕ) (q : ℝ)
     apply hcov x
     rw [hpart, ← add_assoc]
     exact mem_add.mpr (.inl hx)
-  let w : State A q :=
-    { xs := xs, l := i, u := j, g := gx
+  let w : State A d :=
+    { xs := xs, l := i, u := j, g := gx, bounded := cap
       B := 1, past := e+fill, s := s, m := 0
       partition := by rw [hpart,add_zero,add_assoc]
       early := by simpa using Pack.add hfit Pack.nil
@@ -109,7 +112,9 @@ theorem seed (A : Online) (r C : ℝ) (m N M : ℕ) (q : ℝ)
     exact_mod_cast hm
   · simp [State.J,w,hstock]
     linarith
-  · simp [State.Q,State.P,State.J,w,hstock,rate]
-    linarith [le_max_left C 0]
+  · simp only [State.Q,State.P,State.J,w,vol_add,vol_zero,hstock,card_zero,
+      Nat.cast_zero,Nat.cast_one, hcost]
+    rw [hcost] at hlow
+    linarith
 
 end OBP

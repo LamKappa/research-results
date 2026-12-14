@@ -4,6 +4,7 @@ import EF.Threshold
 import EF.Minima
 import EF.Minimum
 import BF.Sharp
+import Param.Sharp
 
 /-! This module adds structural results to the real-time OBP-DD model, including
 the exact Best-Fit and Earliest-Fit bounds, occupancy conditions for First-Fit optimality,
@@ -166,3 +167,24 @@ theorem simultaneous {P : Pref} {A : Online} (act : Obeys A (select P))
 
 end Batch
 end OBP.EF
+
+namespace OBP
+open EF
+
+/-- Version 2. The seven results in paper order. The original classification
+and named entry points remain available with their original types. -/
+theorem all_results :
+    (OBP.Lower ∧ OBP.Upper) ∧
+    Batch.Criterion ∧
+    ((∀ θ, (∀ A, Obeys A (Micro θ) → ∀ xs, Valid xs →
+       (cost A xs : ℝ) ≤ 16/7 * opt xs) ↔ 1/3 ≤ θ) ∧
+      (∀ θ : ℝ, θ < 1/3 → ∃ A, Obeys A (Micro θ) ∧ GapAbove A)) ∧
+    (((∃ A, Obeys A Classes) ∧ ∀ A, Obeys A Classes → Guarantee A (16/7) 0) ∧
+      (∀ p : ℝ, ∃ A, Obeys A (Binary.Two p) ∧ GapAbove A)) ∧
+    EF.Sharp ∧ ((∃ A, BF.IsBF A) ∧ BF.Upper ∧ BF.Lower) ∧
+    Param.Classification :=
+  ⟨OBP.sharp, Batch.criterion, ⟨threshold_absolute, fun _ => cutoff_gap⟩,
+    ⟨minimum_classes.1,two_class_gap⟩, EF.sharp, ⟨BF.exists_bf,BF.upper,BF.lower⟩,
+    Param.parametric⟩
+
+end OBP

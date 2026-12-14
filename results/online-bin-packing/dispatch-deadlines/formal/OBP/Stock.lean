@@ -1,5 +1,6 @@
 import OBP.Model
 
+-- Version 2 exposes the reusable lemmas for the size-restricted proof.
 /-! Offline completion on the exact size grid. The partitions below use the
 actual item multisets throughout, including the final point-window items. -/
 noncomputable section
@@ -7,7 +8,7 @@ namespace OBP
 
 open Multiset
 
-private theorem split_card {s : Bin} {k : ℕ} (hk : k ≤ s.card) :
+theorem split_card {s : Bin} {k : ℕ} (hk : k ≤ s.card) :
     ∃ a b : Bin, s = a + b ∧ a.card = k := by
   induction k generalizing s with
   | zero => exact ⟨0, s, by simp, by simp⟩
@@ -55,7 +56,7 @@ theorem tiny_pack {q t : ℝ} {s : Bin} {M : ℕ} (hs : ∀ x ∈ s, x.s = q)
     exact ih (fun x hx => hs x (mem_add.mpr (.inr hx))) (by linarith)
       (fun x hx => hc x (mem_add.mpr (.inr hx)))
 
-private theorem grid_sub {q : ℝ} (hq : 0 < q) {u v : ℝ}
+theorem grid_sub {q : ℝ} (hq : 0 < q) {u v : ℝ}
     (hu : ∃ i : ℕ, u = i*q) (hv : ∃ j : ℕ, v = j*q) (h : v ≤ u) :
     ∃ k : ℕ, u-v = k*q := by
   obtain ⟨i,rfl⟩ := hu
@@ -63,7 +64,7 @@ private theorem grid_sub {q : ℝ} (hq : 0 < q) {u v : ℝ}
   have hji : j ≤ i := by exact_mod_cast (le_of_mul_le_mul_right h hq)
   exact ⟨i-j, by rw [Nat.cast_sub hji, sub_mul]⟩
 
-private theorem grid_add {q u v : ℝ}
+theorem grid_add {q u v : ℝ}
     (hu : ∃ i : ℕ, u = i*q) (hv : ∃ j : ℕ, v = j*q) :
     ∃ k : ℕ, u+v = k*q := by
   obtain ⟨i,rfl⟩ := hu
@@ -71,21 +72,21 @@ private theorem grid_add {q u v : ℝ}
   exact ⟨i+j, by rw [Nat.cast_add, add_mul]⟩
 
 /-- A partition into bins with reserved capacity for one final arrival each. -/
-private inductive Reserve (c : ℝ) : ℕ → Bin → Prop
+inductive Reserve (c : ℝ) : ℕ → Bin → Prop
   | nil : Reserve c 0 0
   | add {n : ℕ} {s b : Bin} : vol b ≤ c → Reserve c n s → Reserve c (n+1) (b+s)
 
-private def Efficient (c : ℝ) (s : Bin) : Prop :=
+def Efficient (c : ℝ) (s : Bin) : Prop :=
   ∃ R : ℕ, (R : ℝ)*c < vol s + c ∧ Reserve c R s
 
-private theorem append_full {c : ℝ} {s b : Bin} (hb : vol b = c)
+theorem append_full {c : ℝ} {s b : Bin} (hb : vol b = c)
     (hs : Efficient c s) : Efficient c (b+s) := by
   obtain ⟨R,hR,h⟩ := hs
   refine ⟨R+1, ?_, .add hb.le h⟩
   rw [vol_add, hb, Nat.cast_add, Nat.cast_one, add_mul, one_mul]
   linarith
 
-private theorem reserve_tiny {q c : ℝ} {s : Bin} (hq : 0 < q) (hc : 0 < c)
+theorem reserve_tiny {q c : ℝ} {s : Bin} (hq : 0 < q) (hc : 0 < c)
     (hgrid : ∃ k : ℕ, c = k*q) (hs : ∀ x ∈ s, x.s = q) :
     Efficient c s := by
   obtain ⟨k,hk⟩ := hgrid
@@ -116,7 +117,7 @@ private theorem reserve_tiny {q c : ℝ} {s : Bin} (hq : 0 < q) (hc : 0 < c)
     exact append_full (ha.trans hk.symm) <|
       ih (fun x hx => hs x (mem_add.mpr (.inr hx))) (by omega)
 
-private theorem finish_reserve {q l u : ℝ} {s : Bin} {R : ℕ}
+theorem finish_reserve {q l u : ℝ} {s : Bin} {R : ℕ}
     (hr : Reserve (1-q) R s)
     (hc : ∀ x ∈ s, x.a ≤ l ∧ u ≤ x.d)
     (p : Bin) (hp : p.card = R)
@@ -154,7 +155,7 @@ private theorem medium_grid {q : ℝ} {N : ℕ} (hN : (1:ℝ)/3 = N*q) {x : Item
 
 /-- Pair two medium items whenever possible. An odd last one uses the
 additional unit of slack, and no further medium-item reserve is required. -/
-private theorem reserve_stock {q : ℝ} {s m : Bin} {N : ℕ}
+theorem reserve_stock {q : ℝ} {s m : Bin} {N : ℕ}
     (hq : 0 < q) (hN : (1:ℝ)/3 = N*q) (h13 : 13*q ≤ 1/3)
     (hs : ∀ x ∈ s, x.s = q) (hm : ∀ x ∈ m, x.s = 1/3 ∨ x.s = 1/3+6*q)
     (hF : (m.card:ℝ)/6+1 ≤ vol s) : Efficient (1-q) (s+m) := by

@@ -1,14 +1,14 @@
-# Verification of online-bin-packing/dispatch-deadlines · v1
+# Verification of online-bin-packing/dispatch-deadlines · v2
 
 **AI research candidate · 14 December 2026. No human proof review is claimed.**
 
-The [16-page paper](paper.pdf) gives self-contained mathematical arguments. [Candidate.lean](formal/Candidate.lean) imports all six results and includes direct statements of strict gaps and simultaneous realizability. [Audit.lean](formal/Audit.lean) prints definitions, theorem types and 48 transitive axiom lists. All named results below refer to this version. The physical interpretation of the formal definitions is a separate semantic judgment.
+For Online Bin Packing with Dispatch Deadlines (OBP-DD), the [19-page paper](paper.pdf) gives self-contained mathematical arguments. [Candidate.lean](formal/Candidate.lean) imports all seven results and includes direct statements of strict gaps and simultaneous realizability. [Audit.lean](formal/Audit.lean) prints definitions, theorem types and 81 transitive axiom lists. All named results below refer to this version. The physical interpretation of the formal definitions is a separate semantic judgment.
 
 ## Credit and evidence
 
-The six claims belong to `online-bin-packing/dispatch-deadlines/v1`. The [ISAAC 2026 paper](https://doi.org/10.4230/LIPIcs.ISAAC.2026.24) gave the Any-Fit and First-Fit bounds and the general 11/5 lower bound. Its Section 6 asked how Best-Fit compares with First-Fit. The talk inspired this project. The derivations draw extensively on the paper and may reflect the presentation.
+The seven claims belong to `online-bin-packing/dispatch-deadlines/v2`. The [ISAAC 2026 paper](https://doi.org/10.4230/LIPIcs.ISAAC.2026.24) gave the Any-Fit and First-Fit bounds and the general 11/5 lower bound. The proof of Claim 11 gives the first of the two group load bounds in Section 8 of the present paper. The deadline bisection and grouping of first items follow Section 5, Algorithm 2 and Lemma 12. Section 6 of the proceedings asked how Best-Fit compares with First-Fit. The talk inspired this project. The derivations draw extensively on the paper and may reflect the presentation.
 
-A contributor recalls that **Chiang, Hon, Iwama and Yang announced the tight Best-Fit value 27/10** at the Best Paper Award Presentation in Hangzhou on 9 December 2026. The [official program](https://www.algo-door.com/isaac2026/program.html) establishes the session, time and listed paper and researchers. The source of the numerical attribution is the contributor's recollection. Knowing the value, this project derived the self-contained proof on pp. 12 and 14–15. No priority or difference from their proof is claimed. The oldest-bin tie-break is part of the present theorem. The Lean checks establish this manuscript's statements under their recorded assumptions. They establish no facts about the talk, priority or endorsement.
+A contributor recalls that **Chiang, Hon, Iwama and Yang announced the tight Best-Fit value 27/10** at the Best Paper Award Presentation in Hangzhou on 9 December 2026. The [official program](https://www.algo-door.com/isaac2026/program.html) establishes the session, time and listed paper and researchers. The source of the numerical attribution is the contributor's recollection. Knowing the value, this project derived the self-contained proof on pp. 12 and 15–16. No priority or difference from their proof is claimed. The oldest-bin tie-break is part of the present theorem. The Lean checks establish this manuscript's statements under their recorded assumptions. They establish no facts about the talk, priority or endorsement.
 
 ## The model
 
@@ -20,7 +20,7 @@ An offline solution partitions the item multiset, with a common time and suffici
 
 ## Statement map
 
-Names below have the indicated namespace. The joint entry is `OBP.classification`. A ratio statement means a bin-count guarantee, with no complexity assertion.
+Names below have the indicated namespace. The joint entry `OBP.all_results` collects the seven main ratio statements. The original `OBP.classification` is retained. For precise equivalences, strict gaps and the volume refinements, use the additional declarations below. A ratio statement means a bin-count guarantee, with no complexity assertion.
 
 ### Theorem 1 · #opt · pp. 2, 5–8
 
@@ -32,7 +32,7 @@ In `OBP`, [lower](formal/OBP/Lower.lean) quantifies every rule, r < 16/7, any re
 
 In `OBP.EF.Batch`, [select and Plain](formal/EF/Batch.lean) fix a pairwise comparison and require an actual rule realizing it. `simultaneous` in [Candidate](formal/Candidate.lean) equates ordinary reachable states with real runs whose windows are all the point zero. [Minima](formal/EF/Minima.lean) gives `equivalent`, `minima_characterization` and the FF/BF contrast. The volume-sensitive implication uses `equivalent` and [upper](formal/EF/Projection.lean). [Replay](formal/EF/Replay.lean) embeds a violating batch with the chosen marks. [Warm](formal/EF/Warm.lean), [Buffer](formal/EF/Buffer.lean) and [Account](formal/EF/Account.lean) formalize the auxiliary batches, exact allocation and rounding. [strict_failure](formal/EF/Criterion.lean) fixes one r above 16/7 before the additive term and growth parameters. This is a universal test over finite ordinary runs, with no assertion of a finite decision procedure.
 
-### Theorems 3–4 and Lemma 1 · #cutoff and #classes · pp. 8–10, 13
+### Theorems 3–4 and Lemma 1 · #cutoff and #classes · pp. 8–10, 14
 
 In `OBP.EF`, [Scale](formal/EF/Scale.lean) records exposure at three sizes. [Bands](formal/EF/Bands.lean) and [Structural](formal/EF/Structural.lean) prove the group bounds and `structure_bound`. [Threshold](formal/EF/Threshold.lean) gives `threshold` and `threshold_absolute`. [Switch](formal/EF/Switch.lean) uses the paper's N = k + 8. The exact counts scale with the number of copies, with 7 times the cost minus 16 times OPT equal to 15 per copy.
 
@@ -42,9 +42,20 @@ In `OBP.EF`, [Scale](formal/EF/Scale.lean) records exposure at three sizes. [Ban
 
 In `OBP.EF`, [Rule](formal/EF/Rule.lean) compares the current minimum deadlines before insertion and [Existence](formal/EF/Existence.lean) realizes a rule. [Invariants](formal/EF/Invariants.lean) records threshold crossings. The paper keeps the larger deficit after each comparison. The formal proof uses an equivalent sum bound. [Prices](formal/EF/Prices.lean) uses the lowest price among feasible offline times for each item, [Separation](formal/EF/Separation.lean) proves disjointness of uncovered intervals within a group, and [upper](formal/EF/Upper.lean) yields 3 EF ≤ 3 OPT + 4 V. [Lower](formal/EF/Lower.lean) gives one list for all allowed ties with costs 7n+1 and 3n+1. [Sharp](formal/EF/Sharp.lean) and `exact_EF` give the exact factors.
 
-### Theorem 6 · #bf · pp. 12, 14–15
+### Theorem 6 · #bf · pp. 12, 15–16
 
 In `OBP.BF`, [Statement](formal/BF/Statement.lean) requires the fullest feasible bin with oldest tie-break. [Weights](formal/BF/Weights.lean) proves the offline bound 17 in scaled units and the strict overload lemma. [Deficit](formal/BF/Deficit.lean) proves the rejection order and disjoint intervals. [Upper](formal/BF/Upper.lean) transfers the resulting weight estimate to marked groups. [Recursive](formal/BF/Recursive.lean) proves all nominal pattern counts and inequalities. [Wave](formal/BF/Wave.lean) and [Inventory](formal/BF/Inventory.lean) match perturbed occurrences to triples. [Jobs](formal/BF/Jobs.lean) schedules batches, proves forced choices and certifies OPT via distinct point times. [Sharp](formal/BF/Sharp.lean) contains `exists_bf`, `example_counts`, `lower` and `exact_BF`. Depth zero is also covered. The count equalities avoid natural-number subtraction by moving 1 and 11 to the other side.
+
+### Theorem 7 · #parametric · pp. 13, 17–18
+
+The new **parametric result for bounded item sizes** is in `OBP.Param`. Fix any real cap $0<\eta\le1$. The input promise is on **every item**, whereas the cutoff in Theorem 3 restricts the algorithm on some arrivals and permits larger ones. For $r=\max\{2,\lfloor1/\eta\rfloor\}$ the ratio is $R_\eta=2+r/(r^2+r+1)$. Both notions of optimality use the original offline minimum and a fixed, unknown-length online input model.
+
+- [Statement](formal/Param/Statement.lean) defines `Input`, `Policy`, `Policy.First`, `Upper`, `Lower` and `Exact`. Each rule may depend on the cap. The rule's step is required only on valid capped prefixes. [Policy](formal/Param/Policy.lean) completes it after the first violation. `Policy.agree` preserves all bins on every promised prefix and `Policy.packing` proves feasibility. `restrict_first` uses the single First-Fit procedure of Theorem 1 for every cap. `band_floor`, `Band.index`, `curve_unique` and `curve_formula` cover the open lower and closed upper endpoints.
+- For $\eta>1/3$, [above_third](formal/OBP/Lower.lean) makes the original grid fine enough for $1/3+6q\le\eta$. It calls the grid lemma with the maximum of the requested factor and $16/7-2(\eta-1/3)$. The proof bounds opening items, stock items and the final points. It does not restrict the domain of an already established unrestricted lower bound. The upper bound uses `OBP.ff_charge`.
+- For $r\ge3$ and $1/(r+1)<\eta\le1/r$, [FFLoad](formal/Param/FFLoad.lean) proves `heavy_or`, `size_bound` and `envelope`. It uses actual items through the cut for the cardinality and rejection steps. The charge can use final loads as these dominate truncated loads and each bin occurs in one group. [Upper](formal/Param/Upper.lean) proves `small_charge` and `upper`, retaining the coefficient of volume.
+- [Choose](formal/Param/Choose.lean) and [Scale](formal/Param/Scale.lean) choose the stock and grid. For every integer block count, [Blocks](formal/Param/Blocks.lean) derives `copies`, `blocks` and `branches` by induction. The tiny prefix may stop at its second opening, including on its last item. Opening a new bin for a $y$ item ends its block and excludes that item from the new stock. The proof uses the bound $q<i(r-1)$ for the reuse count in this case.
+- [Prices](formal/Param/Prices.lean), [Gains](formal/Param/Gains.lean) and [Outcomes](formal/Param/Outcomes.lean) prove the phase obligations. The shared iteration uses a gain of at least $\delta/2$ for the first potential and nondecrease of the second. The paper proves a strict gain for both. [Stock](formal/Param/Stock.lean) splits actual occurrences into batches, fills the remaining space on the grid and handles a final shorter batch. The formal argument uses $T(1-u)<W+(1-u)$ for the reserved bins, sufficient to bound rounding loss. The manuscript gives the equivalent ceiling count using the capacity bound.
+- The shared [state](formal/OBP/State.lean) tracks the cap on the **entire prefix**, including items already sent offline. `OBP.runAdversary` instantiates the phase argument through `Gap.moves`, combines the actual online steps and offline partitions, proves finite stopping and appends distinct point arrivals. [Sharp](formal/Param/Sharp.lean) gives `small_lower`, `lower`, `parametric`, `formula` and `third`. For each fixed rule the lower bound produces a finite input for every smaller factor, real additive constant and natural OPT floor. `Exact.absolute`, `Exact.asymptotic` and `Exact.first` give both directions, including the factors for each First-Fit realization. At $\eta=1/3$ both factors equal $29/13$.
 
 ## Reproduction
 
@@ -55,34 +66,37 @@ cd formal
 lean --version
 lake --no-cache --wfail build
 lake --no-cache env lean Audit.lean
-lake --no-cache env leanchecker -v BF EF OBP Candidate
+lake --no-cache env leanchecker -v BF EF OBP Param Candidate
 lake --no-cache env leanchecker --fresh -v Candidate
 ```
 
-The first build checks all 58 local modules. Audit prints types and the transitive axiom lists. The first checker command replays the specified modules. The last additionally replays the import closure from an empty kernel environment. Loading the entry alone is a shorter check that trusts previously compiled dependencies.
+The first build checks all 70 local modules. Audit prints types and the transitive axiom lists. The first checker command replays the specified modules. The last additionally replays the import closure from an empty kernel environment. Loading the entry alone is a shorter check that trusts previously compiled dependencies.
+
+## Scope of version 2
+
+Relative to [version 1](https://github.com/LamKappa/research-results/tree/81bd0bca0b816b0454ef6ddd2cf2f2448f24940d/results/online-bin-packing/dispatch-deadlines), this revision keeps the title and six theorem numbers, adds Theorem 7, Figure 2 and Appendix C, and updates the statement map. The 62 previous formal input paths are all present. Of these, 52 are byte-identical, including `OBP/Model.lean`, all EF and BF modules, the toolchain specification and the dependency lock. Seven lower-bound modules now share lemmas or track the size promise. The other three changed inputs are the combined entry, audit and Lake configuration. The twelve new files in `Param/` prove the classification.
+
+The public theorem statements from version 1 remain available. Some internal interfaces have changed. In particular, `State` now takes a `Plan`, and the inventory arguments use that plan's fee, prices and uniform gain. The obligations for the original four outcomes and the new variable-length blocks are proved separately. Neither theorem assumes those obligations of the online algorithm.
 
 ## Recorded checks
 
-- Codex was used to check the arguments, write the Lean files and prepare the text. ChatGPT (GPT-6 Pro, according to the contributor) was used for the initial stock and Best-Fit derivations. A separate AI reader reconstructed the six theorems, the group lemma and both appendices from the manuscript, checked all pages and compared the formal definitions. The final entry includes explicit strict gaps for both priority counterexamples and the point-batch equivalence.
-- A different AI reviewer uninvolved in implementation rebuilt the proof files in a fresh project and checked the entry points. The two reviewed builds on arm64 macOS reused the same local pinned dependencies and SDK, with network disabled for compilation. The source-side run took about 217 seconds including preparation and replay. Both runs agreed on all 62 input files, all 58 compiled module hashes and all 48 entry-point reports.
-- The independent reviewer also checked all 1,173 local declarations, traversed 10,743 reachable declarations and checked 33 additional formulations. Only `propext`, `Classical.choice` and `Quot.sound` were found as axioms. No local axiom, unfinished proof or native decision shortcut is used. The additional reviewer checks are separate from the supplied proof sources.
-- Both replays use the same Lean kernel implementation. The runtime, SDK and prepared dependencies remain trust assumptions. The numerical illustrations do not substitute for the general proofs. No proof of an executable real-arithmetic program, running time or randomized guarantee is claimed.
-- The [build instructions](README.md) use three pdfLaTeX passes. Two clean builds on the same TeX Live 2026 installation gave the same 16-page PDF. All pages were rendered and inspected, including the two diagrams, running heads, tables and references. Other TeX installations may produce different bytes.
+- A contributor relayed the conjecture for bounded sizes and the proposed blocks. ChatGPT (GPT-6 Pro according to the contributor) was used for the initial stock and Best-Fit arguments. Codex was used for the structural, Earliest-Fit and parametric proofs, writing, formalization and AI checks. A separate AI reader reviewed the mathematical arguments for both cap ranges and the integrated manuscript. No human proof review or peer review is claimed.
+- Two clean builds in separate project directories used the same arm64 macOS machine, pinned SDK and local public dependency artifacts. Both ran offline with no inherited Lean search path. A separate AI reviewer uninvolved in implementation performed the second build. All 74 input files, all 70 compiled module hashes and the 81 axiom reports agreed. Both runs replayed the project modules and also used `leanchecker --fresh` on the full import closure of `Candidate`.
+- The independent reviewer examined 1,427 module declaration entries, corresponding to 1,421 distinct names. The six repeated entries are matching automatically generated equations. The dependency traversal visited 11,097 declarations. Only `propext`, `Classical.choice` and `Quot.sound` occurred as axioms. The project contains no local assertion by axiom, unfinished proof or native decision shortcut.
+- The reviewer also checked 33 prior and 33 additional proof statements. The additional checks include chronological prefixes restricted to valid histories, oldest-first bin order, the offline minimum over nonempty scheduled bins, cap endpoints, the earlier volume refinements and final rounding. Those auxiliary files are separate from the distributed proofs. The advertised results are in the supplied library.
+- Both replays use the same Lean kernel implementation. The runtime, SDK and prepared dependencies remain trust assumptions. Separate AI reviews can share blind spots. No executable real-arithmetic procedure, running time or randomized guarantee is claimed.
+- Three pdfLaTeX passes per clean build on the same TeX Live 2026 installation produced the same 19-page PDF. Each page was rendered and inspected. The review included the steps and endpoint conventions in Figure 2 and the outcomes in Table 4. Different TeX installations may produce different bytes.
 
-## Scope of this revision
-
-The release preparation revised attribution, disclosure, licensing and documentation. The mathematical statements, arguments, tables and diagrams are unchanged. All 62 inputs under `formal/` were compared byte for byte with the previously reviewed source and the clean independent build. The formal evidence above applies to these identical inputs. No new Lean run is claimed for the editorial revision. A separate AI reader compared the revised materials with the reviewed version for credit, scope and proof preservation.
-
-LamKappa is the release maintainer only. The [license map](LICENSE.md) covers original manuscript materials and documentation under [CC BY 4.0](licenses/CC-BY-4.0.txt), original code, Lean and configuration under [Apache-2.0](licenses/Apache-2.0.txt), and the exceptions for third-party material and the adapted page design. For non-sensitive errors use [GitHub Issues](https://github.com/LamKappa/research-results/issues). For sensitive matters, use a private channel with the maintainer or request one without disclosing any details. See [citation and reporting instructions](README.md#citation-and-reports).
+LamKappa is the release maintainer only. The [license map](LICENSE.md) covers original manuscript materials and documentation under [CC BY 4.0](licenses/CC-BY-4.0.txt), original code, Lean and configuration under [Apache-2.0](licenses/Apache-2.0.txt), and the exceptions for third-party material and the adapted page design. For non-sensitive errors use [GitHub Issues](https://github.com/LamKappa/research-results/issues). For sensitive matters use an established private channel with the maintainer or request one without disclosing any details. See [citation and reporting instructions](README.md#citation-and-reports).
 
 ## File identities
 
 | Input | SHA-256 |
 | --- | --- |
-| paper.tex | `4798b2c683f0f2d76b1dc6e6f8af418b8320cce5f271b2898450239bfac40759` |
-| paper.pdf | `c73991bccd4347d7391fb39d57b9c9362cbf15b461c3ef9e60f56512559652ba` |
+| paper.tex | `1ed6614f8949dedf5cf1417b34b5f5ff49ff7607170572e40ca47542657ecb1c` |
+| paper.pdf | `13566b632dca98967529393bde805d2d0d6021976b38d2fbfe8cc742f6e38ec2` |
 | OBP/Model.lean | `f27c55cac917fc6b00dcb7abc821fa045b18821d352b95d118f2cebc20e7cc6e` |
-| Formal inputs with formal/ prefix | `53fffb9f69afb782067cc814e534fd88524fc73e0b375d1b7597fb31b8328801` |
-| Sorted checksum lines relative to formal/ | `7c6ff0e57fa50ba7daef362d309459d4d064504039cb70cb2b813b5f92dafb70` |
+| Formal inputs with formal/ prefix | `68e29c0da071a7a3a8a0380a6be4e934e2e5ebeeaaf79abfcfaeb6befbbadcc4` |
+| Sorted checksum lines relative to formal/ | `fe063e6d2158b7c9de0f000cccc16175ed6131964bbffb68d6d86a37f63ebf41` |
 
-The first aggregate hashes the UTF-8 JSON mapping from paths to lowercase SHA-256 digests, sorted by path string with two-space indentation and one trailing LF. The second hashes lines in the same order, each a lowercase digest, two spaces, relative path and LF. Both cover the 58 library sources, Audit.lean, lean-toolchain, lakefile.toml and lake-manifest.json.
+The first aggregate hashes the UTF-8 JSON mapping from paths to lowercase SHA-256 digests, sorted by path string with two-space indentation and one trailing LF. The second hashes lines in the same order, each a lowercase digest, two spaces, relative path and LF. Both cover the 70 library sources, Audit.lean, lean-toolchain, lakefile.toml and lake-manifest.json.

@@ -4,9 +4,29 @@ In **Online Bin Packing with Dispatch Deadlines (OBP-DD)** an item reveals its s
 
 | Paper | Model | Status |
 | --- | --- | --- |
-| [Optimal Rules for Online Bin Packing with Dispatch Deadlines](dispatch-deadlines/README.md) | Deterministic rules with no advance knowledge of input length | v1 · AI research candidate |
+| [Optimal Rules for Online Bin Packing with Dispatch Deadlines](dispatch-deadlines/README.md) | Deterministic rules with no advance knowledge of input length | v2 · AI research candidate |
 
-## Absolute and asymptotic ratios
+## Bounded item sizes
+
+Suppose every item has size at most $\eta$, where $0<\eta\le 1$. The **same First-Fit rule** attains the best possible absolute and asymptotic competitive ratios at every cap. Theorem 7 gives their common value
+
+$$
+R(\eta)=2+\frac{r}{r^2+r+1},\qquad r=\max\{2,\lfloor 1/\eta\rfloor\}.
+$$
+
+| Cap on every item | Optimal deterministic ratio |
+| --- | --- |
+| $1/3 < \eta \le 1$ | $16/7$ |
+| $1/4 < \eta \le 1/3$ | $29/13$ |
+| $1/5 < \eta \le 1/4$ | $46/21$ |
+
+The lower bound holds even for rules that know the cap, open new bins voluntarily or dispatch early. The parametric guarantee restricts the **entire input**. Theorem 3 asks a separate question about how a rule handles small items when large items can still arrive.
+
+The [paper](dispatch-deadlines/paper.pdf) gives the curve in Section 8 (p. 13) and the adversary in Appendix C (pp. 17–18). The [Lean statement](dispatch-deadlines/formal/Param/Statement.lean) and [proof](dispatch-deadlines/formal/Param/Sharp.lean) specify both bounds and their quantifiers.
+
+## Unrestricted inputs
+
+The following absolute and asymptotic ratios apply when items may have any size up to one.
 
 | Rule | Ratio | Scope |
 | --- | ---: | --- |

@@ -99,3 +99,64 @@ open OBP OBP.EF
 #print axioms OBP.EF.cutoff_gap
 #print axioms OBP.EF.two_class_gap
 #print axioms OBP.EF.Batch.simultaneous
+
+-- Version 2. Print the promise, the classification, the two size ranges
+-- and the main proofs that connect them to the actual timed problem.
+#print OBP.FirstStep
+#print OBP.IsFF
+#print OBP.Param.Input
+#print OBP.Param.Policy
+#print OBP.Param.Policy.count
+#print OBP.Param.Policy.First
+#print OBP.Param.Policy.bound
+#print OBP.Param.Band
+#print OBP.Param.ratio
+#print OBP.Param.Curve
+#print OBP.Param.Upper
+#print OBP.Param.Lower
+#print OBP.Param.Exact
+#print OBP.Param.Classification
+#check OBP.Param.Policy.agree
+#check OBP.Param.Policy.packing
+#check OBP.Param.band_floor
+#check OBP.Param.Band.index
+#check OBP.Param.small_charge
+#check OBP.above_third
+#check OBP.Param.small_lower
+#check OBP.Param.parametric
+#check OBP.Param.formula
+#check OBP.Param.third
+#check OBP.all_results
+#print axioms OBP.Param.Policy.agree
+#print axioms OBP.Param.Policy.packing
+#print axioms OBP.Param.Policy.total_first
+#print axioms OBP.Param.restrict_first
+#print axioms OBP.Param.band_floor
+#print axioms OBP.Param.Band.index
+#print axioms OBP.Param.curve_unique
+#print axioms OBP.Param.curve_formula
+#print axioms OBP.Param.size_bound
+#print axioms OBP.Param.envelope
+#print axioms OBP.Param.small_charge
+#print axioms OBP.Param.upper
+#print axioms OBP.Gap.moves
+#print axioms OBP.Gap.points
+#print axioms OBP.seed
+#print axioms OBP.State.advance
+#print axioms OBP.State.stop
+#print axioms OBP.State.close
+#print axioms OBP.runAdversary
+#print axioms OBP.above_third
+#print axioms OBP.Param.Scale.branches
+#print axioms OBP.Param.Scale.offset
+#print axioms OBP.Param.Scale.phases
+#print axioms OBP.Param.Scale.pack
+#print axioms OBP.Param.choose_grid
+#print axioms OBP.Param.choose_stock
+#print axioms OBP.Param.small_lower
+#print axioms OBP.Param.lower
+#print axioms OBP.Param.sharp
+#print axioms OBP.Param.parametric
+#print axioms OBP.Param.formula
+#print axioms OBP.Param.third
+#print axioms OBP.all_results

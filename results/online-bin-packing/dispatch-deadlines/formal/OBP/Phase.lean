@@ -1,6 +1,7 @@
 import OBP.Model
 import Mathlib.Data.Multiset.Replicate
 
+-- Version 2 exposes the reusable lemmas for the size-restricted proof.
 /-! # The four possible stopping patterns of a phase
 
 The relation records loads in reverse opening order and the two multisets
@@ -22,14 +23,14 @@ section
 variable {S : List ℝ → Multiset ℝ → Multiset ℝ → Prop}
   {L : List ℝ} {A B : Multiset ℝ}
 
-private theorem forceFresh (step : ExtendsPhase S) (h : S L A B)
+theorem forceFresh (step : ExtendsPhase S) (h : S L A B)
     (x : ℝ) (hx : 0 < x) (hx' : x ≤ 1) (blocked : ∀ u ∈ L, 1 < u + x) :
     S (x :: L) (x ::ₘ A) B := by
   rcases step h x hx hx' with hn | ⟨p, b, t, eq, fit, _⟩
   · exact hn
   · exact ((blocked b (by rw [eq]; simp)).not_ge fit).elim
 
-private theorem newestOrFresh (step : ExtendsPhase S) {u : ℝ}
+theorem newestOrFresh (step : ExtendsPhase S) {u : ℝ}
     (h : S (u :: L) A B) (x : ℝ) (hx : 0 < x) (hx' : x ≤ 1)
     (blocked : ∀ v ∈ L, 1 < v + x) :
     S (x :: u :: L) (x ::ₘ A) B ∨ S ((u + x) :: L) A (x ::ₘ B) := by
@@ -44,7 +45,7 @@ private theorem newestOrFresh (step : ExtendsPhase S) {u : ℝ}
     exact ((blocked b hb).not_ge fit).elim
 
 /-- Stop at the second opening or fill the prescribed tiny prefix. -/
-private theorem tinyPrefix (step : ExtendsPhase S) (start : S [] 0 0)
+theorem tinyPrefix (step : ExtendsPhase S) (start : S [] 0 0)
     {q : ℝ} (hq : 0 < q) (hu : q ≤ 1) (n : ℕ) :
     (∃ L, ∃ k < n, S L (q ::ₘ q ::ₘ 0) (Multiset.replicate k q)) ∨
     S [((n : ℝ) + 1) * q] (q ::ₘ 0) (Multiset.replicate n q) := by

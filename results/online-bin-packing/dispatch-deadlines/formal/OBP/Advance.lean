@@ -1,4 +1,3 @@
-import OBP.Patterns
 import OBP.State
 
 namespace OBP
@@ -32,12 +31,13 @@ theorem part_nonneg {xs : List Item} (h : Valid xs) {b : Bin}
   obtain ⟨x,hx,rfl⟩ := mem_map.mp hs
   exact size_nonneg h x (hb x hx)
 
-theorem State.advance {A : Online} {N : ℕ} {q : ℝ} (w : State A q)
-    (hq : 0<q) (hu : q≤1/39) (hn : 1/3=(N:ℝ)*q) (hj : 2 ≤ w.J) :
-    ∃ z : State A q, vol (w.xs : Bin) ≤ vol (z.xs : Bin) ∧
-      1 ≤ z.J ∧ w.P + 3*q/7 ≤ z.P ∧ w.Q ≤ z.Q := by
-  obtain ⟨L,E,U,V,k,hS,hk,hs,hm,hj',hp,hψ⟩ :=
-    patterns _ w.g.start w.g.moves N q hq hu hn
+/-- Version 2 transports the phase through actual bisection and stock
+updates, carrying the cap and both potentials. -/
+theorem State.advance {A : Online} {d : Plan} (w : State A d)
+    (h : d.Bounds) (ph : d.Phases) (hj : 2 ≤ w.J) :
+    ∃ z : State A d, vol (w.xs : Bin) ≤ vol (z.xs : Bin) ∧
+      1 ≤ z.J ∧ w.P + d.gain ≤ z.P ∧ w.Q ≤ z.Q := by
+  obtain ⟨L,E,U,V,k,hS,hk,hcap,hs,hm,hj',hp,hψ⟩ := ph _ w.g.start w.g.moves
   obtain ⟨ys,e,o,t,i,j,g,ht,hi,hj0,hc,hy,he,ho,hcov,hspan⟩ := w.g.finish hS
   obtain ⟨a,b,rfl,ha,hb⟩ := splitItems ho
   have ve : vol e = E.sum := congrArg Multiset.sum he
@@ -48,20 +48,32 @@ theorem State.advance {A : Online} {N : ℕ} {q : ℝ} (w : State A q)
     intro x hx; rw [hy]; simp [hx])
   have o0 : 0 ≤ vol (a+b) := part_nonneg g.valid (by
     intro x hx; rw [hy]; exact mem_add.mpr (.inr hx))
-  have enough : (k:ℝ)*q ≤ vol w.s := by
+  have enough : (k:ℝ)*d.u ≤ vol w.s := by
     unfold J at hj
-    linarith [Nat.cast_nonneg (α := ℝ) w.m.card]
-  obtain ⟨d,f,hsplit,vd⟩ := tiny_split w.tiny hq enough
-  have old (x : Item) (hx : x ∈ d+f+w.m) := w.spans x (by rw [hsplit]; exact hx)
-  have fit : Fits (e+d) := by
+    linarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) w.m.card) h.fee]
+  obtain ⟨fill,f,hsplit,vd⟩ := tiny_split w.tiny h.pos enough
+  have old (x : Item) (hx : x ∈ fill+f+w.m) := w.spans x (by rw [hsplit]; exact hx)
+  have fit : Fits (e+fill) := by
     refine ⟨by rw [vol_add]; linarith,t,?_⟩
     intro x hx
     rcases mem_add.mp hx with hx|hx
     · exact hcov x hx
     obtain ⟨h1,h2⟩ := old x (by simp [hx])
     exact ⟨h1.trans ht, by linarith [g.lt]⟩
-  let z : State A q := {
-    xs := ys, l := i, u := j, g := g, B := w.B+1, past := e+d+w.past
+  let z : State A d := {
+    xs := ys, l := i, u := j, g := g, B := w.B+1, past := e+fill+w.past
+    bounded := by
+      intro x hx
+      change x ∈ (ys : Bin) at hx
+      rw [hy] at hx
+      rcases mem_add.mp hx with hx|hx
+      · rcases mem_add.mp hx with hx|hx
+        · exact w.bounded x hx
+        exact hcap x.s (by rw [← he]; exact mem_map_of_mem _ hx)
+      rcases mem_add.mp hx with hx|hx
+      · rw [hs x.s (by rw [← ha]; exact mem_map_of_mem _ hx)]
+        exact h.small
+      exact h.med _ (hm x.s (by rw [← hb]; exact mem_map_of_mem _ hx))
     s := f+a, m := w.m+b
     partition := by rw [hy,w.partition,hsplit]; ac_rfl
     early := Pack.add fit w.early
@@ -77,22 +89,22 @@ theorem State.advance {A : Online} {N : ℕ} {q : ℝ} (w : State A q)
       exact hm x.s (by rw [← hb]; exact mem_map_of_mem _ hx)
     spans := by
       intro x hx
-      have hh : x ∈ d+f+w.m ∨ x ∈ a+b := by
+      have hh : x ∈ fill+f+w.m ∨ x ∈ a+b := by
         simp only [mem_add] at hx ⊢
         tauto
       rcases hh with h|h
       · obtain ⟨h1,h2⟩ := old x h
         exact ⟨by linarith,by linarith⟩
       exact ⟨(hspan x h).1.trans hi,(hspan x h).2⟩ }
-  have dj : z.J = w.J + (U.sum - k*q - (V.card:ℝ)/6) := by
+  have dj : z.J = w.J + (U.sum - k*d.u - (V.card:ℝ)*d.fee) := by
     simp only [z,J,vol_add,card_add,cb,va,hsplit,vd,Nat.cast_add]
     ring
-  have dp : z.P = w.P + (E.card - (16/7 - 12*q) - 9/7*(U.sum - k*q + V.sum)) := by
-    simp only [z,P,rate,vol_add,va,vb,hsplit,vd,hc,Nat.cast_add,Nat.cast_one]
+  have dp : z.P = w.P + ((E.card:ℝ) - d.ρ - d.γ*(U.sum - k*d.u + V.sum)) := by
+    simp only [z,P,vol_add,va,vb,hsplit,vd,hc,Nat.cast_add,Nat.cast_one]
     ring
   refine ⟨z,?_,by linarith only [hj,dj,hj'],by linarith only [dp,hp],?_⟩
   · change _ ≤ vol (ys : Bin)
     rw [hy,vol_add,vol_add]; linarith only [e0,o0]
-  · unfold Q; linarith only [dp,dj,hψ]
+  · unfold Q; rw [dp,dj]; linarith only [hψ]
 
 end OBP
