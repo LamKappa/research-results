@@ -1,6 +1,6 @@
 name = "integerConvolution"
 version = "1.0.0"
-defaultTargets = ["MinPlus"]
+defaultTargets = ["Evidence"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,6 @@ name = "IntegerPrice"
 
 [[lean_lib]]
 name = "Bridge"
+
+[[lean_lib]]
+name = "Evidence"

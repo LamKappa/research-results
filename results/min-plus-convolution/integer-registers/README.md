@@ -1,10 +1,10 @@
 # Integer Min-Plus Convolution with Unbounded Integer Registers
 
-**AI research candidate · min-plus-convolution/integer-registers/v2 · 16 December 2026.** We study integer min-plus convolution (MinConv) with unbounded integer registers. Only exact addition, subtraction and comparison of auxiliary integers have unit cost. Ordinary input, addressing, control and output are charged by bits. **Neither time bound is established here on a short-word Word RAM or for arbitrary real inputs.**
+**AI research candidate · min-plus-convolution/integer-registers/v3 · 16 December 2026.** We study integer min-plus convolution (MinConv) with unbounded integer registers. Only exact addition, subtraction and comparison of auxiliary integers have unit cost. Ordinary input, addressing, control and output are charged by bits. **Neither time bound is established here on a short-word Word RAM or for arbitrary real inputs.**
 
-GitHub v2 corrects the display of formulas. Cite [v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) for the paper and Lean proofs.
+**Version 3 adds Lean proofs of both theorem statements, including their time bounds in Model A.** The [version 1 paper](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) is unchanged. Its description of proof coverage records what was available in version 1. Theorem B now has a proof using one prime per band for the convolution requests.
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Lean endpoint](formal/MinPlus/Machine.lean) · [Build and replay](formal/README.md) · [Verification and limits](verification.md) · [Licenses](LICENSE.md)
+[Paper](paper.pdf) · [Source](paper.tex) · [Theorem A](formal/Evidence/TheoremA.lean#L81) · [Theorem B](formal/Evidence/TheoremB.lean#L16) · [Build and replay](formal/README.md) · [Verification and limits](verification.md) · [Licenses](LICENSE.md)
 
 ## Output and guarantees
 
@@ -18,10 +18,12 @@ An empty input array gives empty output. With $M$ the maximum supplied magnitude
 
 | Claim | Deterministic worst-case time in Model A | Evidence |
 | --- | --- | --- |
-| A, main result | $(L+1)^{3/2}\exp(O(\sqrt{\log(2+L)}))\mathrm{poly}(B)$ | Sections 1–7, Lean for the binary program and finite charges. The implementation of array passes and short operations by bit steps is a paper argument. |
-| B, paper strengthening | $O((L+1)^{3/2}\mathrm{poly}(B))$ | Appendix A replaces the product routine by two lifted transforms. Paper proof only. |
+| A, main result | $(L+1)^{3/2}\exp(O(\sqrt{\log(2+L)}))\mathrm{poly}(B)$ | Sections 1–7. Lean checks the charged controller, integer pointer program and explicit size-dependent bound. |
+| B, stronger bound | $O((L+1)^{3/2}\mathrm{poly}(B))$ | Appendix A. Lean proves the same guarantee with a specialized lifted product and an explicit polynomial factor. |
 
 The left indices are partitioned into equal blocks after padding. One current maximizing pair per block and index sum lets a batch of difference equalities identify an optimal pair for the next precision. A previous loser can tie, so the final pass recounts all matches at full precision. Theorem A uses only [Lemma P, Section 3, equation (1)](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) of *Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries*, version 1. Its use here is deterministic with scale one and integer data. Theorem A does not depend on B.
+
+For B, one requested row fixes the left block. It can occur at most once per output index. In each occupied band the row capacity is therefore at least the block length. This lets one prime separate the rows and recover the counts exactly. The new proof covers the convolution theorem. It leaves the paper’s more general reconstruction by several primes outside the formal claim. [See the implementation differences and exact charges](verification.md).
 
 ## Comparisons checked on 16 December 2026
 
@@ -44,6 +46,6 @@ do
 done
 ```
 
-Cite *Integer Min-Plus Convolution with Unbounded Integer Registers*, AI-generated research manuscript, version 1, 16 December 2026, `min-plus-convolution/integer-registers/v1`, with the relevant theorem letter. OpenAI models working through Codex developed the mathematics, proof code and manuscript. Separate AI reviewers checked the paper and the correspondence to Lean. No human proof review or peer review is claimed. LamKappa serves only as release maintainer. Original manuscript and documentation use CC BY 4.0. Original code and configuration use Apache-2.0. See the [rights map](LICENSE.md).
+Cite *Integer Min-Plus Convolution with Unbounded Integer Registers*, AI-generated research manuscript, version 1, 16 December 2026, `min-plus-convolution/integer-registers/v1`, with the relevant theorem letter. Cite `min-plus-convolution/integer-registers/v3` for the extended formal evidence. OpenAI models working through Codex developed the mathematics, proof code and manuscript. Separate AI reviewers checked the paper and the correspondence to Lean. No human proof review or peer review is claimed. LamKappa serves only as release maintainer. Original manuscript and documentation use CC BY 4.0. Original code and configuration use Apache-2.0. See the [rights map](LICENSE.md).
 
 For public corrections, [open an issue](https://github.com/LamKappa/research-results/issues) identifying the version, claim and disputed step. Use a private maintainer channel for sensitive reports. Keep unpublished material and private logs out of public issues.

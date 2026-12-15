@@ -4,7 +4,7 @@ Given two signed binary arrays, minimize the sum of their entries separately for
 
 | Paper | Model | Version |
 | --- | --- | --- |
-| [Integer Min-Plus Convolution with Unbounded Integer Registers](integer-registers/README.md) | Unit-cost exact addition, subtraction and comparison on auxiliary integer registers. No short-word Word RAM or arbitrary-real-input bound. | v2 · AI research candidate · [paper and Lean v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) |
+| [Integer Min-Plus Convolution with Unbounded Integer Registers](integer-registers/README.md) | Unit-cost exact addition, subtraction and comparison on auxiliary integer registers. No short-word Word RAM or arbitrary-real-input bound. | v3 · AI research candidate · [paper v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) |
 
 The registers start from one. Every doubling costs an addition, even when the result grows far beyond a machine word. Ordinary data, addressing, control and output are charged by bit length.
 
@@ -14,8 +14,10 @@ Let $L$ be the total length of both arrays. Write $M$ for the largest supplied m
 
 | Result | Time in this model | Evidence |
 | --- | --- | --- |
-| [Theorem A](integer-registers/paper.pdf#page=1) | $(L+1)^{3/2}\exp(O(\sqrt{\log(2+L)}))\mathrm{poly}(B)$ | [Lean](integer-registers/formal/MinPlus/Machine.lean#L52) proves output correctness and a finite charge bound for the same run. [Section 7](integer-registers/paper.pdf#page=7) explains the bit costs and asymptotic conversion. |
-| [Theorem B](integer-registers/paper.pdf#page=8) | $O((L+1)^{3/2}\mathrm{poly}(B))$ | A different product algorithm based on lifted finite-field transforms. Paper proof only. |
+| [Theorem A](integer-registers/paper.pdf#page=1) | $(L+1)^{3/2}\exp(O(\sqrt{\log(2+L)}))\mathrm{poly}(B)$ | [Lean A](integer-registers/formal/Evidence/TheoremA.lean#L81) gives the output and time bound for the charged controller with the integer version of the prescribed-entry program. |
+| [Theorem B](integer-registers/paper.pdf#page=8) | $O((L+1)^{3/2}\mathrm{poly}(B))$ | [Lean B](integer-registers/formal/Evidence/TheoremB.lean#L16) gives the stronger bound using one prime per band. |
+
+**What changed in v3.** The [paper](integer-registers/paper.pdf) describes the formal checks available at its first release. Both convolution theorems now have Lean proofs. In Theorem B, each local count is at most the block length. The Lean implementation uses a prime larger than that bound for every occupied band. This proves the full convolution result without formalizing the more general multiple-prime reconstruction in the appendix. See [the exact charges and verification limits](integer-registers/verification.md).
 
 ## Why count again?
 

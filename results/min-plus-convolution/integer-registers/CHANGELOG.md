@@ -1,3 +1,7 @@
+## v3 · evidence · 2026-12-16
+
+Added Lean proofs of [Theorem A](formal/Evidence/TheoremA.lean#L81) and [Theorem B](formal/Evidence/TheoremB.lean#L16) on signed binary arrays. Both give the output and the time bound for the same run in Model A. The second proof uses one prime per occupied band. See [the comparison with the paper and the replay results](verification.md). The v1 manuscript and TeX are unchanged.
+
 ## v2 · editorial · 2026-12-16
 
 GitHub rejected the operator command in eight formulas on the home, topic and result pages. Their Markdown now uses upright text for the same functions. No claim or proof has changed. Cite [v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) for the paper and Lean proofs. The PDF, TeX and all Lean project files retain their v1 checksums.
