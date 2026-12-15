@@ -1,8 +1,10 @@
-# Verification of steiner-forests/k-sum v3
+# Verification of steiner-forests/k-sum v4
 
 **AI research candidate · 13 December 2026**
 
 No human proof review is claimed. The note has not been peer reviewed.
+
+**Web edition v4.** The checks below refer to the [v3 release](https://github.com/LamKappa/research-results/blob/8a85d59cc5c37a9ad2bc7a1e7e98277c08f94094/results/steiner-forests/k-sum/verification.md). Only the formula display and page references changed. The updated digest identifies the displayed [proof](proof.md), which has the same mathematical content as the [prior text](https://github.com/LamKappa/research-results/blob/8a85d59cc5c37a9ad2bc7a1e7e98277c08f94094/results/steiner-forests/k-sum/proof.md). No proofs or diagnostics were rerun.
 
 ## Lean coverage
 
@@ -10,9 +12,9 @@ No human proof review is claimed. The note has not been peer reviewed.
 | --- | --- |
 | K1, output | [`KSum.k1`](formal/KSum.lean) proves that a deterministic program on every legal encoded input detects infeasibility or returns a physical forest and a rational dual chain satisfying the stated inequalities. `KSum.rejection` proves the component-count criterion. `KSum.exact_output` covers every purchased ID by the extracted trees. |
 | K2 | [`KSum.k2`](formal/KSum.lean) gives the gap bound with both minima attained. It applies to all feasible finite instances with nonnegative real costs. |
-| K1, time | **No formal verification of the standard bit-time claim.** Section 6 of the [note](proof.md#6-bit-complexity) gives the paper argument. The Lean proof uses a [variant](formal/README.md#reading-the-guarantees). Termination and counts for selected operations do not establish a bound on all computation and memory accesses. |
+| K1, time | **The standalone project does not cover standard bit time.** Section 6 of the [note](proof.md#6-bit-complexity) gives the paper argument. The Lean proof uses a [variant](formal/README.md#reading-the-guarantees). Termination and counts for selected operations do not establish a bound on all computation and memory accesses. |
 
-This evidence covers only the indicated parts of K1 and K2. F1, F2 and the combined paper as a whole remain outside the review.
+This evidence covers only the indicated parts of K1 and K2. F1, F2 and the combined paper as a whole remain outside this review. The [K1 time guarantee](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/formal/Steiner.lean#L92) has a separate [verification record in the combined paper v2](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/verification.md).
 
 ## Replay and independent checks
 
@@ -45,7 +47,7 @@ From this directory run `python3 -BI refund.py`. The source review reran [the sc
 5 351780
 ```
 
-Each row gives the number of vertices and the number of cases. For each positive quota below the vertex count, the script enumerates simple old forests of that size, label sets of size at least two and weights from $\{0,1,3\}$. It tests a star on the labels, truncated to the quota. It compares the maximum refund over all feasible old deletions with the exact threshold sum at $0,1,2$. All cases agreed. No random seed or input files are needed.
+Each row gives the number of vertices and the number of cases. For each positive quota below the vertex count, the script enumerates simple old forests of that size, label sets of size at least two and weights from $\lbrace 0,1,3\rbrace$. It tests a star on the labels, truncated to the quota. It compares the maximum refund over all feasible old deletions with the exact threshold sum at $0,1,2$. All cases agreed. No random seed or input files are needed.
 
 This checks one replacement identity on small inputs. It does not implement the approximation algorithm, compute the dual, test the asymptotic time bound or establish K2.
 
@@ -55,7 +57,7 @@ SHA-256 of the formal build inputs is `214f728f3ee6a3778d15046f3d3b94f1b4b825f8d
 
 ```text
 79cf8df042befe82fded701d4b557bbf7388b5028feeaa51118838fac989ed16  model.md
-c61c0c536875e7009ab4b9b4c5a7db8cca840abfc849d43436e07261056bff1c  proof.md
+d3101c51d8a7305adb3fa25ac0ae7c5b4fbc6e1cae48fde6d7841ca18e37d7e0  proof.md
 a96c2fdd1f7fac4aacbe4f1fb2c0e8229e941e7de6ed52f664bcd5b577128d2d  refund.py
 a2df8d3b908b1504f61377a89a91a431bf90ee3df33405f93e700c34e77776f8  formal/KSum.lean
 ae8860795c744aaa5ad3988363a4bb5cd97bdd97977f66f80b603fd2dba9c0c8  formal/lake-manifest.json

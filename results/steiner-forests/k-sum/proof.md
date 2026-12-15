@@ -13,15 +13,15 @@ For a partition $\mathcal P$ of $T$ put
 
 $$
 d_{\mathcal P}=(|\mathcal P|-k)_+,\qquad
-r_{\mathcal P}(K)=|\{P\in\mathcal P:P\cap K\ne\emptyset\}|-1,\qquad
-b_{\mathcal P}(K)=\min\{d_{\mathcal P},r_{\mathcal P}(K)\}.
+r_{\mathcal P}(K)=|\lbrace P\in\mathcal P:P\cap K\ne\emptyset\rbrace|-1,\qquad
+b_{\mathcal P}(K)=\min\lbrace d_{\mathcal P},r_{\mathcal P}(K)\rbrace.
 $$
 
 Use the following relaxation, with one column per such $K$ and one constraint per partition.
 
 $$
-\mathrm{LP}_k=\min\Big\{\sum_K c(K)x_K:
-x\ge0,\quad \sum_K b_{\mathcal P}(K)x_K\ge d_{\mathcal P}\quad\forall\mathcal P\Big\}.
+\mathrm{LP}_k=\min\Big\lbrace \sum_K c(K)x_K:
+x\ge0,\quad \sum_K b_{\mathcal P}(K)x_K\ge d_{\mathcal P}\quad\forall\mathcal P\Big\rbrace.
 $$
 
 The nonsingleton terminal sets of a feasible forest give a feasible integral vector. Identifying the parts hit by each such set leaves at most $k$ parts. Thus the sum of the uncapped ranks is at least $d_{\mathcal P}$, and capping each rank at that demand preserves the inequality.
@@ -33,7 +33,7 @@ D:=\sum_{\mathcal P}d_{\mathcal P}y_{\mathcal P}
 \ \le\ \mathrm{LP}_k\ \le\ \mathrm{OPT}\ \le\ C\ \le\ (\ln 4+\varepsilon)D.
 $$
 
-The bit complexity is $2^{2^{O(1/\varepsilon)}}\operatorname{poly}(L)$ for total input length $L$. In particular the polynomial degree does not depend on the precision.
+The bit complexity is $2^{2^{O(1/\varepsilon)}}\mathrm{poly}(L)$ for total input length $L$. In particular the polynomial degree does not depend on the precision.
 
 **Claim K2.** Letting $\varepsilon$ decrease to zero on each fixed feasible instance gives $\mathrm{OPT}\le(\ln 4)\mathrm{LP}_k$. This limit concerns the LP gap. K1 still has a positive accuracy parameter.
 
@@ -89,7 +89,7 @@ R(K)=\int_0^\infty b_{\mathcal P_t}(K)\,dt,\qquad
 B=\int_0^\infty d_{\mathcal P_t}\,dt. \tag{2}
 $$
 
-Indeed, when the new tree fits without truncation, the scan through threshold $t$ selects $\min\{s,m(t)+r_{\mathcal P_t}(K)\}$ edges in total. Contracting the light old edges shows the rank formula, since the new tree connects exactly the parts it touches. Subtract the number of heavy edges still needed from $s-m(t)$ to count discarded edges heavier than $t$. This gives $b_{\mathcal P_t}(K)$. In the truncated case all old edges are discarded and $r_{\mathcal P_t}(K)\ge |K|-1-m(t)\ge s-m(t)$, giving the same formula. Integrating these counts proves (2).
+Indeed, when the new tree fits without truncation, the scan through threshold $t$ selects $\min\lbrace s,m(t)+r_{\mathcal P_t}(K)\rbrace$ edges in total. Contracting the light old edges shows the rank formula, since the new tree connects exactly the parts it touches. Subtract the number of heavy edges still needed from $s-m(t)$ to count discarded edges heavier than $t$. This gives $b_{\mathcal P_t}(K)$. In the truncated case all old edges are discarded and $r_{\mathcal P_t}(K)\ge |K|-1-m(t)\ge s-m(t)$, giving the same formula. Integrating these counts proves (2).
 
 The cap in the LP is precisely the maximum number of heavy edges available for a refund.
 
@@ -136,7 +136,7 @@ Every allowable column $K$, even a large one, admits the decomposition of Sectio
 
 $$
 y_{\mathcal P}=\frac{1-\delta}{A_h(1+\delta)}
-\operatorname{length}\{t\ge\mu:\mathcal P_t=\mathcal P\}
+\mathrm{length}\lbrace t\ge\mu:\mathcal P_t=\mathcal P\rbrace
 \quad(d_{\mathcal P}>0).
 $$
 
