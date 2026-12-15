@@ -4,6 +4,16 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 
 **Review status** · These are AI research candidates curated by LamKappa. Each entry describes how the argument was developed, what AI reviewers checked and which claims have formal proofs. No human proof review or peer review is claimed.
 
+## Min-plus convolution
+
+**[Integer Min-Plus Convolution with Unbounded Integer Registers](results/min-plus-convolution/integer-registers/README.md)**
+
+For two signed binary arrays, find the minimum sum of two entries for every index sum. This version of **MinConv** returns the values, original-index witnesses and exact tie counts. The algorithm keeps one winner per block and index sum, then counts again at full precision to catch late ties.
+
+With unit-cost addition, subtraction and comparison on unbounded integer registers, the deterministic algorithm in Theorem A runs in $L^{3/2+o(1)}\operatorname{poly}(B)$ worst-case time. Here $L$ is the total length and $B$ covers input and address widths. Theorem B removes the subpolynomial factor by a separate paper proof. Neither result gives this time on a short-word Word RAM or for arbitrary real inputs.
+
+[Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Lean theorem](results/min-plus-convolution/integer-registers/formal/MinPlus/Machine.lean#L52) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
+
 ## 3SUM on the additive Real RAM
 
 **[Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)**

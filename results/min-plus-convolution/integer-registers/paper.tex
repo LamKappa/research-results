@@ -1,0 +1,749 @@
+% Original manuscript and TeX under CC BY 4.0. Maintained by LamKappa.
+% General layout adapted from the AI-generated manuscript
+% Witness Exchanges for Steiner Forests with Component or Facility Budgets,
+% steiner-forests/paper/v1, maintained by LamKappa, CC BY 4.0.
+% https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
+% https://creativecommons.org/licenses/by/4.0/
+% Changed title, metadata, notation, headings, content, disclosures and references.
+% Compile three times with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
+            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\linespread{1.025}
+\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{153F54}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{rust}{HTML}{A33A27}
+\definecolor{slate}{HTML}{485761}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Integer Min-Plus Convolution with Unbounded Integer Registers},
+  pdfauthor={AI-generated research manuscript},
+  pdfsubject={AI research candidate. Exact values, witnesses and tie counts in an augmented bit model.},
+  pdfkeywords={MinConv, integer min-plus convolution, prescribed entries, unbounded integer registers, Lean}}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+\ifdefined\pdftrailerid \pdftrailerid{} \fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Integer min-plus convolution}
+\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=1em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{lemma}{Lemma}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem*{anchor}{Theorem A}
+\newtheorem*{lift}{Theorem B}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\F}{\mathbb F}
+\newcommand{\oo}{\widetilde O}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Integer Min-Plus Convolution\\[3pt]
+with Unbounded Integer Registers\par}
+\vspace{10pt}
+{\large AI-generated research manuscript\par}
+\vspace{3pt}
+{\small AI research candidate \enspace$\cdot$\enspace Version 1
+ \enspace$\cdot$\enspace 16 December 2026\par}
+\end{center}
+\begin{abstract}
+We study integer min-plus convolution with unbounded integer registers.
+Only exact addition, subtraction and comparison on these auxiliary
+registers have unit cost. We charge ordinary operations by bit length.
+For two signed binary arrays of total length \(L\), we compute every
+minimum, an attaining pair and the exact number of attaining pairs in
+deterministic worst-case time
+\((L+1)^{3/2}\exp(O(\sqrt{\log(2+L)}))\poly(\BB)\),
+where \(\BB\) covers input and address widths. One witness per local diagonal
+suffices to refine the answer by a bit. We recover ties in a separate pass.
+Lean checks the binary program and a finite charge bound. A separate
+paper argument removes the exponential factor by lifting linear
+transforms to integer addition circuits.
+Neither bound applies here to arbitrary real inputs or establishes the
+same time on a short-word Word RAM.
+\end{abstract}
+
+\section{Problem and results}
+Let \(A,D\) be finite arrays of signed binary integers of lengths \(l,r\),
+indexed from zero, and let \(L=l+r\). For each attainable index sum \(k\), define
+\[
+ I_k=\{i:0\le i<l,\ 0\le k-i<r\},\qquad
+ m_k=\min_{i\in I_k}(A_i+D_{k-i}).
+\]
+Report, in increasing order of \(k\) with \(I_k\ne\varnothing\),
+\[
+ \left(m_k,\ i,\ k-i,\ \big|\{a\in I_k:A_a+D_{k-a}=m_k\}\big|\right),
+ \qquad i\in I_k,\quad A_i+D_{k-i}=m_k .
+\]
+The index range is \(0\le k<L-1\) if both arrays are nonempty. Otherwise
+the output is empty. Equal values at different indices remain distinct.
+
+\begin{anchor}
+In Model A of Section~\ref{model}, a uniform deterministic algorithm
+returns these records in worst-case time
+\[
+ O\big((L+1)^{3/2}\exp(O(\sqrt{\log(2+L)}))\poly(\BB)\big).
+\]
+\end{anchor}
+\begin{lift}[Paper strengthening]
+In the same model the same output can be obtained deterministically
+in \(O((L+1)^{3/2}\poly(\BB))\) worst-case time.
+\end{lift}
+
+Appendix~\ref{extra} changes only the method for computing prescribed
+entries of a sparse product. Section~\ref{evidence} identifies the
+formal statements and the remaining paper arguments.
+
+\newpage
+\section{Model and comparison}\label{model}
+\subsection{What a step costs}
+The ordinary machine has random access to binary data. Count input,
+initialization, addresses, control, indexing, arithmetic and output by
+bits. An operation on ordinary \(v\)-bit quantities, including multiplication
+and Euclidean division, can be implemented in \(O((v+1)^2)\) bit steps.
+Multiword quantities incur their full costs. We use sign and magnitude
+and allow leading zeros. Write \(\ell(x)=\lfloor\log_2 x\rfloor\) for
+positive \(x\), \(\ell(0)=0\), and \(\bits(x)=1+\ell(x)\).
+With \(M\) the largest supplied magnitude length, increased to at least one,
+take
+\[
+ \BB=M+\bits(L)+6 .
+\]
+This parameter covers sign and ordinary address widths up to fixed
+factors. The storage used below is polynomial in \(L+M+2\), measured in
+ordinary bits and register cells. Addresses need \(O(\log(2+L+M))\) bits.
+
+Model A adds unbounded integer registers with the sole initial constant
+one. Each exact addition, subtraction and comparison costs one, with
+ordinary addressing still charged. Zero is obtained by subtraction and
+copying by addition to zero. Every doubling costs an addition. There is
+no register multiplication, division, floor, remainder, shift, bit access,
+or conversion to a word or address. A comparison supplies one Boolean.
+We use \(\widetilde O(\cdot)\) to suppress fixed powers of the logarithm
+of the indicated size.
+
+\subsection{Which guarantee is being compared?}
+Cygan et al.~\cite[Section 1.2]{cmww} call the first \(n\) values for
+two length-\(n\) arrays \emph{MinConv}, allowing polylogarithmic dependence
+on the magnitude bound. Restricting our output gives their values.
+Conversely, reversing both arrays supplies the other end for values.
+This equivalence of value problems alone gives no tie counts.
+Fischer, Jin and Xu~\cite[Section 1, footnote 1]{fjx} specify polynomial
+weights and a \(\Theta(\log n)\)-bit Word RAM allowing randomness.
+Alman and Vassilevska Williams~\cite[p.~10]{aw} report a refutation of
+the usual hypothesis. Our model gives no such implication.
+
+For arrays of length at most \(n\), including \(+\infty\), Chen, Mao and
+Zhang~\cite[Lemma 5.1]{cmz} give all values and finite witnesses in
+deterministic \(\oo(n^{1.99985})\poly(\BB)\) bit time via
+\cite[Section 4]{cimy}. Zhou~\cite[Definition 3.4, Lemmas 3.5--3.6
+and Appendix B]{zhou} gives exponent \(1.9601397040925\) with joint
+error at most \(\eta\) and a polynomial factor in \(\BB+\log(1/\eta)\).
+
+Liu~\cite[Theorem 1.1 and Appendix A]{liu} gives deterministic
+\(O(n^{1.8340})\) time for equal-length real arrays, returning the least
+minimizing first index. Real copying, addition and comparison have unit
+cost. Differences use pairs. The stated polynomial bound on the number
+of original summands per register implies \(O(M+\log n)\) bits on
+integer inputs, hence a short-word simulation for polynomial magnitudes.
+This is our reading of the invariant. That theorem does not specify tie
+counts. Our packing has no such summand bound. Liu reduces
+to sparse modular listing. The packed products in that proof use
+a rational rectangular multiplication bound and a fixed-block
+implementation \cite[Lemma 2.1]{liu}. We use neither dependency.
+These comparisons concern stated guarantees and imply no priority claim.
+
+\newpage
+\section{Refining a diagonal}\label{refine}
+\subsection{One side suffices for blocking}
+Put \(m=\max(1,\max_z\bits(|z|))\) over all inputs, with \(m=1\) for
+no entries, and \(T=2^m\). Compute
+\[
+ d=\lceil\bits(L)/2\rceil,\quad b=2^d,\quad N=b^2,\quad
+ w=m+2d+5,\quad H=2^w .
+\]
+Thus \(L<N\le4(L+1)\), \(4N<H\), and \(w\le\BB\).
+Use the following two functions, zero outside the specified intervals.
+\[
+ X(a)=4T-A_a\quad(0\le a<l),\qquad
+ Y(q)=4T-D_{q-N}\quad(N\le q<N+r).
+\]
+Compute these in extended precision, including the sign. This negates both objectives and
+adds a common shift to each. A valid pair scores strictly above \(6T\).
+A pair with a padded entry scores below \(5T\). Each term is below \(H\).
+For every valid \(k\) we may therefore maximize
+\(X(a)+Y(k+N-a)\) over \(0\le a<N\). Subtracting the maximum from
+\(8T\) recovers \(m_k\), with all maximizing indices preserved.
+
+For \(0\le k<N\), \(0\le g<b\) maintain one state. Its candidates,
+indexed by \(0\le i<b\), have coordinates and rewards
+\[
+ a_i=gb+i,\qquad j_i=k+N-a_i,\qquad U_i=X(a_i),\qquad V_i=Y(j_i).
+\]
+Here \(0\le j_i<2N\). We partition only the left indices. Every state
+has exactly \(b\) candidates, including any padding, and
+there are \(n=Nb\) states. We discard extraneous output diagonals at the
+end. The algorithm never forms the \(nb\) candidate list.
+Keeping only the left block avoids splitting a right interval when it
+crosses a block boundary. The price is a displacement field with \(2b\)
+possible values.
+
+\subsection{A witness survives each refinement}
+For \(s\ge0\) write \(z_s=\lfloor z/2^s\rfloor\). Put \(e_s(z)=z_{s-1}\bmod 2\)
+for \(s>0\). Set \(e_0(z)=0\). These are operations on the ordinary input
+representation. Let \(F_s(i)=(U_i)_s+(V_i)_s\). At \(s=w\) all scores
+vanish, so we initialize every left offset \(p\) to zero.
+
+\begin{lemma}\label{survive}
+Suppose \(s>0\) and \(p\) maximizes \(F_s\). Among offsets tied with
+\(p\), any one maximizing \(e_s(U_i)+e_s(V_i)\) maximizes \(F_{s-1}\)
+over the entire state.
+\end{lemma}
+\begin{proof}
+Put \(v=F_s(p)\). Offsets scoring less than \(v\) reach at most
+\(2(v-1)+2=2v\). The anchor reaches at least \(2v\).
+For old maximizers the new score is \(2v\) plus the two bits.
+\end{proof}
+
+An old loser can tie. For example, prefixes with sums \(1\) and \(0\)
+can append bit pairs \(00\) and \(11\) and both finish at \(2\).
+Hence a final count restricted to the surviving branch can be wrong.
+
+\step{Example}
+Take \(A=(0,1)\), \(D=(-1,0)\), \(k=1\).
+With \(T=2\), the two valid pairs have rewards \((8,8)\) and
+\((7,9)\). Removing one low bit from each term gives sums 8 and 7.
+Refinement can therefore keep the first pair alone. At full precision
+both sums are 16. The correct record with that witness is \((0,0,1,2)\).
+
+\newpage
+\section{Batched equality tests}\label{queries}
+A prescribed product takes left records (row, key), right records (key,
+column) and requests (row, column). For each request count matching
+record pairs, retaining all multiplicities. This is the inner product of
+the two vectors of key frequencies. No rectangular output is required.
+
+\begin{lemma}\label{batch}
+Fix \(0\le s\le w\) and \(0\le h\le d\). Given one request \((p,x,y,c)\) per state,
+with \(p<b\), \(x,y\in\{0,1\}\) and \(0\le c<4H\), all counts
+\begin{equation}\label{test}
+ \#\{i<b:F_s(i)=F_s(p),\ e_s(U_i)=x,\ e_s(V_i)=y,\
+                       \lfloor i/2^h\rfloor=c\}
+\end{equation}
+reduce to a prescribed product with \(n\) left records, \(4n\) right
+records and \(n\) requests. Fields have \(O(w)\) bits. Building these
+lists and reading out the answers costs \(O(n\poly(\BB))\).
+\end{lemma}
+\begin{proof}
+Use ordinary positional encodings, with \(R=4H\). Encode a bit after
+an index in radix two, and append a segment number in radix \(R\).
+Write \([r,z]=rR+z\) when \(0\le z<R\).
+For every \(a<N\) write \(a=gb+p\), with \(0\le p<b\).
+For each \(i<b\) emit the left record
+\[
+ \left([2a+e_s(X(gb+i)),\lfloor i/2^h\rfloor],
+        [i+b-p,H+X(gb+i)_s-X(a)_s]\right).
+\]
+For every \(q<2N\) and \(0\le u<2b\), put \(j=\max(0,q+b-u)\).
+Emit the right record
+\[
+ \left([u,H+Y(q)_s-Y(j)_s],\ 2q+e_s(Y(j))\right).
+\]
+For state \((k,g)\), request the pair
+\(\big([2a_p+x,c],2j_p+y\big)\).
+All low fields fit. Equality of outer names forces \(a=a_p\), \(q=j_p\)
+and the bit and segment tests. Equality of the displacement fields then
+forces \(u=i+b-p\), so \(q+b-u=j_i\ge0\). The remaining equality is
+\[
+ (U_i)_s-(U_p)_s=(V_p)_s-(V_i)_s .
+\]
+This is the score test in~\eqref{test}. Conversely, each passing \(i\)
+gives exactly these two records. Each record takes a fixed number of
+ordinary operations, including reads from the two materialized arrays.
+\end{proof}
+
+\step{Finding the new anchor}
+At scale \(s>0\), run four batches with \(h=d,c=0\), one per bit
+pair. Select the first nonempty pair in the order \(11,10,01,00\).
+Starting at segment zero, go from level \(h+1\) to \(h\) by testing
+segment \(2c\) at the new level, retaining \(2c\) if positive and
+\(2c+1\) otherwise. The parent contains a match, so the chosen child
+does too. After \(d\) levels the segment number is the required offset.
+By Lemma~\ref{survive} it is a valid anchor for scale \(s-1\).
+
+\newpage
+\section{Prescribed entries using addition}\label{prod}
+We use only Lemma P of the public manuscript~\cite[Section 3,
+equation (1)]{P}, with one bucket, unit weights and scale one.
+Neither of its three-list algorithms is used. Here is the specialization,
+including the mechanism behind the model restriction.
+
+\begin{lemma}\label{packing}
+Let \(S(q)=2^{1+\lfloor\sqrt{\ell(q)}\rfloor}\). Given \(m_0\) records
+in total and \(q\) requests, with names and each list length at most
+\(2^u\), the prescribed counts in request order take
+\(O((1+m_0+q S(q)^5)(u+1)^4)\) time in Model A.
+\end{lemma}
+\begin{proof}
+Number the occurrences in each row by the number \(s\) of later requests
+in that row. Put \(\Delta\le s+1<2\Delta\) for a power of two
+\(\Delta\), and \(v=s+1-\Delta\). In this band a row and a slot \(v\)
+identify a request even with repetitions. There are at most
+\(r_0=\lfloor q/\Delta\rfloor\) active rows, since each has at least
+\(\Delta\) requests in the original list. Renumber them from zero.
+
+Put \(R_0=S(r_0)=2^t\), \(h=1+\lfloor\ell(r_0)/t\rfloor\).
+For a row index \(i\) with \(h\) base-\(R_0\) digits \(z_\nu\) take
+\[
+ \alpha_i=\sum_{\nu<h}z_\nu(2R_0)^\nu+
+             (2R_0)^h\sum_{\nu<h} z_\nu^2,\qquad
+ 0\le\alpha_i<M_0=r_0 R_0^5 .
+\]
+Indeed \(h\le t\), \(2^h\le R_0\), \(R_0^h\le r_0R_0\) and
+\(hR_0^2+1\le R_0^3\). The high field stores the squared norm,
+so no search for a common sphere is needed. If
+\(\alpha_i+\alpha_j=2\alpha_a\), the low fields have no carries.
+Their vectors average to the third vector, and their squared norms
+average to its squared norm. Strict convexity forces \(i=j=a\).
+
+Set \(\beta=2^{5u+2}\), \(E=2M_0\Delta\).
+From one, build all powers \(\beta^e\), \(0\le e<E\), by doubling.
+For the band's requests and active left rows form
+\[
+ W_j=\sum_{(i',j,v)}\beta^{\alpha_{i'}\Delta+v},\qquad
+ V_\sigma=\sum_{(\sigma,j)\ {\rm right}}W_j,\qquad
+ U_e=\sum_{(i,\sigma)\ {\rm left}:\,\alpha_i\Delta=e}V_\sigma .
+\]
+Each subscript on the left restricts the sum on the right. In one pass
+over decreasing \(e\), starting at zero, replace \(Z\) by \(\beta Z+U_e\).
+A matching triple contributes at
+\((\alpha_i+\alpha_{i'})\Delta+v\). Thus the slot
+\(2\alpha_a\Delta+v_0\) for \((a,j_0,v_0)\) sees exactly its count,
+by reduction of the index equality modulo \(\Delta\) and then the
+midpoint property. More explicitly, the exponent is below
+\(2M_0\Delta\), and equality
+\[
+ (\alpha_i+\alpha_{i'})\Delta+v=2\alpha_a\Delta+v_0
+\]
+gives \(v=v_0\), then \(i=i'=a\). The unique occurrence in this
+row and slot fixes the column. Each matching record pair contributes
+once for that occurrence, independently of copies in other slots.
+This reasoning about exponents requires no remainder operation
+on a packed register. The descending pass pays for every empty slot
+as well, using \(E(5u+2)\) doublings in total.
+
+\newpage
+Each coefficient, including those never requested, is at most \(2^{3u}\).
+Use the signed routine of~\cite{P}, adding \(\beta/2\) to every
+coefficient. Build that bias sum and \(\beta^E\) by successive doublings
+and additions. The biased register \(z\) lies in \([0,\beta^E)\).
+Double \(z\), emit one and subtract \(\beta^E\) if the threshold is met,
+and emit zero otherwise. The residual again lies in the same interval.
+Dividing the invariant by the threshold \emph{in the proof} shows that
+this emits the leading binary digit at every step. Group the bits
+\(5u+2\) at a time in ordinary memory and undo the bias.
+
+Use binary tries on \(O(u+1)\)-bit names, with missing values zero.
+A reverse scan assigns slots. Each band uses scans and trie accesses
+for the records, requests, row codes and \(E\) positions. The ladders,
+the descending pass and decoding cost \(O((E+1)(u+1))\) steps.
+Since \(E\le2qS(q)^5\) and there are at most \(u+1\) bands,
+including final lookup gives \(O((1+m_0+qS(q)^5)(u+1)^2)\)
+pointer and register steps. The empty request list needs no bands.
+For instance, the threshold \(\beta^E\) itself needs \((5u+2)E+1\) bits.
+Materializing every power in binary would already cost
+\(\Omega((u+1)E^2)\) bit writes for \(E\ge2\).
+All scalar register inputs and operations preserve integrality.
+An \(O((u+1)^2)\) charge per step covers ordinary words and addresses.
+\end{proof}
+
+\section{Recounting and total cost}\label{cost}
+\begin{proof}[Proof of Theorem A]
+Run the \(w\) refinements. At full precision run Lemma~\ref{batch}
+once more with \(s=0,h=d,x=y=c=0\). It counts every offset matching
+the final anchor score, irrespective of earlier choices.
+For each valid \(k\), scan the \(b\) blocks for a winning block \(g\).
+Output \(8T-F_0(p)\) and the original indices
+\((gb+p,k-gb-p)\) from its anchor. Sum the recounted multiplicities
+over exactly the blocks with that winning score. The blocks partition
+the left indices, and the index sum fixes the right index. Section~\ref{refine}
+excludes all padded pairs at this score. This proves all four fields.
+
+Use \(u=3(w+2)\) in Lemma~\ref{packing}. Every field and length in
+Lemma~\ref{batch} is at most \(R^3=2^u\), since \(R=4H>4N\).
+In particular, \(u\) can depend on input precision without enlarging
+the argument of \(S\). Long difference fields are ordinary bit strings,
+used as trie paths. The number of product calls is exactly \(w(4+d)+1\).
+Counting ties adds only one call. We have
+\[
+  n^2=N^3\le64(L+1)^3,\qquad
+  S(4n)^5=\exp(O(\sqrt{\log(2+L)})).
+\]
+The controller initializes the \(n\) anchors directly. It can tabulate
+all ordinary powers \(2^s\) for \(0\le s\le w\) by successive doublings
+in \(O((w+1)^2)\) bit steps. Even recomputing a required power as a
+binary string of zeros and a single one takes \(O(w+1)\) bit writes.
+Each of the four output fields fits a sign if needed and \(w\)
+magnitude bits, since the minimum has magnitude below \(2T\)
+and the other fields are at most \(L\).
+
+All remaining scans, input and output conversions, request generation,
+array accesses and branches use \(O((1+n)(1+w(4+d))\poly(\BB))\)
+bit steps. Lemma~\ref{packing} gives the claimed total.
+\end{proof}
+
+\newpage
+\section{The program and its charges}\label{evidence}
+For Theorem A, see \texttt{MinPlus.Wire.verified}
+in \path{formal/MinPlus/Machine.lean}. Its arguments are arbitrary
+lists of sign bits paired with finite lists of magnitude bits, least
+significant first. Empty magnitudes and signed zeros are allowed.
+The conclusion simultaneously decodes the output of \texttt{machine}
+and bounds the charge of that execution. The predicate
+\texttt{Signed.Solved} specifies the output length and every position,
+including equality of the tie field with the length of the filtered list
+of original left indices. The implementation never enumerates this filter.
+
+\subsection{Finite account}
+The controller copies the decoded arrays once, caches the scale and
+addresses the anchor and answer arrays by \(kb+g\).
+\texttt{Frame.raw} proves Lemma~\ref{batch} for the concrete lists.
+\texttt{Frame.legal} establishes the field and length bounds.
+\texttt{IntegerAP.certified} runs the fixed pointer program for the
+product in an initially empty heap. The integer interpreter maps wide
+cells into the real semantics by the standard integer embedding. Loading
+one, adding, subtracting and comparing commute with this embedding.
+The simulation preserves pointers, branches and the step counter.
+\texttt{IntegerAP.read\_ok} adds \(4q+1\) ticks to read singleton buckets.
+
+For a finite upper bound put \(z=\BB,\ u'=3(z+2),\ W=10u'+30\), and
+\[
+ G=10^4nW^2,\qquad C=10^{11}n S(4n)^5(u'+1)^4+8G .
+\]
+In \texttt{Wire.limit} the total is bounded by
+\[
+ z\big(4C+13G+z(C+3G)\big)+C+17G+10^4(L+1)z^2 .
+\]
+The actual header is \(u=3(w+2)\le u'\).
+Each pointer tick pays the square of the corresponding word allowance.
+In a batch the left, right, request and result passes cost at most
+\(7G\). \texttt{Frame.loop\_ok} adds the four initial queries, the
+\(d\) descent queries and the scans for choosing bits and children.
+\texttt{Signed.outputs\_ok} justifies the final merge.
+\texttt{Wire.volume\_sq} proves the bound on \(n^2\) above.
+
+\subsection{Interpreting the charge}
+The controller charges fixed array passes, including loop control,
+and a bit conversion allowance. Here is the implementation argument.
+In each record visit use a constant number of reads, writes, arithmetic
+operations and tests on \(O(w+1)\)-bit fields. Use binary division and
+schoolbook arithmetic. Materialize each list by a forward scan, sharing
+the arrays and visiting each displacement once per right anchor.
+Winner selection and summation each visit \(b\) blocks per valid output.
+Reading and writing one signed magnitude costs \(O(z^2)\) even with
+successive ordinary doublings. Use a separate work area starting at address zero after
+normalizing leading zeros. Its offsets fit \(O(w+1)\) bits, even when
+raw input addresses require more. Charge raw access to the conversion
+allowance. Interpret heap lookup and update as indexed RAM operations. Fixed pointer instructions have bounded arity and use a stack
+for scans. Thus Model A time is at most a constant times the displayed
+charge. This last simulation and the asymptotic conversion are paper
+arguments. Lean does not verify a bit interpreter or a native compiler.
+
+\newpage
+\appendix
+\section{A paper strengthening by integer lifts}\label{extra}
+\markright{Integer lifts}
+This appendix proves Theorem B independently of the packing bound
+in Lemma~\ref{packing}. It reuses the request bands and the reduction.
+It is a paper proof only. We need only unit weights and a single
+bucket. Compress the three sets of names by sorting, preserving equality.
+For \(m_0\) records and \(q\) requests write \(J=2+m_0+q\).
+After compression all names fit in \(O(\log J)\) bits. Here
+\(\widetilde O\) suppresses fixed powers of \(\log J\).
+
+\subsection{A shallow transform over an odd prime field}
+Let \(p\) be an odd prime of \(O(\log J)\) bits, \(s=p-1\) and
+\(\gamma\) a generator of \(\F_p^\times\). Define the two symmetric matrices
+\[
+ V_{ia}=\gamma^{ia},\qquad B_{ia}=\gamma^{-ia},\qquad 0\le i,a<s .
+\]
+Geometric summation gives \(VB=BV=sI\).
+Each map has a linear circuit of size and construction time
+\(\widetilde O(s)\) and depth \(O(\log(2s))\) on variable paths.
+We detail the uniform construction, since the depth controls the cost
+of recovering an integer digit.
+
+For either sign, use the chirp reduction~\cite{blue} with
+\(\xi=\gamma^{\pm1}\) and
+\(\xi^{ia}=\xi^{\binom{i+a}{2}}\xi^{-\binom i2}\xi^{-\binom a2}\).
+Scale the input, reverse it and convolve with the fixed kernel
+\((\xi^{\binom j2})_{0\le j\le 2s-2}\). Read indices \(i+s-1\)
+and scale the output. Short repeated squaring supplies all constants.
+Indeed, if the reversed entry corresponding to \(a\) is at \(s-1-a\),
+then the kernel index paired with it at output \(i+s-1\) is
+\(i+a\), exactly as required. The circuit has only binary addition
+and subtraction gates and multiplications by fixed field constants.
+
+\step{Fixed-kernel convolution}
+Use the polynomial ring method of fast multiplication
+\cite{ck}. For length at most \(a\le256\) use direct sums. Otherwise
+let \(b_0\) be the least power of two at least \(\sqrt a\) and
+\(M_0=2b_0\). Split into blocks of \(b_0\) coefficients and pad the
+block lists to \(M_0\). In
+\(\F_p[Z]/(Z^{M_0}+1)\), use the \(M_0\)-point transform with
+root \(\omega=Z^2\). It has \(\omega^{M_0/2}=-1\).
+For \(0<j<M_0\) write \(j=2^e j'\) with \(j'\) odd. Translating
+the index in the sum of the powers of \(\omega^j\) by
+\(M_0/2^{e+1}\) negates the sum, hence it vanishes.
+This gives inversion with the inverse root and factor \(M_0^{-1}\).
+
+The even and odd halves use \(\omega^2\), with the same property
+at half the length. Combine as \(E_i\pm\omega^i O_i\).
+Root multiplication is a signed permutation of short coefficients,
+so a transform costs \(O(M_0^2\log M_0)\) gates at depth \(O(\log M_0)\).
+Prepare the fixed side in advance. At each point recursively compute a
+length-\(M_0\) ordinary product with one side fixed, then fold by
+\(Z^{M_0}=-1\). Invert the block transform. Neither block indices
+nor products inside the original blocks wrap, since both degrees are
+at most \(2b_0-2\). Overlap-add the blocks at spacing \(b_0\).
+Each final coefficient gets contributions from at most two blocks.
+In the recursive calls the entire transform of the fixed input is
+available before the variable input arrives. Hence the pointwise
+products require only linear circuits on the variable paths.
+
+\newpage
+\markright{Separating the requests}
+With gate count \(S_0\) including preprocessing and variable depth \(D_0\),
+\[
+ S_0(a)\le M_0 S_0(M_0)+O(M_0^2\log M_0),\qquad
+ D_0(a)\le D_0(M_0)+O(\log M_0).
+\]
+Since \(M_0<4\sqrt a\le a^{3/4}\), normalizing size by \(a\) costs at
+most a factor 16 per level for \(O(\log\log a)\) levels. Depth is a
+geometric sum in \(\log a\). This proves the circuit bounds, including
+construction up to short arithmetic costs. No large smooth divisor of
+\(p-1\) is required.
+
+\subsection{Packing the row identities}
+Lift the circuit for \(B\) by replacing constants with integer
+representatives in \([0,p)\) and retaining additions and subtractions.
+Execute without reductions. If its depth is \(D_0\), every row of the
+resulting matrix \(\widehat B\) has absolute sum at most
+\(R_*=(2p)^{D_0}\), by induction on gates. Thus \(\log R_*=O(\log^2 J)\).
+The lift agrees with \(B\) modulo \(p\) but can lose symmetry.
+For \(0\le t<s\), the two polynomial families
+\[
+ A_i(T)=\sum_{a<s}\widehat B_{ia}T^a,\qquad
+ D_i(T)=\sum_{a<s}\widehat B_{ai}T^a
+\]
+both evaluate at \(\gamma^t\) to \(s\one_{i=t}\) modulo \(p\).
+For the first family this is the \((i,t)\) entry of \(BV\).
+For the second it is the \((t,i)\) entry of \(VB\).
+This separation is the reason for using two transforms. It will
+suppress all terms in the packed product except those whose two
+row indices both equal \(t\).
+
+Take a nonempty band from Lemma~\ref{packing} and \(p>r_0\).
+Pad the rows to \(s\). Put \(C_* = s q J^2 R_*^2\).
+Let \(P=2^\lambda\) be the first power of two above \(4C_*+2\)
+and \(T_*=P^\Delta\). Generate \(P^e\) up to
+\(e=(2s-1)\Delta-1\) by doubling. For each \(v<\Delta\) pass
+\((P^{a\Delta+v})_{a<s}\) through the lifted circuit. This produces
+\(P^v A_i(T_*)\) for every row. Accumulate
+\[
+ W_j=\sum_{(i',j,v)}P^v A_{i'}(T_*),\qquad
+ V_\sigma'=\sum_{(\sigma,j)}W_j,\qquad
+ U_i'=\sum_{(i,\sigma)} V_\sigma' .
+\]
+The sums use the same lists as before. Apply the lift to \(U'\).
+A descending pass on the result, with \(\lambda\Delta\) doublings
+per step, forms
+\[
+ Z_*=\sum_{a<s}T_*^a(\widehat B U')_a
+     =\sum_{v<\Delta}P^v F_v(T_*),\qquad
+ F_v(T)=\sum_{(i,\sigma),(\sigma,j),(i',j,v)}D_i(T) A_{i'}(T).
+\]
+To see the column orientation, expand the last pass alone.
+\[
+ \sum_{a<s}T_*^a\sum_{i<s}\widehat B_{ai}U_i'
+     =\sum_{i<s}D_i(T_*)U_i'.
+\]
+Execute the inner sums together by one circuit call, then use the descending pass. Short circuit scalars act by
+doubling and addition. Each \(F_v\) has degree at most \(2s-2\) and
+coefficient magnitudes at most \(C_*\), by expanding at most \(qm_0^2\)
+triples with at most \(s\) products per coefficient.
+
+\newpage
+\markright{Recovery and total work}
+\subsection{From packed coefficients to the answer}
+In the expansion of \(Z_*\), a coefficient of \(T^a\) in \(F_v\)
+occupies position \(a\Delta+v\). Once higher positions have been
+removed, the absolute contribution below position \(e\) is bounded by
+\[
+ C_*\sum_{j<e}P^j < P^e/4 .
+\]
+For \(e=0\) the sum is zero. Recover the integer coefficient \(c_e\)
+by binary search in \([-C_*,C_*]\). Compare twice the residual to
+\((2h+1)P^e\) to decide whether \(c_e>h\). Subtract \(c_eP^e\)
+and continue. The margin follows from \(C_* /(P-1)<1/4\). All trial scalars have \(O(\log^2 J)\) bits.
+They act by charged additions, subtractions and doublings.
+The decoded integers are ordinary binary strings.
+
+Reduce those strings modulo \(p\). For each \(v\) fold powers by
+\(T^s=1\) and apply the short field circuit for \(V\).
+At \(\gamma^t\) only \(i=i'=t\) contributes. For each occupied
+\((t,v)\) the slot selects a unique column \(j_0\). Empty slots evaluate
+to zero and are ignored. For an occupied slot,
+\[
+ F_v(\gamma^t)\equiv s^2
+   \#\big\{((t,\sigma),(\sigma,j_0))\text{ in the two lists}\big\}
+    \pmod p .
+\]
+Divide by \(s^2\) in the short field. The cost per prime for this
+band is \(\oo(1+m_0+s\Delta)\), since \(q<2r_0\Delta\le2s\Delta\).
+This includes the \(\Delta\) initial
+transforms, the second lift, every position of the register and all
+\(\Delta\) final transforms.
+
+\step{Uniform choice of primes}
+Take \(l_0=1+\lceil\log_2(J^2+1)\rceil\) distinct odd primes above
+\(r_0\). Their product exceeds the bound \(J^2\). Ordinary
+Chinese remaindering determines every count uniquely. For a
+current solution \(x\in[0,D)\) and new residue \(y\bmod p\),
+add \(D((y-x)D^{-1}\bmod p)\) to \(x\), then replace \(D\) by \(Dp\).
+Start at \(x=0,D=1\). Extended Euclid and ordinary arithmetic use
+\(O(\log^2 J)\)-bit intermediate moduli. Put \(j=r_0+l_0+2\) and
+\(a=8j\lceil\log_2(2j)\rceil\). Sieve up to \(2a\). Indeed,
+\[
+  2^a\le 4^a/(2a+1)\le \binom{2a}{a}\le(2a)^{\pi(2a)} .
+\]
+The central term is maximal among \(2a+1\) terms. For the upper
+bound, count multiples of each prime power in the factorials. Each power contributes at most one to the
+valuation. Since \(\log_2(2a)\le8\lceil\log_2(2j)\rceil\), at least
+\(j\) primes occur. Each field size is \(\oo(r_0)\). Factor \(p-1\)
+by trial division and test successive generators by exponentiation
+at \((p-1)/l\) for each prime divisor \(l\) of \(p-1\).
+Accept if none of those powers is one. A proper divisor of \(p-1\)
+divides at least one of these exponents. Cyclicity of the
+multiplicative group of a finite field guarantees success, and trying
+all candidates costs \(\oo(p)\).
+
+\begin{proof}[Proof of Theorem B]
+Since \(r_0\Delta\le q\), the whole product takes
+\(\oo(1+m_0+q)\) time after compression, summing over logarithmically
+many bands and primes. Empty requests return immediately. Sorting by
+the original ordinary names costs an additional
+\(\oo(1+m_0+q)\poly(\BB)\) in our application. Substitution into the
+\(w(4+d)+1\) calls of Section~\ref{cost} gives Theorem B.
+\end{proof}
+
+\newpage
+\section*{Evidence and attribution}
+\markright{Evidence and references}
+\addcontentsline{toc}{section}{Evidence and attribution}
+Theorem A uses only the prescribed-entry program from~\cite{P}.
+The companion retains its dependency closure under Apache-2.0.
+The integer interpretation, index reduction, controller and binary
+interface are specific to this application. The file
+\texttt{formal/MinPlus.lean} lists entry checks. See
+\texttt{verification.md} in \texttt{min-plus-convolution/integer-registers/v1}
+for build inputs, audits and scope. Theorem B is a separate paper
+argument. In particular, no formal claim about Theorem A uses the
+running time of Theorem B.
+
+\step{Disclosure}
+This is an AI research candidate. OpenAI models working through
+Codex developed the arguments, prepared the manuscript and proof code
+and performed checks. Model reviews can share blind spots.
+No human proof review or peer review is claimed.
+LamKappa is the release maintainer only.
+
+\step{Reuse}
+The original manuscript and its source are offered under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+to the extent the applicable rights are held.
+The layout adapts \emph{Witness Exchanges for Steiner Forests with
+Component or Facility Budgets}, version 1, maintained by LamKappa
+under the same license. The source gives the attribution and changes.
+Code and dependent materials are covered separately.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\bibitem{aw} J.~Alman and V.~Vassilevska Williams.
+Truly subquadratic 3SUM and truly subcubic APSP via triangles in sparse
+lopsided graphs. \arxiv{2610.06783v1}, 2026.
+\bibitem{blue} L.~I.~Bluestein.
+A linear filtering approach to the computation of discrete Fourier transform.
+\emph{IEEE Trans. Audio Electroacoust.} 18 (1970), 451--455.
+\doi{10.1109/TAU.1970.1162132}.
+\bibitem{ck} D.~G.~Cantor and E.~Kaltofen.
+On fast multiplication of polynomials over arbitrary algebras.
+\emph{Acta Informatica} 28 (1991), 693--701. \doi{10.1007/BF01178683}.
+\bibitem{cimy} T.~M.~Chan, R.~Itakura, Z.~Ma and Y.~Yu.
+3SUM made simpler (without matrix multiplication), \(k\)-SUM hypothesis
+refuted for odd \(k\), and real 3SUM/APSP derandomized.
+\arxiv{2610.42012v2}, 2026.
+\bibitem{cmz} L.~Chen, Y.~Mao and G.~Zhang.
+Even faster algorithms for bounded integer programming.
+\arxiv{2611.24386v1}, 2026.
+\bibitem{cmww} M.~Cygan, M.~Mucha, K.~W\k{e}grzycki and M.~W\l odarczyk.
+On problems equivalent to \((\min,+)\)-convolution.
+\arxiv{1702.07669v2}, 2019.
+\bibitem{fjx} N.~Fischer, C.~Jin and Y.~Xu.
+Min-plus convolution lower bounds via a higher-order BSG theorem.
+\arxiv{2610.10354v1}, 2026.
+\bibitem{liu} Y.~Liu, contributor.
+Deterministic algorithms for 3SUM and min-plus convolution over the reals.
+\href{https://hexagonmath.org/2612.02029v1}{Hexagon 2612.02029v1},
+14 December 2026.
+\bibitem{P} \emph{Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries}.
+AI-generated research manuscript, version 1, 14 December 2026.
+\href{https://hexagonmath.org/2612.02188v1}{Hexagon 2612.02188v1}.
+\href{https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram}{Fixed release and Lean source}, Lemma P.
+\bibitem{zhou} H.~Zhou. Bounded knapsack in truly subquadratic time.
+\arxiv{2611.15792v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

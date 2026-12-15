@@ -1,0 +1,32 @@
+name = "integerConvolution"
+version = "1.0.0"
+defaultTargets = ["MinPlus"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "RealT4"
+
+[[lean_lib]]
+name = "IntegerAP"
+
+[[lean_lib]]
+name = "Diagonal"
+
+[[lean_lib]]
+name = "MinPlus"
+
+[[lean_lib]]
+name = "Merge"
+
+[[lean_lib]]
+name = "Signed"
+
+[[lean_lib]]
+name = "IntegerPrice"
+
+[[lean_lib]]
+name = "Bridge"
