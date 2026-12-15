@@ -1,6 +1,8 @@
 # Verification of Integer Min-Plus Convolution with Unbounded Integer Registers
 
-**AI research candidate · min-plus-convolution/integer-registers/v1 · 16 December 2026.** Theorem A concerns unbounded integer registers with unit-cost addition, subtraction and comparison. The remaining work is bit charged. No corresponding short-word Word RAM bound or arbitrary-real-input bound is claimed. No human proof review is claimed. There has been no peer review.
+**AI research candidate · min-plus-convolution/integer-registers/v2 · 16 December 2026.** Theorem A concerns unbounded integer registers with unit-cost addition, subtraction and comparison. The remaining work is bit charged. No corresponding short-word Word RAM bound or arbitrary-real-input bound is claimed. No human proof review is claimed. There has been no peer review.
+
+GitHub v2 fixes formula rendering in the README. The paper, all Lean files and the verification results below remain those of v1. No new proof review or Lean run was performed for v2.
 
 [Manuscript](paper.pdf) · [TeX](paper.tex) · [Binary endpoint](formal/MinPlus/Machine.lean) · [Finite charge](formal/MinPlus/Endpoint.lean) · [Reproduction](formal/README.md)
 

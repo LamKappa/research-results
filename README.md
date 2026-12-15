@@ -10,7 +10,7 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 
 For two signed binary arrays, find the minimum sum of two entries for every index sum. This version of **MinConv** returns the values, original-index witnesses and exact tie counts. The algorithm keeps one winner per block and index sum, then counts again at full precision to catch late ties.
 
-With unit-cost addition, subtraction and comparison on unbounded integer registers, the deterministic algorithm in Theorem A runs in $L^{3/2+o(1)}\operatorname{poly}(B)$ worst-case time. Here $L$ is the total length and $B$ covers input and address widths. Theorem B removes the subpolynomial factor by a separate paper proof. Neither result gives this time on a short-word Word RAM or for arbitrary real inputs.
+With unit-cost addition, subtraction and comparison on unbounded integer registers, the deterministic algorithm in Theorem A runs in $L^{3/2+o(1)}\mathrm{poly}(B)$ worst-case time. Here $L$ is the total length and $B$ covers input and address widths. Theorem B removes the subpolynomial factor by a separate paper proof. Neither result gives this time on a short-word Word RAM or for arbitrary real inputs.
 
 [Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Lean theorem](results/min-plus-convolution/integer-registers/formal/MinPlus/Machine.lean#L52) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
 
