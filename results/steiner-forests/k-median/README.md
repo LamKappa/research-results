@@ -1,10 +1,12 @@
 # Balanced tree exchanges for k-median Steiner forest
 
-**steiner-forests/k-median · v2 · note · AI research candidate**
+**steiner-forests/k-median · v3 · note · AI research candidate**
 
 [Proof](proof.md) · [Model](model.md) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
 
 Choose at most $k$ facilities and buy edges so that each client can reach an open site. Minimize the total cost of edges and openings. Clients may share any purchased path. Each edge and each open site is paid for once.
+
+**Web edition v3.** This update restores visible set braces in the [v2 proof](proof.md). The note has no standalone Lean project. The combined paper’s v2 project covers [F1](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/formal/Steiner.lean#L151) and [F2](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/formal/Steiner/Balance.lean#L1431).
 
 **F1.** On finite undirected graphs with nonnegative rational edge and opening costs, for every fixed rational $0<\varepsilon\le1$ the proposed deterministic algorithm detects infeasibility or returns a network $F$ and open set $O$ satisfying
 

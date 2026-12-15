@@ -9,7 +9,7 @@ The budget $k$ has two different meanings. In the first problem it specifies the
 | Problem | Guarantee | Standalone note |
 | --- | --- | --- |
 | [k-Sum-of-Steiner (minimum q-Steiner forest)](k-sum/README.md) | Exactly $k$ terminal components. Cost at most $(\ln 4+\varepsilon)$ times a computed LP lower bound. | v4 · AI research candidate · [Earlier Lean project](k-sum/formal/README.md) |
-| [k-median Steiner forest](k-median/README.md) | At most $k$ open facilities. Total cost at most $(\ln 4+\varepsilon)C^\ast+F^\ast$ for the edge and opening costs of one optimum. | v2 · AI research candidate |
+| [k-median Steiner forest](k-median/README.md) | At most $k$ open facilities. Total cost at most $(\ln 4+\varepsilon)C^\ast+F^\ast$ for the edge and opening costs of one optimum. | v3 · AI research candidate |
 
 **Formal coverage in paper v2.** The [joint Lean project](paper/formal/README.md) supports the component algorithm and LP bound (K1, K2), the facility algorithm (F1) and the balanced exchange lemma (F2). The [time proofs](paper/formal/README.md#how-execution-enters-the-proof) use one polynomial degree across precisions for K1 and a polynomial for each fixed precision for F1. The standalone notes retain their earlier verification records.
 

@@ -1,8 +1,10 @@
-# Verification of steiner-forests/k-median v2
+# Verification of steiner-forests/k-median v3
 
 **AI research candidate · F1 and F2 · 13 December 2026**
 
 No human proof review is claimed. This note has not been peer reviewed or verified end to end in Lean.
+
+**Web edition v3.** The checks below refer to the [v2 note](https://github.com/LamKappa/research-results/blob/4aada5eb89e3eab9318ce3f3a260e952ec87f4c6/results/steiner-forests/k-median/verification.md). The updated proof digest reflects only the display of set braces in the [prior text](https://github.com/LamKappa/research-results/blob/4aada5eb89e3eab9318ce3f3a260e952ec87f4c6/results/steiner-forests/k-median/proof.md). No proofs or diagnostics were rerun. The separate [Lean evidence in the combined paper v2](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/verification.md) covers [F1](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/formal/Steiner.lean#L151) and [F2](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/formal/Steiner/Balance.lean#L1431).
 
 ## Mathematical checks
 
@@ -28,10 +30,10 @@ The search tests existence. It does not execute the determinant-based block sele
 
 ## Reviewed files
 
-SHA-256 digests for this check
+SHA-256 digests for the displayed proof, unchanged diagnostic and fixed dependency
 
 ```text
-e7291a3141603bf1e8fc9f72e806c980e1755f59378a0d36005d0e2478d4b9c9  proof.md
+da4a3d909d0ac2a915ea49cd9a2699d80653172c249ecb6f0f4aea017be014fd  proof.md
 d89f51821f6870fea3f00855166328a8b03f4df9489c18f733c7e9f5d5a80023  exchange.py
 2a47d17d6ad262a72a98665af9a1fc1fae8648b2bcf84fb7f719fb555d8f41f7  companion k-sum v1 proof.md
 ```

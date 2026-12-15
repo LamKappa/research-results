@@ -21,7 +21,7 @@ Assume $n=|J|>0$ and $k\ge1$, since no clients require no purchases and a zero b
 
 Remove cycles and unused components from an optimum and keep one open facility in each tree with clients. Prune leaves other than clients and retained facilities. These changes cannot increase either cost, so by optimality neither cost changes. Guess the number $q$ of remaining facilities by trying $1\le q\le\min(k,n,|W|)$.
 
-In a branch maintain a tree on $J\cup\{o\}$ with a virtual root $o$. Edges incident to $o$ are red and each names one facility. Its physical meaning is a path from that facility to the client at the other end. A blue edge represents a client-to-client path. There are exactly $q$ red edges. Open the named facilities, take the union of the paths and delete cycles. The first red edge on each root path certifies service. Coincident names need only one opening.
+In a branch maintain a tree on $J\cup\lbrace o\rbrace$ with a virtual root $o$. Edges incident to $o$ are red and each names one facility. Its physical meaning is a path from that facility to the client at the other end. A blue edge represents a client-to-client path. There are exactly $q$ red edges. Open the named facilities, take the union of the paths and delete cycles. The first red edge on each root path certifies service. Coincident names need only one opening.
 
 ## 2. A balanced exchange lemma
 
@@ -52,12 +52,12 @@ In fact, in $M_tM^{-1}$ all unmodified rows are identity rows. The red entries o
 
 A top block contains $o$. Its branch consists of the nonroot vertices whose path in $Y$ starts with an edge of that block. These branches partition the nonroot vertices. A red block is necessarily a top block. For each block its vertex nearest $o$ is unique, by connectedness.
 
-Choose a block $C$ whose nearest vertex $u$ is as deep as possible. Every vertex of $U=V(C)\setminus\{u\}$ has no incident edge of $Y$ outside $C$, since such an edge would start a deeper block. If all blocks are top blocks, prefer a blue block when one exists. If all are red, choose a block containing a nonroot endpoint $x_i$ of an old red edge. The case of no edges is vacuous.
+Choose a block $C$ whose nearest vertex $u$ is as deep as possible. Every vertex of $U=V(C)\setminus\lbrace u\rbrace$ has no incident edge of $Y$ outside $C$, since such an edge would start a deeper block. If all blocks are top blocks, prefer a blue block when one exists. If all are red, choose a block containing a nonroot endpoint $x_i$ of an old red edge. The case of no edges is vacuous.
 
 Let
 
 $$
- S=\{i:x_i\in U\},\qquad R=S\setminus\{a(u)\},\qquad m=|R|.
+ S=\lbrace i:x_i\in U\rbrace,\qquad R=S\setminus\lbrace a(u)\rbrace,\qquad m=|R|.
 $$
 
 We have $m\ge r(C)$. A nontop block has no red edge, and if a red top block was chosen then $u=o$ and $S$ is nonempty. When $b=0$ simply take $I=C$, since $f_I=1$.
