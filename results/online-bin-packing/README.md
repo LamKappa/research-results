@@ -4,7 +4,9 @@ In **Online Bin Packing with Dispatch Deadlines (OBP-DD)** an item reveals its s
 
 | Paper | Model | Status |
 | --- | --- | --- |
-| [Optimal Rules for Online Bin Packing with Dispatch Deadlines](dispatch-deadlines/README.md) | Deterministic rules with no advance knowledge of input length | v3 web display · [v2 paper and Lean proofs](https://github.com/LamKappa/research-results/releases/tag/online-bin-packing/dispatch-deadlines/v2) · AI research candidate |
+| [Optimal Rules for Online Bin Packing with Dispatch Deadlines](dispatch-deadlines/README.md) | Deterministic rules with no advance knowledge of input length | v4 Lean evidence · [v2 paper](https://github.com/LamKappa/research-results/releases/tag/online-bin-packing/dispatch-deadlines/v2) · AI research candidate |
+
+**Evidence v4.** The [seven theorem statements and Lemma 1](dispatch-deadlines/formal/Candidate/Dispatch.lean) now have direct Lean proofs. The [dispatch model](dispatch-deadlines/formal/Candidate/Dispatch/Model.lean) tracks when each bin leaves. A policy may dispatch early, but it cannot put a later item into a bin that has already left. Theorems 1 and 7 include this freedom in the lower bound. The [verification record](dispatch-deadlines/verification.md) explains how both representations preserve the bin count.
 
 ## Bounded item sizes
 
@@ -40,4 +42,4 @@ The following absolute and asymptotic ratios apply when items may have any size 
 
 **Best-Fit credit.** A contributor recalls that Chiang et al. announced the tight value 27/10 at their [ISAAC 2026 Best Paper Award Presentation](https://www.algo-door.com/isaac2026/program.html). The program identifies the talk. The numerical attribution comes from that recollection. This paper gives a proof and Lean verification developed with the value known, without claiming priority or a different proof.
 
-[Paper](dispatch-deadlines/paper.pdf) · [Source](dispatch-deadlines/paper.tex) · [Lean statements](dispatch-deadlines/formal/Candidate.lean) · [Verification](dispatch-deadlines/verification.md) · [History](dispatch-deadlines/CHANGELOG.md)
+[Paper](dispatch-deadlines/paper.pdf) · [Source](dispatch-deadlines/paper.tex) · [Lean statements](dispatch-deadlines/formal/Candidate/Dispatch.lean) · [Verification](dispatch-deadlines/verification.md) · [History](dispatch-deadlines/CHANGELOG.md)

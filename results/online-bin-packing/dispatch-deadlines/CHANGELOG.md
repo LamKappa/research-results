@@ -1,3 +1,7 @@
+## v4 · evidence · 2026-12-16
+
+Added [direct proofs of Theorems 1–7 and Lemma 1](formal/Candidate/Dispatch.lean). The evidence now includes dated dispatches, preservation of the online bin count and offline minimum, and the volume inequalities. The two-bin load condition in Lemma 1 follows from Any-Fit. The paper, attribution and previously released Lean sources are unchanged. Cite the [v2 paper](https://github.com/LamKappa/research-results/releases/tag/online-bin-packing/dispatch-deadlines/v2) and this v4 evidence.
+
 ## v3 · editorial · 2026-12-14
 
 Fixed the display of the maximum in the web summaries of Theorem 7. Cite [version 2](https://github.com/LamKappa/research-results/releases/tag/online-bin-packing/dispatch-deadlines/v2) for the paper and Lean proofs. The PDF, TeX, code and all claims are unchanged.

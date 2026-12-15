@@ -30,7 +30,7 @@ For every target in a third list, find a pair from the first two real lists with
 
 First-Fit is optimal among deterministic algorithms for OBP-DD at every item size cap. A cap just above **1/3** leaves the unrestricted ratio **16/7** unchanged. At **1/3** the ratio drops to **29/13**. The [parametric analysis for bounded item sizes](results/online-bin-packing/README.md#bounded-item-sizes) gives the full curve. The paper also shows how three priority classes suffice on unrestricted inputs.
 
-[Paper (PDF, 19 pages)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Lean theorems](results/online-bin-packing/dispatch-deadlines/formal/Candidate.lean) · [Results and prior work](results/online-bin-packing/README.md)
+[Paper (PDF, 19 pages)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Lean proofs of Theorems 1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) · [Results and prior work](results/online-bin-packing/README.md)
 
 ## Steiner tree
 

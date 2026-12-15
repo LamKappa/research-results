@@ -1,12 +1,14 @@
 # Optimal Rules for Online Bin Packing with Dispatch Deadlines
 
-**online-bin-packing/dispatch-deadlines · v3 · AI research candidate · 14 December 2026**
-
-**Web display update (v3).** This revision fixes the display of the parameter formula. Cite v2 for the unchanged paper and Lean proofs. Theorem 7 was added in v2.
+**online-bin-packing/dispatch-deadlines · v4 · AI research candidate · 16 December 2026**
 
 In Online Bin Packing with Dispatch Deadlines (OBP-DD), First-Fit attains the optimal deterministic competitive ratio **16/7**. The same optimum holds for the absolute and asymptotic ratios. Version 2 adds a **parametric analysis for bounded item sizes**, with a sharp result for every size cap.
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean entry point](formal/Candidate.lean) · [Statement map and verification](verification.md)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Theorems 1–7 and Lemma 1 in Lean](formal/Candidate/Dispatch.lean) · [Build instructions](verification.md#reproduction) · [Verification record](verification.md)
+
+**Lean evidence update (v4).** The 19-page paper and its original Lean library are v2. [The v3 web revision](https://github.com/LamKappa/research-results/tree/f62dcdb1c6a23243b212cbc7bdf11e0bcf4ca881/results/online-bin-packing/dispatch-deadlines) fixed the web display of the parameter formula. Version 4 formalizes the correspondence between dated dispatches and permanent bin records. Each theorem has a direct Lean statement. All seven results, the paper and the original proof files are unchanged.
+
+The [dated model](formal/Candidate/Dispatch/Model.lean) includes voluntary departures. Between arrivals the rule may send a bin before its earliest deadline. At the next arrival a bin that has already left is unavailable, even if its original deadlines would allow reuse. The new proofs derive legal placements on live bins, preserve the number of bins used and identify the same offline optimum. See the [dispatch proofs](verification.md#dispatch-and-causality) and the [original entry](formal/Candidate.lean).
 
 ## What changes when all items are small?
 
@@ -59,6 +61,8 @@ We checked the proceedings, the full version and public title and definition sea
 
 ## Reproduction
 
+For the full evidence build, run `lake --no-cache --wfail build +Candidate.Dispatch` inside `formal/` with the locked dependencies. A bare `lake build` selects the original target. The [reproduction guide](verification.md#reproduction) includes both axiom audits and both kernel checks.
+
 Compile the 19-page paper from the supplied source with pdfLaTeX, TeX Live 2026, New PX, microtype and TikZ. It draws all three figures internally. Use a fresh working directory.
 
 ```sh
@@ -77,6 +81,8 @@ A contributor suggested deadline separation and the investigation of Earliest-Fi
 Original text, LaTeX, figures, tables and documentation are licensed under [CC BY 4.0](licenses/CC-BY-4.0.txt). Original code, Lean files and project configuration are licensed under [Apache-2.0](licenses/Apache-2.0.txt). See the [rights map](LICENSE.md) for official terms, the adapted page design and third-party exceptions.
 
 ## Citation and reports
+
+Cite the paper and its mathematical results as v2. When using the additional dispatch proofs, also cite *Lean evidence for Optimal Rules for Online Bin Packing with Dispatch Deadlines*, 16 December 2026, `online-bin-packing/dispatch-deadlines/v4`. The v4 documentation and new Lean sources use the same CC BY 4.0 and Apache-2.0 terms, respectively.
 
 *Optimal Rules for Online Bin Packing with Dispatch Deadlines*. AI research candidate, version 2, 14 December 2026. `online-bin-packing/dispatch-deadlines/v2`. For a specific claim append its suffix from the table, for example `online-bin-packing/dispatch-deadlines/v2#parametric`. Cite the original sources for their results. When discussing the Best-Fit value, preserve the attribution to the reported announcement and distinguish it from this proof.
 
