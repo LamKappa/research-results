@@ -1,6 +1,6 @@
 # Steiner forests
 
-**[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v2 · AI research candidate
+**[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v3 · AI research candidate
 
 [PDF, v1](paper/paper.pdf) · [LaTeX, v1](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
 

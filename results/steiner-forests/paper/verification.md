@@ -1,12 +1,14 @@
-# Verification of steiner-forests/paper v2
+# Verification of steiner-forests/paper v3
 
 **AI research candidate · K1, K2, F1, F2**
 
 No human proof review is claimed. OpenAI models working through Codex carried out the research, formalization and review. These are local checks on one host, with shared tooling and potentially correlated model judgments. There has been no formal peer review.
 
+**Web edition v3.** Only the online presentation has changed. The v1 manuscript, v2 Lean project and [v2 verification record](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/verification.md) remain the basis for the claims below. No proofs were rerun.
+
 ## Scope
 
-The [claim map](formal/README.md) and [statement file](formal/Steiner.lean) identify the Lean results supporting the four main statements. The [paper](paper.pdf) and [source](paper.tex) are the original [v1 files](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper). Their historical disclosure describes v1. This evidence release checks the conclusions using the variants documented in the guide. It does not certify every intermediate assertion or figure in the manuscript.
+The [claim map](formal/README.md) and [statement file](formal/Steiner.lean) identify the Lean results supporting the four main statements. The [paper](paper.pdf) and [source](paper.tex) are the original [v1 files](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper). Their historical disclosure describes v1. The v2 review checked the conclusions using the variants documented in the guide. It does not certify every intermediate assertion or figure in the manuscript.
 
 | Claim | Coverage |
 | --- | --- |

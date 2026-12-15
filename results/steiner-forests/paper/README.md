@@ -1,12 +1,12 @@
 # Witness Exchanges for Steiner Forests with Component or Facility Budgets
 
-**steiner-forests/paper · v2 · AI research candidate**
+**steiner-forests/paper · v3 · AI research candidate**
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](formal/README.md) · [Main statements](formal/Steiner.lean) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
 
 This paper studies minimum q-Steiner forest (k-Sum-of-Steiner) and k-median Steiner forest. In both problems an algorithm buys edges of a finite undirected graph. Paths may share a purchased edge at no further cost. The budget is part of the input and there are no prescribed demand pairs.
 
-**What changed in v2.** The [v1 manuscript](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper) is unchanged, including the version and disclosure it carried on publication. This edition adds Lean proofs supporting all four principal statements. The proofs of K1 and F1 count transitions on four tapes from the input bits through the complete output. Some proofs and search procedures differ from the paper. The [guide](formal/README.md) explains the differences and the [verification record](verification.md) gives the scope of the checks.
+**Web edition v3.** This update fixes the display of the K1 time bound. The [v1 manuscript](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper) is unchanged, including the version and disclosure it carried on publication. The [v2 release](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/README.md) added Lean proofs supporting all four principal statements. The proofs of K1 and F1 count transitions on four tapes from the input bits through the complete output. Some proofs and search procedures differ from the paper. The [guide](formal/README.md) explains the differences and the [verification record](verification.md) gives the scope of the checks.
 
 ## Results
 
@@ -18,7 +18,7 @@ $$
 D\le \mathrm{LP}_k\le \mathrm{OPT}\le C\le (\ln 4+\varepsilon)D.
 $$
 
-One deterministic algorithm has bit complexity $2^{2^{O(1/\varepsilon)}}\operatorname{poly}(L)$, with an input exponent independent of precision. K2 gives $\mathrm{OPT}\le (\ln 4)\mathrm{LP}_k$ for every feasible instance. The original note is [*A partition certificate for k-Sum-of-Steiner*, v1](https://github.com/LamKappa/research-results/blob/d81f9b1c5907b02ae3832c5c0d539a9af8f33d51/results/steiner-forests/k-sum/proof.md).
+One deterministic algorithm has bit complexity $2^{2^{O(1/\varepsilon)}}\mathrm{poly}(L)$, with an input exponent independent of precision. K2 gives $\mathrm{OPT}\le (\ln 4)\mathrm{LP}_k$ for every feasible instance. The original note is [*A partition certificate for k-Sum-of-Steiner*, v1](https://github.com/LamKappa/research-results/blob/d81f9b1c5907b02ae3832c5c0d539a9af8f33d51/results/steiner-forests/k-sum/proof.md).
 
 **Facility budget, Sections 2, 6 and 7.** F1 treats facility location with a strict facility budget and opening costs. Every client must reach an open site on purchased edges. At most $k$ sites may open, with no capacity limits or separate assignment charges. For each fixed precision, the algorithm takes deterministic polynomial bit time. If $C^\ast$ and $F^\ast$ are the edge and opening costs of the same optimum, the **total** output price satisfies
 
