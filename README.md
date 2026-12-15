@@ -12,7 +12,7 @@ Selected AI-generated arguments in theoretical computer science and combinatoria
 
 For every target in a third list, find a pair from the first two real lists with that sum. Return the original indices or report that no pair exists. On this Real RAM, the Las Vegas algorithm takes $n^{3/2}\exp(O(\sqrt{\log n}))$ expected time per input and the deterministic algorithm takes $n^{5/3}\exp(O(\sqrt{\log n}))$ worst-case time.
 
-[Paper (PDF, 18 pages)](results/3sum/real-ram/paper.pdf) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lean statements](results/3sum/real-ram/formal/RealT4.lean) · [Real-All-Nums-3SUM and the cost model](results/3sum/README.md)
+[Paper (PDF, 18 pages)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lean statements](results/3sum/real-ram/formal/RealT4.lean) · [Real-All-Nums-3SUM and the cost model](results/3sum/README.md)
 
 ## Online bin packing
 

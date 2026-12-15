@@ -17,6 +17,6 @@ Given real lists $A,B,C$ of length at most $n$ each, decide for each $k$ whether
 | Las Vegas | $n^{3/2}\exp(O(\sqrt{\log n}))$ in expectation for each fixed input. Every bit stream gives a correct terminating run. |
 | Deterministic | $n^{5/3}\exp(O(\sqrt{\log n}))$ in the worst case. |
 
-[Paper](real-ram/paper.pdf) · [Lean build](real-ram/formal/README.md) · [Verification and limits](real-ram/verification.md) · [Version history](real-ram/CHANGELOG.md)
+[Paper](real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [Lean build](real-ram/formal/README.md) · [Verification and limits](real-ram/verification.md) · [Version history](real-ram/CHANGELOG.md)
 
 Section 2 compares the real operations used by [Alman and Vassilevska Williams, Theorem 35](https://arxiv.org/abs/2610.06783v1) with the more restrictive comparisons used by [Chan, Itakura, Ma and Yu, Corollary 5.10](https://arxiv.org/abs/2610.42012v2). The comparison was checked on 14 December 2026.
