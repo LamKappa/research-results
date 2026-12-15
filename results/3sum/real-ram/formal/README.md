@@ -1,6 +1,8 @@
 # Lean companion for Real 3SUM on the Additive Real RAM
 
-The Real RAM model in this **AI research candidate** charges each exact real addition, subtraction and comparison. Every doubling is counted. Control words and addresses stay short even when coefficients of stored reals require many bits. See the [paper](../paper.pdf) and [verification record](../verification.md) for the precise results, the fair-bit assumption and the limits of the model. No human proof review is claimed.
+**Evidence v2 for manuscript v1.** The additive Real RAM model in this **AI research candidate** charges each exact real addition, subtraction and comparison. Every doubling is counted. Control words and addresses stay short even when coefficients of stored reals require many bits. See the [paper](../paper.pdf) and [verification record](../verification.md) for the precise results, the fair-bit assumption and the limits of the model. These bounds do not transfer by this argument to a short-word Word RAM. No human proof review is claimed.
+
+Begin with [Paper](RealT4/Paper.lean) for Theorems R and D and Corollary S, [PaperTime](RealT4/PaperTime.lean#L94) for their complete predicates and [PrescribedRam](RealT4/PrescribedRam.lean#L19) for Lemma P. The [entry file](RealT4.lean) lists the 31 declarations inspected in this revision.
 
 ## Rebuild from the fixed inputs
 
@@ -19,48 +21,35 @@ shasum -a 256 -c SHA256SUMS.txt
 
 On Linux, `sha256sum -c SHA256SUMS.txt` can replace each checksum command. Network access is needed to acquire missing upstream sources. Lake can use the Git locations and revisions recorded in the manifest. For a fully local run, pre-provision each Git checkout at `.lake/packages/<name>` with the matching origin URL and exact commit from the manifest. No outer Lake project, additional library path, generated dataset, numeric input or random seed is required. Do not regenerate the lock with `lake update`.
 
-The source and independent runs used this build and replay sequence with private local copies of the pinned packages and their Lean caches. An additional run started from only the nine local Git commits and the installed SDK. It built the imported external modules first in groups to limit contention, then used the same project commands. Acquisition over a live network and rebuilding the SDK were outside these checks.
+There are 190 checksums, for 187 Lean modules and three configuration files. The build elaborates all modules. Running the entry file after the build displays each type and transitive axiom set. Each set should contain exactly `propext`, `Classical.choice` and `Quot.sound` in any order. Kernel replay should name each of the 187 project modules once. The SDK and imported dependencies are shared trust assumptions. The project checksum excludes package contents and generated files.
 
-Expect 174 checksum lines, one for each of 171 Lean files and three configuration files. The build must succeed without project warnings. The [entry file](RealT4.lean) displays seven types and their transitive axioms. Each audited set is `propext`, `Classical.choice` and `Quot.sound`, up to order. The last Lean command replays the 171 project modules with the Lean kernel. It treats imported dependencies as already loaded. The development formalizes real-valued machine semantics. Running these checks verifies proofs, with no floating-point implementation or solver benchmark involved.
+For the local checks, each reviewer used a fresh project directory and a private copy of the nine locked packages including their dependency caches. To split the clean build into two stages, run `lake --no-cache --wfail build RealT4.Main` before the full target. This first compiles the 170 unchanged modules used by the original entry. Both stages use the same locks. See [verification](../verification.md) for measured costs.
 
-## Reading the program and the claims
+## From the running programs to the time bounds
 
-Names below are relative to `RealT4`. Start at [Main](RealT4/Main.lean), [EndToEnd](RealT4/EndToEnd.lean), [Input](RealT4/Input.lean), [Single](RealT4/Single.lean) and [Claims](RealT4/Claims.lean). The logical index of an input family and its budget are proof data. The program's input and instructions are specified separately.
-
-| Question | Definitions and proof starting points |
+| Question | Where to check |
 | --- | --- |
-| Which operations are available? | [RAM](RealT4/RAM.lean) defines `Gate`, `Code` and `Runs`. [Compiler](RealT4/Compiler.lean) packages a fixed code tree, exponent and universal run certificate. |
-| Where are costs tied to actual output? | [Physical](RealT4/Physical.lean), [PhysicalFlow](RealT4/PhysicalFlow.lean) and [PhysicalRun](RealT4/PhysicalRun.lean) execute on an initially empty store. [Materialize](RealT4/Materialize.lean) reads and charges the answer stream. |
-| Which program computes prescribed entries? | [Prescribed](RealT4/Prescribed.lean) and [PhysicalAP](RealT4/PhysicalAP.lean) cover `AP.multiply` and its returned pointer. [APCost](RealT4/APCost.lean) records the finite budget. |
-| How are the searches batched? | [JoinCompiler](RealT4/JoinCompiler.lean), [WindowCount](RealT4/WindowCount.lean), [PairIdentity](RealT4/PairIdentity.lean) and [PairCompiler](RealT4/PairCompiler.lean) implement one- and two-point counts. |
-| How is randomness charged? | [Expected](RealT4/Expected.lean) and [Pricing](RealT4/Pricing.lean) control the last rounds. [Flip](RealT4/Flip.lean), [FreshBits](RealT4/FreshBits.lean) and [Drive](RealT4/Drive.lean) connect sequential bit reads with the finite sum of costs. |
-| How do deterministic cuts stay usable? | [Threshold](RealT4/Threshold.lean), [HeavyPoint](RealT4/HeavyPoint.lean), [Bridge](RealT4/Bridge.lean), [Endpoints](RealT4/Endpoints.lean) and [Iterate](RealT4/Iterate.lean) prove the scale, gap and progress statements. |
-| How are original positions enforced? | [Colour](RealT4/Colour.lean) separates distinct indices. [GatherHits](RealT4/GatherHits.lean) collects only genuine hits. [PaintPrice](RealT4/PaintPrice.lean) accounts for shared random bits. |
+| What fixes the answer and cost? | [Main](RealT4/Main.lean) and [EndToEnd](RealT4/EndToEnd.lean) prove the original finite bounds. [Input](RealT4/Input.lean), [Single](RealT4/Single.lean) and [Claims](RealT4/Claims.lean) specify the returned witnesses. |
+| What is executed? | [Instructions](RealT4/Instructions.lean) erases the typed syntax. [BankStep](RealT4/BankStep.lean#L57) reduces an ALU operation to two four-field rows and one local update. [Execution](RealT4/Execution.lean) gives the RAM rules including control and frames. [Simulation](RealT4/Simulation.lean#L275) proves the cost comparison. |
+| Can the cost select the output? | [Clock](RealT4/Clock.lean#L14) proves uniqueness even across different valid word limits. Classical choice projects the unique time for analysis. The control tree has no such primitive. [Hardware](RealT4/Hardware.lean) reserves room for the fixed code, words and offsets. [Workspace](RealT4/Workspace.lean) bounds addresses and allocations. |
+| How do the ports work? | [Loader](RealT4/Loader.lean) exposes ordinary input scalars and list and pair tags. [Ports](RealT4/Ports.lean) records bit reads and serialized answers. [FreshBits](RealT4/FreshBits.lean) and [Drive](RealT4/Drive.lean) connect the cursor to the original program. |
+| How is the expectation obtained? | [Fair](RealT4/Fair.lean) works on finite histories. [RamRates](RealT4/RamRates.lean) translates the squared mean and cubed deterministic cost into real inequalities. Its analysis imports are isolated in [RateImports](RealT4/RateImports.lean). |
+| Which parts use different arguments? | [ProductPrice](RealT4/ProductPrice.lean) charges the input and establishes row and bucket order for P. [Pricing](RealT4/Pricing.lean) controls the randomized cleanup. [PaintPrice](RealT4/PaintPrice.lean) accounts for reuse of one tape in S. [Iterate](RealT4/Iterate.lean) proves deterministic progress. |
 
-## Optional proof export
+This package concerns an abstract RAM with real-valued registers. Building it checks the proofs. It contains no numerical performance benchmark. The original Lean code, additions and project configuration use Apache-2.0 within the [license scope](../LICENSE.md).
 
-These supplementary checks use tools bundled in the tested Lean SDK. Run from this directory after the project build. Choose a new output directory for each attempt.
+## Optional export checks
+
+After building, the following commands in `formal/` export the same 31 names as the entry file. Use the checker binaries from the tested SDK. The two checks share one exported proof graph. They supplement the full module replay above.
 
 ```sh
 set -eu
 mkdir replay
-lake env leanexport RealT4 -- \
-  RealT4.real_three_sum_las_vegas \
-  RealT4.real_three_sum_single_las_vegas \
-  RealT4.real_three_sum_deterministic \
-  RealT4.real_three_sum_single_deterministic \
-  RealT4.AP.physical RealT4.target_iff RealT4.distinct_iff > replay/proof.ndjson
-leanchecker --from-export replay/proof.ndjson
+set -- $(awk '$1 == "#print" && $2 == "axioms" {print $3}' RealT4.lean)
+test "$#" -eq 31
+lake env leanexport RealT4 -- "$@" > replay/proof.ndjson
 leanchecker-paranoid --from-export replay/proof.ndjson
-lean4lean --import replay/proof.ndjson
-con-leche --verified --jobs=1 replay/proof.ndjson
-con-ron --verified --jobs=1 replay/proof.ndjson
-```
-
-For Nanoda, from the same directory use the following configuration. The path is relative to the process working directory.
-
-```sh
-cat > replay/check.json <<'EOF'
+cat > replay/config.json <<'JSON'
 {
   "use_stdin": false,
   "export_file_path": "replay/proof.ndjson",
@@ -74,8 +63,6 @@ cat > replay/check.json <<'EOF'
   "print_axioms": true,
   "print_success_message": true
 }
-EOF
-nanoda_bin replay/check.json
+JSON
+nanoda_bin replay/config.json
 ```
-
-The export focuses on these seven roots and their dependencies. A successful checker process does not by itself identify which theorem was checked. Inspect the entry types and the exported names, and compare with the [claim map](../verification.md). Tools count declarations differently and share one export path. See the [license map](../LICENSE.md) for the software and documentation terms.

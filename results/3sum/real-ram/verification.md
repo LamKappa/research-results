@@ -1,141 +1,112 @@
-# Real RAM verification for Real 3SUM · 3sum/real-ram/v1
+# Real 3SUM on the additive Real RAM · verification of 3sum/real-ram/v2
 
-**Real RAM · AI research candidate · 14 December 2026.** No human proof review is claimed. The claims concern exact, unit-cost real addition, subtraction and comparison, with short integer control and addresses. Each doubling is charged. The analysis permits polynomial-bit-length coefficients in real registers. It supplies no matching bound for an $O(\log n)$-bit Word RAM or a model charging by coefficient length.
+**AI research candidate · 16 December 2026. No human proof review is claimed.** Exact real copies, additions, subtractions and comparisons cost constant time. Every doubling is charged. Integer control and addressing use short words. Coefficients of stored reals can have polynomial bit length. **The proof gives no matching bound on an $O(\log n)$-bit Word RAM or under a charge based on coefficient length.**
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean build and checker commands](formal/README.md) · [Per-file hashes](formal/SHA256SUMS.txt)
+[Theorems R and D and Corollary S](formal/RealT4/Paper.lean) · [Full time statements](formal/RealT4/PaperTime.lean#L94) · [Lemma P](formal/RealT4/PrescribedRam.lean#L19) · [Build and replay](formal/README.md) · [Checksums](formal/SHA256SUMS.txt)
 
-## Checked objects
+## Versions and scope
 
-| Version 1 object | Bytes or count | SHA-256 |
-| --- | ---: | --- |
+The [paper](paper.pdf) and [TeX](paper.tex) are version 1, dated 14 December 2026, [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1). The [original evidence](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) corresponds to `3sum/real-ram/v1`. The note on page 18 accurately describes that version. This revision adds 16 Lean modules and expands the entry file. All 170 original proof modules, the configuration and both paper files are byte-identical to v1. The extension proves the RAM cost comparison, the probability and expectation calculation and the final asymptotic inequalities.
+
+| Item | Size | SHA-256 |
+| --- | --- | --- |
 | `paper.tex` | 65,025 bytes | `190d2383d5faf9bcdd1245add73d1342818029320904f1e7099063ad83beb40c` |
 | `paper.pdf` | 275,314 bytes, 18 pages | `dbf8d489f641c3a5dabdf15c20498f8e642e2bcd64096158a062db73066ba74a` |
-| Lean project inputs | 174 files, 686,010 bytes | `036086b243d1a3b207dd82919c6399692fa51f9f40ec253877d863e630f14cd3` |
-| `formal/SHA256SUMS.txt` | 174 sorted lines | `b26ccf869302d29a41a79ece82b3de941bba35633328f606331eaa0119d21128` |
+| Lean and Lake inputs | 190 files, 770,788 bytes | `ad32fb11e03517cf82274f3ef80c31b46ad211b22e9557183451343ff76dea32` |
+| `formal/SHA256SUMS.txt` | 190 lines | `59c967d7cfb65ddfb44d95644eee663af303c660f3b149541045a8579aa92fc4` |
 | `formal/lake-manifest.json` | 9 pinned Git dependencies | `7ed0bee10486626cc3521c421abccffcb1b99c48d371a1087db6d41e0194bded` |
-| `formal/RealT4.lean` | 7 entry checks | `e3309d50779aa918d71a1761b33028acf2ef9dc5722a392e545b601690297561` |
+| `formal/RealT4.lean` | 31 declaration checks | `ab29375e261031c91080faab33449699148330a422add65c56d0f46bb42aaf59` |
 
-The project digest covers the 171 reachable Lean files, `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`. It excludes documentation, build outputs and dependency contents. Each checksum line uses the file hash, two spaces, the path relative to `formal/` and LF. To reproduce both digests from the directory containing this document, start with a fresh copy and use Python 3.
+## Statement map
 
-```sh
-python3 - <<'PY'
+Every declaration below has namespace `RealT4`. One program for each variant and its constants are fixed before the size, data and random source. The short-word, execution and correctness statements cover all natural sizes, including 0 and 1. The asymptotic time inequalities apply for $n\ge 2$.
+
+| Manuscript | New entry | Original finite result and conclusion |
+| --- | --- | --- |
+| R, pp. 1, 7–9, 15–17 | [`Ram.theoremR`](formal/RealT4/Paper.lean#L9) | [`real_three_sum_las_vegas`](formal/RealT4/Main.lean#L77) gives the squared finite sum. The new entry proves correct termination on every stream and expected RAM time at most $n^{3/2}\exp(C\sqrt{\log n})$ for each fixed input. |
+| D, pp. 1, 7–8, 10–17 | [`Ram.theoremD`](formal/RealT4/Paper.lean#L13) | [`real_three_sum_deterministic`](formal/RealT4/Main.lean#L88) gives the cubed finite time. The new entry proves the same output specification and worst-case RAM time at most $n^{5/3}\exp(C\sqrt{\log n})$. |
+| S, pp. 1, 15–17 | [`Ram.corollaryS`](formal/RealT4/Paper.lean#L18) | [`real_three_sum_single_las_vegas`](formal/RealT4/Main.lean#L82) and [`real_three_sum_single_deterministic`](formal/RealT4/Main.lean#L93) give separate finite bounds. The two conclusions retain their respective randomness, time and termination guarantees for the one-list problem. |
+| P, pp. 3–5, 16 | [`Ram.lemmaP`](formal/RealT4/PrescribedRam.lean#L39) | [`AP.physical`](formal/RealT4/PhysicalAP.lean#L13) gives a materialized product and a finite footprint. The new entry proves the order, time, space and word length of this invocation. |
+
+For R and D, each of $A,B,C$ has length at most $n$. For each $k$ in the original $C$, [`Correct`](formal/RealT4/Input.lean) requires an answer at position $k$. It must be either a true flag with actual zero-based indices satisfying $A[i]+B[j]=C[k]$ or `(false,0,0)` with no such pair. For S, [`DistinctCorrect`](formal/RealT4/Single.lean) requires three pairwise distinct original positions with $X[i]+X[j]+X[k]=0$, or the same negative record. Empty lists, repeats, zero and negative reals are allowed. The two [pointwise equivalences](formal/RealT4/Claims.lean#L45) read `target_iff` and `distinct_iff`. A decision follows by asking whether any flag is true.
+
+For P, [`RawOK`](formal/RealT4/APSize.lean) bounds each length, name, weight magnitude and $K$ by $2^u$, with $K\ge1$ and bucket numbers below $K$. The program accepts any positive real scale. It returns a pointer to the $q$ ordered rows of $K$ signed integers in [`AP.product`](formal/RealT4/Prescribed.lean). Equal requests keep their multiplicity. Matching record weights add before the mathematical product. This endpoint returns the list in RAM. The 3SUM endpoints also serialize the final answers. With $m=|X|+|Y|$, the [input and core charge](formal/RealT4/ProductPrice.lean#L10) is at most $300032(1+m+KqS(q)^5)(u+1)^2$ ticks. The proof absorbs the RAM simulation, both input representations, allocated rows, stack fields and fixed registers into a single constant times this expression, even for $q=0$ and $u=0$. The bit bound is a fixed multiple of $u+1$.
+
+## How a RAM step enters the proof
+
+[`Ram.compile_eq`](formal/RealT4/Instructions.lean#L164) erases the typed program to a finite control tree and proves equality with the v1 pointer interpreter. Each heap address selects four fields in parallel banks, a finite tag, two short magnitudes and one real. A sign can be encoded in the tag. [`Ram.two_reads`](formal/RealT4/BankStep.lean#L57) factors each local operation through two addressed rows. The result is a retained pointer or one new row. Real operations are copying, addition, subtraction and strict comparison. A signed short weight acts by charged additions and doublings. No instruction converts the contents of a real register to an address.
+
+[`Steps`](formal/RealT4/Execution.lean) defines the restricted RAM by finite executions. Local instruction schedules count four transfers per row, two more operations per allocation, the six fields of a stack frame on entry and exit, and fixed slots for moves, arithmetic, tests and jumps. Unused slots can copy a register. A conditional executes just its selected arm. A nonempty scan links two pairs before its body and two afterwards. A counted iteration appends the index and two pairs. In [`Ram.compiled`](formal/RealT4/Simulation.lean#L275) induction constructs these executions, comparing their step counts to actual pointer ticks. Append-only growth transports the final magnitude bound to earlier stores. The nondecreasing-tail escape in the v1 interpreter is impossible on legal cells.
+
+The [loader](formal/RealT4/Loader.lean) exposes ordinary scalar, pair and list data. The [ports](formal/RealT4/Ports.lean) charge the bit cursor, calls and final writes of a flag and two indices per answer. The stack bounds and [allocation inequalities](formal/RealT4/Workspace.lean) hold on individual runs. [`Ram.Addressable`](formal/RealT4/Hardware.lean#L25) reserves room for static labels and literals, time-scaled temporary offsets and the heap bound. [`Ram.short`](formal/RealT4/PaperTime.lean#L15) proves the resulting bit length is at most $W\log(n+2)$ for an input-independent $W$.
+
+The [RAM clocks](formal/RealT4/PaperTime.lean#L24) combine those phases. R computes the header from $n$ before loading the raw input and generating the tape. D has the header inside its deterministic program. In both cases the returned record stream is the one charged. [`Steps.unique`](formal/RealT4/Clock.lean#L14) proves that any two successful derivations give the same heap, pointer, time and frame peak, even with different valid bounds. Classical choice in `clock` projects that unique step count for analysis. Execution uses no choice, proof trajectory, time allowance or supplied answer.
+
+## Probability and asymptotic conversion
+
+Write $H=6(1+\lfloor\ell(n)/6\rfloor)+1$, $D_0=64H^2$, $\ell(n)=\lfloor\log_2 n\rfloor$ for positive $n$, $\ell(0)=0$ and $S(n)=2^{1+\lfloor\sqrt{\ell(n)}\rfloor}$. For each fixed input the generator reads exactly $D_0$ successive bits. In addition to the cell charges the v1 generator pays $(4H+4)64H+1$ ticks. [`Flip.perm`](formal/RealT4/Flip.lean) matches the prefixes to all tapes. Both the full outcome and the new clock depend only on these bits.
+
+[`Fair.Law`](formal/RealT4/Fair.lean) assigns probabilities to finite histories of a stream. Independence and fairness specify that extending any history by either bit multiplies its mass by $1/2$. The file gives a law satisfying this condition, proves independence from past events and derives mass $2^{-D_0}$ for each prefix. Its expectation for a prefix-dependent cost is unchanged by extending the observation length or changing representative streams. This suffices for the bounded number of reads here.
+
+Let $T(z)$ denote the v1 tick count, $T_{\rm det}$ its deterministic counterpart and $\tau$ the actual RAM clock of the corresponding program. For some fixed $b$ for each program, the v1 bounds are
+
+$$
+\left(\sum_{z\in\lbrace 0,1\rbrace^{D_0}} T(z)\right)^2
+\le 2^{2D_0}(n+1)^3 S(n)^b,\qquad
+T_{\rm det}^3\le(n+1)^5 S(n)^b .
+$$
+
+The comparison is $\tau\le512T$ on each path and $\tau_{\rm det}\le512T_{\rm det}$ for the deterministic runs. [`Fair.expected_le`](formal/RealT4/Fair.lean#L165) divides by the prefix count before squaring the mean. This gives $\mathbb E[\tau]\le512t$ for $t\ge0$ with $t^2\le(n+1)^3S(n)^b$. It uses no second-moment assumption. [`Rates.square` and `Rates.cube`](formal/RealT4/RamRates.lean#L88) absorb the fixed multiplier, the shift by one and all slack into the exponential factor. For $n\ge2$ the proof bounds $\log S(n)$ by $2\sqrt{\log n}$. The leading power $n^{a/d}$ is written $\exp((a/d)\log n)$ in Lean. These logarithms and exponentials are used only in the analysis.
+
+## Proof paths and limits
+
+- P uses the squared-norm digit to isolate requested rows. The descending pass shares shifts. Signed coefficients, including unused positions, must fit the bias before comparison can recover any digit. See [Prescribed](formal/RealT4/Prescribed.lean) and [APCost](formal/RealT4/APCost.lean).
+- R uses [contraction with rejection](formal/RealT4/Trial.lean) and a [mean cleanup bound](formal/RealT4/Pricing.lean). An early return may be charged a larger allowance than it consumes. Empty factors and a vanishing scale have direct exits.
+- D uses [a guarded scale test](formal/RealT4/Threshold.lean), [a heavy point](formal/RealT4/HeavyPoint.lean), [full-cell gap checks](formal/RealT4/Bridge.lean) and [progress](formal/RealT4/Iterate.lean). A virtual cut never supplies a witness.
+- S uses [two separating bit positions](formal/RealT4/Colour.lean) and all $24H^2$ assignments. [PaintPrice](formal/RealT4/PaintPrice.lean) interchanges finite sums for one shared tape. Independence between splits is unnecessary.
+
+The proof covers the four named claims by the indicated programs. The [batch implementation](formal/RealT4/JoinCompiler.lean) and [two-point tests](formal/RealT4/PairCompiler.lean) verify the specific uses needed here. The informal general batching scheme, every expository argument, comparisons with earlier work and priority are outside the formal claim. The cost model is an abstract additive Real RAM with padded local instructions. The proof does not certify a CPU compiler, a physical entropy source or a numerical implementation.
+
+## Checks on the fixed evidence
+
+On 16 December 2026 the source-side AI and a nonauthor AI reviewer separately built the project on the same arm64 Mac running macOS 15.7.4. Each used a blank project output directory, a fresh home for each stage, no inherited Lean paths, one Lean worker, network access disabled for the build and replay, and its own copy of the pinned external package checkouts and their cached objects. The SDK was Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` with Lake 5.0.0-src+eb6cafb. Mathlib was at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Both runs checked all nine origins, commits and tracked source status. They compiled the 170 original modules under `RealT4.Main`, checked that the sources and locks remained identical and added the 16 new modules and the enlarged root. No prebuilt project objects were supplied. Neither run rebuilt the SDK or all external libraries.
+
+| Local check | Clean build, both stages | Entry | Kernel replay | Largest reported RSS |
+| --- | ---: | ---: | ---: | ---: |
+| Source-side AI | 1015.28 s | 12.16 s | 573.52 s | 2.92 GiB |
+| Nonauthor AI | 1085.24 s | 13.61 s | 678.64 s | 2.59 GiB |
+
+The times are elapsed seconds on a shared machine and exclude copying the external packages. RSS is the largest process figure reported by the local timing tool across these commands. It does not measure aggregate machine use.
+
+All 187 generated project `.olean` files matched byte for byte across the two builds.
+
+Both runs built and replayed all 187 project modules. The 31 entry types and transitive axiom reports were identical, with combined output SHA-256 `fce436f8d6a25b27e60b86ec92396df429fed2b44afa8bf1dfa34f50365e87d7`. Each declaration uses only `propext`, `Classical.choice` and `Quot.sound`. The review checked the seven v1 declarations, four new paper entries and twenty supporting checks. A supplementary independent audit covered 102 declarations, including the original seven and the public theorems in the added modules. All axiom sets were subsets of the same three. No proof holes, new axioms or native decision proofs were found in the project sources.
+
+The nonauthor reviewer independently reconstructed the named claims from the paper, compared the actual predicates and definitions, checked the timing and randomness assumptions and repeated the build and kernel replay. The reviewers share a model family, host, SDK and upstream cache provenance. No cross-machine independence or human review is claimed. The two local kernel runs replay project definitions against the imported dependencies.
+
+A supplementary export from the checked development build contained all 31 named theorem declarations. Its 125,938,846 bytes had SHA-256 `324ea0c0469297c6f1b55c9728ac63f6ebea11570dfb3732258af759870b09ce`. The SDK's `leanchecker-paranoid` accepted it. Nanoda reported 22,438 checked declarations, zero errors and the same three permitted axioms. These checks shared a single export path. See the [commands](formal/README.md#optional-export-checks).
+
+The paper was rebuilt in a separate directory with the [three-pass pdfLaTeX commands](README.md#rebuilding-and-citing). The PDF reproduced byte for byte. The source-side AI inspected all 18 rendered pages, including the header, figures, formulas, evidence table and references. The layout check against the credited template passed.
+
+## Rebuilding the checksums
+
+Run Python 3 from the directory containing this file. The project digest uses paths starting with `formal/`. The checksum list uses paths relative to the build directory. Neither includes documentation or generated build files.
+
+```python
 from pathlib import Path
 import hashlib, json
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
 root = Path("formal")
 files = sorted(p for p in root.rglob("*") if p.is_file() and ".lake" not in p.parts
                and (p.suffix == ".lean" or p.name in
                     {"lean-toolchain", "lakefile.toml", "lake-manifest.json"}))
-assert len(files) == 174
+assert len(files) == 190
 items = {p.as_posix(): sha(p.read_bytes()) for p in files}
 payload = json.dumps(items, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
 lines = "".join(items[name] + "  " + name[7:] + "\n" for name in sorted(items))
 assert lines.encode() == (root / "SHA256SUMS.txt").read_bytes()
 print(sha(payload.encode()), sha(lines.encode()))
-PY
 ```
 
-## What the formal statements say
-
-All names are relative to the `RealT4` namespace. The entry file imports [Main](formal/RealT4/Main.lean). A size bound and the original list or lists are the data. No sorted representation, schedule of pivots, witness, volume or cost bound is supplied by the caller. The size bound is an arbitrary natural number. Programs and constants are fixed before it and the input values. See [Input](formal/RealT4/Input.lean), [Single](formal/RealT4/Single.lean) and [Claims](formal/RealT4/Claims.lean).
-
-| Paper location | Entry declaration | Guarantee on the additive Real RAM |
-| --- | --- | --- |
-| R, pp. 1, 7–9, 15–17 | `real_three_sum_las_vegas` | `Fresh.bound Random.program Within Correct`. On every bit stream the output contains a correct record for each target, in order. The per-input expected time is $n^{3/2}\exp(O(\sqrt{\log n}))$. |
-| D, pp. 1, 7–8, 10–17 | `real_three_sum_deterministic` | `EndToEnd.WorstCase (Schedule.init Det.program) Within Correct`. The same target semantics hold with worst-case time $n^{5/3}\exp(O(\sqrt{\log n}))$. |
-| S, pp. 1, 15–17, random | `real_three_sum_single_las_vegas` | `Fresh.bound Random.singleProgram Single DistinctCorrect`. Each third position is answered with two other original indices summing with it to zero, or a correct negative flag. It inherits R. |
-| S, pp. 1, 15–17, fixed | `real_three_sum_single_deterministic` | `EndToEnd.WorstCase (Schedule.init Det.singleProgram) Single DistinctCorrect`. Pairwise distinct original positions and D's worst-case guarantee. |
-| P, pp. 3–5 | `AP.physical` | For all `RawOK` lists and any positive real scale, `Phys.start AP.multiply` constructs the complete ordered product at the returned pointer, with the stated time and storage budget. |
-| Output, pp. 1, 15 | `target_iff`, `distinct_iff` | At each valid position a true flag is equivalent to existence, and its actual pair is a witness. These two implications use the correctness predicates established for the returned list by the four program theorems. |
-
-For three lists the test is $A[i]+B[j]=C[k]$. For a single list the three indices must be pairwise distinct. Input lengths may differ and may be zero. Repetitions, negative values and zero are included. A negative answer is exactly `(false,0,0)` and implies that no valid pair exists. No ordering of equal values or uniqueness of witnesses is assumed.
-
-### Same execution, output and cost
-
-- **Program and store.** [RAM](formal/RealT4/RAM.lean) defines a finite instruction language. `Runs.exact` connects a checked budget to its interpreter. [PhysicalRun](formal/RealT4/PhysicalRun.lean) proves `Machine.Phys.from_empty` for loading, executing, keeping short values in range, allocation and the returned pointer. [Materialize](formal/RealT4/Materialize.lean) reads that pointer. The charge is $16s+1$ for $s$ answers. The time counters and proof trajectories are unavailable to the executing program.
-- **Prescribed entries.** [Prescribed](formal/RealT4/Prescribed.lean) proves `AP.prescribed` and `AP.read_prescribed`. [PhysicalAP](formal/RealT4/PhysicalAP.lean) proves that the same output is represented in the store. Each list length, name, weight magnitude and the positive bucket count $K$ are at most $2^u$. Bucket numbers are below $K$. Repeated contributions add with sign. With $m$ input records and $q$ requests, the budget is $300000(1+m+KqS(q)^5)(u+1)^2$ plus $11+4q+6|Y|+8|X|$ for loading. It covers biasing and decoding all positions, including unused digits. The returned list contains all $Kq$ requested integers. P ends with a list in memory. The 3SUM endpoints additionally account for writing the final answers.
-- **Counting.** [JoinCompiler](formal/RealT4/JoinCompiler.lean) and [WindowCount](formal/RealT4/WindowCount.lean) assemble actual batches with multiplicity. [PairIdentity](formal/RealT4/PairIdentity.lean) and [PairCompiler](formal/RealT4/PairCompiler.lean) handle ordered close pairs. Equations (12) and (15) separate the two endpoints. This keeps one anchor per record. The paper's general batching rule requires public index lists enumerable in polylogarithmic time. Lean verifies the concrete forms and their use.
-- **R.** [Trial](formal/RealT4/Trial.lean) proves the contraction including rejection. [Pricing](formal/RealT4/Pricing.lean) proves the mean budget. A proposal uses a modulus strictly above the current mass, so the acceptance probability can equal one half. The allowance for finishing rounds can exceed the actual number on a direct return. Every unneeded round in that allowance is an upper bound only. Empty factor lists and a zero scale are handled directly.
-- **D.** [Threshold](formal/RealT4/Threshold.lean) checks the guarded choice of scale. [HeavyPoint](formal/RealT4/HeavyPoint.lean), [Bridge](formal/RealT4/Bridge.lean) and [Endpoints](formal/RealT4/Endpoints.lean) cover ties, full-cell gap checks and the two virtual endpoint tests. [Iterate](formal/RealT4/Iterate.lean) bounds the number of rounds and recovers the actual witness. `Det.report_end` separates readout from the iteration count. This allows the supplementary checkers to replay the proof without unfolding the large loop count during the final projection.
-- **S.** [Colour](formal/RealT4/Colour.lean) separates three original indices using two bit positions. [PaintPrice](formal/RealT4/PaintPrice.lean) accounts for all $24H^2$ role assignments and reuse of the same tape. The direct returns also contribute genuine reports. Costs add by linearity of expectation.
-
-### Finite bounds and their interpretation
-
-Put $\ell(n)=\lfloor\log_2 n\rfloor$ for $n>0$, $\ell(0)=0$, $H=6(1+\lfloor\ell(n)/6\rfloor)+1$ and $S(n)=2^{1+\lfloor\sqrt{\ell(n)}\rfloor}$. For each fixed input write $T(z)$ for the entire randomized run cost on prefix $z$ and $T_{\rm det}$ for the deterministic run cost. For suitable fixed constants $b,w$ for the respective programs, the two bounds of Section 12 are
-
-$$
-\left(\sum_{z\in\{0,1\}^{D_0}} T(z)\right)^2
-\le 2^{2D_0}(n+1)^3 S(n)^b,\qquad
-T_{\rm det}^3\le(n+1)^5 S(n)^b,\qquad D_0=64H^2 .
-$$
-
-Every path has a polynomial bound $2^{(\ell(n)+2)w}$ on cost, the allocation counter and short magnitudes. Real registers are exempt from this magnitude bound. The driver consumes exactly $D_0$ sequential tosses. [FreshBits](formal/RealT4/FreshBits.lean) and [Drive](formal/RealT4/Drive.lean) include writes and the extra $(4H+4)64H+1$ ticks of random input control. [Flip](formal/RealT4/Flip.lean) relates prefixes to tapes by a permutation. `Fresh.same_run` fixes the whole outcome, including cost, for any two streams sharing a prefix. The hardware assumption is an independent fair bit at unit cost. Thus all prefixes have probability $2^{-D_0}$. The square in (23) is outside the sum, bounding the square of the expected cost.
-
-**Paper-level steps.** Section 12 interprets the fixed-arity pointer operations by a constant number of Real RAM instructions per tick, including control and stack costs. It translates the fair-bit assumption to uniform prefix probabilities and converts the finite inequalities into asymptotic bounds. The formal claims do not verify a hardware entropy source, a compiler to physical CPU instructions, or every sentence and historical comparison in the paper. Classical reasoning in the proofs supplies no choice operation to the instruction language.
-
-## Checks on the fixed version
-
-All runs below were performed on 14 December 2026, on one arm64 Mac running macOS 15.7.4. The SDK was Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, with Lake 5.0.0-src+eb6cafb. Mathlib was fixed at `56a005855ea17e0b0958f73ec801ae140b0a1679`. The [manifest](formal/lake-manifest.json) gives the origins and commits of all nine external packages. Use the [rebuild instructions](formal/README.md). Each run started with a fresh project build directory and home directory, no inherited Lean search path, networking disabled for the Lake processes and `LEAN_NUM_THREADS=1`. No instance sampling was used.
-
-| Check | Result on this version | Extent of independence |
-| --- | --- | --- |
-| Source-side AI review | Reconstructed the proof from raw lists to output, including the input guards, probability calculation, both costs and the short-word simulation. Checked the cited model comparisons in Section 2. | The reviewing system also developed the results. |
-| Separate AI reading of the paper | A nonauthor AI reader rederived P, R, D and S from the manuscript and examined all 18 final pages. The final text includes the cost of enumerating the public index ranges. | Read the manuscript independently of the Lean implementation. No human review. |
-| Separate AI check of semantic alignment | A nonauthor AI reviewer compared the four program endpoints, the product and pointwise statements with the final paper and the pinned code. The review covered exact charges for input, real scaling, draws, output and the conservative early-return allowance. | Also performed the independent build below. The reviewers belong to the same model family and can share blind spots. |
-| First project build | All 171 project modules built and replayed. Types, bodies and transitive axioms checked for 58 selected declarations. About 299 s for the build and 223 s for kernel replay. | Installed SDK and local copies of precompiled external packages. |
-| Independent AI rebuild | All 171 project modules freshly built and replayed once each. A separate audit examined 27 declarations including the seven entry checks. About 335 s for the build and 248 s for replay. | Same host, SDK and dependency revisions. Separate project directory and package copies. |
-| Rebuild of the imported external modules | Started with the installed SDK and local Git sources at the nine locked commits. Built 1,017 reachable external Lean modules in 26 batches, then all 171 project modules and the 58-declaration audit. Project build and kernel replay took about 322 s and 236 s, excluding the dependency build. | No precompiled project or external Lean objects were present at checkout. Module names from the earlier import graph determined the batch order. No SDK rebuild, live network retrieval or cross-machine test. |
-
-All three project builds and kernel replays exited successfully. The 171 project `.olean` files matched byte for byte across all three builds. The complete build directories differ in Lake trace records. Among the tracked dependency artifacts, the source rebuild changed four usage entries in the editor reference index `Mathlib/Tactic/NormNum/Ineq.ilean`. Its declarations and direct imports matched, as did the external `.olean` files. The checks used the same [input hashes](formal/SHA256SUMS.txt).
-
-**Trust boundary.** The seven entry checks and all selected declaration audits reported only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The project source check found no proof holes, added axioms or native decision proofs. The ordinary `leanchecker` module replay runs the Lean kernel with imported dependencies. An additional export of the seven named roots and their proof dependencies was checked separately.
-
-The tested export used `lean4export` format 3.1.0. Its 83,699,214 bytes had SHA-256 `49f4e5bc9feb04efe76a7ad94af38cd1762ec58418269d9436e0e2ba189c0b84`. Re-exporting after building the imported libraries from source gave identical bytes. All seven named theorems were present. The export declared exactly the three axioms above. The [optional commands](formal/README.md) passed on this input. Make sure the SDK's executable directory is on the command path. With the pinned toolchain selected, one way to expose the bundled checkers in a POSIX shell is `export PATH="$(lean --print-prefix)/bin:$PATH"`. Some installations provide only the basic Lean and Lake launchers.
-
-<details>
-<summary>Additional declarations checked in the two source audits</summary>
-
-The seven entry checks are sufficient to display the public statements. The extra audits used the following selections, with the `RealT4.` prefix omitted. Each also checked the seven entries above. To inspect an individual declaration after building, put `import RealT4`, `#check RealT4.Det.step_ok`, `#print RealT4.Det.step_ok` and `#print axioms RealT4.Det.step_ok` on separate lines in a temporary `Audit.lean` file. Substitute the desired full name, then run `lake env lean Audit.lean` from the project directory. These lists identify the checks without distributing machine-specific build logs or requiring the original batch order.
-
-Both audits included 18 additional declarations.
-
-```text
-Fresh.drive_eq Fresh.tape_exact Flip.perm Print.read_ok EndToEnd.randomize
-EndToEnd.fix Det.run_three Det.run_single Det.step_ok Det.result_spec
-Circuit.Dual.advance Random.run_single Colour.correct Random.run_three
-Schedule.vegas Machine.Phys.from_empty Fresh.same_run Det.report_end
-```
-
-The 58-declaration audit also checked 33 other declarations.
-
-```text
-Fresh.transfer Det.three_deterministic Det.single_deterministic Det.Valid.law
-Det.raw_correct Det.choose_scale Det.heavy_ok Det.split_ok Circuit.Dual.reports
-Circuit.Public.deterministic Random.single_las_vegas Random.paid_expectation
-Colour.separating Random.three_las_vegas Random.solve_three Random.solver
-Schedule.body Schedule.header_ok Schedule.all_paths Schedule.average_square
-Random.expected_budget Random.complete_one Random.round_bound Random.iteration
-Random.tail_cap Board.pick_uniform Board.path_covers Board.result_correct
-Circuit.Public.random Circuit.Index.pickMap Circuit.Index.count
-Circuit.Form.compute Circuit.Eval.dots
-```
-
-The 27-declaration audit also checked `Schedule.deterministic` and `Circuit.Index.solve`.
-
-</details>
-
-| Export check | Observed outcome |
-| --- | --- |
-| `leanchecker` and `leanchecker-paranoid` | Both accepted the export. |
-| `lean4lean` | Checked 13,345 declarations. |
-| `con-leche` and `con-ron` | Each accepted 13,348 declarations in verified mode. |
-| `nanoda_bin` | Checked 14,319 declarations with no errors and printed the three permitted axioms. |
-
-The tools use different declaration counts. These checks share the exporter, choice of roots and interpretation of the model. They cannot establish that a different formulation has been proved. Compilation times are measurements of proof checking only.
-
-## Manuscript checks
-
-A clean three-pass pdfLaTeX build in a separate directory reproduced the PDF byte for byte. Both render sets matched page by page. The source-side AI inspected all 18 pages against the reference layout, including the three diagrams, tables, equation numbering, running heads, references and final statement map. All 13 reported font records were embedded. The PDF had 72 internal link rectangles with resolved destinations and 11 external link rectangles for nine references and two licenses. The opening action goes to the first page. Local inspection found no embedded files, forms, scripts or private paths. This check validates local targets and URL identities, without guaranteeing future availability of external sites.
-
-This is an AI-generated research candidate. The checks supply no human proof review, endorsement, priority determination or guarantee of practical running time. For attribution and reuse see the [license map](LICENSE.md).
+The original paper and new documentation are available under CC BY 4.0. The original Lean files, new Lean proofs and configuration are available under Apache-2.0 within the [license scope](LICENSE.md). LamKappa serves as release maintainer. Please use the [reporting instructions](README.md#reporting-a-problem) for possible errors.

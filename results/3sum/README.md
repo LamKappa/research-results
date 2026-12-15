@@ -4,7 +4,9 @@
 
 | Paper | Output | Status |
 | --- | --- | --- |
-| [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](real-ram/README.md) | One answer per original target position, with a witness for every positive answer | v1 · AI research candidate |
+| [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](real-ram/README.md) | One answer per original target position, with a witness for every positive answer | v2 · Lean evidence · AI research candidate |
+
+**Evidence v2.** The [Lean theorems for R, D and S](real-ram/formal/RealT4/Paper.lean) now include the Real RAM time bounds. The [randomized statement](real-ram/formal/RealT4/PaperTime.lean#L107) charges each coin read and proves the expected time separately for every fixed input. [Lemma P](real-ram/formal/RealT4/PrescribedRam.lean#L39) gives the time, space and word length for computing the requested product entries. Cite [v1](https://github.com/LamKappa/research-results/releases/tag/3sum/real-ram/v1) for the unchanged paper.
 
 ## Decision and witnesses
 

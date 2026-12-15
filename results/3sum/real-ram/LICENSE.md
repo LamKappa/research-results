@@ -1,6 +1,6 @@
 # Rights and reuse
 
-*Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries*, AI-generated research manuscript, version 1, 14 December 2026, `3sum/real-ram/v1`. LamKappa maintains this release. No individual or institution is credited with human mathematical authorship. The permissions below apply to the extent that the releasing rights holder controls the applicable rights.
+*Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries*, AI-generated research manuscript, version 1, 14 December 2026, [`3sum/real-ram/v1`](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) and [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1). Evidence revision `3sum/real-ram/v2`, 16 December 2026, retains the paper files and original proof modules. The entry file, integrity list and documentation have changed. The new original Lean modules use Apache-2.0 and the new original documentation uses CC BY 4.0 under the same scope. LamKappa maintains this release. No individual or institution is credited with human mathematical authorship. The permissions below apply to the extent that the releasing rights holder controls the applicable rights.
 
 | Material | Terms and credit |
 | --- | --- |
