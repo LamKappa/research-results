@@ -1,3 +1,7 @@
+## v4 · guide · 2026-12-16
+
+The [standalone question](research/problem.md) gives the graph model and the goal of improving on ln 4. The [guide](research/development.md) traces the exchange argument and explains the cost of changing a link endpoint. The paper remains at v2. All published proofs and certificate files are unchanged.
+
 ## v3 · editorial · 2026-12-16
 
 A Markdown spacing command appeared as a comma between the approximation factor and OPT in [Theorem 1 on GitHub](README.md#results). The factors multiply. The [v2 paper](paper.pdf), source, proof files and certificate are unchanged.

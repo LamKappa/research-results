@@ -1,10 +1,22 @@
-# Verification of steiner-tree/approximation v3
+# Verification of steiner-tree/approximation v4
+
+**Web version 4.** The paper is unchanged from GitHub v2 and [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1). This update adds reading material only.
+
+## Web version 3
 
 **GitHub display fix only.** The 25-page paper, recommended citation and verification record remain those of GitHub v2.
+
+## Scope of the checks
 
 **AI research candidate · 16 December 2026.** No human proof review is claimed. OpenAI models working through Codex performed the checks described here. Independent AI readers did not participate in the derivation. They used the same computing environment and may share reasoning errors.
 
 The main entry is [`ST.Bare.with_full_columns`](formal/ST/Addendum/Readback.lean#L48). Read it together with [`Execution`, `Output` and `Quality`](formal/ST/Addendum/Specification.lean) and [`ST.Full.equal`](formal/ST/Addendum/FullEquality.lean#L91). The [build target](formal/ProofBundle.lean) also exposes `steinerTree1385 : ST.Main`. That shorter theorem uses a different header convention. Use the bare entry for the paper's input and the comparison to both LP minima.
+
+## Version 4 reading material
+
+The [problem](research/problem.md) is a retrospective reconstruction for general graphs. We checked it for self-containment and compared the [development guide](research/development.md) with the published proof and its [dependencies](README.md#dependencies). We did not try to solve the problem from the reconstructed text alone.
+
+We compared all 244 files with GitHub v3. Only this page and the entry README changed among those files. The two reading files are new. The paper, certificate, checker and all 235 Lean and configuration inputs are byte-identical. The existing verification record applies unchanged. We did not recompile the paper or rerun the proof checks for this edition.
 
 ## Version 2 review
 

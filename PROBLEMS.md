@@ -7,3 +7,4 @@ These questions are for independent study. Inclusion makes no claim about open s
 | Problem | Statement only |
 | --- | --- |
 | [Minimum sums at each index sum](results/min-plus-convolution/integer-registers/research/problem.md) | [Plain text](https://raw.githubusercontent.com/LamKappa/research-results/min-plus-convolution/integer-registers/v4/results/min-plus-convolution/integer-registers/research/problem.md) |
+| [Steiner tree in an undirected graph](results/steiner-tree/approximation/research/problem.md) | [Plain text](https://raw.githubusercontent.com/LamKappa/research-results/steiner-tree/approximation/v4/results/steiner-tree/approximation/research/problem.md) |

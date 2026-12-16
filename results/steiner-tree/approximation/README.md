@@ -1,10 +1,14 @@
 # A 1.385-Approximation for Steiner Tree
 
-**steiner-tree/approximation · v3 · 16 December 2026 · AI research candidate** · GitHub display fix only. Cite the unchanged 25-page paper from [GitHub v2](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v2/results/steiner-tree/approximation).
+**steiner-tree/approximation · v4 · 16 December 2026 · AI research candidate** · Web edition. Cite the unchanged 25-page paper from [GitHub v2](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v2/results/steiner-tree/approximation) ([Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1)).
 
 For Steiner Tree, also called the Steiner problem in graphs, we give a deterministic 1.385-approximation in polynomial bit time. The input is a finite undirected graph with nonnegative rational edge costs and a terminal set. The objective is to buy a minimum-cost tree containing all terminals. Other vertices may be used. The returned tree satisfies the same bound against the hypergraphic partition LP.
 
 [Paper, 25 pages](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](check_certificate.py) · [Lean build](verification.md#lean-build-and-axioms) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/README.md) · [History](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/approximation/CHANGELOG.md)
+
+**Web version 4.** The [standalone problem](research/problem.md) gives the research question without the method. Share just that file for a separate attempt. The [development guide](research/development.md) traces the change in exchange prices and explains which steps need a new argument in other settings.
+
+**Web version 3** corrected the display of a product in the inequality below.
 
 **Version 2.** This related-work update adds a [comparison with Hajiaghayi and Hajiaghayi](#concurrent-work) and links to the proof sources. The algorithm, constants, statements, proofs, certificate and Lean project are unchanged from [version 1](https://github.com/LamKappa/research-results/tree/86493b8f66c23894fd6d36a52114b121601a4ba9/results/steiner-tree/approximation).
 
@@ -44,6 +48,13 @@ The name and connection objective follow [Dreyfus and Wagner, Section 1](https:/
 [Their Section 11](https://arxiv.org/pdf/2612.21415v1#page=26) also discusses adjusting discounts when users leave and packing different changes together. It reports a saving greater than $0.00014$ in a companion manuscript listed as unpublished in [their bibliography, item 11](https://arxiv.org/pdf/2612.21415v1#page=27). This lower bound alone does not rank that manuscript's guarantee relative to Theorem 1 here.
 
 The [arXiv v1 submission](https://arxiv.org/abs/2612.21415v1) and this paper's [GitHub v1 release](https://github.com/LamKappa/research-results/releases/tag/steiner-tree/approximation/v1) are both dated 14 December 2026 (UTC). These are different events. We draw no conclusion about priority. Public records checked on 16 December 2026.
+
+## Dependencies
+
+The component-budget analysis in [Sections 2, 3 and 5 of the forest paper](https://github.com/LamKappa/research-results/blob/steiner-forests/paper/v2/results/steiner-forests/paper/paper.tex#L231) supplies the partition argument and height reduction. Its K1 guarantee is $\ln 4+\varepsilon$. The strict saving here requires the exchange and insertion arguments in Sections 6–8.
+
+- **Proof.** [Section 5](paper.pdf#page=6) handles signed prices before [`ST.prices_to_columns`](formal/ST/LP.lean#L67) uses [`KSum.extend_columns`](https://github.com/LamKappa/research-results/blob/steiner-forests/paper/v2/results/steiner-forests/paper/formal/KSum/Truncation.lean#L120) to pass from bounded height to all columns.
+- **Implementation.** The [reuse notice](NOTICE.txt) lists 41 unchanged files, including graph, partition and tape libraries. [`ST.Bare.machine`](formal/ST/Addendum/Binary.lean#L65) applies the [four-tape conversion `Works.turing`](https://github.com/LamKappa/research-results/blob/steiner-forests/paper/v2/results/steiner-forests/paper/formal/Steiner/Turing.lean#L476) to the algorithm that writes the returned edge list.
 
 ## Reproduction
 
