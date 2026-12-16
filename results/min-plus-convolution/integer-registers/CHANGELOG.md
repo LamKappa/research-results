@@ -1,3 +1,7 @@
+## v4 · guide · 2026-12-16
+
+The [standalone question](research/problem.md) gives the input, output and computation model. The [guide](research/development.md) shows how a tie can return at full precision and when a single prime suffices for a batch of counts. The paper remains at v1 and the Lean evidence at v3.
+
 ## v3 · evidence · 2026-12-16
 
 Added Lean proofs of [Theorem A](formal/Evidence/TheoremA.lean#L81) and [Theorem B](formal/Evidence/TheoremB.lean#L16) on signed binary arrays. Both give the output and the time bound for the same run in Model A. The second proof uses one prime per occupied band. See [the comparison with the paper and the replay results](verification.md). The v1 manuscript and TeX are unchanged.

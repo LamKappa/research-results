@@ -1,5 +1,7 @@
 # Research notes
 
+[Problem statements only](PROBLEMS.md) · Try a problem before reading the results below.
+
 Selected AI-generated arguments in theoretical computer science and combinatorial optimization. The notes are shared for scrutiny, reuse and correction.
 
 **Review status** · These are AI research candidates curated by LamKappa. Each entry describes how the argument was developed, what AI reviewers checked and which claims have formal proofs. No human proof review or peer review is claimed.
@@ -12,7 +14,7 @@ For two signed binary arrays, find the minimum sum of two entries for every inde
 
 With unit-cost addition, subtraction and comparison on unbounded integer registers, the deterministic algorithm in Theorem A runs in $L^{3/2+o(1)}\mathrm{poly}(B)$ worst-case time. Here $L$ is the total length and $B$ covers input and address widths. Theorem B gives $O((L+1)^{3/2}\mathrm{poly}(B))$ time. Both bounds have Lean proofs. Neither result gives this time on a short-word Word RAM or for arbitrary real inputs.
 
-[Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Lean A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [Lean B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
+[Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Research guide](results/min-plus-convolution/integer-registers/research/development.md) · [Lean A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [Lean B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
 
 ## 3SUM on the additive Real RAM
 

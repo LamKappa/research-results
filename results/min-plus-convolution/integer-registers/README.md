@@ -1,10 +1,14 @@
 # Integer Min-Plus Convolution with Unbounded Integer Registers
 
-**AI research candidate · min-plus-convolution/integer-registers/v3 · 16 December 2026.** We study integer min-plus convolution (MinConv) with unbounded integer registers. Only exact addition, subtraction and comparison of auxiliary integers have unit cost. Ordinary input, addressing, control and output are charged by bits. **Neither time bound is established here on a short-word Word RAM or for arbitrary real inputs.**
+**AI research candidate · min-plus-convolution/integer-registers/v4 · 16 December 2026.** We study integer min-plus convolution (MinConv) with unbounded integer registers. Only exact addition, subtraction and comparison of auxiliary integers have unit cost. Ordinary input, addressing, control and output are charged by bits. **Neither time bound is established here on a short-word Word RAM or for arbitrary real inputs.**
 
 **Version 3 adds Lean proofs of both theorem statements, including their time bounds in Model A.** The [version 1 paper](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) is unchanged. Its description of proof coverage records what was available in version 1. Theorem B now has a proof using one prime per band for the convolution requests.
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Theorem A](formal/Evidence/TheoremA.lean#L81) · [Theorem B](formal/Evidence/TheoremB.lean#L16) · [Build and replay](formal/README.md) · [Verification and limits](verification.md) · [Licenses](LICENSE.md)
+
+[Standalone problem](research/problem.md) · [How the argument developed](research/development.md)
+
+Version 4 adds these two reading files under [CC BY 4.0](LICENSE.md). The article remains at [v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) and the extended Lean evidence at [v3](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v3).
 
 ## Output and guarantees
 

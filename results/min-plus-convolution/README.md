@@ -4,11 +4,13 @@ Given two signed binary arrays, minimize the sum of their entries separately for
 
 | Paper | Model | Version |
 | --- | --- | --- |
-| [Integer Min-Plus Convolution with Unbounded Integer Registers](integer-registers/README.md) | Unit-cost exact addition, subtraction and comparison on auxiliary integer registers. No short-word Word RAM or arbitrary-real-input bound. | v3 · AI research candidate · [paper v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) |
+| [Integer Min-Plus Convolution with Unbounded Integer Registers](integer-registers/README.md) | Unit-cost exact addition, subtraction and comparison on auxiliary integer registers. No short-word Word RAM or arbitrary-real-input bound. | v4 · AI research candidate · [paper v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) |
 
 The registers start from one. Every doubling costs an addition, even when the result grows far beyond a machine word. Ordinary data, addressing, control and output are charged by bit length.
 
 ## Two deterministic worst-case bounds
+
+[Problem statement](integer-registers/research/problem.md) · [Why a witness does not count all ties](integer-registers/research/development.md)
 
 Let $L$ be the total length of both arrays. Write $M$ for the largest supplied magnitude length, raised to at least one. Then $B=M+\mathrm{bits}(L)+6$, counting one bit for zero.
 
