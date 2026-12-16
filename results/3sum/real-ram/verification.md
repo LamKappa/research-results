@@ -1,4 +1,4 @@
-# Real 3SUM on the additive Real RAM · verification of 3sum/real-ram/v2
+# Real 3SUM on the additive Real RAM · verification of 3sum/real-ram/v3
 
 **AI research candidate · 16 December 2026. No human proof review is claimed.** Exact real copies, additions, subtractions and comparisons cost constant time. Every doubling is charged. Integer control and addressing use short words. Coefficients of stored reals can have polynomial bit length. **The proof gives no matching bound on an $O(\log n)$-bit Word RAM or under a charge based on coefficient length.**
 
@@ -6,7 +6,9 @@
 
 ## Versions and scope
 
-The [paper](paper.pdf) and [TeX](paper.tex) are version 1, dated 14 December 2026, [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1). The [original evidence](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) corresponds to `3sum/real-ram/v1`. The note on page 18 accurately describes that version. This revision adds 16 Lean modules and expands the entry file. All 170 original proof modules, the configuration and both paper files are byte-identical to v1. The extension proves the RAM cost comparison, the probability and expectation calculation and the final asymptotic inequalities.
+**Documentation in v3.** The [research path](research/route.md) distinguishes our retrospective account from the published proofs. We checked the diagram against the sources and compared the files with the [fixed v2 snapshot](https://github.com/LamKappa/research-results/tree/f0e8eca6fedb8988753d719473562d1bb40fc1ea/results/3sum/real-ram). Only this page, the result page and the new route differ. The build, replay and export records below belong to v2. We did not rebuild the paper or rerun Lean for v3.
+
+The [paper](paper.pdf) and [TeX](paper.tex) are version 1, dated 14 December 2026, [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1). The [original evidence](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) corresponds to `3sum/real-ram/v1`. The note on page 18 accurately describes that version. The v2 revision added 16 Lean modules and expanded the entry file. All 170 original proof modules, the configuration and both paper files are byte-identical to v1. The v2 extension proves the RAM cost comparison, the probability and expectation calculation and the final asymptotic inequalities.
 
 | Item | Size | SHA-256 |
 | --- | --- | --- |
@@ -21,12 +23,12 @@ The [paper](paper.pdf) and [TeX](paper.tex) are version 1, dated 14 December 202
 
 Every declaration below has namespace `RealT4`. One program for each variant and its constants are fixed before the size, data and random source. The short-word, execution and correctness statements cover all natural sizes, including 0 and 1. The asymptotic time inequalities apply for $n\ge 2$.
 
-| Manuscript | New entry | Original finite result and conclusion |
+| Manuscript | Entry added in v2 | Original finite result and conclusion |
 | --- | --- | --- |
-| R, pp. 1, 7–9, 15–17 | [`Ram.theoremR`](formal/RealT4/Paper.lean#L9) | [`real_three_sum_las_vegas`](formal/RealT4/Main.lean#L77) gives the squared finite sum. The new entry proves correct termination on every stream and expected RAM time at most $n^{3/2}\exp(C\sqrt{\log n})$ for each fixed input. |
-| D, pp. 1, 7–8, 10–17 | [`Ram.theoremD`](formal/RealT4/Paper.lean#L13) | [`real_three_sum_deterministic`](formal/RealT4/Main.lean#L88) gives the cubed finite time. The new entry proves the same output specification and worst-case RAM time at most $n^{5/3}\exp(C\sqrt{\log n})$. |
+| R, pp. 1, 7–9, 15–17 | [`Ram.theoremR`](formal/RealT4/Paper.lean#L9) | [`real_three_sum_las_vegas`](formal/RealT4/Main.lean#L77) gives the squared finite sum. The v2 entry proves correct termination on every stream and expected RAM time at most $n^{3/2}\exp(C\sqrt{\log n})$ for each fixed input. |
+| D, pp. 1, 7–8, 10–17 | [`Ram.theoremD`](formal/RealT4/Paper.lean#L13) | [`real_three_sum_deterministic`](formal/RealT4/Main.lean#L88) gives the cubed finite time. The v2 entry proves the same output specification and worst-case RAM time at most $n^{5/3}\exp(C\sqrt{\log n})$. |
 | S, pp. 1, 15–17 | [`Ram.corollaryS`](formal/RealT4/Paper.lean#L18) | [`real_three_sum_single_las_vegas`](formal/RealT4/Main.lean#L82) and [`real_three_sum_single_deterministic`](formal/RealT4/Main.lean#L93) give separate finite bounds. The two conclusions retain their respective randomness, time and termination guarantees for the one-list problem. |
-| P, pp. 3–5, 16 | [`Ram.lemmaP`](formal/RealT4/PrescribedRam.lean#L39) | [`AP.physical`](formal/RealT4/PhysicalAP.lean#L13) gives a materialized product and a finite footprint. The new entry proves the order, time, space and word length of this invocation. |
+| P, pp. 3–5, 16 | [`Ram.lemmaP`](formal/RealT4/PrescribedRam.lean#L39) | [`AP.physical`](formal/RealT4/PhysicalAP.lean#L13) gives a materialized product and a finite footprint. The v2 entry proves the order, time, space and word length of this invocation. |
 
 For R and D, each of $A,B,C$ has length at most $n$. For each $k$ in the original $C$, [`Correct`](formal/RealT4/Input.lean) requires an answer at position $k$. It must be either a true flag with actual zero-based indices satisfying $A[i]+B[j]=C[k]$ or `(false,0,0)` with no such pair. For S, [`DistinctCorrect`](formal/RealT4/Single.lean) requires three pairwise distinct original positions with $X[i]+X[j]+X[k]=0$, or the same negative record. Empty lists, repeats, zero and negative reals are allowed. The two [pointwise equivalences](formal/RealT4/Claims.lean#L45) read `target_iff` and `distinct_iff`. A decision follows by asking whether any flag is true.
 
@@ -44,7 +46,7 @@ The [RAM clocks](formal/RealT4/PaperTime.lean#L24) combine those phases. R compu
 
 ## Probability and asymptotic conversion
 
-Write $H=6(1+\lfloor\ell(n)/6\rfloor)+1$, $D_0=64H^2$, $\ell(n)=\lfloor\log_2 n\rfloor$ for positive $n$, $\ell(0)=0$ and $S(n)=2^{1+\lfloor\sqrt{\ell(n)}\rfloor}$. For each fixed input the generator reads exactly $D_0$ successive bits. In addition to the cell charges the v1 generator pays $(4H+4)64H+1$ ticks. [`Flip.perm`](formal/RealT4/Flip.lean) matches the prefixes to all tapes. Both the full outcome and the new clock depend only on these bits.
+Write $H=6(1+\lfloor\ell(n)/6\rfloor)+1$, $D_0=64H^2$, $\ell(n)=\lfloor\log_2 n\rfloor$ for positive $n$, $\ell(0)=0$ and $S(n)=2^{1+\lfloor\sqrt{\ell(n)}\rfloor}$. For each fixed input the generator reads exactly $D_0$ successive bits. In addition to the cell charges the v1 generator pays $(4H+4)64H+1$ ticks. [`Flip.perm`](formal/RealT4/Flip.lean) matches the prefixes to all tapes. Both the full outcome and the v2 clock depend only on these bits.
 
 [`Fair.Law`](formal/RealT4/Fair.lean) assigns probabilities to finite histories of a stream. Independence and fairness specify that extending any history by either bit multiplies its mass by $1/2$. The file gives a law satisfying this condition, proves independence from past events and derives mass $2^{-D_0}$ for each prefix. Its expectation for a prefix-dependent cost is unchanged by extending the observation length or changing representative streams. This suffices for the bounded number of reads here.
 
@@ -69,7 +71,7 @@ The proof covers the four named claims by the indicated programs. The [batch imp
 
 ## Checks on the fixed evidence
 
-On 16 December 2026 the source-side AI and a nonauthor AI reviewer separately built the project on the same arm64 Mac running macOS 15.7.4. Each used a blank project output directory, a fresh home for each stage, no inherited Lean paths, one Lean worker, network access disabled for the build and replay, and its own copy of the pinned external package checkouts and their cached objects. The SDK was Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` with Lake 5.0.0-src+eb6cafb. Mathlib was at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Both runs checked all nine origins, commits and tracked source status. They compiled the 170 original modules under `RealT4.Main`, checked that the sources and locks remained identical and added the 16 new modules and the enlarged root. No prebuilt project objects were supplied. Neither run rebuilt the SDK or all external libraries.
+For v2, on 16 December 2026 the source-side AI and a nonauthor AI reviewer separately built the project on the same arm64 Mac running macOS 15.7.4. Each used a blank project output directory, a fresh home for each stage, no inherited Lean paths, one Lean worker, network access disabled for the build and replay, and its own copy of the pinned external package checkouts and their cached objects. The SDK was Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` with Lake 5.0.0-src+eb6cafb. Mathlib was at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Both runs checked all nine origins, commits and tracked source status. They compiled the 170 original modules under `RealT4.Main`, checked that the sources and locks remained identical and added the 16 modules added in v2 and the enlarged root. No prebuilt project objects were supplied. Neither run rebuilt the SDK or all external libraries.
 
 | Local check | Clean build, both stages | Entry | Kernel replay | Largest reported RSS |
 | --- | ---: | ---: | ---: | ---: |
@@ -80,7 +82,7 @@ The times are elapsed seconds on a shared machine and exclude copying the extern
 
 All 187 generated project `.olean` files matched byte for byte across the two builds.
 
-Both runs built and replayed all 187 project modules. The 31 entry types and transitive axiom reports were identical, with combined output SHA-256 `fce436f8d6a25b27e60b86ec92396df429fed2b44afa8bf1dfa34f50365e87d7`. Each declaration uses only `propext`, `Classical.choice` and `Quot.sound`. The review checked the seven v1 declarations, four new paper entries and twenty supporting checks. A supplementary independent audit covered 102 declarations, including the original seven and the public theorems in the added modules. All axiom sets were subsets of the same three. No proof holes, new axioms or native decision proofs were found in the project sources.
+Both runs built and replayed all 187 project modules. The 31 entry types and transitive axiom reports were identical, with combined output SHA-256 `fce436f8d6a25b27e60b86ec92396df429fed2b44afa8bf1dfa34f50365e87d7`. Each declaration uses only `propext`, `Classical.choice` and `Quot.sound`. The review checked the seven v1 declarations, four v2 paper entries and twenty supporting checks. A supplementary independent audit covered 102 declarations, including the original seven and the public theorems in the added modules. All axiom sets were subsets of the same three. No proof holes, new axioms or native decision proofs were found in the project sources.
 
 The nonauthor reviewer independently reconstructed the named claims from the paper, compared the actual predicates and definitions, checked the timing and randomness assumptions and repeated the build and kernel replay. The reviewers share a model family, host, SDK and upstream cache provenance. No cross-machine independence or human review is claimed. The two local kernel runs replay project definitions against the imported dependencies.
 
@@ -109,4 +111,4 @@ assert lines.encode() == (root / "SHA256SUMS.txt").read_bytes()
 print(sha(payload.encode()), sha(lines.encode()))
 ```
 
-The original paper and new documentation are available under CC BY 4.0. The original Lean files, new Lean proofs and configuration are available under Apache-2.0 within the [license scope](LICENSE.md). LamKappa serves as release maintainer. Please use the [reporting instructions](README.md#reporting-a-problem) for possible errors.
+The original paper and documentation, including the v3 research path, are available under CC BY 4.0. The original Lean files, proofs added in v2 and configuration are available under Apache-2.0 within the [license scope](LICENSE.md). LamKappa serves as release maintainer. Please use the [reporting instructions](README.md#reporting-a-problem) for possible errors.

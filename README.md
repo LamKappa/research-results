@@ -14,7 +14,7 @@ For two signed binary arrays, find the minimum sum of two entries for every inde
 
 With unit-cost addition, subtraction and comparison on unbounded integer registers, the deterministic algorithm in Theorem A runs in $L^{3/2+o(1)}\mathrm{poly}(B)$ worst-case time. Here $L$ is the total length and $B$ covers input and address widths. Theorem B gives $O((L+1)^{3/2}\mathrm{poly}(B))$ time. Both bounds have Lean proofs. Neither result gives this time on a short-word Word RAM or for arbitrary real inputs.
 
-[Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [AI research path](results/min-plus-convolution/integer-registers/research/route.md) · [Lean A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [Lean B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
+[Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [AI research path](results/min-plus-convolution/README.md#ai-research-path) · [Lean A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [Lean B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
 
 ## 3SUM on the additive Real RAM
 
@@ -24,7 +24,7 @@ With unit-cost addition, subtraction and comparison on unbounded integer registe
 
 For every target in a third list, find a pair from the first two real lists with that sum. Return the original indices or report that no pair exists. On this Real RAM, the Las Vegas algorithm takes $n^{3/2}\exp(O(\sqrt{\log n}))$ expected time per input and the deterministic algorithm takes $n^{5/3}\exp(O(\sqrt{\log n}))$ worst-case time.
 
-[Paper (PDF, 18 pages)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lean proofs of R, D and S](results/3sum/real-ram/formal/RealT4/Paper.lean) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Real-All-Nums-3SUM and the cost model](results/3sum/README.md)
+[Paper (PDF, 18 pages)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [AI research path](results/3sum/README.md#ai-research-path) · [Lean proofs of R, D and S](results/3sum/real-ram/formal/RealT4/Paper.lean) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Real-All-Nums-3SUM and the cost model](results/3sum/README.md)
 
 ## Online bin packing
 
@@ -40,7 +40,7 @@ First-Fit is optimal among deterministic algorithms for OBP-DD at every item siz
 
 The Steiner problem in graphs asks for a minimum-cost tree connecting a specified set of terminals. Other vertices may be used. For undirected graphs with nonnegative rational costs, the paper gives a deterministic polynomial-time algorithm with a guarantee strictly below 1.385 at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
-[Paper (PDF, 25 pages)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [AI research path](results/steiner-tree/approximation/research/route.md) · [Lean theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Model and verification](results/steiner-tree/README.md)
+[Paper (PDF, 25 pages)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [AI research path](results/steiner-tree/README.md#ai-research-path) · [Lean theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Model and verification](results/steiner-tree/README.md)
 
 ## Steiner forests
 

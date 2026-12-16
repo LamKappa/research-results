@@ -1,10 +1,12 @@
 # Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries
 
-**Additive Real RAM · AI research candidate · 3sum/real-ram/v2 · 16 December 2026.** This paper solves Real 3SUM, including the all-target version known as Real-All-Nums-3SUM, on a Real RAM with exact unit-cost real addition, subtraction and comparison. Every doubling is charged. A real register can accumulate a coefficient of polynomial bit length. Short words handle control, addresses and ordinary integer arithmetic. **The same bounds are not established for an $O(\log n)$-bit Word RAM or a model charging by coefficient length.**
+**Additive Real RAM · AI research candidate · 3sum/real-ram/v3 · 16 December 2026.** This paper solves Real 3SUM, including the all-target version known as Real-All-Nums-3SUM, on a Real RAM with exact unit-cost real addition, subtraction and comparison. Every doubling is charged. A real register can accumulate a coefficient of polynomial bit length. Short words handle control, addresses and ordinary integer arithmetic. **The same bounds are not established for an $O(\log n)$-bit Word RAM or a model charging by coefficient length.**
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [R, D and S in Lean](formal/RealT4/Paper.lean) · [Lemma P](formal/RealT4/PrescribedRam.lean#L39) · [Build guide](formal/README.md) · [Verification](verification.md) · [Licenses](LICENSE.md)
 
-**What changed in v2.** The [v1 manuscript](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) and [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) remain the mathematical reference. Both paper files are unchanged. The new Lean proofs connect the running programs to charged RAM steps, derive the uniform prefix law from independent fair bits and prove the final time inequalities. Page 18 describes the evidence available with v1. See the [new time statements](formal/RealT4/PaperTime.lean#L94) for the extension.
+**Research path in v3.** The [diagram and sources](research/route.md) trace the two searches and their verification. This documentation update preserves the v1 paper and all [v2 Lean evidence](https://github.com/LamKappa/research-results/tree/f0e8eca6fedb8988753d719473562d1bb40fc1ea/results/3sum/real-ram).
+
+**What changed in v2.** The [v1 manuscript](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) and [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) remain the mathematical reference. Both paper files are unchanged. The Lean proofs added in v2 connect the running programs to charged RAM steps, derive the uniform prefix law from independent fair bits and prove the final time inequalities. Page 18 describes the evidence available with v1. See the [v2 time statements](formal/RealT4/PaperTime.lean#L94) for the extension.
 
 ## What the algorithms return
 
@@ -17,13 +19,13 @@ The three lists $A,B,C$ each have length at most $n$. Their entries can be arbit
 | S | Both Real RAM bounds for a single list. Each third index gets a zero-sum witness at three pairwise distinct original indices, or a negative answer. | Section 11.1 and both end-to-end proofs |
 | P | Deterministic evaluation of prescribed entries of a short signed integer matrix product, with a positive real scale. Repeated records and repeated requests are allowed. | Section 3, equation (1) |
 
-The cost includes building the tables, ordering the data, reading random bits, processing unsuccessful selections, recovering the original indices and writing the answers. The [Lean entry file](formal/RealT4.lean) checks the four new paper claims alongside the seven original statements, including the two per-position witness equivalences. A negative answer is exactly `(false,0,0)`. The theory concerns algorithms in the stated model. The Lean project is a proof development and supplies no numerical performance benchmark.
+The cost includes building the tables, ordering the data, reading random bits, processing unsuccessful selections, recovering the original indices and writing the answers. The [Lean entry file](formal/RealT4.lean) checks the four v2 formal statements of the paper claims alongside the seven original statements, including the two per-position witness equivalences. A negative answer is exactly `(false,0,0)`. The theory concerns algorithms in the stated model. The Lean project is a proof development and supplies no numerical performance benchmark.
 
 ## Method and related work
 
 Progression-free row codes isolate requested coefficients. A descending pass shares the shifts across a batch. Biasing every coefficient allows signed digits to be recovered by exact order comparisons. Reduction modulo a small prime can change those comparisons. In the deterministic search a failed proximity query certifies a gap over the entire cell, so the next round still uses only one actual anchor per endpoint test.
 
-The v1 manuscript records a literature comparison dated 14 December 2026. This evidence update retains its scope. For the Real RAM results, see [Alman and Vassilevska Williams, Theorem 35 and Lemma 36(b)](https://arxiv.org/abs/2610.06783v1) and [Chan, Itakura, Ma and Yu, Corollary 5.10](https://arxiv.org/abs/2610.42012v2). The latter limits comparisons of input reals to very short sums and differences. [Fischer, Polak and Schmidt, Section 1.1](https://arxiv.org/abs/2610.10153v1) explain the different cost rule of realistic comparison-addition. The paper makes no priority claim.
+The v1 manuscript records a literature comparison dated 14 December 2026. The v2 evidence update retained its scope. For the Real RAM results, see [Alman and Vassilevska Williams, Theorem 35 and Lemma 36(b)](https://arxiv.org/abs/2610.06783v1) and [Chan, Itakura, Ma and Yu, Corollary 5.10](https://arxiv.org/abs/2610.42012v2). The latter limits comparisons of input reals to very short sums and differences. [Fischer, Polak and Schmidt, Section 1.1](https://arxiv.org/abs/2610.10153v1) explain the different cost rule of realistic comparison-addition. The paper makes no priority claim.
 
 ## Rebuilding and citing
 

@@ -1,3 +1,7 @@
+## v3 · route · 2026-12-16
+
+The [AI research path](research/route.md) traces the prescribed matrix entries and the two Real RAM algorithms, including the work needed to account for their running times. The v1 paper, Hexagon version and v2 Lean proofs are unchanged.
+
 ## v2 · evidence · 2026-12-16
 
 Added [Real RAM proofs for R, D and S](formal/RealT4/Paper.lean) and the [resource bounds for Lemma P](formal/RealT4/PrescribedRam.lean#L39). The proof connects instruction charges, independent fair bits and the finite bounds to the paper's running times. The v1 PDF and TeX are unchanged. See the [replay record](verification.md) for evidence and limits.

@@ -32,3 +32,14 @@ In [Cygan et al., Section 1.2](https://arxiv.org/pdf/1702.07669v2#page=2), **Min
 Theorem A uses [Lemma P of the Real 3SUM paper](https://github.com/LamKappa/research-results/blob/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram/paper.pdf#page=3) to compute prescribed entries of a sparse matrix product.
 
 [Source](integer-registers/paper.tex) · [Lean build and replay](integer-registers/formal/README.md) · [Verification record](integer-registers/verification.md) · [Version history](integer-registers/CHANGELOG.md)
+
+## AI research path
+
+[Research record and sources](integer-registers/research/route.md) · [Paper](integer-registers/paper.pdf) · [Verification](integer-registers/verification.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/min-plus-convolution/integer-registers/1cbe30bf1460b224-dark.png">
+  <img src="../../assets/research/min-plus-convolution/integer-registers/1cbe30bf1460b224-light.png" alt="Research path for Integer Min-Plus Convolution with Unbounded Integer Registers">
+</picture>
+
+[All research paths](../../RESEARCH.md)

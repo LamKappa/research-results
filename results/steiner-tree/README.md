@@ -19,3 +19,14 @@ Page 24 compares this proof with the one by [Ilya Hajiaghayi and Mohammad Hajiag
 - [Verification](approximation/verification.md) maps claims to proofs and records the limits of the checks. [Changes](approximation/CHANGELOG.md) · [Editable source](approximation/paper.tex)
 
 The [Steiner forests](../steiner-forests/README.md) notes study different constraints on the number of components or open facilities. The 1.385 bound here concerns a single tree.
+
+## AI research path
+
+[Research record and sources](approximation/research/route.md) · [Paper](approximation/paper.pdf) · [Verification](approximation/verification.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-tree/approximation/e2683e00b20c058b-dark.png">
+  <img src="../../assets/research/steiner-tree/approximation/e2683e00b20c058b-light.png" alt="Research path for A 1.385-Approximation for Steiner Tree">
+</picture>
+
+[All research paths](../../RESEARCH.md)
