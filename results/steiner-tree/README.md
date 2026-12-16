@@ -12,7 +12,7 @@ Page 24 compares this proof with the one by [Ilya Hajiaghayi and Mohammad Hajiag
 
 ## Reading and checking the result
 
-- [Theorem 1 and Proposition 2](approximation/paper.pdf) state the algorithmic and LP guarantees. Figure 3 on page 13 illustrates why two different reconnections are needed.
+- [Theorem 1 and Proposition 2](approximation/paper.pdf) ([Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1)) state the algorithmic and LP guarantees. Figure 3 on page 13 illustrates why two different reconnections are needed.
 - [The certificate checker](approximation/check_certificate.py) checks the finite inequality in Section 7.4. [The Lean entry point](approximation/formal/ST/Addendum/Readback.lean#L48) connects the original graph, the output tree and the running time.
 - [Verification](approximation/verification.md) maps claims to proofs and records the limits of the checks. [Changes](approximation/CHANGELOG.md) · [Editable source](approximation/paper.tex)
 
