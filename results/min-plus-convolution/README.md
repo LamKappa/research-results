@@ -4,13 +4,13 @@ Given two signed binary arrays, minimize the sum of their entries separately for
 
 | Paper | Model | Version |
 | --- | --- | --- |
-| [Integer Min-Plus Convolution with Unbounded Integer Registers](integer-registers/README.md) | Unit-cost exact addition, subtraction and comparison on auxiliary integer registers. No short-word Word RAM or arbitrary-real-input bound. | v4 · AI research candidate · [paper v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) |
+| [Integer Min-Plus Convolution with Unbounded Integer Registers](integer-registers/README.md) | Unit-cost exact addition, subtraction and comparison on auxiliary integer registers. No short-word Word RAM or arbitrary-real-input bound. | v5 · AI research candidate · [paper v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) |
 
 The registers start from one. Every doubling costs an addition, even when the result grows far beyond a machine word. Ordinary data, addressing, control and output are charged by bit length.
 
 ## Two deterministic worst-case bounds
 
-[Problem statement](integer-registers/research/problem.md) · [Why a witness does not count all ties](integer-registers/research/development.md)
+[AI research path](integer-registers/research/route.md)
 
 Let $L$ be the total length of both arrays. Write $M$ for the largest supplied magnitude length, raised to at least one. Then $B=M+\mathrm{bits}(L)+6$, counting one bit for zero.
 
@@ -27,7 +27,7 @@ For the arrays $(0,1)$ and $(-1,0)$ at index sum $1$, both $(0,1)$ and $(1,0)$ g
 
 ## Related problems
 
-In [Cygan et al., Section 1.2](https://arxiv.org/pdf/1702.07669v2#page=2), **MinConv** asks for the first $n$ values on two length-$n$ arrays. Reversing both arrays gives the other end. This equivalence concerns the values. [Section 2](integer-registers/paper.pdf#page=2) compares the bit and real models and discusses [earlier work on the Min-Plus Convolution Hypothesis](https://arxiv.org/pdf/2610.06783v1#page=10). The register bounds here give no refutation in the conventional model.
+In [Cygan et al., Section 1.2](https://arxiv.org/pdf/1702.07669v2#page=2), **MinConv** asks for the first $n$ values on two arrays of length $n$. Reversing both arrays gives the other end. This equivalence concerns the values. [Section 2](integer-registers/paper.pdf#page=2) compares the bit and real models and discusses [earlier work on the Min-Plus Convolution Hypothesis](https://arxiv.org/pdf/2610.06783v1#page=10). The register bounds here give no refutation in the conventional model.
 
 Theorem A uses [Lemma P of the Real 3SUM paper](https://github.com/LamKappa/research-results/blob/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram/paper.pdf#page=3) to compute prescribed entries of a sparse matrix product.
 

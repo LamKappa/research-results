@@ -1,10 +1,10 @@
 # Verification of Integer Min-Plus Convolution with Unbounded Integer Registers
 
-**AI research candidate · min-plus-convolution/integer-registers/v4 · 16 December 2026.** The two programs use unbounded integer registers with unit-cost addition, subtraction and comparison. Ordinary work is bit charged. No corresponding short-word Word RAM or arbitrary-real-input result is claimed. No human proof review is claimed. There has been no peer review.
+**AI research candidate · min-plus-convolution/integer-registers/v5 · 16 December 2026.** The two programs use unbounded integer registers with unit-cost addition, subtraction and comparison. Ordinary work is bit charged. No corresponding short-word Word RAM or arbitrary-real-input result is claimed. No human proof review is claimed. There has been no peer review.
 
 [Theorem A](formal/Evidence/TheoremA.lean#L81) · [Theorem B](formal/Evidence/TheoremB.lean#L16) · [Rebuild instructions](formal/README.md) · [Manuscript](paper.pdf) · [Source](paper.tex)
 
-Version 4 adds a reconstructed [problem](research/problem.md) and a retrospective [development guide](research/development.md). The checks below refer to the unchanged v1 paper and v3 proof package. We did not rerun Lean or conduct a fresh solving experiment from the problem statement.
+Version 5 adds the [AI research path](research/route.md). Its sources are the v1 paper, the [prescribed-entry result](https://github.com/LamKappa/research-results/blob/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram/paper.tex#L250) and the v3 proof and review records. The checks below are unchanged. We did not recompile the paper or rerun Lean for v5.
 
 ## Which version does the evidence cover?
 

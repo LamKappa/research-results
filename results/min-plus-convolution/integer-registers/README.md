@@ -1,14 +1,12 @@
 # Integer Min-Plus Convolution with Unbounded Integer Registers
 
-**AI research candidate · min-plus-convolution/integer-registers/v4 · 16 December 2026.** We study integer min-plus convolution (MinConv) with unbounded integer registers. Only exact addition, subtraction and comparison of auxiliary integers have unit cost. Ordinary input, addressing, control and output are charged by bits. **Neither time bound is established here on a short-word Word RAM or for arbitrary real inputs.**
+**AI research candidate · min-plus-convolution/integer-registers/v5 · 16 December 2026.** We study integer min-plus convolution (MinConv) with unbounded integer registers. Only exact addition, subtraction and comparison of auxiliary integers have unit cost. Ordinary input, addressing, control and output are charged by bits. **Neither time bound is established here on a short-word Word RAM or for arbitrary real inputs.**
 
 **Version 3 adds Lean proofs of both theorem statements, including their time bounds in Model A.** The [version 1 paper](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) is unchanged. Its description of proof coverage records what was available in version 1. Theorem B now has a proof using one prime per band for the convolution requests.
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Theorem A](formal/Evidence/TheoremA.lean#L81) · [Theorem B](formal/Evidence/TheoremB.lean#L16) · [Build and replay](formal/README.md) · [Verification and limits](verification.md) · [Licenses](LICENSE.md)
 
-[Standalone problem](research/problem.md) · [How the argument developed](research/development.md)
-
-Version 4 adds these two reading files under [CC BY 4.0](LICENSE.md). The article remains at [v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) and the extended Lean evidence at [v3](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v3).
+[AI research path](research/route.md) · Version 5 records how we obtained two algorithms and revised their cost accounting during formalization. The [paper remains at v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) and the [extended proofs at v3](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v3).
 
 ## Output and guarantees
 
@@ -31,7 +29,7 @@ For B, one requested row fixes the left block. It can occur at most once per out
 
 ## Comparisons checked on 16 December 2026
 
-[Cygan et al., Section 1.2](https://arxiv.org/pdf/1702.07669v2#page=2) use MinConv for the first $n$ values of two length-$n$ arrays. Restricting the result gives those values. Reversing both inputs and combining the two prefixes gives all values. Witnesses and tie counts are additional requirements. [Fischer, Jin and Xu, Section 1 and footnote 1](https://arxiv.org/pdf/2610.10354v1#page=3) specify the polynomial-weight Word RAM convention. [Alman and Vassilevska Williams, p. 10](https://arxiv.org/pdf/2610.06783v1#page=10) report a refutation of the conventional hypothesis. Neither claim here gives that refutation.
+[Cygan et al., Section 1.2](https://arxiv.org/pdf/1702.07669v2#page=2) use MinConv for the first $n$ values of two arrays of length $n$. Restricting the result gives those values. Reversing both inputs and combining the two prefixes gives all values. Witnesses and tie counts are additional requirements. [Fischer, Jin and Xu, Section 1 and footnote 1](https://arxiv.org/pdf/2610.10354v1#page=3) specify the polynomial-weight Word RAM convention. [Alman and Vassilevska Williams, p. 10](https://arxiv.org/pdf/2610.06783v1#page=10) report a refutation of the conventional hypothesis. Neither claim here gives that refutation.
 
 For arrays of length at most $n$ allowing positive infinity, [Chen, Mao and Zhang, Lemma 5.1](https://arxiv.org/pdf/2611.24386v1#page=31) give deterministic bit complexity $\widetilde O(n^{1.99985})\mathrm{poly}(B)$ for values and finite witnesses. [Zhou, Definition 3.4 and Lemmas 3.5–3.6](https://arxiv.org/pdf/2611.15792v1#page=11) gives the corresponding randomized exponent 1.9601397040925 with joint error at most $\eta$ and polynomial dependence on $B+\log(1/\eta)$.
 

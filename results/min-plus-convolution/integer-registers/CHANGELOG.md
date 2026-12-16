@@ -1,6 +1,6 @@
-## v4 · guide · 2026-12-16
+## v5 · route · 2026-12-16
 
-The [standalone question](research/problem.md) gives the input, output and computation model. The [guide](research/development.md) shows how a tie can return at full precision and when a single prime suffices for a batch of counts. The paper remains at v1 and the Lean evidence at v3.
+The [AI research path](research/route.md) replaces the v4 web supplement. It traces the two counting methods and the changes to the cost analysis during formalization. The v1 paper and v3 Lean proofs are unchanged.
 
 ## v3 · evidence · 2026-12-16
 
