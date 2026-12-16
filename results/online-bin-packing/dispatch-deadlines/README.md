@@ -1,14 +1,16 @@
 # Optimal Rules for Online Bin Packing with Dispatch Deadlines
 
-**online-bin-packing/dispatch-deadlines · v4 · AI research candidate · 16 December 2026**
+**online-bin-packing/dispatch-deadlines · v5 · AI research candidate · 16 December 2026**
 
 In Online Bin Packing with Dispatch Deadlines (OBP-DD), First-Fit attains the optimal deterministic competitive ratio **16/7**. The same optimum holds for the absolute and asymptotic ratios. Version 2 adds a **parametric analysis for bounded item sizes**, with a sharp result for every size cap.
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Theorems 1–7 and Lemma 1 in Lean](formal/Candidate/Dispatch.lean) · [Build instructions](verification.md#reproduction) · [Verification record](verification.md)
 
+**[AI research path](research/route.md) (v5).** This account traces the early drafts, the choice of placement rules, the size cap and the Lean review. The paper remains v2 and the dispatch proofs remain v4. The new text and diagram use [CC BY 4.0](licenses/CC-BY-4.0.txt).
+
 **Lean evidence update (v4).** The 19-page paper and its original Lean library are v2. [The v3 web revision](https://github.com/LamKappa/research-results/tree/f62dcdb1c6a23243b212cbc7bdf11e0bcf4ca881/results/online-bin-packing/dispatch-deadlines) fixed the web display of the parameter formula. Version 4 formalizes the correspondence between dated dispatches and permanent bin records. Each theorem has a direct Lean statement. All seven results, the paper and the original proof files are unchanged.
 
-The [dated model](formal/Candidate/Dispatch/Model.lean) includes voluntary departures. Between arrivals the rule may send a bin before its earliest deadline. At the next arrival a bin that has already left is unavailable, even if its original deadlines would allow reuse. The new proofs derive legal placements on live bins, preserve the number of bins used and identify the same offline optimum. See the [dispatch proofs](verification.md#dispatch-and-causality) and the [original entry](formal/Candidate.lean).
+The [dated model](formal/Candidate/Dispatch/Model.lean) includes voluntary departures. Between arrivals the rule may send a bin before its earliest deadline. At the next arrival a bin that has already left is unavailable, even if its original deadlines would allow reuse. The v4 proofs derive legal placements on live bins, preserve the number of bins used and identify the same offline optimum. See the [dispatch proofs](verification.md#dispatch-and-causality) and the [original entry](formal/Candidate.lean).
 
 ## What changes when all items are small?
 
@@ -16,7 +18,7 @@ Fix a real cap $0<\eta\le 1$ and require every size to be at most $\eta$. Put $r
 
 $$R_\eta=2+\frac{r}{r^2+r+1}.$$
 
-First-Fit achieves this without using the cap. A competing rule may know the cap and need only be legal on inputs respecting it. For every such deterministic rule, every $p<R_\eta$, every real $C$ and every natural $m$, there is a fixed finite input with $\mathrm{OPT}\ge m$ and cost greater than $p\,\mathrm{OPT}+C$.
+First-Fit achieves this without using the cap. A competing rule may know the cap and need only be legal on inputs respecting it. For every such deterministic rule, every $p<R_\eta$, every real $C$ and every natural $m$, there is a fixed finite input with $\mathrm{OPT}\ge m$ and cost greater than $p \mathrm{OPT}+C$.
 
 | Cap on every item | Both optimal ratios |
 | --- | --- |

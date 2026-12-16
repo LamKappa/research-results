@@ -1,3 +1,7 @@
+## v5 · route · 2026-12-16
+
+The [AI research path](research/route.md) distinguishes the original unrestricted analysis, the extension to bounded item sizes and the subsequent proof of dispatch behavior. The entry also removes a spacing command from the product in the lower bound to prevent a stray comma on GitHub. The v2 paper and v4 Lean evidence are unchanged.
+
 ## v4 · evidence · 2026-12-16
 
 Added [direct proofs of Theorems 1–7 and Lemma 1](formal/Candidate/Dispatch.lean). The evidence now includes dated dispatches, preservation of the online bin count and offline minimum, and the volume inequalities. The two-bin load condition in Lemma 1 follows from Any-Fit. The paper, attribution and previously released Lean sources are unchanged. Cite the [v2 paper](https://github.com/LamKappa/research-results/releases/tag/online-bin-packing/dispatch-deadlines/v2) and this v4 evidence.

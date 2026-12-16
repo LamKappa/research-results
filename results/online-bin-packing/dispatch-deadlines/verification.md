@@ -1,8 +1,10 @@
-# Verification of online-bin-packing/dispatch-deadlines · v4
+# Verification of online-bin-packing/dispatch-deadlines · v5
 
 **AI research candidate · 16 December 2026. No human proof review is claimed.**
 
 The [19-page paper](paper.pdf) on Online Bin Packing with Dispatch Deadlines (OBP-DD) and its original Lean library remain v2. [The v3 web revision](https://github.com/LamKappa/research-results/tree/f62dcdb1c6a23243b212cbc7bdf11e0bcf4ca881/results/online-bin-packing/dispatch-deadlines) fixed the display of the parameter formula. The evidence supplement `online-bin-packing/dispatch-deadlines/v4` adds a timed dispatch model, the two simulations on page 2 and [direct theorem statements](formal/Candidate/Dispatch.lean). The [build commands](#reproduction) select the additional module explicitly.
+
+**[AI research path](research/route.md) (v5).** We checked the account against earlier records and published proofs, compared the files with v4 and reviewed both diagram themes locally. Only the route and its two entry pages changed. The README uses a plain space in the product of the coefficient and OPT to avoid a spurious comma on GitHub. The paper, Lean inputs and earlier evidence are unchanged. No new Lean run or paper build was performed for v5.
 
 ## Credit and evidence
 
@@ -110,13 +112,13 @@ Two clean builds used the pinned SDK and separate project directories on the sam
 - The reviewer who ran the second build reconstructed the dependencies of 1,668 project declaration entries with 1,662 distinct names. The traversal reached 11,623 declarations. For every one of the 140 audited roots the axioms were exactly `propext`, `Classical.choice` and `Quot.sound`. The project declares no extra axioms and uses no unfinished proof or native decision shortcut. Eleven Lean-generated `_unsafe_rec` implementation helpers occur in the module inventory. None is reachable from the audited roots.
 - The independent reviewer also checked 17 restatements and 25 boundary and consistency checks. These include an immediate-dispatch policy, a departed bin that would pass a deadline-only test, tied arrivals, tightened deadlines, duplicate items, empty inputs, capacity and an algorithm defined only on promised histories. These auxiliary checks are separate from the supplied proofs.
 - Codex was used for the v4 formalization, verification and documentation. The two runs share the Lean kernel implementation, compiler and prepared public dependencies. The full replay uses that same kernel starting from an empty environment. Separate AI reviews can share blind spots. No human proof review is claimed.
-- A scratch rebuild of the original TeX with the published settings gave exactly the retained PDF. The publication files were copied unchanged. This revision adds no result to the article.
+- A scratch rebuild of the original TeX with the published settings gave exactly the retained PDF. The publication files were copied unchanged. The v4 revision added no result to the article.
 
 ## Earlier scope and checks (v2)
 
-Relative to [version 1](https://github.com/LamKappa/research-results/tree/81bd0bca0b816b0454ef6ddd2cf2f2448f24940d/results/online-bin-packing/dispatch-deadlines), version 2 keeps the title and six theorem numbers, adds Theorem 7, Figure 2 and Appendix C, and updates the statement map. The 62 previous formal input paths are all present. Of these, 52 are byte-identical, including `OBP/Model.lean`, all EF and BF modules, the toolchain specification and the dependency lock. Seven lower-bound modules now share lemmas or track the size promise. The other three changed inputs are the combined entry, audit and Lake configuration. The twelve new files in `Param/` prove the classification.
+Relative to [version 1](https://github.com/LamKappa/research-results/tree/81bd0bca0b816b0454ef6ddd2cf2f2448f24940d/results/online-bin-packing/dispatch-deadlines), version 2 keeps the title and six theorem numbers, adds Theorem 7, Figure 2 and Appendix C, and updates the statement map. The 62 previous formal input paths are all present. Of these, 52 are byte-identical, including `OBP/Model.lean`, all EF and BF modules, the toolchain specification and the dependency lock. In v2, seven lower-bound modules share lemmas or track the size promise. The other three changed inputs are the combined entry, audit and Lake configuration. The twelve new files in `Param/` prove the classification.
 
-The public theorem statements from version 1 remain available. Some internal interfaces have changed. In particular, `State` now takes a `Plan`, and the inventory arguments use that plan's fee, prices and uniform gain. The obligations for the original four outcomes and the new variable-length blocks are proved separately. Neither theorem assumes those obligations of the online algorithm.
+The public theorem statements from version 1 remain available. Some internal interfaces have changed. In v2, `State` takes a `Plan`, and the inventory arguments use that plan's fee, prices and uniform gain. The obligations for the original four outcomes and the new variable-length blocks are proved separately. Neither theorem assumes those obligations of the online algorithm.
 
 The following checks were recorded for v2 and concern its original 74 inputs.
 
