@@ -1,12 +1,12 @@
 # A 1.385-Approximation for Steiner Tree
 
-**steiner-tree/approximation · v4 · 16 December 2026 · AI research candidate** · Web edition. Cite the unchanged 25-page paper from [GitHub v2](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v2/results/steiner-tree/approximation) ([Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1)).
+**steiner-tree/approximation · v5 · 16 December 2026 · AI research candidate** · Web edition. Cite the unchanged 25-page paper from [GitHub v2](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v2/results/steiner-tree/approximation) ([Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1)).
 
 For Steiner Tree, also called the Steiner problem in graphs, we give a deterministic 1.385-approximation in polynomial bit time. The input is a finite undirected graph with nonnegative rational edge costs and a terminal set. The objective is to buy a minimum-cost tree containing all terminals. Other vertices may be used. The returned tree satisfies the same bound against the hypergraphic partition LP.
 
 [Paper, 25 pages](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](check_certificate.py) · [Lean build](verification.md#lean-build-and-axioms) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/README.md) · [History](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/approximation/CHANGELOG.md)
 
-**Web version 4.** The [standalone problem](research/problem.md) gives the research question without the method. Share just that file for a separate attempt. The [development guide](research/development.md) traces the change in exchange prices and explains which steps need a new argument in other settings.
+[AI research path](research/route.md) · Web version 5 traces the exchange, the pricing error caught before publication and the dependencies of the final proof.
 
 **Web version 3** corrected the display of a product in the inequality below.
 

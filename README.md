@@ -1,6 +1,6 @@
 # Research notes
 
-[Problem statements only](PROBLEMS.md) · Try a problem before reading the results below.
+[AI research paths](RESEARCH.md) · Technical dependencies, changes of approach and verification milestones.
 
 Selected AI-generated arguments in theoretical computer science and combinatorial optimization. The notes are shared for scrutiny, reuse and correction.
 
@@ -14,7 +14,7 @@ For two signed binary arrays, find the minimum sum of two entries for every inde
 
 With unit-cost addition, subtraction and comparison on unbounded integer registers, the deterministic algorithm in Theorem A runs in $L^{3/2+o(1)}\mathrm{poly}(B)$ worst-case time. Here $L$ is the total length and $B$ covers input and address widths. Theorem B gives $O((L+1)^{3/2}\mathrm{poly}(B))$ time. Both bounds have Lean proofs. Neither result gives this time on a short-word Word RAM or for arbitrary real inputs.
 
-[Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Research guide](results/min-plus-convolution/integer-registers/research/development.md) · [Lean A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [Lean B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
+[Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Lean A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [Lean B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
 
 ## 3SUM on the additive Real RAM
 
@@ -40,7 +40,7 @@ First-Fit is optimal among deterministic algorithms for OBP-DD at every item siz
 
 The Steiner problem in graphs asks for a minimum-cost tree connecting a specified set of terminals. Other vertices may be used. For undirected graphs with nonnegative rational costs, the paper gives a deterministic polynomial-time algorithm with a guarantee strictly below 1.385 at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
-[Paper (PDF, 25 pages)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Research guide](results/steiner-tree/approximation/research/development.md) · [Lean theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Model and verification](results/steiner-tree/README.md)
+[Paper (PDF, 25 pages)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [AI research path](results/steiner-tree/approximation/research/route.md) · [Lean theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Model and verification](results/steiner-tree/README.md)
 
 ## Steiner forests
 
@@ -61,9 +61,9 @@ In clustering terms, the first problem partitions the terminals into k nonempty 
 
 The facility model extends the zero-opening-cost setting in [Lai and Xu, *Improved algorithms for joint optimization of facility locations and network connections*](https://doi.org/10.1016/j.ejor.2015.10.003).
 
-## How to read a note
+## Scope and verification
 
-Start with the exact claim and model. Each entry links to a complete argument, a verification record, a short AI disclosure and the terms for reuse. The verification record separates a mathematical argument from what a small executable check can establish.
+Each entry specifies the claim and model and links to a complete argument, a verification record, a short AI disclosure and the terms for reuse. The verification record separates a mathematical argument from what a small executable check can establish.
 
 ## Credit and corrections
 

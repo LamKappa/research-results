@@ -1,6 +1,6 @@
-# Verification of steiner-tree/approximation v4
+# Verification of steiner-tree/approximation v5
 
-**Web version 4.** The paper is unchanged from GitHub v2 and [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1). This update adds reading material only.
+**Web version 5.** The paper is unchanged from GitHub v2 and [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1). This update documents the research path.
 
 ## Web version 3
 
@@ -12,11 +12,11 @@
 
 The main entry is [`ST.Bare.with_full_columns`](formal/ST/Addendum/Readback.lean#L48). Read it together with [`Execution`, `Output` and `Quality`](formal/ST/Addendum/Specification.lean) and [`ST.Full.equal`](formal/ST/Addendum/FullEquality.lean#L91). The [build target](formal/ProofBundle.lean) also exposes `steinerTree1385 : ST.Main`. That shorter theorem uses a different header convention. Use the bare entry for the paper's input and the comparison to both LP minima.
 
-## Version 4 reading material
+## Version 5 research record
 
-The [problem](research/problem.md) is a retrospective reconstruction for general graphs. We checked it for self-containment and compared the [development guide](research/development.md) with the published proof and its [dependencies](README.md#dependencies). We did not try to solve the problem from the reconstructed text alone.
+The [AI research path](research/route.md) draws on project records. We checked the changes against the published argument and the [two dependencies on the forest paper](README.md#dependencies) against the cited sources and their uses here. The error concerned a candidate before the first release.
 
-We compared all 244 files with GitHub v3. Only this page and the entry README changed among those files. The two reading files are new. The paper, certificate, checker and all 235 Lean and configuration inputs are byte-identical. The existing verification record applies unchanged. We did not recompile the paper or rerun the proof checks for this edition.
+Only the web documentation changed. The paper, checker, certificate and 235 Lean source and configuration files match GitHub v4 byte for byte. The verification scope is unchanged. We did not recompile the paper or rerun the checks on the proofs.
 
 ## Version 2 review
 

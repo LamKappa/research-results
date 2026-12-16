@@ -1,6 +1,6 @@
-## v4 · guide · 2026-12-16
+## v5 · route · 2026-12-16
 
-The [standalone question](research/problem.md) gives the graph model and the goal of improving on ln 4. The [guide](research/development.md) traces the exchange argument and explains the cost of changing a link endpoint. The paper remains at v2. All published proofs and certificate files are unchanged.
+The [AI research path](research/route.md) replaces the v4 web supplement. It records the transfer from k-Sum-of-Steiner and a pricing error repaired before v1. The v2 paper, Lean proofs and certificate are unchanged.
 
 ## v3 · editorial · 2026-12-16
 
