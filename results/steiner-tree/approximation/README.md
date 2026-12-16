@@ -1,10 +1,12 @@
 # A 1.385-Approximation for Steiner Tree
 
-**steiner-tree/approximation · v1 · 14 December 2026 · AI research candidate**
+**steiner-tree/approximation · v2 · 16 December 2026 · AI research candidate**
 
 For Steiner Tree, also called the Steiner problem in graphs, we give a deterministic 1.385-approximation in polynomial bit time. The input is a finite undirected graph with nonnegative rational edge costs and a terminal set. The objective is to buy a minimum-cost tree containing all terminals. Other vertices may be used. The returned tree satisfies the same bound against the hypergraphic partition LP.
 
-[Paper, 24 pages](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](check_certificate.py) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/README.md) · [History](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/approximation/CHANGELOG.md)
+[Paper, 25 pages](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](check_certificate.py) · [Lean build](verification.md#lean-build-and-axioms) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/README.md) · [History](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/approximation/CHANGELOG.md)
+
+**Version 2.** This related-work update adds a [comparison with Hajiaghayi and Hajiaghayi](#concurrent-work) and links to the proof sources. The algorithm, constants, statements, proofs, certificate and Lean project are unchanged from [version 1](https://github.com/LamKappa/research-results/tree/86493b8f66c23894fd6d36a52114b121601a4ba9/results/steiner-tree/approximation).
 
 ## Results
 
@@ -29,7 +31,19 @@ Sections 7–8 coordinate the rebates on one insertion tree. A finite inequality
 
 The name and connection objective follow [Dreyfus and Wagner, Section 1](https://doi.org/10.1002/net.3230010302). With nonnegative costs a connecting edge set can be pruned to a tree without paying more. This formulation also allows zero costs.
 
-[Byrka et al., Theorem 21](https://people.idsia.ch/~grandoni/Pubblicazioni/BGRS12jacm.pdf) obtain an expected $\ln 4+\varepsilon$ ratio, [Goemans et al., Theorem 2.5](https://arxiv.org/abs/1111.7280v2) give a deterministic $\ln 4$ rounding bound relative to a supplied fractional solution, and [Traub and Zenklusen, Lemma 3.8 and Theorem 3.10](https://arxiv.org/abs/2107.07403v1) obtain $\ln 4+\varepsilon$ by local search. Their LP comparison uses the restricted directed component LP. The option to move old links lets the search collect rebates and yields a fixed bound strictly below $\ln 4$ on general graphs. Section 2.1 discusses the relation to the static witness objective. We use the partition approach and libraries from [Witness Exchanges for Steiner Forests with Component or Facility Budgets, v2](https://github.com/LamKappa/research-results/tree/steiner-forests/paper/v2/results/steiner-forests/paper). Literature checked on 14 December 2026. No priority claim is made.
+[Byrka et al., Theorem 21](https://people.idsia.ch/~grandoni/Pubblicazioni/BGRS12jacm.pdf) obtain an expected $\ln 4+\varepsilon$ ratio, [Goemans et al., Theorem 2.5](https://arxiv.org/abs/1111.7280v2) give a deterministic $\ln 4$ rounding bound relative to a supplied fractional solution, and [Traub and Zenklusen, Lemma 3.8 and Theorem 3.10](https://arxiv.org/abs/2107.07403v1) obtain $\ln 4+\varepsilon$ by local search. Their LP comparison uses the restricted directed component LP. The option to move old links lets the search collect rebates and yields a fixed bound strictly below $\ln 4$ on general graphs. Section 2.1 discusses the relation to the static witness objective. We use the partition approach and libraries from [Witness Exchanges for Steiner Forests with Component or Facility Budgets, v2](https://github.com/LamKappa/research-results/tree/steiner-forests/paper/v2/results/steiner-forests/paper). The comparison below concerns the explicit guarantees in the cited versions.
+
+### Concurrent work
+
+[Ilya Hajiaghayi and Mohammad Hajiaghayi, *From Steiner Forest to Steiner Tree: Breaking the ln 4 Barrier*](https://arxiv.org/abs/2612.21415v1) also obtain a deterministic improvement below $\ln 4$. The two works share the idea of anticipating a change to the endpoint of a surviving witness link. Both subtract a discount from the harmonic potential, assign signed prices before the request and pay for the original request under simultaneous exchanges. Page 24 of [this paper](paper.pdf#page=24) matches the links in the two figures and compares the proofs.
+
+- In [their Sections 4–6](https://arxiv.org/pdf/2612.21415v1#page=7), a fixed designated set protects prefixes, the discount reserves the tail cost, and one forest orientation coordinates substitutions. Here Sections 6.1–6.6 split credit between two keys, reprice surviving sites when other users depart, and use successive cuts. The regions of rows and the key sets are separately disjoint. Guards may be shared.
+- In [their Sections 7–10](https://arxiv.org/pdf/2612.21415v1#page=15), matchings on paths of chains and stability inequalities lead to the component saving $1/300000$ in Proposition 9.1. Block exchange compares with a restricted integral solution in (50). [Equation (51)](https://arxiv.org/pdf/2612.21415v1#page=25) gives the explicit factor $\ln 4-3\cdot 10^{-6}$ against $\mathrm{OPT}$ for their Theorem 1.1. They also provide [Lean sources](https://github.com/hajiaghayi/Steiner/tree/17d86c2bd400b7b0dace98f335a517a54ee3d532).
+- Here Sections 7–8 combine windows at loads one and three. Section 5 converts shifted, truncated prices into a chain of partitions. Theorem 1 bounds the same output directly against $L$. After the two losses, $\lambda\approx 1.3849911311$, a net saving of about $0.00130323$ from $\ln 4$.
+
+[Their Section 11](https://arxiv.org/pdf/2612.21415v1#page=26) also discusses adjusting discounts when users leave and packing different changes together. It reports a saving greater than $0.00014$ in a companion manuscript listed as unpublished in [their bibliography, item 11](https://arxiv.org/pdf/2612.21415v1#page=27). This lower bound alone does not rank that manuscript's guarantee relative to Theorem 1 here.
+
+The [arXiv v1 submission](https://arxiv.org/abs/2612.21415v1) and this paper's [GitHub v1 release](https://github.com/LamKappa/research-results/releases/tag/steiner-tree/approximation/v1) are both dated 14 December 2026 (UTC). These are different events. We draw no conclusion about priority. Public records checked on 16 December 2026.
 
 ## Reproduction
 
@@ -56,7 +70,7 @@ cp paper.tex "$build/"
 (
   set -e
   cd "$build"
-  export SOURCE_DATE_EPOCH=1797206400 FORCE_SOURCE_DATE=1 TZ=UTC
+  export SOURCE_DATE_EPOCH=1797379200 FORCE_SOURCE_DATE=1 TZ=UTC
   for pass in 1 2 3
   do
     pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -recorder paper.tex
@@ -67,7 +81,7 @@ printf '%s\n' "$build/paper.pdf"
 
 ## Citation, credit and corrections
 
-Cite *A 1.385-Approximation for Steiner Tree* (2026), AI research candidate, [`steiner-tree/approximation/v1`](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v1/results/steiner-tree/approximation), with Theorem 1 or Proposition 2 as appropriate.
+Cite *A 1.385-Approximation for Steiner Tree* (2026), AI research candidate, [`steiner-tree/approximation/v2`](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v2/results/steiner-tree/approximation), with Theorem 1 or Proposition 2 as appropriate.
 
 OpenAI models working through Codex developed the argument, wrote the paper and code, and performed the checks. LamKappa serves solely as release maintainer. No human proof review is claimed. The work has not been peer reviewed.
 

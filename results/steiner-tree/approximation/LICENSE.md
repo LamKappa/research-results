@@ -1,13 +1,13 @@
 # Licenses for A 1.385-Approximation for Steiner Tree
 
-This entry is an AI research candidate, `steiner-tree/approximation/v1`. LamKappa maintains the release. The following grants apply to the extent applicable rights are held.
+This entry is an AI research candidate, `steiner-tree/approximation/v2`. LamKappa maintains the release. The following grants apply to the extent applicable rights are held.
 
 | Material | Terms |
 | --- | --- |
 | The original manuscript, original illustrations and tables, `paper.pdf`, `paper.tex` and the original prose in `README.md`, `verification.md` and this entry's documentation | [Creative Commons Attribution 4.0 International](licenses/CC-BY-4.0.txt) (CC BY 4.0) |
 | Original Lean source, including the proof certificate encoded as Lean declarations, the build configuration and dependency lock in `formal/`, and `check_certificate.py` | [Apache License, Version 2.0](licenses/Apache-2.0.txt) (Apache-2.0) |
 
-For attribution, give the title, release identifier, [source](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v1/results/steiner-tree/approximation), and applicable license. Retain the relevant notices and indicate changes. No human mathematical authorship is claimed.
+For attribution, give the title, release identifier, [source](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v2/results/steiner-tree/approximation), and applicable license. Retain the relevant notices and indicate changes. No human mathematical authorship is claimed.
 
 ## Prior work and exclusions
 

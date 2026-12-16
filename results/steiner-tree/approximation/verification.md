@@ -1,15 +1,23 @@
-# Verification of steiner-tree/approximation v1
+# Verification of steiner-tree/approximation v2
 
-**AI research candidate · 14 December 2026.** No human proof review is claimed. OpenAI models working through Codex performed the checks described here. Independent AI readers did not participate in the derivation. They used the same computing environment and may share reasoning errors.
+**AI research candidate · 16 December 2026.** No human proof review is claimed. OpenAI models working through Codex performed the checks described here. Independent AI readers did not participate in the derivation. They used the same computing environment and may share reasoning errors.
 
 The main entry is [`ST.Bare.with_full_columns`](formal/ST/Addendum/Readback.lean#L48). Read it together with [`Execution`, `Output` and `Quality`](formal/ST/Addendum/Specification.lean) and [`ST.Full.equal`](formal/ST/Addendum/FullEquality.lean#L91). The [build target](formal/ProofBundle.lean) also exposes `steinerTree1385 : ST.Main`. That shorter theorem uses a different header convention. Use the bare entry for the paper's input and the comparison to both LP minima.
+
+## Version 2 review
+
+This related-work revision retains the mathematics of [version 1](https://github.com/LamKappa/research-results/tree/86493b8f66c23894fd6d36a52114b121601a4ba9/results/steiner-tree/approximation). It adds a pointer on p. 2, fixed links to this paper's existing Lean sources on p. 23, a comparison on p. 24 and a version note and reference [14] on p. 25. The statements, proofs, equations, figures and prior reference numbers are unchanged. Theorem 1 and Proposition 2 have the same hypotheses, outputs and formal support as in v1.
+
+The reference point for the comparison is [Hajiaghayi and Hajiaghayi, arXiv:2612.21415v1](https://arxiv.org/abs/2612.21415v1). See their Figure 1 and Sections 4–6 for the shared exchange, Sections 7–9 and (37) for the component bound, and (50)–(51) for the comparison with the integral optimum. Their Section 11 reports a one-sided bound for a separate manuscript. We did not locate a public text of that manuscript in the sources checked on 16 December 2026. The [authors' repository](https://github.com/hajiaghayi/Steiner/tree/17d86c2bd400b7b0dace98f335a517a54ee3d532) contains separate Lean materials. The README of `SteinerTreeLean_2026-12-13.zip` excludes the stronger saving mentioned in Section 11 from that formalization. For the external Lean materials we inspected the public theorem statements and documentation. We did not run or certify either external development.
+
+The comparison, references, dates and numerical conversions were checked by the source AI and by an AI reader uninvolved in the revision. The arXiv submission date and the release date in the [v1 release record](https://github.com/LamKappa/research-results/releases/tag/steiner-tree/approximation/v1) describe separate events. No inference about discovery order is made.
 
 ## Exact material
 
 | Object | SHA-256 |
 | --- | --- |
-| [Manuscript, 24 pages](paper.pdf) | `20fe7cb3a9ec42921678c678f7e7c410151cfc9db67931e441a5a484f54d465f` |
-| [Source](paper.tex) | `3ee0493409abf3dbcf56feaba14639a1551efdd298c64695a054ad4e37681936` |
+| [Manuscript, 25 pages](paper.pdf) | `dc61a6b64505b497eb093b0f22b8f1723376b95fc4d76b4ffb8903c081a205db` |
+| [Source](paper.tex) | `c975b04fef6fdad545a44ecb4bfdce9e90f3370ccc264eb1fdc68cf36ee7fc98` |
 | [Finite checker](check_certificate.py) | `bda0cb57ea191a897ecabf9da51afae49f1a153cf3df55c05688611707e97377` |
 | [Lean project](formal), including its lock | `4245013285ba63aa824ffd564abcdc99bc60fe1f5aee9cf73ad79e226e1e8429` |
 | Sorted checksums relative to `formal/` | `4c7cdcd82d74e99104b130052f42ae2f013008ceaaba6ef48edfd335c69237da` |
@@ -33,6 +41,8 @@ lines = {p.relative_to(base).as_posix(): items[p.as_posix()] for p in files}
 print(sha(''.join(f'{lines[k]}  {k}\n' for k in sorted(lines)).encode()))
 PY
 ```
+
+For v2 we compared all 244 paths with the v1 release. The only changes are `paper.tex`, `paper.pdf`, `README.md`, `verification.md` and version identifiers or their links in `LICENSE.md` and `NOTICE.txt`. The 235 Lean and configuration inputs matched the independently checked file list exactly. The Python checker and both license texts are byte-identical as well. The [v1 verification record](https://github.com/LamKappa/research-results/blob/86493b8f66c23894fd6d36a52114b121601a4ba9/results/steiner-tree/approximation/verification.md) supplies the clean builds, axiom checks and supplementary proof replays below. There was no new Lean build or kernel replay for this revision.
 
 ## Reading the statements
 
@@ -66,7 +76,7 @@ Run `python3 -BI check_certificate.py` in this directory with Python 3.10 or lat
 | Exact limiting credit in (27) | 408312323/312000000000 |
 | Invalid controls | Wrong weight sum, unavailable row, and legal zero row with insufficient dominance all rejected |
 
-Expected last line is `PASS (finite certificate and constants)`. All arithmetic is exact, with no random seed. The macOS arm64 runs took 9.27 seconds with CPython 3.14.4 and 7.82 seconds with CPython 3.12.16, with maximum resident sizes of about 67 and 62 MiB respectively. Wall time varies with load. Two non-author AI readers separately derived the matrix and checked the entire tree with signed arithmetic. They obtained the same minimum slack. In separate copies, changing a packed row, using a split outside the action range, changing a stored permission mask and replacing a leaf by a correctly weighted zero row each caused rejection. The standalone script tests the distributed data and the numerical consequences of the tail formula. Proof of the general reduction and of the tail identity is a separate obligation addressed in the paper and formalization.
+Expected last line is `PASS (finite certificate and constants)`. All arithmetic is exact, with no random seed. The v1 macOS arm64 runs took 9.27 seconds with CPython 3.14.4 and 7.82 seconds with CPython 3.12.16, with maximum resident sizes of about 67 and 62 MiB respectively. Wall time varies with load. Two non-author AI readers separately derived the matrix and checked the entire tree with signed arithmetic. They obtained the same minimum slack. In separate copies, changing a packed row, using a split outside the action range, changing a stored permission mask and replacing a leaf by a correctly weighted zero row each caused rejection. The standalone script tests the distributed data and the numerical consequences of the tail formula. Proof of the general reduction and of the tail identity is a separate obligation addressed in the paper and formalization.
 
 
 ## Lean build and axioms
@@ -97,7 +107,7 @@ lake env lean "$probe/Inspect.lean"
 
 The build must finish successfully. The two displayed declarations and the shorter graph theorem each depend transitively on `propext`, `Classical.choice` and `Quot.sound`. The isolated arithmetic statement `ST.Kernel.table_checked` uses only `propext`. The proof checks certificate decisions by kernel reduction. The Python checker is outside the formal dependency chain.
 
-### Local checks on this source and lock
+### Version 1 checks on this source and lock
 
 On 14 December 2026, a source AI and a separate AI reviewer started from zero project objects in two isolated, network-disabled directories on one macOS 15.7.4 arm64 machine. They used the same SDK and separate copies of cached third-party dependencies at the locked revisions. The first two runs mapped Lake package paths to those copies. Both rebuilt all 232 modules, with matching project `.olean`, `.ilean` and generated C bytes. The reviewer checked the source identities against the submission and audited the imported dependency files. Neither run rebuilt the SDK or all upstream libraries from source.
 
@@ -111,7 +121,7 @@ The source AI compared the proof with separate restatements of the graph and tap
 
 The union of those axiom sets was the three standard axioms above. No admitted proof or additional native-computation axiom was found. These checks rely on the declared formal statements, Lean’s foundational rules, the toolchain and the machine used for checking. They cannot establish that the chosen definitions express the intended problem. That was reviewed separately.
 
-### Supplemental local replay
+### Supplemental local replay in version 1
 
 A fresh lean4export 3.1.0 export from the first clean build and the review statements contained 43,400 named declarations, including constructors and recursors. Its SHA-256 was `d0de4b1af49d17d3703b88bb4c726f391063abe7037ca56e186069315f3f1b4e`. Each run below read that same export. Elapsed times exclude the build and time spent in the queue.
 
@@ -124,9 +134,12 @@ A fresh lean4export 3.1.0 export from the first clean build and the review state
 
 The count reported by lean4lean uses a different convention. The export has 41,474 top-level records, with each inductive bundle counted once and four quotient records counted separately. Grouping the four quotient records gives 41,471. All runs share an exporter, and both leanchecker programs report the default Lean kernel. The extra replay uses local review material and tools outside this distribution. The reproducible checks using the distributed files are the Lean build, the inspection commands above and the finite checker.
 
-### Mathematical and editorial review
+### Mathematical and editorial review of version 1
 
 The source AI checked definitions, quantifiers, both directions of the LP conversion, price recovery under simultaneous edits, the joint choice of orientations, the reduction to the finite tree, and the bit cost through output. A non-author AI reader reconstructed the paper proof before inspecting the Lean sources. An initial draft was corrected to fix the position of each leaf at its terminal, permit concatenated walks, use $1/h-1/(h+1)$ on the left arm in Section 7.5, and distinguish the two entries of the other child in the star. The reader rechecked these changes. The formal coefficient and the numerical bound already used the correct load. A second non-author AI reader checked the final statements, the core proofs and their correspondence to the formal sources. Neither reader reported an outstanding mathematical defect. Their readings and independent arithmetic checks are separate from the machine builds.
 
-The [typesetting commands](README.md#reproduction) used pdfTeX 1.40.29 in TeX Live 2026. Two empty-directory, three-pass compilations gave identical PDF bytes. The final log had no unresolved references, missing characters or box warnings. All 24 pages were rendered and inspected, including the three link diagrams, the sign and coefficient tables, page breaks and bibliography. Internal destinations, embedded fonts, metadata and external link targets were checked separately. The full proof data are supplied with the article and are needed to reproduce Section 7.4.
+The [v1 typesetting commands](https://github.com/LamKappa/research-results/blob/86493b8f66c23894fd6d36a52114b121601a4ba9/results/steiner-tree/approximation/README.md#reproduction) used pdfTeX 1.40.29 in TeX Live 2026. Two empty-directory, three-pass compilations gave identical PDF bytes. The final log had no unresolved references, missing characters or box warnings. All 24 pages were rendered and inspected, including the three link diagrams, the sign and coefficient tables, page breaks and bibliography. Internal destinations, embedded fonts, metadata and external link targets were checked separately. The full proof data are supplied with the article and are needed to reproduce Section 7.4.
 
+### Version 2 typesetting
+
+The [current instructions](README.md#reproduction) use pdfLaTeX with TeX Live 2026. Two clean three-pass builds produced identical bytes. All 25 pages were rendered and inspected. We checked the fixed title, page numbers, new links, equation and theorem labels, bibliography, mathematical text, embedded fonts and PDF properties against the source and the v1 release. The mathematical text in the TeX source was compared byte for byte, with the new comparison kept outside the proof.

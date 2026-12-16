@@ -1,4 +1,4 @@
-% CC BY 4.0. AI-generated research manuscript, steiner-tree/approximation/v1.
+% CC BY 4.0. AI-generated research manuscript, steiner-tree/approximation/v2.
 % Compile three times with pdfLaTeX. All illustrations are drawn below.
 % Series layout adapted from Witness Exchanges for Steiner Forests with
 % Component or Facility Budgets, steiner-forests/paper/v1, CC BY 4.0.
@@ -119,8 +119,8 @@
 \vspace{10pt}
 {\large AI-generated research manuscript\par}
 \vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 1
- \enspace$\cdot$\enspace 14 December 2026\par}
+{\small AI research candidate \enspace$\cdot$\enspace Version 2
+ \enspace$\cdot$\enspace 16 December 2026\par}
 \end{center}
 \begin{abstract}
 We give a deterministic $1.385$-approximation for Steiner Tree in finite
@@ -259,6 +259,11 @@ budget one. We use its method of converting terminal tree prices into
 partition bounds, its height reduction and its graph and machine
 libraries. Here some prices can be negative. We avoid requesting such
 links by pruning comparison trees before inserting them.
+
+\lead{Concurrent work}
+Ilya Hajiaghayi and Mohammad Hajiaghayi~\cite{HH} also use adaptive
+witnesses to improve on $\ln4$. See the comparison on
+page~\pageref{note:concurrent}.
 
 \nextpage{The relaxation}
 \section{The hypergraphic partition LP}\label{sec:lp}
@@ -1754,7 +1759,101 @@ the checks of proof terms. Those checks concern precise formal
 statements. They do not certify the transcription into mathematical
 prose or the figures.
 
+\lead{Proof files for this paper}
+The \href{https://github.com/LamKappa/research-results/blob/86493b8f66c23894fd6d36a52114b121601a4ba9/results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean\#L48}{declaration of Theorem~1},
+the \href{https://github.com/LamKappa/research-results/blob/86493b8f66c23894fd6d36a52114b121601a4ba9/results/steiner-tree/approximation/formal/ST/Addendum/FullEquality.lean\#L91}{LP equivalence}
+and the \href{https://github.com/LamKappa/research-results/blob/86493b8f66c23894fd6d36a52114b121601a4ba9/results/steiner-tree/approximation/verification.md}{build instructions}
+are linked here at the fixed v1 revision. The proof sources and
+certificate are unchanged in v2.
+
+\nextpage{Concurrent work}
+\phantomsection
+\addcontentsline{toc}{section}{Concurrent work on adaptive witnesses}
+\label{note:concurrent}
+\section*{Concurrent work on adaptive witnesses}
+
+Ilya Hajiaghayi and Mohammad Hajiaghayi~\cite{HH} also give a deterministic
+polynomial-time approximation below $\ln4$ for undirected Steiner Tree
+with nonnegative rational costs. Both local searches maintain a tree of
+terminal links. Both proofs anticipate a change of endpoint by subtracting
+a discount from the harmonic potential and adjusting signed link prices
+before the deletion request is known.
+
+\lead{A common exchange}
+The links $(E,U,V,W)$ in Figure~1 of~\cite{HH} correspond to
+$(\lkB,\lkA,\lkC,\lkE)$ in Figure~\ref{fig:fork} here.
+With a positive discount, a request for $V$ alone among these links
+allows one end of $E$ to slide along $U$. If $V,W$ are requested
+and $E,U$ are spared, Hajiaghayi and Hajiaghayi restore one of
+$V,W$ and delete $U$. We use this response when $b_C>0$ and keep
+both requested deletions when $b_C=0$ (Section~\ref{sec:response}).
+In both proofs the simultaneous exchange must pay the prices of the
+\emph{original} request. Their Lemma~6.1 coordinates restorations by
+orienting the remaining forest toward its attachment terminals.
+Section~\ref{sec:global} here uses successive cuts with the new tree
+present, then retargets surviving keys and finally slides incoming ends.
+
+\lead{Discounts over successive exchanges}
+In Sections~4--5 of~\cite{HH}, each term credits $V$ and spreads the
+deduction equally over at most 52 designated links. The prices sum
+to the used cost. Choosing one depth class modulo three in the tree
+of chains separates the chain supports. Each term protects prefixes
+of up to twelve edges on four paths and reserves the full cost of
+the tails. The amount is fixed. A proposed deletion of any designated
+link cancels the term.
+
+In Sections~6.1--6.3 we split the credit between $\lkA$ and $\lkC$.
+The price sum is at least the bill by~\eqref{eq:total}. Key sets are
+disjoint, as are row regions. Guards may be shared. A request touching
+a key or guard closes the site. Otherwise we recompute its rebate as
+other users leave. Right-arm deductions on nonkey users and the excess
+harmonic decrease cover any loss (Lemma~\ref{lem:tax}).
+
+\lead{Uniform savings}
+At each fixed load, Lemma~7.1 of~\cite{HH} packs changes by alternating
+along paths in the tree of chains and taking the heavier matching.
+Their transfer at load four~\cite[eq.~(22)]{HH} has the geometry of
+our star~\eqref{eq:star}. Stability inequalities and averaging in their
+Sections~7--9 give the component saving $1/300000$ used in their
+Proposition~9.1. Our path rule in Sections~\ref{sec:binary}--\ref{sec:joint}
+selects disjoint windows at incoming loads one and three, with
+rebates at load one. A rational certificate through depth twelve
+and an estimate for all deeper levels give a component saving of
+$0.001306$.
+
+\lead{From local search to the objective}
+Hajiaghayi and Hajiaghayi maximize the signed deletion price for
+each fixed insertion. Their Lemma~10.2 partitions the old links into
+exchange blocks for a restricted integral solution, yielding~(50)
+in~\cite{HH}. Equation~(51) there gives the explicit factor
+$\ln4-3\cdot10^{-6}$ against $\OPT$ for their Theorem~1.1.
+They also supply Lean sources for this result.
+
+Here the search minimizes the potential over the tested record replacements.
+Section~\ref{sec:fit} shifts prices by the stopping tolerance and
+truncates at zero. Thresholds on these prices define a chain of
+partitions. Taking one representative per relevant zero-price block
+preserves the ranks throughout the chain. This gives the comparison
+directly with the hypergraphic partition LP minimum $L$.
+After the height and stopping losses, $\lambda\approx1.3849911311$
+in~\eqref{eq:main}, a net saving of about $0.00130323$ relative to $\ln4$.
+
+\lead{Scope of the comparison}
+Section~11 of~\cite{HH} also discusses reducing a discount when an additional
+user leaves, paying for the reduction out of the harmonic decrease, and packing
+several kinds of changes together. It reports a saving greater than
+$0.00014$ in a companion manuscript listed as unpublished in item~11 of
+their bibliography. This lower bound on the saving does not determine
+how that manuscript's guarantee compares with~\eqref{eq:main}.
+
 \nextpage{Disclosure and references}
+\lead{Version note}
+The \href{https://arxiv.org/abs/2612.21415v1}{arXiv v1 submission}
+of~\cite{HH} and the
+\href{https://github.com/LamKappa/research-results/releases/tag/steiner-tree/approximation/v1}{GitHub v1 release}
+of this paper are both dated 14 December 2026 (UTC). Version~2 adds
+the comparison and references, leaving the results and proofs unchanged.
+
 \lead{Disclosure}
 This is an AI research candidate. OpenAI models working through Codex
 developed the arguments, wrote the manuscript and code, and performed
@@ -1773,7 +1872,7 @@ notice for reused materials from~\cite{SF} and their terms.
 \renewcommand{\refname}{References}
 \phantomsection
 \addcontentsline{toc}{section}{References}
-\begin{thebibliography}{13}
+\begin{thebibliography}{14}
 \raggedright
 \setlength{\itemsep}{4pt}
 \setlength{\parskip}{0pt}
@@ -1848,6 +1947,11 @@ or Facility Budgets}. AI research candidate (2026).
 \href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{Manuscript v1},
 Sections~2--5, and
 \href{https://github.com/LamKappa/research-results/tree/steiner-forests/paper/v2/results/steiner-forests/paper}{formal sources in \texttt{steiner-forests/paper/v2}}.
+
+\bibitem{HH} I.~Hajiaghayi and M.~Hajiaghayi.
+From Steiner Forest to Steiner Tree: Breaking the $\ln 4$ Barrier.
+\arxiv{2612.21415v1} (2026).
+\href{https://github.com/hajiaghayi/Steiner/tree/17d86c2bd400b7b0dace98f335a517a54ee3d532}{Lean sources for their Theorem~1.1}.
 \end{thebibliography}
 \endgroup
 \end{document}

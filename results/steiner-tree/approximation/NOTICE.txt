@@ -1,5 +1,5 @@
 A 1.385-Approximation for Steiner Tree
-steiner-tree/approximation/v1, 2026
+steiner-tree/approximation/v2, 2026
 
 OpenAI models working through Codex developed the manuscript and code.
 LamKappa is the release maintainer. See LICENSE.md for scope and terms.

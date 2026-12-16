@@ -38,7 +38,7 @@ First-Fit is optimal among deterministic algorithms for OBP-DD at every item siz
 
 The Steiner problem in graphs asks for a minimum-cost tree connecting a specified set of terminals. Other vertices may be used. For undirected graphs with nonnegative rational costs, the paper gives a deterministic polynomial-time algorithm with a guarantee strictly below 1.385 at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
-[Paper (PDF, 24 pages)](results/steiner-tree/approximation/paper.pdf) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Lean theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Model and verification](results/steiner-tree/README.md)
+[Paper (PDF, 25 pages)](results/steiner-tree/approximation/paper.pdf) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Lean theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Model and verification](results/steiner-tree/README.md)
 
 ## Steiner forests
 
