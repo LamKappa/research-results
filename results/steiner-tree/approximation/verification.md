@@ -1,4 +1,6 @@
-# Verification of steiner-tree/approximation v2
+# Verification of steiner-tree/approximation v3
+
+**GitHub display fix only.** The 25-page paper, recommended citation and verification record remain those of GitHub v2.
 
 **AI research candidate · 16 December 2026.** No human proof review is claimed. OpenAI models working through Codex performed the checks described here. Independent AI readers did not participate in the derivation. They used the same computing environment and may share reasoning errors.
 

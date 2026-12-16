@@ -1,6 +1,6 @@
 # A 1.385-Approximation for Steiner Tree
 
-**steiner-tree/approximation · v2 · 16 December 2026 · AI research candidate**
+**steiner-tree/approximation · v3 · 16 December 2026 · AI research candidate** · GitHub display fix only. Cite the unchanged 25-page paper from [GitHub v2](https://github.com/LamKappa/research-results/tree/steiner-tree/approximation/v2/results/steiner-tree/approximation).
 
 For Steiner Tree, also called the Steiner problem in graphs, we give a deterministic 1.385-approximation in polynomial bit time. The input is a finite undirected graph with nonnegative rational edge costs and a terminal set. The objective is to buy a minimum-cost tree containing all terminals. Other vertices may be used. The returned tree satisfies the same bound against the hypergraphic partition LP.
 
@@ -13,7 +13,7 @@ For Steiner Tree, also called the Steiner problem in graphs, we give a determini
 **Theorem 1.** The algorithm detects infeasibility. On a feasible instance, let $C$ be the cost of the returned original edge IDs, each paid for once. Write $L$ for the partition LP minimum and $\mathrm{OPT}$ for the minimum tree cost. Then
 
 $$
-\mathrm{OPT}\le C\le \lambda L\le\lambda\,\mathrm{OPT},\qquad
+\mathrm{OPT}\le C\le \lambda L\le\lambda \mathrm{OPT},\qquad
 \lambda=\left(\ln 4-\frac{1306}{10^6}\right)\frac{1+10^{-6}}{1-10^{-6}}<1.38499114<\frac{277}{200}.
 $$
 

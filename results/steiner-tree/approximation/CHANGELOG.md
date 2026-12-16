@@ -1,3 +1,7 @@
+## v3 · editorial · 2026-12-16
+
+A Markdown spacing command appeared as a comma between the approximation factor and OPT in [Theorem 1 on GitHub](README.md#results). The factors multiply. The [v2 paper](paper.pdf), source, proof files and certificate are unchanged.
+
 ## v2 · correction · 2026-12-16
 
 **Related work and credit.** Page 24 of the [paper](paper.pdf) compares the exchange arguments and guarantees with [Hajiaghayi and Hajiaghayi, arXiv:2612.21415v1](https://arxiv.org/abs/2612.21415v1). Their arXiv submission and the [first GitHub release](https://github.com/LamKappa/research-results/releases/tag/steiner-tree/approximation/v1) here both date to 14 December 2026 UTC. These records establish no order of discovery.

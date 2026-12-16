@@ -4,7 +4,7 @@ The [Steiner problem in graphs](https://doi.org/10.1002/net.3230010302) asks for
 
 | Paper | Guarantee | Status |
 | --- | --- | --- |
-| [A 1.385-Approximation for Steiner Tree](approximation/README.md) | One deterministic algorithm returns an original-edge tree in polynomial bit time. Its cost is at most 1.38499114 times the hypergraphic partition LP minimum. | v2 · AI research candidate |
+| [A 1.385-Approximation for Steiner Tree](approximation/README.md) | One deterministic algorithm returns an original-edge tree in polynomial bit time. Its cost is at most 1.38499114 times the hypergraphic partition LP minimum. | Paper v2 · web v3 · AI research candidate |
 
 The algorithm detects infeasibility and returns a zero-cost tree when the optimum is zero. The polynomial has very large fixed parameters. The proof compares the same output to two equivalent partition formulations. It gives no guarantee of this strength for the bidirected cut relaxation.
 
