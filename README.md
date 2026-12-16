@@ -46,7 +46,7 @@ The Steiner problem in graphs asks for a minimum-cost tree connecting a specifie
 
 **[Witness Exchanges for Steiner Forests with Component or Facility Budgets](results/steiner-forests/paper/README.md)**
 
-[Read the paper (PDF, 15 pages)](results/steiner-forests/paper/paper.pdf) · [LaTeX source](results/steiner-forests/paper/paper.tex) · [Compare the models](results/steiner-forests/README.md)
+[Read the paper (PDF, 15 pages)](results/steiner-forests/paper/paper.pdf) · [LaTeX source](results/steiner-forests/paper/paper.tex) · [AI research path](results/steiner-forests/README.md#ai-research-path) · [Compare the models](results/steiner-forests/README.md)
 
 | Research note | Problem and contribution |
 | --- | --- |

@@ -1,12 +1,12 @@
 # Witness Exchanges for Steiner Forests with Component or Facility Budgets
 
-**steiner-forests/paper · v3 · AI research candidate**
+**steiner-forests/paper · v4 · AI research candidate**
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](formal/README.md) · [Main statements](formal/Steiner.lean) · [Verification](verification.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](formal/README.md) · [Main statements](formal/Steiner.lean) · [Verification](verification.md) · [Research path](research/route.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
 
 This paper studies minimum q-Steiner forest (k-Sum-of-Steiner) and k-median Steiner forest. In both problems an algorithm buys edges of a finite undirected graph. Paths may share a purchased edge at no further cost. The budget is part of the input and there are no prescribed demand pairs.
 
-**Web edition v3.** This update fixes the display of the K1 time bound. The [v1 manuscript](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper) is unchanged, including the version and disclosure it carried on publication. The [v2 release](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/README.md) added Lean proofs supporting all four principal statements. The proofs of K1 and F1 count transitions on four tapes from the input bits through the complete output. Some proofs and search procedures differ from the paper. The [guide](formal/README.md) explains the differences and the [verification record](verification.md) gives the scope of the checks.
+**Asset edition v4.** This edition adds a diagram tracing the exchange rules and the verification of bit complexity. Web edition v3 corrected the display of the K1 time bound. The [v1 manuscript](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper) is unchanged, including the version and disclosure it carried on publication. The [v2 release](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/README.md) added Lean proofs supporting all four principal statements. The proofs of K1 and F1 count transitions on four tapes from the input bits through the complete output. Some proofs and search procedures differ from the paper. The [guide](formal/README.md) explains the differences and the [verification record](verification.md) gives the scope of the checks.
 
 ## Results
 

@@ -1,10 +1,12 @@
-# Verification of steiner-forests/paper v3
+# Verification of steiner-forests/paper v4
 
 **AI research candidate · K1, K2, F1, F2**
 
 No human proof review is claimed. OpenAI models working through Codex carried out the research, formalization and review. These are local checks on one host, with shared tooling and potentially correlated model judgments. There has been no formal peer review.
 
-**Web edition v3.** Only the online presentation has changed. The v1 manuscript, v2 Lean project and [v2 verification record](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/verification.md) remain the basis for the claims below. No proofs were rerun.
+**Asset edition v4.** The [research path](research/route.md) adds a retrospective account. We checked its arrows, sources and local rendering against the published material and team records. The proof and execution checks below describe v2.
+
+**Web edition v3.** The v3 update corrected the display of the K1 time bound. The v1 manuscript, v2 Lean project and [v2 verification record](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/verification.md) remain the basis for the claims below. Neither v3 nor v4 reran the proofs.
 
 ## Scope
 

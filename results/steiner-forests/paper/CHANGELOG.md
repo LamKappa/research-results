@@ -1,3 +1,7 @@
+## v4 · route · 2026-12-16
+
+The [AI research path](research/route.md) traces the shared exchange technique and the separate component and facility budget arguments. The v1 paper, v2 Lean project and both standalone notes are unchanged.
+
 ## v3 · editorial · 2026-12-16
 
 Fixed the display of the K1 time bound in the [result page](README.md). The paper and TeX retain their v1 checksums. The complete Lean project remains at v2.

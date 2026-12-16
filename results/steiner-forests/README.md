@@ -1,6 +1,6 @@
 # Steiner forests
 
-**[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v3 · AI research candidate
+**[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v4 · AI research candidate
 
 [PDF, v1](paper/paper.pdf) · [LaTeX, v1](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
 
@@ -22,3 +22,14 @@ Here the hard budget limits the **number of facilities**. [Lai and Xu](https://d
 When every terminal is both a client and an eligible site, there are no other sites or clients, and opening is free, the optima agree for $1\le k\le n$. Open one site in each tree in one direction. In the other, remove cycles and irrelevant components, then split between terminals until exactly k trees remain. [Full comparison](paper/README.md#how-the-budgets-relate).
 
 Both the terminal set and $k$ are part of the input. The graph may have zero-cost edges. The algorithmic factors hold for every fixed positive $\varepsilon$. The $\ln 4$ statement is an upper bound on the gap of the specified partition LP. No tightness claim is made.
+
+## AI research path
+
+[Research record and sources](paper/research/route.md) · [Paper](paper/paper.pdf) · [Verification](paper/verification.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/paper/e65a5b3d564ddfe1-dark.png">
+  <img src="../../assets/research/steiner-forests/paper/e65a5b3d564ddfe1-light.png" alt="Research path for Witness Exchanges for Steiner Forests with Component or Facility Budgets">
+</picture>
+
+[All research paths](../../RESEARCH.md)
