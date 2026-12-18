@@ -1,0 +1,2427 @@
+{
+  "claims": [
+    {
+      "label": "thm:forest",
+      "line": 154,
+      "page": 1,
+      "relationship": "Joint",
+      "resources": "Joint.complete produces the forest and LP to which the quality theorem applies. The program returns neither an optimum value nor a proof as output. No input certificate or LP solving time is used.",
+      "roots": [
+        "R85.Input.Sparse.optimal_values",
+        "R85.Input.Sparse.approximation",
+        "R85.Input.Sparse.valid_for_all",
+        "R85.Input.Sparse.genuine",
+        "R85.Input.Sparse.impossible",
+        "R85.Input.Instance.point_count",
+        "R85.Input.Instance.same_walk",
+        "R85.Input.Instance.same_opt",
+        "R85.Input.Instance.same_ordinary",
+        "R85.Input.Instance.same_bill",
+        "R85.Input.Instance.same_serves",
+        "R85.Input.Instance.same_forest",
+        "R85.Input.Instance.same_capacity",
+        "R85.Solver.take_min",
+        "R85.Solver.initial_all",
+        "R85.Solver.initial_price",
+        "R85.Matrix.supports_eq",
+        "R85.Matrix.control_eq",
+        "R85.Matrix.gate_eq",
+        "R85.Matrix.lifts_all",
+        "R85.Matrix.sound_real",
+        "Tempo.Joint.complete"
+      ],
+      "statement": "For every graph word, including zero costs, repeated pairs and isolated vertex identifiers, the same deterministic edge set and the same LP occur in the inequalities. optimal_values supplies both rational minimizers for the real objectives. valid_for_all fixes every original incidence coordinate, even on a redundant support. genuine and impossible handle disconnection. Sparse support preserves the cost, walks and ordinary bound. The support rows test each signed flow separately. The preliminary and infeasible exits need only the initial rows. This comparison is between optimum values and leaves the ordinary cut LP without an improved gap claim.",
+      "title": "Theorem A"
+    },
+    {
+      "label": "thm:random",
+      "line": 183,
+      "page": 2,
+      "relationship": "Joint",
+      "resources": "budget is the explicit linear-times-width bound. drawing and the single-path evaluator take a graph and that many bits, without expanding the family of seeds. The integer-seed feasibility result is stronger than needed.",
+      "roots": [
+        "R85.Input.Sparse.impossible",
+        "R85.Input.Sparse.zero",
+        "R85.Input.Sparse.always",
+        "R85.Input.Sparse.expected",
+        "R85.Input.Sparse.budget",
+        "Tempo.Source.Toss.requested",
+        "Tempo.Source.Toss.expected",
+        "Tempo.Joint.drawing",
+        "Tempo.Joint.Given.sample",
+        "Tempo.Source.little",
+        "Tempo.Source.roundTrip",
+        "R85.Program.expected",
+        "R85.Lottery.identity",
+        "R85.Solver.sampling",
+        "R85.Orders.size",
+        "R85.Menu.rounded_bound"
+      ],
+      "statement": "The program computes a bit count from the input. For each valid seed the output is a forest serving every indexed pair if feasible. expected uses a sum over the full integer interval. The two inverse identities of Tempo.Source.allSeeds (FairBits.lean, line 53) identify it with the uniform fixed-length mean. The low-bit split passes a uniform suffix to each ticket. The comparator is integer optimum. impossible applies to every seed. zero identifies the same deterministic forest for all seeds on feasible zero-optimum inputs.",
+      "title": "Theorem B"
+    },
+    {
+      "label": "thm:resources",
+      "line": 194,
+      "page": 2,
+      "relationship": "Joint",
+      "resources": "The two bounds use the list lengths and the larger parameter including identifier and rational widths. Compilation, lowering and Complete include input and output. The raw LP printer is separate. printed counts rows and constraint terms, all_coefficients bounds the entries, and table_sep plus storage give prefix separation with dimensions fixed and the claimed stream length. These are uniform existence statements for finite programs.",
+      "roots": [
+        "Tempo.Joint.complete",
+        "Tempo.Report.whole",
+        "Tempo.Joint.one_run",
+        "Tempo.Joint.drawing",
+        "Tempo.Joint.Trace.accounts",
+        "Tempo.Joint.same_program",
+        "Tempo.Joint.bounded_record",
+        "Tempo.Joint.Arithmetic.computes",
+        "Tempo.Bin.compiled",
+        "Tempo.Stack.stack_transfer",
+        "Tempo.Stack.single_output",
+        "Tempo.Joint.Strong.lowered",
+        "Tempo.Source.Sheet.read_unique",
+        "Tempo.Joint.certified_step",
+        "Tempo.Joint.certified_sales",
+        "Tempo.Joint.Given.control",
+        "Tempo.Joint.Given.linear",
+        "Tempo.Write.exact",
+        "Tempo.Stack.raw",
+        "Tempo.Source.Sheet.print",
+        "R85.Input.Sparse.printed",
+        "R85.Input.Sparse.all_coefficients",
+        "R85.Input.Sparse.distinct",
+        "R85.Input.Sparse.storage",
+        "R85.Wire.table_sep"
+      ],
+      "statement": "One graph-only program emits the answer, the actual LP and the number of bits. A second takes also the prescribed bits. For each program the same trace pays both charges. same_program hides the tariff from the input word. The trace covers the executed tests, operators and folds. bounded_record gives reduced numerator and denominator bounds. Operational includes arithmetic evaluation and a fixed binary implementation. The output and the LP are not supplied as advice.",
+      "title": "Theorem C"
+    },
+    {
+      "label": "prop:common",
+      "line": 385,
+      "page": 4,
+      "relationship": "Chain",
+      "resources": "The public construction at a prefix is timed by the fixed program in C. The comparison completion is a proof parameter only.",
+      "roots": [
+        "R85.Net.Track.levels_ok",
+        "R85.Net.sold_book",
+        "R85.Net.book_ready",
+        "R85.Net.ordered_valid",
+        "R85.Orders.valid",
+        "R85.Market.Posted.receipt",
+        "R85.Net.simultaneously",
+        "R85.Bid.noticed",
+        "R85.Bid.seen_cost",
+        "R85.Net.y_cover",
+        "Tempo.Joint.Public.upper",
+        "Tempo.Joint.Given.row"
+      ],
+      "statement": "For each fixed prefix the high pass and the list are public. For each minimal completion choose one high comparison and its group charge and use its routing in the sale calculation. posted receipts and simultaneously cover every finite subset of the authorized list, with the same refund vector. The latter inclusion even excludes already paid or newly bought edges from the residual. book_ready includes empty exposure.",
+      "title": "Proposition 1. Common comparison"
+    },
+    {
+      "label": "lem:round",
+      "line": 452,
+      "page": 5,
+      "relationship": "Chain",
+      "resources": "The recorded decisions give the same corner as the successive comparisons. The schedules and explicit LP use this corner.",
+      "roots": [
+        "R85.Pack.universal",
+        "R85.Pack.point_bill",
+        "R85.Pack.point_conflict",
+        "R85.Pack.refund_error",
+        "R85.Orders.exact_objective",
+        "R85.Jobs.same",
+        "R85.Market.PublicRows.slot"
+      ],
+      "statement": "The order index is an occurrence, with its own mask list and physical set. universal applies to every admissible vector of refunds after one public corner has been chosen. The slot inequality uses the child bound and charges a union at most the sum of the prices. The public and sparse objectives agree.",
+      "title": "Lemma 2. Simultaneous rounding"
+    },
+    {
+      "label": "lem:descent",
+      "line": 509,
+      "page": 6,
+      "relationship": "Chain",
+      "resources": "This is an inequality on the chosen children. The tree size is accounted for in C.",
+      "roots": [
+        "R85.Market.PublicRows.drift",
+        "R85.Pack.numeric",
+        "R85.Outcomes.step",
+        "R85.overhang_end",
+        "R85.Program.cost",
+        "R85.Program.cost_at_depth"
+      ],
+      "statement": "Apply the drift inequality with the common group variable, then use Outcomes.step for an arbitrary nonnegative excess. The formal delta equals the certified descent allowance ν. The exact available margin strictly exceeds it. The overhang is zero at the chosen depth, including when the reference cost is zero.",
+      "title": "Lemma 3. Descent"
+    },
+    {
+      "label": "lem:replay",
+      "line": 616,
+      "page": 7,
+      "relationship": "Chain",
+      "resources": "Only a recorded history and the trial are used. The final pruning step is separate.",
+      "roots": [
+        "R85.Net.replay_result",
+        "R85.Net.ordinaryUpper",
+        "R85.Net.trial_delivery",
+        "R85.Net.Track.read_ok"
+      ],
+      "statement": "The trial keeps actual vertices. Its real part and the prefix are available to replay. The bill is bounded by the real bill, the ghost-link bill and the sum of maximum prizes. With the empty trial the ordinary upper bound is twice total growth.",
+      "title": "Lemma 4. Replay"
+    },
+    {
+      "label": "lem:identity",
+      "line": 681,
+      "page": 8,
+      "relationship": "Chain",
+      "resources": "The comparison grouping is existential and does not select the public solution.",
+      "roots": [
+        "R85.Net.comparison_trial",
+        "R85.Net.original_trial",
+        "R85.Net.group_price",
+        "R85.Net.group_rank",
+        "R85.Clock.build",
+        "R85.Era.chamber_group",
+        "R85.Era.total_ages"
+      ],
+      "statement": "The comparison starts with the real indices in the prefix and the completion. The group charge is the ghost bill plus rent. Clock.build turns the same charge into a sum over the positive intervals. A live position identifies one chamber and different live chambers have disjoint active positions.",
+      "title": "Lemma 5. Group identity"
+    },
+    {
+      "label": "lem:prices",
+      "line": 767,
+      "page": 9,
+      "relationship": "Chain",
+      "resources": "The explicit price table and tree label routine replace the existential withdrawal set. Their cost is included in the high-pass program.",
+      "roots": [
+        "R85.Net.stable_exchange",
+        "R85.Net.Track.price_ok",
+        "R85.Net.prices_total",
+        "R85.Net.Anchored.prune_opt",
+        "R85.Net.Anchored.exchange",
+        "R85.Net.Track.change_ok",
+        "Tempo.Joint.Given.salesPrice",
+        "Tempo.Joint.Given.settle"
+      ],
+      "statement": "For fixed nonnegative prizes and a stable forest the price vector precedes the new request. Stable marked edges have the endpoint bounds. The actual zero-prize pruning and exchange lemma even keep an extra overlap credit, which can be discarded. Subsequent stabilization never raises the score.",
+      "title": "Lemma 6. Simultaneous prices"
+    },
+    {
+      "label": "lem:scanner",
+      "line": 906,
+      "page": 11,
+      "relationship": "Chain",
+      "resources": "The certified width and shift count are absolute constants. The program scans the represented vertices, uses stored pair tables and returns actual indices. Numeric magnitudes do not determine the number of empty scales to traverse.",
+      "roots": [
+        "R85.Net.Band.Desk.trial_ok",
+        "R85.Net.Band.Desk.blank",
+        "R85.Net.Band.Desk.verified",
+        "R85.Net.Band.Covered.all",
+        "R85.Net.Band.band_separation",
+        "R85.Net.Collection.found_gain",
+        "Tempo.Joint.Given.bandChart",
+        "Tempo.Joint.Given.reader"
+      ],
+      "statement": "The high search tests each choice of largest prize and each gap shift. The Gain interface gives a joining set and positive claims. Keeping a spanning tree on the component of the claims preserves the strict inequality. The empty answer implies Settled for every joining subgraph, including the empty request.",
+      "title": "Lemma 7. Search without a prescribed root"
+    },
+    {
+      "label": "lem:delete",
+      "line": 1161,
+      "page": 14,
+      "relationship": "Specialization",
+      "resources": "This lemma is for the comparison. The algorithm tests the public restrictions and physical witnesses, without reading the hidden labels.",
+      "roots": [
+        "R85.Net.retire",
+        "R85.Net.routes_of_completion",
+        "R85.Net.mask_orthogonal",
+        "R85.Port.on_attachments"
+      ],
+      "statement": "The general retirement theorem takes a routing of the original names, a set of edges to retire, physically realized masks and a zero-kernel test. Use one coordinate mask for each acquired demand name. This gives every original demand on the single remaining support. No rank-only or parity-only solution is being returned.",
+      "title": "Lemma 8. Deletion test"
+    },
+    {
+      "label": "lem:lists",
+      "line": 1240,
+      "page": 15,
+      "relationship": "Joint",
+      "resources": "The fixed-parameter result uses all_tables for the input pair of parameters, together with valid. The distinct tolerance variant simultaneous would only choose some sufficient parameter, so it is not used for the exact page count.",
+      "roots": [
+        "Tickets.all_subsets",
+        "Tickets.fast_equal",
+        "Tickets.weighted_correct",
+        "Tickets.schedule_length",
+        "Tickets.schedule_rate",
+        "Tempo.Matrix.Input.valid",
+        "Tempo.Matrix.Input.bit_program",
+        "Tempo.Matrix.Input.all_tables"
+      ],
+      "statement": "For every binary matrix with the promised column bound and every positive integer parameter the same pages give the omission bound, short lists of meeting columns and simultaneous faithfulness for every subset of the retained rows. The fast implementation equals the mathematical menu, including its exact length. The Resolves predicate uses the original coordinates.",
+      "title": "Lemma 9. Simultaneous lists"
+    },
+    {
+      "label": "prop:reject",
+      "line": 1496,
+      "page": 19,
+      "relationship": "Chain",
+      "resources": "The hidden grouping is for the inequality. The timed price loop uses only the actual named tables and the results of public tests.",
+      "roots": [
+        "R85.Net.simultaneously",
+        "R85.Net.GeneralRows.expanded_actions",
+        "R85.Era.Season.Scene.personal",
+        "R85.Era.Season.Scene.receipt",
+        "R85.Era.Season.Scene.price_after",
+        "R85.Era.Season.Scene.total_cost",
+        "R85.Parcel.failed",
+        "R85.Parcel.applies",
+        "R85.Era.Season.Scene.Board.sponsor",
+        "R85.Era.Season.Scene.Board.every_time",
+        "R85.Era.Season.Scene.Board.enough_slots",
+        "R85.Era.Season.Scene.Board.covered_total",
+        "R85.Era.Season.Scene.tier_space",
+        "R85.Era.Season.Scene.universal",
+        "R85.Era.Season.Scene.all_tests"
+      ],
+      "statement": "For one fixed history and minimal completion the refund is constructed from the routing and last labels before choosing prices. The authorized-subset deletion theorem applies at once. On rejection the charges of all positive intervals use one comparison. The full-pivot maximization dominates the mixture only in the sum. sponsor, every_time, enough_slots, covered_total and tier_space account for the four error contributions. The formal price_after statement reserves 5005 epsilon units per table plus ten times the missing mass. The manuscript displays how the four terms fit and invokes that conservative allowance. The two averages prove the 10000 epsilon bound.",
+      "title": "Proposition 10. Search and rejection"
+    },
+    {
+      "label": "lem:cographic",
+      "line": 1641,
+      "page": 21,
+      "relationship": "Chain",
+      "resources": "A rank bound for the proof only. It requires no enumeration of all supports.",
+      "roots": [
+        "R85.Net.user_code",
+        "R85.Net.class_bound",
+        "R85.Hierarchy.code",
+        "R85.Hierarchy.sparse",
+        "R85.Hierarchy.represented",
+        "R85.PotentialCode.sparse"
+      ],
+      "statement": "Use an edge routing for one owner or a laminar family for the public signatures. After quotient and restriction, choose one representative per distinct nonzero image. Both potential codes obey the stronger disjunction that the count is at most the rank or at most three times the rank minus three. In the distinguished case the rank is positive. This yields both displayed bounds, even though Hierarchy.sparse itself prints only the first.",
+      "title": "Lemma 11. Sparsity"
+    },
+    {
+      "label": "prop:physical",
+      "line": 1860,
+      "page": 23,
+      "relationship": "Chain",
+      "resources": "Only failure is compared to the hidden forest. The finite searches use the graph, registered base and table. Different owner estimates are realized against common posted prices.",
+      "roots": [
+        "R85.Era.Docket.all_physical",
+        "R85.Era.Docket.clearance",
+        "R85.Era.Docket.underwritten",
+        "R85.Era.Docket.settlement",
+        "R85.Net.Tower.final_job",
+        "R85.Net.Folded.print",
+        "R85.Parcel.first_sell",
+        "R85.Parcel.no_sell",
+        "R85.Parcel.sells_at",
+        "R85.Parcel.collect",
+        "R85.Parcel.sum_prizes",
+        "R85.Parcel.sum_offers",
+        "R85.Parcel.Denied.groups"
+      ],
+      "statement": "One enabled packet and one root family with the printed bounds are fixed. Under the request and disjointness conditions a sale passes the actual test, or the same choice of optional sets controls their path unions and the sum of unselected charges. Moving the latter and the purchased rewards to the left gives the displayed inequality. For a sale use the strict test in Sells with sum_prizes, keeping the rows above the threshold. The later accounting predicate Used alone would only give a weaker inequality. The empty-vertex case has no positive record or pivot and reduces to the empty comparison.",
+      "title": "Proposition 12. Physical comparison"
+    },
+    {
+      "label": "lem:transport",
+      "line": 1950,
+      "page": 24,
+      "relationship": "Chain",
+      "resources": "The capacity assignment depends on the comparison and is never requested as part of an input.",
+      "roots": [
+        "R85.Era.Docket.weighted_cuts",
+        "R85.Convey.distribute",
+        "R85.Era.Docket.possible",
+        "R85.Era.Docket.actual_edge",
+        "R85.Era.Docket.bounded_all",
+        "R85.Era.Docket.bounded_small",
+        "R85.Era.Docket.cash_nn",
+        "R85.Era.Docket.cash_full",
+        "R85.Era.Docket.cash_limit",
+        "R85.Era.Docket.endpoint",
+        "R85.Era.Docket.return_to_base"
+      ],
+      "statement": "The simultaneous transfer uses a single capacity per original edge. Restrict it to unselected rows and the owner tree. Row totals are preserved. For nonnegative thresholds the two upper bounds follow from bounded_all and bounded_small using the initial price cap, the window bound and p plus epsilon at most one. The endpoint estimate is a real distance estimate. return_to_base is the separate connectivity assertion for each arm in the enlarged material.",
+      "title": "Lemma 13. Common edge capacities"
+    },
+    {
+      "label": "lem:send",
+      "line": 2213,
+      "page": 28,
+      "relationship": "Chain",
+      "resources": "The costed dispatch and timed lane include shortcut tests, recomputation of a witness from the stored table and actual lower calls. This does not assert that arbitrary price tables can be executed.",
+      "roots": [
+        "R85.Parcel.Cord.account",
+        "R85.Parcel.window_delivery",
+        "R85.Parcel.Deliver.early",
+        "R85.Parcel.post",
+        "R85.Parcel.Dispatch.fulfill_ok",
+        "R85.Parcel.Dispatch.panel_ok",
+        "R85.Parcel.Dispatch.attempt_ok",
+        "R85.Parcel.Dispatch.route_run",
+        "R85.Parcel.Dispatch.alert_ok",
+        "R85.Parcel.Dispatch.dispatch_ok",
+        "Tempo.Joint.Lane.resolve",
+        "Tempo.Joint.Lane.delivery"
+      ],
+      "statement": "Use the multi-name packet version. A call starts pinned and each previously claimed packet already has its prescribed material. Advance accounts for the decrease in the number of anchor components. The window and surcharge hypotheses come from the price construction. Early and final delivery use the same physical prefix, with original indices united and each claim made only once. dispatch_ok gives the simultaneous task budget.",
+      "title": "Lemma 14. Realization"
+    },
+    {
+      "label": "lem:density",
+      "line": 2730,
+      "page": 34,
+      "relationship": "Chain",
+      "resources": "A comparison inequality. The timed algorithm uses stored price tables, without computing the minimizing auxiliary forests.",
+      "roots": [
+        "R85.Net.density_empty",
+        "R85.Net.Source.new_density",
+        "R85.Net.Tower.screen",
+        "R85.Net.Source.Record.until_stop",
+        "R85.Net.Source.launch",
+        "R85.Net.Tower.budget",
+        "R85.Net.Tower.final_job"
+      ],
+      "statement": "new_density advances a bound on the selected scales and visible cost in a rack of forests when newly activated rows are adjoined. Start with the empty active set. The powerLoad and inflation recurrences and the inclusion of larger layers give the displayed constants after the fixed number of rounds. The radius is enlarged before multiplying the cost. The statement concerns the selected forest and the indicated band levels only.",
+      "title": "Lemma 15. Local concentration"
+    },
+    {
+      "label": "lem:rates",
+      "line": 3129,
+      "page": 39,
+      "relationship": "Chain",
+      "resources": "The six trees and all their coefficients are fixed data. The list of prices varies with the graph. The formal time analysis charges the evaluation on each reached entry, not the generation of the proof certificate.",
+      "roots": [
+        "Rates.read_all",
+        "Rates.supply",
+        "Rates.ratio_spec",
+        "Rates.table",
+        "Rates.Window.cut_test",
+        "Rates.valid",
+        "Rates.inequalities",
+        "Tempo.Joint.AuctionTime.raiseRate"
+      ],
+      "statement": "At positive exposure with the stated price and status conditions, the rate is that of the corresponding split tree and interpolated segment. The closed and absent cases fix the effective pressure. read_all uses every certified subtree. The range, zero-denominator convention and the zero-money adjustment are included. The endpoint checks, concavity and transfer to the exact parameters establish the inequalities for every permitted rational value.",
+      "title": "Lemma 16. Response rule"
+    },
+    {
+      "label": "lem:partition",
+      "line": 3386,
+      "page": 43,
+      "relationship": "Chain",
+      "resources": "The partition certifies comparison revenue and is not computed from the unknown optimum.",
+      "roots": [
+        "R85.Clusters.Fan.divide",
+        "R85.Clusters.Fan.weighted",
+        "R85.Era.Season.rescale",
+        "R85.Era.Season.Scene.budget_for",
+        "R85.Era.Season.Scene.for_thin",
+        "R85.Era.Season.Tracks.extra_thin",
+        "R85.Era.Season.Scene.Board.enough_slots"
+      ],
+      "statement": "Apply the width-two condition in the current scene to the requested pair relation. The exception estimate is on whole exposed words. The weighted fence and lifetime rescaling give the bounded partition and its single global loss allowance. Only known two-owner requests with the required edge are covered. A different witnessing meeting cannot collect the same word twice.",
+      "title": "Lemma 17. Loss in separating meetings"
+    }
+  ],
+  "paper": "47cbb9d2e18e97fe7cad8362fd71381f0f5a531845ea6ab9cc41e1a578aa4743",
+  "pdf": "423b68cf79c24b12f8e31279e41e724ac4e68ecf9c39ae7055e8ea58baa54762",
+  "project": "9055a70e5a4fa7f5b2a8413997f81a3a562a44bb391424fc4bb754b5164fec6d",
+  "roots": {
+    "R85.Bid.noticed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Bids.lean",
+      "line": 49,
+      "query": "additional"
+    },
+    "R85.Bid.seen_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Bids.lean",
+      "line": 55,
+      "query": "additional"
+    },
+    "R85.Clock.build": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/RecordClock.lean",
+      "line": 59,
+      "query": "additional"
+    },
+    "R85.Clusters.Fan.divide": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Peel.lean",
+      "line": 40,
+      "query": "entry"
+    },
+    "R85.Clusters.Fan.weighted": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/BucketWeight.lean",
+      "line": 12,
+      "query": "entry"
+    },
+    "R85.Convey.distribute": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TokensBack.lean",
+      "line": 83,
+      "query": "entry"
+    },
+    "R85.Era.Docket.actual_edge": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/SharedWindow.lean",
+      "line": 65,
+      "query": "entry"
+    },
+    "R85.Era.Docket.all_physical": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrueQuote.lean",
+      "line": 63,
+      "query": "entry"
+    },
+    "R85.Era.Docket.bounded_all": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/SharedWindow.lean",
+      "line": 77,
+      "query": "entry"
+    },
+    "R85.Era.Docket.bounded_small": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/SharedWindow.lean",
+      "line": 84,
+      "query": "entry"
+    },
+    "R85.Era.Docket.cash_full": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Credited.lean",
+      "line": 45,
+      "query": "entry"
+    },
+    "R85.Era.Docket.cash_limit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Credited.lean",
+      "line": 50,
+      "query": "entry"
+    },
+    "R85.Era.Docket.cash_nn": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Credited.lean",
+      "line": 31,
+      "query": "additional"
+    },
+    "R85.Era.Docket.clearance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrueQuote.lean",
+      "line": 51,
+      "query": "entry"
+    },
+    "R85.Era.Docket.endpoint": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Credited.lean",
+      "line": 89,
+      "query": "entry"
+    },
+    "R85.Era.Docket.possible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/SharedWindow.lean",
+      "line": 59,
+      "query": "entry"
+    },
+    "R85.Era.Docket.return_to_base": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Credited.lean",
+      "line": 102,
+      "query": "entry"
+    },
+    "R85.Era.Docket.settlement": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/HandOff.lean",
+      "line": 64,
+      "query": "entry"
+    },
+    "R85.Era.Docket.underwritten": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrueQuote.lean",
+      "line": 27,
+      "query": "entry"
+    },
+    "R85.Era.Docket.weighted_cuts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/SharedWindow.lean",
+      "line": 38,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.Board.covered_total": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/NetIncome.lean",
+      "line": 72,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.Board.enough_slots": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/MatchedSlots.lean",
+      "line": 61,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.Board.every_time": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/PaidEverywhere.lean",
+      "line": 73,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.Board.sponsor": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/AllAges.lean",
+      "line": 46,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.all_tests": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/GeneralGraph.lean",
+      "line": 27,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.budget_for": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ThinTransfer.lean",
+      "line": 31,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.for_thin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ThinTransfer.lean",
+      "line": 43,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.personal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/FullSweep.lean",
+      "line": 31,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.price_after": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Wage.lean",
+      "line": 66,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.receipt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/AllLevels.lean",
+      "line": 55,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.tier_space": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Wage.lean",
+      "line": 51,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.total_cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/AllLevels.lean",
+      "line": 40,
+      "query": "entry"
+    },
+    "R85.Era.Season.Scene.universal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/GeneralGraph.lean",
+      "line": 23,
+      "query": "entry"
+    },
+    "R85.Era.Season.Tracks.extra_thin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ProtectedArc.lean",
+      "line": 78,
+      "query": "entry"
+    },
+    "R85.Era.Season.rescale": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/SizedGroups.lean",
+      "line": 31,
+      "query": "entry"
+    },
+    "R85.Era.chamber_group": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Cohort.lean",
+      "line": 33,
+      "query": "additional"
+    },
+    "R85.Era.total_ages": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrafficBill.lean",
+      "line": 64,
+      "query": "additional"
+    },
+    "R85.Hierarchy.code": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/PublicRank.lean",
+      "line": 15,
+      "query": "entry"
+    },
+    "R85.Hierarchy.represented": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/PublicRank.lean",
+      "line": 51,
+      "query": "entry"
+    },
+    "R85.Hierarchy.sparse": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/PublicRank.lean",
+      "line": 25,
+      "query": "entry"
+    },
+    "R85.Input.Instance.point_count": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Support.lean",
+      "line": 22,
+      "query": "entry"
+    },
+    "R85.Input.Instance.same_bill": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Support.lean",
+      "line": 77,
+      "query": "entry"
+    },
+    "R85.Input.Instance.same_capacity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Support.lean",
+      "line": 116,
+      "query": "entry"
+    },
+    "R85.Input.Instance.same_forest": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Support.lean",
+      "line": 73,
+      "query": "entry"
+    },
+    "R85.Input.Instance.same_opt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Support.lean",
+      "line": 79,
+      "query": "entry"
+    },
+    "R85.Input.Instance.same_ordinary": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Support.lean",
+      "line": 105,
+      "query": "entry"
+    },
+    "R85.Input.Instance.same_serves": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Support.lean",
+      "line": 68,
+      "query": "entry"
+    },
+    "R85.Input.Instance.same_walk": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Support.lean",
+      "line": 54,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.all_coefficients": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TableBits.lean",
+      "line": 57,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.always": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 54,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.approximation": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 32,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.budget": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 80,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.distinct": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Wire.lean",
+      "line": 83,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.expected": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 61,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.genuine": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 43,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.impossible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 46,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.optimal_values": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 15,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.printed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 115,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.storage": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Envelope.lean",
+      "line": 84,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.valid_for_all": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 39,
+      "query": "entry"
+    },
+    "R85.Input.Sparse.zero": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sparse.lean",
+      "line": 67,
+      "query": "entry"
+    },
+    "R85.Jobs.same": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Rolling.lean",
+      "line": 41,
+      "query": "entry"
+    },
+    "R85.Lottery.identity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/CoinRead.lean",
+      "line": 43,
+      "query": "additional"
+    },
+    "R85.Market.Posted.receipt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Postings.lean",
+      "line": 16,
+      "query": "entry"
+    },
+    "R85.Market.PublicRows.drift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Execution.lean",
+      "line": 79,
+      "query": "additional"
+    },
+    "R85.Market.PublicRows.slot": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Execution.lean",
+      "line": 58,
+      "query": "additional"
+    },
+    "R85.Matrix.control_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/OfferRows.lean",
+      "line": 54,
+      "query": "entry"
+    },
+    "R85.Matrix.gate_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/OfferRows.lean",
+      "line": 68,
+      "query": "entry"
+    },
+    "R85.Matrix.lifts_all": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/WrittenLP.lean",
+      "line": 60,
+      "query": "entry"
+    },
+    "R85.Matrix.sound_real": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Projection.lean",
+      "line": 8,
+      "query": "entry"
+    },
+    "R85.Matrix.supports_eq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/FlowRows.lean",
+      "line": 100,
+      "query": "entry"
+    },
+    "R85.Menu.rounded_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Dyadic.lean",
+      "line": 217,
+      "query": "additional"
+    },
+    "R85.Net.Anchored.exchange": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/AnchorExchange.lean",
+      "line": 78,
+      "query": "additional"
+    },
+    "R85.Net.Anchored.prune_opt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/AnchorProgram.lean",
+      "line": 73,
+      "query": "additional"
+    },
+    "R85.Net.Band.Covered.all": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/BandGuarantee.lean",
+      "line": 43,
+      "query": "additional"
+    },
+    "R85.Net.Band.Desk.blank": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/DeskScanner.lean",
+      "line": 78,
+      "query": "additional"
+    },
+    "R85.Net.Band.Desk.trial_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/DeskScanner.lean",
+      "line": 39,
+      "query": "additional"
+    },
+    "R85.Net.Band.Desk.verified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/DeskScanner.lean",
+      "line": 93,
+      "query": "additional"
+    },
+    "R85.Net.Band.band_separation": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/BandGuarantee.lean",
+      "line": 69,
+      "query": "additional"
+    },
+    "R85.Net.Collection.found_gain": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/FindGain.lean",
+      "line": 83,
+      "query": "additional"
+    },
+    "R85.Net.Folded.print": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/FullSum.lean",
+      "line": 81,
+      "query": "entry"
+    },
+    "R85.Net.GeneralRows.expanded_actions": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/FullDelete.lean",
+      "line": 22,
+      "query": "entry"
+    },
+    "R85.Net.Source.Record.until_stop": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/CampaignFinish.lean",
+      "line": 52,
+      "query": "entry"
+    },
+    "R85.Net.Source.launch": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/CampaignFinish.lean",
+      "line": 68,
+      "query": "additional"
+    },
+    "R85.Net.Source.new_density": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Density.lean",
+      "line": 72,
+      "query": "entry"
+    },
+    "R85.Net.Tower.budget": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/CloseCount.lean",
+      "line": 30,
+      "query": "entry"
+    },
+    "R85.Net.Tower.final_job": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/FullSum.lean",
+      "line": 50,
+      "query": "entry"
+    },
+    "R85.Net.Tower.screen": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/RateTower.lean",
+      "line": 77,
+      "query": "additional"
+    },
+    "R85.Net.Track.change_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrackSwap.lean",
+      "line": 31,
+      "query": "additional"
+    },
+    "R85.Net.Track.levels_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrackStage.lean",
+      "line": 59,
+      "query": "entry"
+    },
+    "R85.Net.Track.price_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrackPrice.lean",
+      "line": 60,
+      "query": "additional"
+    },
+    "R85.Net.Track.read_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrackLeaders.lean",
+      "line": 42,
+      "query": "additional"
+    },
+    "R85.Net.book_ready": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Ordered.lean",
+      "line": 21,
+      "query": "additional"
+    },
+    "R85.Net.class_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Cographic.lean",
+      "line": 161,
+      "query": "additional"
+    },
+    "R85.Net.comparison_trial": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ComparisonFee.lean",
+      "line": 70,
+      "query": "additional"
+    },
+    "R85.Net.density_empty": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Density.lean",
+      "line": 51,
+      "query": "additional"
+    },
+    "R85.Net.group_price": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ComparisonFee.lean",
+      "line": 13,
+      "query": "additional"
+    },
+    "R85.Net.group_rank": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Groups.lean",
+      "line": 59,
+      "query": "additional"
+    },
+    "R85.Net.mask_orthogonal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Parity.lean",
+      "line": 97,
+      "query": "additional"
+    },
+    "R85.Net.ordered_valid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Ordered.lean",
+      "line": 53,
+      "query": "entry"
+    },
+    "R85.Net.ordinaryUpper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Replay.lean",
+      "line": 104,
+      "query": "additional"
+    },
+    "R85.Net.original_trial": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ComparisonFee.lean",
+      "line": 36,
+      "query": "additional"
+    },
+    "R85.Net.prices_total": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TreeOffer.lean",
+      "line": 74,
+      "query": "additional"
+    },
+    "R85.Net.replay_result": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Replay.lean",
+      "line": 82,
+      "query": "additional"
+    },
+    "R85.Net.retire": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Parity.lean",
+      "line": 122,
+      "query": "additional"
+    },
+    "R85.Net.routes_of_completion": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Parity.lean",
+      "line": 63,
+      "query": "additional"
+    },
+    "R85.Net.simultaneously": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/BadgeRefund.lean",
+      "line": 50,
+      "query": "entry"
+    },
+    "R85.Net.sold_book": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Ordering.lean",
+      "line": 66,
+      "query": "entry"
+    },
+    "R85.Net.stable_exchange": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/StableExchange.lean",
+      "line": 26,
+      "query": "additional"
+    },
+    "R85.Net.trial_delivery": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TrialReplay.lean",
+      "line": 70,
+      "query": "additional"
+    },
+    "R85.Net.user_code": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Cographic.lean",
+      "line": 145,
+      "query": "additional"
+    },
+    "R85.Net.y_cover": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Cuts.lean",
+      "line": 111,
+      "query": "additional"
+    },
+    "R85.Orders.exact_objective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/SparsePack.lean",
+      "line": 18,
+      "query": "entry"
+    },
+    "R85.Orders.size": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Orders.lean",
+      "line": 11,
+      "query": "entry"
+    },
+    "R85.Orders.valid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/GeneralGraph.lean",
+      "line": 38,
+      "query": "entry"
+    },
+    "R85.Outcomes.step": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Node.lean",
+      "line": 27,
+      "query": "additional"
+    },
+    "R85.Pack.numeric": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/UniformBound.lean",
+      "line": 60,
+      "query": "entry"
+    },
+    "R85.Pack.point_bill": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Compression.lean",
+      "line": 163,
+      "query": "additional"
+    },
+    "R85.Pack.point_conflict": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Compression.lean",
+      "line": 171,
+      "query": "additional"
+    },
+    "R85.Pack.refund_error": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Compression.lean",
+      "line": 212,
+      "query": "additional"
+    },
+    "R85.Pack.universal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/UniformBound.lean",
+      "line": 44,
+      "query": "entry"
+    },
+    "R85.Parcel.Cord.account": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/MultiDecode.lean",
+      "line": 79,
+      "query": "additional"
+    },
+    "R85.Parcel.Deliver.early": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/MultiEarly.lean",
+      "line": 80,
+      "query": "additional"
+    },
+    "R85.Parcel.Denied.groups": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/RootJoint.lean",
+      "line": 23,
+      "query": "entry"
+    },
+    "R85.Parcel.Dispatch.alert_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ShipAlert.lean",
+      "line": 58,
+      "query": "additional"
+    },
+    "R85.Parcel.Dispatch.attempt_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/RouteMove.lean",
+      "line": 78,
+      "query": "additional"
+    },
+    "R85.Parcel.Dispatch.dispatch_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ShipOutput.lean",
+      "line": 49,
+      "query": "entry"
+    },
+    "R85.Parcel.Dispatch.fulfill_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/CostItem.lean",
+      "line": 55,
+      "query": "additional"
+    },
+    "R85.Parcel.Dispatch.panel_ok": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/CostPanel.lean",
+      "line": 50,
+      "query": "additional"
+    },
+    "R85.Parcel.Dispatch.route_run": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/RouteRun.lean",
+      "line": 25,
+      "query": "additional"
+    },
+    "R85.Parcel.applies": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Quoted.lean",
+      "line": 90,
+      "query": "entry"
+    },
+    "R85.Parcel.collect": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TakeOrder.lean",
+      "line": 53,
+      "query": "entry"
+    },
+    "R85.Parcel.failed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Dive.lean",
+      "line": 65,
+      "query": "entry"
+    },
+    "R85.Parcel.first_sell": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ScreenAll.lean",
+      "line": 40,
+      "query": "entry"
+    },
+    "R85.Parcel.no_sell": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/ScreenAll.lean",
+      "line": 48,
+      "query": "entry"
+    },
+    "R85.Parcel.post": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/MultiPanel.lean",
+      "line": 80,
+      "query": "entry"
+    },
+    "R85.Parcel.sells_at": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Dive.lean",
+      "line": 50,
+      "query": "entry"
+    },
+    "R85.Parcel.sum_offers": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/AllRoots.lean",
+      "line": 33,
+      "query": "entry"
+    },
+    "R85.Parcel.sum_prizes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/TakeOrder.lean",
+      "line": 28,
+      "query": "additional"
+    },
+    "R85.Parcel.window_delivery": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/MultiWindow.lean",
+      "line": 52,
+      "query": "additional"
+    },
+    "R85.Port.on_attachments": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/PortMasks.lean",
+      "line": 84,
+      "query": "additional"
+    },
+    "R85.PotentialCode.sparse": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/SparseCode.lean",
+      "line": 156,
+      "query": "additional"
+    },
+    "R85.Program.cost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Deterministic.lean",
+      "line": 82,
+      "query": "additional"
+    },
+    "R85.Program.cost_at_depth": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Deterministic.lean",
+      "line": 97,
+      "query": "additional"
+    },
+    "R85.Program.expected": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Random.lean",
+      "line": 134,
+      "query": "additional"
+    },
+    "R85.Solver.initial_all": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/QuickRows.lean",
+      "line": 30,
+      "query": "entry"
+    },
+    "R85.Solver.initial_price": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/QuickRows.lean",
+      "line": 39,
+      "query": "entry"
+    },
+    "R85.Solver.sampling": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Sample.lean",
+      "line": 34,
+      "query": "entry"
+    },
+    "R85.Solver.take_min": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/BothOpt.lean",
+      "line": 42,
+      "query": "entry"
+    },
+    "R85.Wire.table_sep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Wire.lean",
+      "line": 32,
+      "query": "entry"
+    },
+    "R85.overhang_end": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/SF85/Node.lean",
+      "line": 68,
+      "query": "additional"
+    },
+    "Rates.Window.cut_test": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Receipt/NoMoney.lean",
+      "line": 14,
+      "query": "entry"
+    },
+    "Rates.inequalities": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Receipt/NoMoney.lean",
+      "line": 44,
+      "query": "entry"
+    },
+    "Rates.ratio_spec": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Receipt/Resolve.lean",
+      "line": 51,
+      "query": "entry"
+    },
+    "Rates.read_all": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Receipt/Resolve.lean",
+      "line": 15,
+      "query": "entry"
+    },
+    "Rates.supply": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Receipt/Resolve.lean",
+      "line": 28,
+      "query": "entry"
+    },
+    "Rates.table": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Receipt/Resolve.lean",
+      "line": 66,
+      "query": "entry"
+    },
+    "Rates.valid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Receipt/NoMoney.lean",
+      "line": 36,
+      "query": "entry"
+    },
+    "Tempo.Bin.compiled": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Compiler.lean",
+      "line": 25,
+      "query": "entry"
+    },
+    "Tempo.Joint.Arithmetic.computes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncRead.lean",
+      "line": 84,
+      "query": "entry"
+    },
+    "Tempo.Joint.AuctionTime.raiseRate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncRow.lean",
+      "line": 441,
+      "query": "entry"
+    },
+    "Tempo.Joint.Given.bandChart": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncProposal.lean",
+      "line": 595,
+      "query": "additional"
+    },
+    "Tempo.Joint.Given.control": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncFile.lean",
+      "line": 347,
+      "query": "entry"
+    },
+    "Tempo.Joint.Given.linear": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncFile.lean",
+      "line": 432,
+      "query": "entry"
+    },
+    "Tempo.Joint.Given.reader": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncProposal.lean",
+      "line": 641,
+      "query": "entry"
+    },
+    "Tempo.Joint.Given.row": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncProposal.lean",
+      "line": 789,
+      "query": "entry"
+    },
+    "Tempo.Joint.Given.salesPrice": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncGraph.lean",
+      "line": 432,
+      "query": "entry"
+    },
+    "Tempo.Joint.Given.sample": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncRandom.lean",
+      "line": 81,
+      "query": "entry"
+    },
+    "Tempo.Joint.Given.settle": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncGraph.lean",
+      "line": 799,
+      "query": "entry"
+    },
+    "Tempo.Joint.Lane.delivery": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncLaunch.lean",
+      "line": 642,
+      "query": "entry"
+    },
+    "Tempo.Joint.Lane.resolve": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncLaunch.lean",
+      "line": 390,
+      "query": "entry"
+    },
+    "Tempo.Joint.Public.upper": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncProposal.lean",
+      "line": 765,
+      "query": "entry"
+    },
+    "Tempo.Joint.Strong.lowered": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncFinal.lean",
+      "line": 20,
+      "query": "entry"
+    },
+    "Tempo.Joint.Trace.accounts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncBill.lean",
+      "line": 54,
+      "query": "entry"
+    },
+    "Tempo.Joint.bounded_record": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncBoth.lean",
+      "line": 17,
+      "query": "entry"
+    },
+    "Tempo.Joint.certified_sales": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncClip.lean",
+      "line": 80,
+      "query": "entry"
+    },
+    "Tempo.Joint.certified_step": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncClip.lean",
+      "line": 50,
+      "query": "entry"
+    },
+    "Tempo.Joint.complete": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncFinal.lean",
+      "line": 71,
+      "query": "entry"
+    },
+    "Tempo.Joint.drawing": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncFinal.lean",
+      "line": 55,
+      "query": "entry"
+    },
+    "Tempo.Joint.one_run": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncFinal.lean",
+      "line": 60,
+      "query": "entry"
+    },
+    "Tempo.Joint.same_program": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SyncBoth.lean",
+      "line": 41,
+      "query": "entry"
+    },
+    "Tempo.Matrix.Input.all_tables": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Five.lean",
+      "line": 49,
+      "query": "entry"
+    },
+    "Tempo.Matrix.Input.bit_program": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/BitMenu.lean",
+      "line": 45,
+      "query": "entry"
+    },
+    "Tempo.Matrix.Input.valid": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Delivery.lean",
+      "line": 45,
+      "query": "entry"
+    },
+    "Tempo.Report.whole": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Whole.lean",
+      "line": 58,
+      "query": "entry"
+    },
+    "Tempo.Source.Sheet.print": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/PrintLP.lean",
+      "line": 50,
+      "query": "entry"
+    },
+    "Tempo.Source.Sheet.read_unique": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/SolverTime.lean",
+      "line": 9,
+      "query": "entry"
+    },
+    "Tempo.Source.Toss.expected": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Toss.lean",
+      "line": 62,
+      "query": "entry"
+    },
+    "Tempo.Source.Toss.requested": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Toss.lean",
+      "line": 58,
+      "query": "entry"
+    },
+    "Tempo.Source.little": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/FairBits.lean",
+      "line": 29,
+      "query": "entry"
+    },
+    "Tempo.Source.roundTrip": {
+      "axioms": [
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/FairBits.lean",
+      "line": 45,
+      "query": "entry"
+    },
+    "Tempo.Stack.raw": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/RawBits.lean",
+      "line": 38,
+      "query": "entry"
+    },
+    "Tempo.Stack.single_output": {
+      "axioms": [
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Five.lean",
+      "line": 38,
+      "query": "entry"
+    },
+    "Tempo.Stack.stack_transfer": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Five.lean",
+      "line": 15,
+      "query": "entry"
+    },
+    "Tempo.Write.exact": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Tempo/Fields.lean",
+      "line": 78,
+      "query": "entry"
+    },
+    "Tickets.all_subsets": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Ticket/Matrix.lean",
+      "line": 72,
+      "query": "entry"
+    },
+    "Tickets.fast_equal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Ticket/Tape.lean",
+      "line": 78,
+      "query": "entry"
+    },
+    "Tickets.schedule_length": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Ticket/Schedule.lean",
+      "line": 55,
+      "query": "entry"
+    },
+    "Tickets.schedule_rate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Ticket/Schedule.lean",
+      "line": 61,
+      "query": "entry"
+    },
+    "Tickets.weighted_correct": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "file": "formal/RP/Ticket/Weighted.lean",
+      "line": 22,
+      "query": "entry"
+    }
+  }
+}

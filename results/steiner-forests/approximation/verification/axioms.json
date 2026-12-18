@@ -1,0 +1,6252 @@
+{
+  "R85.Badge.excess": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Badge.exposed_small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Badge.extension": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Badge.group": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Badge.offered": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Badge.priority": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Badge.submitted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Bid.Auth.inherited": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Bid.Auth.weaken": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Bid.auth_batch": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Diary.Valid.sides": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Diary.Valid.size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Diary.clique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Diary.ordered": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Diary.record_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Diary.removed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Diary.select_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Diary.thin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Fan.Down.neighbor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Fan.branches": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Fan.divide": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Fan.every": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Fan.excise": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Fan.short": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Fan.weighted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Thin.cut": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.Thin.weaken": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.extend": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.grow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Clusters.leader": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Coins.independent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Coins.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Convey.distribute": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.CanUse.local_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.CanUse.total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.Covers.for_item": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.Covers.no_visit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.Covers.shrinkPair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.Covers.shrinkSingle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.actual_edge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.affordable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.all_physical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.arrives": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.bank": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.bounded_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.bounded_small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.carries": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.cash_full": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.cash_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.charge_users": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.claim_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.clearance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.covered_of_use": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.demanded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.disjoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.dormant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.earns": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.endpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.fund": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.funded_inter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.grow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.guarantees": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.includes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.kept_inside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.local_cash": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.local_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.on_list": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.once_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.owner_upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.pay_named": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.possible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.return_to_base": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.settlement": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.solid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.split_bill": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.stop_local": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.through_both": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.through_user": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.underwritten": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.weighted_cuts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.whole_pay": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Docket.words_inside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Pivot.old": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Pivot.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.absent_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.adjusted_three": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.aggregate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.all_days": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.all_trees": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.allot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.allowance_three": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.anchor_true": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.at_large": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.available_set": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.avg_tally": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.base_nn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.basic_share": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.below_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.best_exists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.born_again": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.by_day": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.by_plan": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.charge_core": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.complement_rows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.covered_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.crowded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.daily_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.decays": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.deferred": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.discarded_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.discount_three": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.discount_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.distribution": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.double_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.each_provision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.early_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.earn_gain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.earned": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.earns": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.emergency": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.enough_slots": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.enough_today": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.every_slot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.every_time": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.exact_both": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.exact_deferral": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.exact_slots": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.extra_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.extra_range": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.faced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.first_comparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.first_rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.full_comparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.full_or_weak": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.gift_nn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.head_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.high_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.in_rest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.incoming_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.invited": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.large_anchor_day": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.large_cash": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.large_paid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.line_rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.long_sole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.lost_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.low_rebate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.many_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.matched": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.matched_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.minimal_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.missed_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.multi_mass": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.net_max": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.net_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.net_three": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.net_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.normal_share": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.not_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.not_typed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.one_of_many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.only_anchors": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.open_last": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.other_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.other_pure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.other_slot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.others_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.outgo_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.packet_owner'": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.paid_by_list": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.paid_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.paid_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.partial_credit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pass_no_base": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pass_regular": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pass_shrunk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pay_scale": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.payment": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.payoff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.premium": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.price_many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pure_empty": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pure_full": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pure_last": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pure_lump": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pure_nn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pure_thin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.pure_weak": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.qualified_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.quota_whole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.quote": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.raised": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.rare_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.ready": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.realize": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.receipts_due": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.reduced_comparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.refund_subtract": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.relative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.repeated_last": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.rest_equiv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.restricted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.room_for_time": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.selective_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.settled": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.short_day": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.side_payment": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.single": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.slimBase": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.slim_crowded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.slim_duration": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.slot_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.small_anchor_day": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.small_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.small_nonpriority": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.small_sole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.solitary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.solvent.add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.solvent.mul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.sound_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.special_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.sponsor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.standard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.substitution_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.terminal_quote": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.thin_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.thin_fair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.thin_fee": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.thin_off": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.third_earned": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.third_extra": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.third_fair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.third_many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.third_off": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.three_duration": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.three_high": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.three_ordinary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.total_provision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.triple_paid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.triples_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.true_quote": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.two_anchor_costs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.two_duration": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.two_fair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.two_location_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.two_special": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.typed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.unpaid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.use_one_selection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.weak_comparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.whole_refund": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.width_rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.without_addition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Board.worst_day": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Family.bonus_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Family.bonus_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Family.first_gain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Family.half": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Family.odds_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Family.second_gain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Family.third_gain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.Supply.cover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.accounted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.active_last": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.actual_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.all_seats": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.all_tests": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.allowed_chairs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.as_time": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.assessed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.at_least_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.at_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.auxiliary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.base_fits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.budget_for": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.by_class": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.ceiling": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.combined": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.common_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.deficit_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.direct_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.displayed_share": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.early_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.early_mass": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.earn_exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.entire_exception": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.exceptions_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.excluded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.expanded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.expose": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.family": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.field_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.for_claims": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.for_thin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.forced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.from_triple": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.furnished": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.group_base": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.how_many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.identical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.inherited": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.jointly": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.larger_before": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.last_match": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.left_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.locked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.matched": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.meets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.missed_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.no_close": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.no_requirement": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.ordinary_group": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.ownership_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.packet_owner": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.pair_amount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.pair_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.pair_of_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.pair_whole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.pays_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.personal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.pivots": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.prepare_tier": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.price_after": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.receipt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.regular_group": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.roles_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.root_pure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.safe_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.same_pure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.scalar_split": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.seat_value": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.seats_four": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.singleton_owner": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.slices_disjoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.split_rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.sweep_loss": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.three_seats": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.tier": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.tier_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.tier_space": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.total_contacts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.total_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.total_tax": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.two_credit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.two_seats": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.unique_advance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.universal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.ups_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.usual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.visible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.wide_edge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Scene.width_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.Interest.ordering": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.Interest.single": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.Interest.starts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.Interest.stays": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.actual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.add_third": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.both_present": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.coalesce": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.common_point": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.concurrent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.coordinated": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.degree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.draw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.each": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.equal_length": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.extra_thin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.first_live": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.first_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.guard_after": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.guard_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.later_start": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.on_record": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.retains": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.same_sites": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.sparse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.still_waits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.survive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.three_later": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.through": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.together_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.Tracks.watch": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.choose_cutoffs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.choose_pivot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.cover_row": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.divide_labels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.due_many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.due_share": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.due_solo": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.exception_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.few_breaks": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.full_charge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.funds_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.generation_close": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.global_debit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.good_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.initial_fits": [
+    "propext"
+  ],
+  "R85.Era.Season.make": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.one_break": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.paid_gap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.read_receipts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.regular": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.rescale": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.total_pad": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.total_reserve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.totals_per": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.unique_assisted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.whole_history": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.Season.zone_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.class_active": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.contact_cover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.earlier_narrow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.in_class": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.label_bill": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.seats_of": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.shorter_sample": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.sumOver_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Era.unique_prior": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Front.compressed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Front.random_delivery": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Hierarchy.code": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Hierarchy.count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Hierarchy.nested": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Hierarchy.relation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Hierarchy.represented": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Hierarchy.sparse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Hierarchy.telescope": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.agreement": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.all_draws": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.bill_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.denom_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.exact_optima": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.grid_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.lp_integer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.lp_reachable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.mean": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.on_feasible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.on_infeasible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.point_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.result": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_bill": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_capacity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_forest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_lp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_opt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_ordinary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_possible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_serves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.same_walk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.seed_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.seed_dimension": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.seed_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.support_card": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.system_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Instance.written_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.all_coefficients": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.always": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.approximation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.bit_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.distinct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.draw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.encode": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.expected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.genuine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.impossible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.optimal_values": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.original_costs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.printed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.program": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.shape": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.solve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.storage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.table_bits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.valid_for_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.Sparse.zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Input.represent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Jobs.after_one": [
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Jobs.agrees": [
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Jobs.length": [
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Jobs.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Jobs.work": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.LP.all_points": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Market.Posted.receipt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Market.Posted.usable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.complete": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.control_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.delivered": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.earnings_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.gate_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.lifts_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.minimum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.mono_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.output_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.real_insert": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.real_reduce": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.rebate_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.same_ticket": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.size_system": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.small_control": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.small_gate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.sound_real": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.supports_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.system_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.tree_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Matrix.written": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Folded.print": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.GeneralRows.expanded_actions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.GeneralRows.fullRate_range": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Many.public_row": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.Record.advance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.Record.until_stop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.based_next": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.deployed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.new_density": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.reached": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.real_offer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.root_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.row": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Source.unbought": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Stops.Stays.keep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Tower.budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Tower.final_job": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.Track.levels_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.base_extra": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.boost_invoice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.boost_refund": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.current": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.enlarged_full": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.exact_crossing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.extra_refund": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.labels_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.ordered_valid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.outcomes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.pay_large": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.simultaneously": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.sold_book": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Net.tips_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.deterministic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.exact_objective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.exact_schedule": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.load_grid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.local_range": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.random_path": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.receipt_grid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.reject": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.revenue_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.sheet_bits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.unit_grid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Orders.valid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Pack.numeric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Pack.universal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Bucket.from_print": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Bundle.offer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Denied.groups": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Dispatch.cheapest_table": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Dispatch.claim_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Dispatch.deal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Dispatch.dispatch_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Law.primary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.Valid.actual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.actual_list": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.all_given": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.applies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.clear": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.collect": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.combine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.decideOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.display_rules": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.failed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.filterPairs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.first_sell": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.no_sell": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.post": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.register": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.registration": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.sells_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.sheets_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.sparse_recheck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.sum_offers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.test_screen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Parcel.weight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Pouch.elements": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Pouch.values": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.PricePath.bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Setup.consequence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Setup.rows_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Setup.tested.works": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.attains": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.below": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.cut_feasible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.cut_min": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.deterministic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.entries_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.exact_gap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.fast_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.feasible_opt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.guarantee": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.impossible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.includes_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.initial_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.initial_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.lift_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.numerics": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.per_seed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.pre_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.proj_real": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.project_same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.random_path": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.reject": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.row_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.row_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.sampling": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.subtree_grid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.take_min": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Solver.zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Sweep.bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Sweep.maximum_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Sweep.maximum_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Sweep.step_up": [
+    "propext"
+  ],
+  "R85.Sweep.value_preserved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Sweep.width_upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wide.Data.same_charge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wide.Schedule.bonus_density": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wide.Schedule.boost_weighted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wide.boost_combine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wide.public_of_cuts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.binary_sep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.faithful": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.key_sep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.key_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.nat_sep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.rat_sep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.table_sep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.table_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.Wire.volume_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.average_bill": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.bits_minimal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.fixed_prices": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.horizon": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "R85.prec_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.C_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Cells.highAbsentValid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Cells.highClosedValid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Cells.highOpenValid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Cells.singleAbsentValid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Cells.singleClosedValid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Cells.singleOpenValid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Desk.accumulated": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Desk.auction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Desk.duration": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Desk.finish_run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Desk.ledger_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Desk.normalized": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Desk.response": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Desk.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.J_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Mmono": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.NamedPool.applicable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.NamedPool.ready": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.NamedPool.reserve_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.answer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.balanced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.first_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.grows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.incoming": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.matches": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.paid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Sound.refused": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.Trail.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.duplicates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.settled": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Pool.stop_or_small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Segment.correct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Tree.found": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Umono": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.W_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.blend_applies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.blend_cash": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.blend_clock": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.blend_early": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.blend_mixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.both_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.cut_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.first_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.applies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.ask": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.cash": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.clock": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.common": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.early": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.mixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.pure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.shifted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.inBox.weak": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.less_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.less_whole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.nondecreasing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.weak_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.Window.weak_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.below": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.decay_unit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.equal_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.extra": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.hierarchy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.inequalities": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.k_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.low_mono": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.omono": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.public_prices": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.ratio_spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.read_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.seek_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.supply": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.table": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.umono": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Rates.valid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.Desk.auction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.Desk.grow_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.Desk.lowering": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.Desk.normalized": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.Users.accrued": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.Users.flux": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.Users.pricing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.Users.toll_bounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.all_prices": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.certified": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.clock_three": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.clock_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.overall": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Relay.steps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Auction.grid_up": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Auction.stocked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.AuctionTime.denoms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.AuctionTime.fits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.AuctionTime.run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Carry.difference": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Carry.exhausted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Carry.sum": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Cell.length": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Cell.unambiguous": [
+    "propext"
+  ],
+  "Tempo.Bin.Code.run": [],
+  "Tempo.Bin.Code.writes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.addRat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.byNat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.cut": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.cutWords": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.divRat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.divmod": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.fold": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.gcd": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.iterate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.map": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.minus": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.mulRat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.natural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.operation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.outputs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.plus": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.push": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.readSymbols": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.roundDown": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.times": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.wordLe": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Easy.writeRat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Euclid.down": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.Supported.scan": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.asRank": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.compiled": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.full_cost": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.inj_wire": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.rank_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.simulation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.split_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Bin.unwound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Built.merge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.CanCall.lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.CanCall.safe": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.CanCall.tab": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.CanCall.total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Capped.cycle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Capped.getSome": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Capped.image": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Capped.stages": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Chart.common": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Chart.covers.exportTo": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Circuit.path": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Coin.advance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Coin.image": [
+    "propext"
+  ],
+  "Tempo.Coin.remains": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Coin.trajectory": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Fast.both": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Fast.casesOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Fast.spec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Fast.thenDo": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Flight.RatesOk.update": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Flight.end_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Flight.glued": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Flight.printed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Flight.route_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Flight.run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Flight.stretch": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.active": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.amount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.area": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.ascents": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.atPrefix": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.bandChart": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.bids": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.bonus": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.books": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.capacity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.changeBy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.changeStep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.checkDesk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.claim": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.completeMarket": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.conservation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.control": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.deep": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.descents": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.direct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.discounts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.draft": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.earnings": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.extend": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.favorite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.firstAlert": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.flowMark": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.free": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.front": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.gain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.gains": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.gate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.guard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.history": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.initialDesk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.invoice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.leaders": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.level": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.levelRun": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.limits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.linear": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.load": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.mark": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.moreEdges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.nextPrice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.onePath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.outcome": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.overlay": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.paidTo": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.pairing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.pointer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.possible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.preset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.priceChart": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.primitive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.prizeTree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.prune": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.push": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.qualifies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.quotePage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.quotes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.reader": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.received": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.reduce": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.repayment": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.routes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.row": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.salesPrice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.sample": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.sampled": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.schedule": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.scripts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.secure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.seedCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.sees": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.settle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.shortcuts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.smallFrame": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.solve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.stop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.subtree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.supports": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.system": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.updated": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.walk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.weave": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Given.winner": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Arithmetic.computes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Arithmetic.eligible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Arithmetic.split_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Arithmetic.width_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.AuctionTime.raiseRate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.AuctionTime.run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.CanCall.via": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Capped.iterations": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Capped.tame": [
+    "propext"
+  ],
+  "Tempo.Joint.Eligible": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Executes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Executes.arithmetic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Fast.atom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Fast.both": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Fast.casesOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Fast.pull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Fast.thenDo": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.atPrefix": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.control": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.front": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.history": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.levelRun": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.linear": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.moreEdges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.nextPrice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.onePath": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.pointer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.quotes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.reader": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.row": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.salesPrice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.sample": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.schedule": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.secure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.seedCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.settle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.shortcuts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.solve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.subtree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Given.supports": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Lane.delivery": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Lane.evaluate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Lane.resolve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Lane.tick": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Measured.fixed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Meter.integerBelow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Operational": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.PeelTime.solve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Plain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Plain.fold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.actual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.direction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.entries": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.labels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.objective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.purchases": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.search": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.stages": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Public.upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.boundedTrim": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.coupons": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.decisions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.fixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.fold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.induct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.map": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.outputFields": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.readBits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.round": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.series": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Ready.setSum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Runs.space": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Source.core": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Source.from_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Stream.drop": [
+    "propext"
+  ],
+  "Tempo.Joint.Stream.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Stream.take": [
+    "propext"
+  ],
+  "Tempo.Joint.Strong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Strong.lowered": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Trace": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.Trace.accounts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.bounded_record": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.bounded_trim": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.certified_sales": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.certified_step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.certified_steps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.coins": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.common": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.complete": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.deterministic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.drawing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.full_prices": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.length_bound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.matrix": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.one_run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.same_program": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.seedCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.solver": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.tables": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Joint.tokenized": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.delivery": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.departure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.evaluate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.push": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.resolve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.returnTo": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.tick": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Lane.unpack": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Linear.identify": [],
+  "Tempo.Matrix.Input.Valid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.all_tables": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.bit_menu": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.bit_program": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.exact_decoder": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.for_rational_error": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.same_entries": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.simultaneous": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.substance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.supply": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.time": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.Input.valid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.display": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.names": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Matrix.readable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Meter.bag": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Meter.width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Offers.show": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.PeelTime.forward": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.PeelTime.prior": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.PeelTime.solve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Program.delivers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Program.run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.actual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.collision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.copies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.deliver": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.direction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.entries": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.exposure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.fraction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.high": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.interference": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.labels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.menus": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.objective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.primary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.purchase": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.purchases": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.records": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.refund": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.replay": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.rounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.scaled": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.search": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.shop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.short": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.stages": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.trials": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.tryList": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Public.volume": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.alphabet": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.bases": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.below": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.biUnion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.book": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.boundedNum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.charge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.child": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.columnFields": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.coupon": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.coupons": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.decisions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.divNat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.downstairs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.filter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.fold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.forAll": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.greedy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.induct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.label": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.labelUp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.map": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.menuDraw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.modNat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.names": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.quota": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.readBits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.rename": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.renamed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.risk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.round": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.series": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.setProd": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.setSum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.tameRat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.toSet": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.views": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Ready.weighted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Rebate.award_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Rebate.fold_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Rebate.restore_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Rebate.slides": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Report.ExactMinima": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Report.correct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Report.quality": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Report.whole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.Executes.cons": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.Executes.redeem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.Executes.ride": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.Inputs.running": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.Inputs.step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.Runs.finish": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.Train.loaded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.admits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.compute_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.executes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.legs_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.marker_kept": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.marker_maps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.return_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.stable.steps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Road.ticket_runs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Small.trans": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.all_prices": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.billable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.build": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.certified": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.efficient": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.full_record": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.full_time": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.identify": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.proof_data": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.stand_alone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Query.uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.deterministic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.explicit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.fields": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.joint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.lp_time": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.print": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.read_unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.same_output": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.time": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Sheet.wire": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Toss.expected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Toss.requested": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Toss.sample": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Toss.size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Toss.timed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.Toss.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.WithSeed.every_seed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.WithSeed.timed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.WithSeed.uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.WithSeed.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.allSeeds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.core": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.from_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.little": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Source.roundTrip": [
+    "propext"
+  ],
+  "Tempo.Stack.Run.rename": [
+    "propext"
+  ],
+  "Tempo.Stack.Run.unique": [
+    "propext"
+  ],
+  "Tempo.Stack.backward": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.bit_read": [],
+  "Tempo.Stack.bit_simulation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.capture": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.check_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.forward": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.implements": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.on_bits": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.print_words": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.raw": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.raw_after": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.single_output": [
+    "propext"
+  ],
+  "Tempo.Stack.stack_transfer": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.stream": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.sweep_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.transport": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Stack.with_raw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Tame.decisions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Wood.admits": [
+    "propext"
+  ],
+  "Tempo.Wood.leaf_sequence": [
+    "propext"
+  ],
+  "Tempo.Wood.peel_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Wood.table_range": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Write.exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Write.key_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Write.row_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.Write.term_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.add_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.by_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.choose_words": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.coordinate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.digits_fold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.displayed_id": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.divide_nat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.exact_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.inv_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.measure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.mul_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.scale_walk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.sequence_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.width_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tempo.written": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.Stage.few_direct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.Stage.smaller": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.all_subsets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.arm_hits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.coupled": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.decoded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.detects_merge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.discover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.excess": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.exposed_small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.faithful_set": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.fast_equal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.finish_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.list_contains": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.list_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.list_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.list_valid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.miss_linear": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.miss_small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.pack_hits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.pack_separate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.packed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.protects": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.real_lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.rep_order": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.rep_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.request_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.request_member": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.schedule_length": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.schedule_rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.screen_loss": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.select_equal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.series_equal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.stabilizes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.staged": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.submitted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.tabulate_equal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.tags_order": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.tape_equal": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.tape_length": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.together": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.total_linear": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.useful_merge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.wanted_exp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.weight_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.weighted_correct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Tickets.weighted_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

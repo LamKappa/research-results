@@ -1,0 +1,35 @@
+{
+  "export_file_path": "signature-export.log",
+  "nat_extension": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pp_declars": [
+    "R85.Input.Sparse.approximation",
+    "R85.Input.Sparse.expected",
+    "R85.Input.Sparse.always",
+    "R85.Input.Sparse.optimal_values",
+    "R85.Input.Sparse.budget",
+    "R85.Input.Sparse.storage",
+    "R85.Input.Sparse.valid_for_all",
+    "R85.Input.Sparse.impossible",
+    "R85.Input.Sparse.zero",
+    "R85.Input.Sparse.all_coefficients",
+    "Tempo.Joint.complete",
+    "Tempo.Report.whole",
+    "Tempo.Joint.common",
+    "Tempo.Joint.deterministic",
+    "Tempo.Joint.drawing",
+    "Tempo.Joint.Arithmetic.computes",
+    "Tempo.Joint.one_run",
+    "Tempo.Joint.tables",
+    "Tempo.Joint.seedCount",
+    "Tempo.Source.Sheet.print"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true,
+  "string_extension": true,
+  "unpermitted_axiom_hard_error": true
+}

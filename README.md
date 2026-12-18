@@ -44,6 +44,10 @@ The Steiner problem in graphs asks for a minimum-cost tree connecting a specifie
 
 ## Steiner forests
 
+**[A 1.6885-Approximation for Steiner Forest](results/steiner-forests/approximation/README.md)** · AI research candidate
+
+General prescribed-pair Steiner Forest (minimum-cost requirement join) with nonnegative rational edge costs. Deterministic polynomial-time 1.6885; LP guarantee for the generated cost-dependent relaxation, not the standard demand-cut LP. [PDF](results/steiner-forests/approximation/paper.pdf) · [TeX](results/steiner-forests/approximation/paper.tex) · [Lean statement map](results/steiner-forests/approximation/verification/theorems.md).
+
 **[Witness Exchanges for Steiner Forests with Component or Facility Budgets](results/steiner-forests/paper/README.md)**
 
 [Read the paper (PDF, 15 pages)](results/steiner-forests/paper/paper.pdf) · [LaTeX source](results/steiner-forests/paper/paper.tex) · [AI research path](results/steiner-forests/README.md#ai-research-path) · [Compare the models](results/steiner-forests/README.md)

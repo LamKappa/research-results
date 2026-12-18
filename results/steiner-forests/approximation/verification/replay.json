@@ -1,0 +1,168 @@
+{
+  "ai_replay_receipt_sha256": "3235865dd2ec8e15ef6072f0c6e63d49e7ffca17a0b83eff049afed65eee5730",
+  "axioms": {
+    "code": 0,
+    "log": "25ca160de4ac36a0eb82c5234bcf0af28f00137feda86d0e5d47f6e6386b172e"
+  },
+  "build": {
+    "code": 0,
+    "log": "18ebffd1be3e07228b17d78dd6945edc866dc40eac55c079f11897768e2e7c95"
+  },
+  "clean_project_objects_before": 0,
+  "common_export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declaration_records": {
+      "axiom": 3,
+      "def": 9322,
+      "inductive": 861,
+      "opaque": 17,
+      "quot": 4,
+      "thm": 24630
+    },
+    "exe": [
+      "R85.Input.Sparse.draw",
+      "R85.Input.Sparse.encode",
+      "R85.Input.Sparse.program",
+      "R85.Input.Sparse.solve"
+    ],
+    "export_bytes": 305552776,
+    "fixed_maximum": "opaque",
+    "roots": 1264,
+    "sha256": "d84fd2e5a2bc12169390cfd58f29d681fef05932f628069f2b4a4f4af0ba5404",
+    "types": {
+      "def": 19,
+      "inductive": 2,
+      "opaque": 1,
+      "thm": 1242
+    }
+  },
+  "compiled_project": "88688d24bc9134eed3d7da67579645f8d8468c9ef15b2ba2c19862bae5104b55",
+  "dependencies": {
+    "Cli": {
+      "config": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186",
+      "manifest_commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "precompiled_artifacts": 0,
+      "precompiled_hash_list": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "public_modules": [],
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    "LeanSearchClient": {
+      "config": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d",
+      "manifest_commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "precompiled_artifacts": 48,
+      "precompiled_hash_list": "4a9ea8b231ba12c0f5c3713a1686eee6dd6ed23818078112c1a535618b726354",
+      "public_modules": [
+        "LeanSearchClient"
+      ],
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    "Qq": {
+      "config": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15",
+      "manifest_commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "precompiled_artifacts": 168,
+      "precompiled_hash_list": "ab45f39611e5c36706878757e1486e9652911abec2d4bc7bc6bc86e8da743fc2",
+      "public_modules": [
+        "Qq"
+      ],
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    "aesop": {
+      "config": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00",
+      "manifest_commit": "4a174c490d8707121c4a9290800489f105d85e07",
+      "precompiled_artifacts": 1584,
+      "precompiled_hash_list": "8faf7d1b5e2e2f38ce64f0178303b47ef385e40c1b85946e0db437fc7a5a4c42",
+      "public_modules": [
+        "Aesop"
+      ],
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    "batteries": {
+      "config": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015",
+      "manifest_commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "precompiled_artifacts": 876,
+      "precompiled_hash_list": "e2b19b9da87e6bc4c6442370e4b221abce845a3e1e684fa0e82db579bfeb9375",
+      "public_modules": [
+        "Batteries"
+      ],
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    "importGraph": {
+      "config": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff",
+      "manifest_commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "precompiled_artifacts": 420,
+      "precompiled_hash_list": "9756dc388b51f55056f0cf21f984bde492aa6ab3ff3b9140a38f54ad3d0452a7",
+      "public_modules": [
+        "ImportGraph"
+      ],
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    "mathlib": {
+      "config": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6",
+      "manifest_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "precompiled_artifacts": 25452,
+      "precompiled_hash_list": "b8c59d54fcdf0150458461319a6de90f76118af344f3d881b082b5bc2be5e3f5",
+      "public_modules": [
+        "Cache",
+        "Mathlib"
+      ],
+      "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    "plausible": {
+      "config": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f",
+      "manifest_commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "precompiled_artifacts": 156,
+      "precompiled_hash_list": "ad8db21fcdda45e9300b04187fda552bc23a55f275c95952f982630fa66ce078",
+      "public_modules": [
+        "Plausible"
+      ],
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    "proofwidgets": {
+      "config": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca",
+      "manifest_commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "precompiled_artifacts": 120,
+      "precompiled_hash_list": "07d728dccd1296acf64d690c9e0382c7f26cfd8fad97ec0c7fca97bf54fe182d",
+      "public_modules": [
+        "ProofWidgets"
+      ],
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    }
+  },
+  "environment": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "equal_objects": 1227,
+  "fresh_project_modules": 1227,
+  "lean_version": {
+    "code": 0,
+    "log": "469679dd8c6cec218a7a5e9a36c7a27decc968dacfe057ab3083f0ef43600dac"
+  },
+  "lines": "acbff95a89dabbcc24500a8c9fa16f5c22cef102025f14eb489d4b5a9dc7c1ea",
+  "local_public_cache_changes": {},
+  "passed": true,
+  "project": "9055a70e5a4fa7f5b2a8413997f81a3a562a44bb391424fc4bb754b5164fec6d",
+  "proof_replay": {
+    "leanchecker-fresh": {
+      "code": 0,
+      "sha256": "e9883c00a459475cd86504e7d900bb8c94330bb29a96decf3fb25111cc92280d"
+    },
+    "leanchecker-from-export": {
+      "code": 0,
+      "sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+    },
+    "leanchecker-paranoid-from-export": {
+      "code": 0,
+      "sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+    },
+    "nanoda-checked": {
+      "code": 0,
+      "sha256": "8b48f9892afc17399d92a10673085fa35a5ad9ef1597252085b84e93d72700ce"
+    }
+  },
+  "signatures": {
+    "code": 0,
+    "log": "5afa746765b0cf5a558bf14d3441d987d096bb2811d1ad16ac8d1bf140a873e3"
+  }
+}

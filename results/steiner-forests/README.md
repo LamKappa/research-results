@@ -1,5 +1,9 @@
 # Steiner forests
 
+**[A 1.6885-Approximation for Steiner Forest](approximation/README.md)** · v1 · AI research candidate
+
+General prescribed-pair Steiner Forest with nonnegative rational edge costs. Deterministic polynomial-time 1.6885; LP guarantee for the generated cost-dependent relaxation, not the standard demand-cut LP. [PDF](approximation/paper.pdf) · [TeX](approximation/paper.tex) · [Lean statement map](approximation/verification/theorems.md) · [Verification](approximation/verification.md). This is the minimum-cost requirement join, not either of the budget variants below.
+
 **[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v4 · AI research candidate
 
 [PDF, v1](paper/paper.pdf) · [LaTeX, v1](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
@@ -23,7 +27,69 @@ When every terminal is both a client and an eligible site, there are no other si
 
 Both the terminal set and $k$ are part of the input. The graph may have zero-cost edges. The algorithmic factors hold for every fixed positive $\varepsilon$. The $\ln 4$ statement is an upper bound on the gap of the specified partition LP. No tightness claim is made.
 
+
+
 ## AI research path
+
+### Path approximation
+
+**A 1.6885-Approximation for Steiner Forest**
+
+[Research record and sources](approximation/research/route.md) · [Paper](approximation/paper.pdf) · [Verification](approximation/verification.md)
+
+```mermaid
+flowchart TD
+    subgraph S1["1 · Growth and parity"]
+        A["Price cuts until their<br/>demands are met"]
+        B["Label hidden forest edges<br/>by their users"]
+        C["Replace parts of a trial tree<br/>and replay tight edges"]
+        D["Test what an order<br/>can replace"]
+        A --> C
+        A --> D
+        B --> D
+    end
+    subgraph S2["2 · Orders"]
+        E["Short lists for subsets<br/>of retained rows"]
+        F["Check which paths<br/>support a shared charge"]
+        G["Use the same group costs<br/>in both estimates"]
+        H["One weighted batch bound<br/>for every comparison forest"]
+        E --> G
+        F --> G
+        G --> H
+    end
+    subgraph S3["3 · Execution"]
+        I["Produce the forest, LP rows<br/>and seed length in one run"]
+        T["Follow one path with<br/>prescribed seed bits"]
+        J["Bound arithmetic and bit<br/>costs on one execution"]
+        K["Stop a proof replay<br/>for memory use"]
+        L["Factor the iteration proof<br/>through a general lemma"]
+        M["Rebuild from source and<br/>recheck the proof export"]
+        I --> J
+        T --> J
+        J -.->|recheck| K
+        K -.-> L
+        L -.-> M
+    end
+    D --> E
+    D --> F
+    C --> G
+    H --> I
+    G --> T
+    classDef reuse fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef candidate fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef broken fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    classDef turn fill:#fff1cd,stroke:#bf8b24,color:#634300
+    classDef verified fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B reuse
+    class E,F,G,H candidate
+    class K broken
+    class L turn
+    class M verified
+```
+
+### Path paper
+
+**Witness Exchanges for Steiner Forests with Component or Facility Budgets**
 
 [Research record and sources](paper/research/route.md) · [Paper](paper/paper.pdf) · [Verification](paper/verification.md)
 

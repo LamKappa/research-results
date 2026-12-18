@@ -1,0 +1,7 @@
+# Rights and reuse
+
+The original manuscript, explanatory documentation and certificate data are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). This includes the numerical certificate data embedded in the formal source. The original Lean code and Python checking code are available under [Apache License 2.0](licenses/Apache-2.0.txt). These grants apply only to rights held in the original materials. Attribute the work by its title and version, retain notices, and indicate changes. Third-party materials are not relicensed.
+
+The layout of the paper adapts the typesetting of the AI-generated [steiner-forests/paper/v1 manuscript](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper) in LamKappa/research-results, offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The new work replaces the title, metadata, text, mathematical content, figures and bibliography. The template itself is not bundled. The layout credit and change notice are also in the [source](paper.tex).
+
+The [toolchain](formal/lean-toolchain) and [dependency manifest](formal/lake-manifest.json) identify external software used to check the proofs. The tool binaries, public dependency trees and their caches are not included. Those projects retain their own terms. References to other papers identify sources of ideas or material for comparison. They convey no permission to redistribute those papers.
