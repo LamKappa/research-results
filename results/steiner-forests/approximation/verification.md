@@ -1,10 +1,14 @@
-# Verification of steiner-forests/approximation v1
+# Verification of steiner-forests/approximation v2
 
-**AI research candidate · v1 · Manuscript dated 17 December 2026**
+**AI research candidate · v2 · 20 December 2026**
 
-No human proof review is claimed. This record distinguishes statement alignment, compilation, kernel checks and finite tests. See [the rights notice](LICENSE.md) for the scope of this GitHub release.
+No human proof review is claimed for the manuscript as a whole. The [contribution statement](AI.md) describes the specific mathematical questions Xu examined. This record distinguishes statement alignment, compilation, kernel checks and finite tests. See [the rights notice](LICENSE.md) for the scope of this GitHub release.
 
-The publisher rebuilt the manuscript from the same mathematical source after updating only the contribution and rights text. The formal inputs and checker are unchanged. The paper and source digests below identify the rebuilt version.
+## Scope of the v2 revision
+
+This revision updates the [contribution statement](AI.md), the [research path](research/route.md) and the manuscript's end matter. It adds a source note on the deletion argument. The [original edition](https://github.com/LamKappa/research-results/releases/tag/steiner-forests/approximation/v1) fixes the mathematical baseline. The mathematical text, proofs, formal inputs, checkers and certificate data are unchanged.
+
+For v2 we recompiled the manuscript in separate clean directories, inspected all 62 pages and checked the 20 named statements against the 200 distinct Lean theorem locations. We reran the inventory and pointer checks, the exact response-table checker and the test with a deliberately damaged table. Separate AI reviewers checked the revised attribution, diagram and changes against v1. The Lean build, axiom queries, proof replays and program tests described below are earlier checks of the same inputs. This revision did not rebuild Lean or rerun the kernel checks.
 
 ## What the proof covers
 
@@ -12,13 +16,13 @@ The [statement map](verification/theorems.md) gives exact PDF and TeX digests, p
 
 | Input | SHA-256 |
 | --- | --- |
-| [Manuscript, 62 pages](paper.pdf) | `423b68cf79c24b12f8e31279e41e724ac4e68ecf9c39ae7055e8ea58baa54762` |
-| [Manuscript source](paper.tex) | `47cbb9d2e18e97fe7cad8362fd71381f0f5a531845ea6ab9cc41e1a578aa4743` |
+| [Manuscript, 62 pages](paper.pdf) | `45ee7fcea57dac814920c8ea5b3afb77b550993f3ecbe98083dd4fd0bd985d49` |
+| [Manuscript source](paper.tex) | `6b33587414be65f606d588554107ae5a3a4ff9888765ad6e13059d02e9b18dcb` |
 | [Lean and Lake inputs, including the formal directory prefix](verification/inputs.json) | `9055a70e5a4fa7f5b2a8413997f81a3a562a44bb391424fc4bb754b5164fec6d` |
 | Sorted hash and relative path lines within the Lean project | `acbff95a89dabbcc24500a8c9fa16f5c22cef102025f14eb489d4b5a9dc7c1ea` |
 | Export for the 1,264 entry queries and dependencies | `d84fd2e5a2bc12169390cfd58f29d681fef05932f628069f2b4a4f4af0ba5404` |
 
-The first digest hashes the bytes of the listed JSON map. The second hashes lines of the form `<file digest><two spaces><path><LF>` sorted by path after removing the common directory prefix. The [bundle inventory](SHA256.json) hashes every payload file separately, excluding the inventory itself. Hashes check identity. They do not certify correctness or provenance by themselves.
+The Lean input digest hashes the bytes of the listed JSON map. The next row hashes lines of the form `<file digest><two spaces><path><LF>` sorted by path after removing the common directory prefix. The [bundle inventory](SHA256.json) hashes the payload files individually. It excludes itself and the repository-generated version history. Hashes check identity. They do not certify correctness or provenance by themselves.
 
 * **A** uses the actual returned original edge set. Both real LP minima have rational witnesses, including an ordinary-cut point built at the corresponding cost. The full LP admits every integer support at its original coordinates. The infeasible branch and the preliminary exit have their own row system.
 * **B** uses a graph-dependent number of uniform bits. The [two inverse identities](formal/RP/Tempo/FairBits.lean#L53) give all strings of that length. Feasibility holds for each string. The mean is compared to integer optimum. The most recent successful order comes first in the ticket list.
@@ -26,7 +30,7 @@ The first digest hashes the bytes of the listed JSON map. The second hashes line
 
 The price certificate is essential data for the algorithm. A withdrawal or retirement used to bound a comparison forest is an existence statement. The input never contains an optimal forest, an LP solution or a choice of comparison grouping.
 
-## Checks actually performed
+## Earlier checks retained for the unchanged mathematics
 
 * A source-side AI review and separate nonwriting AI reviews compared the quantifiers, mathematical arguments and program interfaces. Examples of changes made during review include distinguishing trial vertices from residual prefix blocks, keeping all names of a packet in the physical test, and applying the best grouping comparison only after summation. Review of a statement's meaning is separate from the kernel's check of its type.
 * A nonauthor AI check started with zero compiled objects of the local project and built 1,227 local modules under Lean 4.35.0 on macOS arm64, using a single Lean thread with network access disabled. The same machine and toolchain were used. The nine pinned public packages supplied 28,824 previously built dependency artifacts. The compiler was not bootstrapped anew. The [replay summary](verification/replay.json) identifies the dependencies and output digests. Two local object inventories matched on all 1,227 modules. Re-exporting the specified roots gave the same 305,552,776 bytes.
@@ -51,7 +55,7 @@ python3 -BI verification/verify.py
 python3 -BI verification/verify.py --negative
 ```
 
-With the [pinned Lean environment](formal/README.md) prepared, the following builds the source, reimports the entry point and checks the extended set. The optional fresh check replays the imported Lean declarations. The export command writes a new directory and requires its bytes to match the recorded export. These commands do not provision public dependencies themselves.
+For an offline run, provision the [pinned toolchain and all nine public packages](formal/README.md) in advance and disable network access separately. The following builds the source, reimports the entry point and checks the extended set. The optional fresh check replays the imported Lean declarations. The export command writes a new directory and requires its bytes to match the recorded export. These commands do not provision public dependencies themselves.
 
 ```sh
 python3 -BI verification/verify.py --build

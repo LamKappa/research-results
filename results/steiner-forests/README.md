@@ -1,12 +1,18 @@
 # Steiner forests
 
-**[A 1.6885-Approximation for Steiner Forest](approximation/README.md)** · v1 · AI research candidate
+**[A 1.6885-Approximation for Steiner Forest](approximation/README.md)** · v2 · AI research candidate
 
-General prescribed-pair Steiner Forest with nonnegative rational edge costs. Deterministic polynomial-time 1.6885; LP guarantee for the generated cost-dependent relaxation, not the standard demand-cut LP. [PDF](approximation/paper.pdf) · [TeX](approximation/paper.tex) · [Lean statement map](approximation/verification/theorems.md) · [Verification](approximation/verification.md). This is the minimum-cost requirement join, not either of the budget variants below.
+**Prescribed pairs.** In the minimum-cost requirement join problem, every listed pair must be connected. The input does not say which pairs should share a tree. The deterministic 1.6885 guarantee uses a cost-dependent relaxation. The separate sampler gives the same factor in expectation against integer optimum.
+
+[Paper](approximation/paper.pdf) · [LaTeX](approximation/paper.tex) · [Research path](#path-approximation) · [Contributions](approximation/AI.md) · [Lean entry](approximation/formal/README.md) · [Statement map](approximation/verification/theorems.md) · [Verification](approximation/verification.md)
+
+Version 2 documents Chang Xu’s mathematical direction, candidate algorithms and scrutiny of counterexamples alongside the AI work on the final proof and formalization. The mathematical results are unchanged.
+
+## Component and facility budgets
 
 **[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v4 · AI research candidate
 
-[PDF, v1](paper/paper.pdf) · [LaTeX, v1](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
+[PDF, v1](paper/paper.pdf) · [Research path](#path-paper) · [LaTeX, v1](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
 
 The budget $k$ has two different meanings. In the first problem it specifies the number of terminal groups. In the second it limits the facilities one may open. Neither problem prescribes demand pairs.
 
@@ -27,8 +33,6 @@ When every terminal is both a client and an eligible site, there are no other si
 
 Both the terminal set and $k$ are part of the input. The graph may have zero-cost edges. The algorithmic factors hold for every fixed positive $\varepsilon$. The $\ln 4$ statement is an upper bound on the gap of the specified partition LP. No tightness claim is made.
 
-
-
 ## AI research path
 
 ### Path approximation
@@ -37,55 +41,10 @@ Both the terminal set and $k$ are part of the input. The graph may have zero-cos
 
 [Research record and sources](approximation/research/route.md) · [Paper](approximation/paper.pdf) · [Verification](approximation/verification.md)
 
-```mermaid
-flowchart TD
-    subgraph S1["1 · Growth and parity"]
-        A["Price cuts until their<br/>demands are met"]
-        B["Label hidden forest edges<br/>by their users"]
-        C["Replace parts of a trial tree<br/>and replay tight edges"]
-        D["Test what an order<br/>can replace"]
-        A --> C
-        A --> D
-        B --> D
-    end
-    subgraph S2["2 · Orders"]
-        E["Short lists for subsets<br/>of retained rows"]
-        F["Check which paths<br/>support a shared charge"]
-        G["Use the same group costs<br/>in both estimates"]
-        H["One weighted batch bound<br/>for every comparison forest"]
-        E --> G
-        F --> G
-        G --> H
-    end
-    subgraph S3["3 · Execution"]
-        I["Produce the forest, LP rows<br/>and seed length in one run"]
-        T["Follow one path with<br/>prescribed seed bits"]
-        J["Bound arithmetic and bit<br/>costs on one execution"]
-        K["Stop a proof replay<br/>for memory use"]
-        L["Factor the iteration proof<br/>through a general lemma"]
-        M["Rebuild from source and<br/>recheck the proof export"]
-        I --> J
-        T --> J
-        J -.->|recheck| K
-        K -.-> L
-        L -.-> M
-    end
-    D --> E
-    D --> F
-    C --> G
-    H --> I
-    G --> T
-    classDef reuse fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef candidate fill:#f3e8ff,stroke:#9333ea,color:#581c87
-    classDef broken fill:#fee2e2,stroke:#dc2626,color:#991b1b
-    classDef turn fill:#fff1cd,stroke:#bf8b24,color:#634300
-    classDef verified fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class A,B reuse
-    class E,F,G,H candidate
-    class K broken
-    class L turn
-    class M verified
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/approximation/7836863990ac5164-dark.png">
+  <img src="../../assets/research/steiner-forests/approximation/7836863990ac5164-light.png" alt="Research path for A 1.6885-Approximation for Steiner Forest">
+</picture>
 
 ### Path paper
 

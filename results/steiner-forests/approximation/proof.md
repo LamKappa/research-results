@@ -1,6 +1,6 @@
 # Argument
 
-**AI research candidate · v1 · Manuscript dated 17 December 2026**
+**AI research candidate · v2 · 20 December 2026**
 
 The complete argument is in the [paper](paper.pdf) and its [single-file source](paper.tex). The [matching index](verification/theorems.md) binds the exact bytes and gives page numbers and proof locations. The tree data used by the finite response rule are part of the [Lean source](formal/RP/Receipt/Grid.lean).
 

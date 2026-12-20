@@ -1,4 +1,4 @@
-% AI-generated research manuscript. Version 1, 17 December 2026.
+% AI-generated research manuscript. Version 2, 20 December 2026. Updated credit and provenance.
 % The layout adapts the article style of steiner-forests/paper/v1
 % (AI-generated manuscript, maintained at LamKappa/research-results).
 % https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
@@ -109,8 +109,8 @@
 \vspace{10pt}
 {\large AI-generated research manuscript\par}
 \vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 1
- \enspace$\cdot$\enspace 17 December 2026\par}
+{\small AI research candidate \enspace$\cdot$\enspace Version 2
+ \enspace$\cdot$\enspace 20 December 2026\par}
 \end{center}
 
 \begin{abstract}
@@ -4829,12 +4829,51 @@ source of randomness are outside the claim. The full slow branch
 has not been benchmarked. The deterministic bound uses the
 cost-dependent LP. The mean bound uses integer optimum.
 
-\step{Disclosure}
-OpenAI Codex was used for mathematical development, writing, formalization
-and checking. Chang Xu was substantially involved in directing the research.
-The contribution statement is provisional; a fuller account is being prepared.
-AI reviewers may share blind spots. No human proof review, peer review,
-or priority claim is made.
+\step{Related work on deletion}
+We studied \href{https://prove2.me/missions/Improved_Steiner_Forest_Approximation_via_Cut_Spaces}{\emph{Improved
+Steiner Forest Approximation via Cut Spaces}} by Cheshm Jahan,
+Keshavarz Hedayati, Safari and Shahrezaei, listed by
+Prove2Me as a STOC 2027 submission. We drew on the use of
+purchased demand coordinates to certify deletions, described
+there under Lemma~5.1. Related rank tests also appeared in
+earlier project work. Lemma~\ref{lem:delete} gives the argument
+used here. Lemma~\ref{lem:lists} addresses the additional requirement
+that each later subset can use just its own lists.
+
+\newpage
+\step{Human contributions}
+Chang Xu initiated this research and directed its mathematical
+development. He asked how to identify demands that should share a
+tree and how errors in grouping affect the cost of connecting
+them. He proposed and revised early algorithms, calling for recursion
+on both sides of a split and for repricing the remaining demands
+after an edge purchase. He challenged
+counterexamples by checking the choices available to the algorithm.
+His variants with intermediate vertices and a shared path exposed
+a flaw in an early simplification, which was withdrawn.
+
+Xu pressed for an analysis of how the alternatives in one
+executable algorithm complement each other on general instances.
+His questions about pruning and replay in moat growth helped
+bring the costs of grouping and connection into one analysis.
+He initiated parallel work on stronger relaxations, brought
+intermediate results back into the investigation and requested
+formalization.
+
+\step{AI contributions and review}
+AI systems, including OpenAI Codex, drew on the literature,
+materials supplied by Xu and earlier project work. They developed
+the final algorithms and proofs, including the simultaneous short
+lists, common refunds, shared path charges, transfers across time
+and the finite response certificate. They proved the guarantees for
+the generated LP, sampling and bit complexity, wrote the Lean
+development and drafted the manuscript.
+
+Separate AI reviewers examined specified arguments and program
+interfaces. The independent AI rebuild used the same machine,
+toolchain and compiled public dependencies. These checks can share blind spots.
+Xu examined specific mathematical arguments. No human review of
+the complete proof, peer review or priority is claimed.
 
 \step{Layout credit}
 The typography adapts the

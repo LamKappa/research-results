@@ -1,11 +1,13 @@
 # Correspondence between the paper and Lean
 
-This index covers three main results and seventeen named supporting statements. Each locator gives a PDF page and the line on which the claim begins in the single-file source. The formal source is the same for all entries. These comparisons are by AI. No human proof review is claimed.
+**steiner-forests/approximation · v2 · AI research candidate**
+
+This index covers three main results and seventeen named supporting statements. Each locator gives a PDF page and the line on which the claim begins in the single-file source. The formal source is the same for all entries. These comparisons are by AI. No human proof review is claimed for the manuscript as a whole.
 
 | Bound item | SHA-256 |
 | --- | --- |
-| [Manuscript](../paper.tex) | `47cbb9d2e18e97fe7cad8362fd71381f0f5a531845ea6ab9cc41e1a578aa4743` |
-| [PDF](../paper.pdf) | `423b68cf79c24b12f8e31279e41e724ac4e68ecf9c39ae7055e8ea58baa54762` |
+| [Manuscript](../paper.tex) | `6b33587414be65f606d588554107ae5a3a4ff9888765ad6e13059d02e9b18dcb` |
+| [PDF](../paper.pdf) | `45ee7fcea57dac814920c8ea5b3afb77b550993f3ecbe98083dd4fd0bd985d49` |
 | [Lean and Lake inputs](inputs.json) | `9055a70e5a4fa7f5b2a8413997f81a3a562a44bb391424fc4bb754b5164fec6d` |
 
 A **joint** entry uses multiple declarations for the parts of one statement. A **chain** entry is the conclusion of linked declarations at the parameters stated in the paper. A **specialization** uses more specific inputs. A pointer concerns the mathematical assertion and the relevant time contract. It does not assert a line-by-line translation of a prose proof.

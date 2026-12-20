@@ -1,78 +1,73 @@
 # Research notes
 
-[AI research paths](RESEARCH.md) · Technical dependencies, changes of approach and verification milestones.
+**Algorithms and combinatorial optimization** · [Research paths](RESEARCH.md) · [Verification and credit](#verification-and-credit)
 
-Selected AI-generated arguments in theoretical computer science and combinatorial optimization. The notes are shared for scrutiny, reuse and correction.
+Seven problems in six papers. Each result is an AI research candidate with a versioned proof and verification record.
 
-**Review status** · These are AI research candidates curated by LamKappa. Each entry describes how the argument was developed, what AI reviewers checked and which claims have formal proofs. No human proof review or peer review is claimed.
+| Problem | Main result | Paper | Lean 4 |
+| :--- | :--- | :---: | :---: |
+| **[Steiner Forest](#a-16885-approximation-for-steiner-forest)** | **1.6885** for prescribed demand pairs | [PDF](results/steiner-forests/approximation/paper.pdf) | [A–C](results/steiner-forests/approximation/verification/theorems.md) |
+| **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
+| **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
+| **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
+| **[Online bin packing](#optimal-rules-for-online-bin-packing-with-dispatch-deadlines)** | **16/7** · First-Fit with dispatch deadlines | [PDF](results/online-bin-packing/dispatch-deadlines/paper.pdf) | [1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) |
+| **[Real 3SUM](#real-3sum-on-the-additive-real-ram-via-prescribed-matrix-entries)** | All-target search on the **additive Real RAM** | [PDF](results/3sum/real-ram/paper.pdf) | [R, D, S](results/3sum/real-ram/formal/RealT4/Paper.lean) |
+| **[Integer MinConv](#integer-min-plus-convolution-with-unbounded-integer-registers)** | Minima and tie counts on **unbounded integer registers** | [PDF](results/min-plus-convolution/integer-registers/paper.pdf) | [A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) |
 
-## Min-plus convolution
+*The two budget problems share one paper. Each linked title below opens the full result and its version history.*
 
-**[Integer Min-Plus Convolution with Unbounded Integer Registers](results/min-plus-convolution/integer-registers/README.md)**
+## [A 1.6885-Approximation for Steiner Forest](results/steiner-forests/approximation/README.md)
 
-For two signed binary arrays, find the minimum sum of two entries for every index sum. This version of **MinConv** returns the values, original-index witnesses and exact tie counts. The algorithm keeps one winner per block and index sum, then counts again at full precision to catch late ties.
+**Prescribed pairs.** Every listed pair must be connected. The input does not say which pairs should share a tree. This is the minimum-cost requirement join problem on undirected graphs with nonnegative rational edge costs.
 
-With unit-cost addition, subtraction and comparison on unbounded integer registers, the deterministic algorithm in Theorem A runs in $L^{3/2+o(1)}\mathrm{poly}(B)$ worst-case time. Here $L$ is the total length and $B$ covers input and address widths. Theorem B gives $O((L+1)^{3/2}\mathrm{poly}(B))$ time. Both bounds have Lean proofs. Neither result gives this time on a short-word Word RAM or for arbitrary real inputs.
+The deterministic algorithm returns a forest costing at most **1.6885** times the optimum of a new cost-dependent LP. This guarantee does not use the standard demand-cut LP as its benchmark. The separate sampler meets the same factor in expectation against integer optimum.
 
-[Paper (PDF, 11 pages)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [AI research path](results/min-plus-convolution/README.md#ai-research-path) · [Lean A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [Lean B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) · [Time bounds and proof coverage](results/min-plus-convolution/README.md)
+[Paper (PDF)](results/steiner-forests/approximation/paper.pdf) · [LaTeX](results/steiner-forests/approximation/paper.tex) · [Lean statement map](results/steiner-forests/approximation/verification/theorems.md) · [Verification](results/steiner-forests/approximation/verification.md) · [Research path](results/steiner-forests/README.md#path-approximation) · [Contributions](results/steiner-forests/approximation/AI.md)
 
-## 3SUM on the additive Real RAM
+## [Witness Exchanges for Steiner Forests with Component or Facility Budgets](results/steiner-forests/paper/README.md)
 
-**[Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)**
+Both problems allow shared edges and have no prescribed pairs. The [Lean project](results/steiner-forests/paper/formal/README.md) covers both algorithms and documents [differences from the paper](results/steiner-forests/paper/formal/README.md#how-the-proofs-differ-from-the-manuscript).
 
-**Additive Real RAM only.** Exact real addition, subtraction and comparison have unit cost. Control and addresses use short words. Every doubling is charged, yet a real register can hold a coefficient of polynomial bit length. The proof gives no such bounds on the Word RAM or under coefficient-length costs.
+[Joint paper (PDF)](results/steiner-forests/paper/paper.pdf) · [LaTeX](results/steiner-forests/paper/paper.tex) · [Lean statements](results/steiner-forests/paper/formal/Steiner.lean) · [Verification](results/steiner-forests/paper/verification.md) · [Research path](results/steiner-forests/README.md#path-paper) · [Compare models](results/steiner-forests/README.md)
 
-For every target in a third list, find a pair from the first two real lists with that sum. Return the original indices or report that no pair exists. On this Real RAM, the Las Vegas algorithm takes $n^{3/2}\exp(O(\sqrt{\log n}))$ expected time per input and the deterministic algorithm takes $n^{5/3}\exp(O(\sqrt{\log n}))$ worst-case time.
+### [k-Sum-of-Steiner](results/steiner-forests/k-sum/README.md)
 
-[Paper (PDF, 18 pages)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [AI research path](results/3sum/README.md#ai-research-path) · [Lean proofs of R, D and S](results/3sum/real-ram/formal/RealT4/Paper.lean) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Real-All-Nums-3SUM and the cost model](results/3sum/README.md)
+**Exactly k components.** Cover all terminals with k trees, each containing a terminal. The returned forest costs at most $\ln 4+\varepsilon$ times a certified dual lower bound. This component-count variant is also called *minimum q-Steiner forest* or *minimum weight k-Steiner forest*.
 
-## Online bin packing
+### [k-median Steiner forest](results/steiner-forests/k-median/README.md)
 
-**[Optimal Rules for Online Bin Packing with Dispatch Deadlines](results/online-bin-packing/dispatch-deadlines/README.md)**
+**At most k open facilities.** Connect each client to an open site. For a fixed precision, suppose one optimum pays $C^\ast$ for edges and $F^\ast$ for opening sites. The total cost is at most $(\ln 4+\varepsilon)C^\ast+F^\ast$. This extends the setting without opening costs in [Lai and Xu, *Improved algorithms for joint optimization of facility locations and network connections*](https://doi.org/10.1016/j.ejor.2015.10.003).
 
-First-Fit is optimal among deterministic algorithms for OBP-DD at every item size cap. A cap just above **1/3** leaves the unrestricted ratio **16/7** unchanged. At **1/3** the ratio drops to **29/13**. The [parametric analysis for bounded item sizes](results/online-bin-packing/README.md#bounded-item-sizes) gives the full curve. The paper also shows how three priority classes suffice on unrestricted inputs.
+## [A 1.385-Approximation for Steiner Tree](results/steiner-tree/approximation/README.md)
 
-[Paper (PDF, 19 pages)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [AI research path](results/online-bin-packing/README.md#ai-research-path) · [Lean proofs of Theorems 1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) · [Results and prior work](results/online-bin-packing/README.md)
+**One tree.** The Steiner problem in graphs asks for a tree connecting all terminals, with other vertices allowed. For undirected graphs with nonnegative rational costs, the deterministic algorithm achieves a ratio strictly below **1.385** at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
-## Steiner tree
+[Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#ai-research-path)
 
-**[A 1.385-Approximation for Steiner Tree](results/steiner-tree/approximation/README.md)**
+## [Optimal Rules for Online Bin Packing with Dispatch Deadlines](results/online-bin-packing/dispatch-deadlines/README.md)
 
-The Steiner problem in graphs asks for a minimum-cost tree connecting a specified set of terminals. Other vertices may be used. For undirected graphs with nonnegative rational costs, the paper gives a deterministic polynomial-time algorithm with a guarantee strictly below 1.385 at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
+**Online decisions.** First-Fit is optimal among deterministic rules for OBP-DD at every item size cap. The unrestricted competitive ratio is **16/7**. It stays there for caps just above **1/3** and drops to **29/13** at **1/3**. The [parametric analysis for bounded item sizes](results/online-bin-packing/README.md#bounded-item-sizes) gives the full curve.
 
-[Paper (PDF, 25 pages)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [AI research path](results/steiner-tree/README.md#ai-research-path) · [Lean theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Model and verification](results/steiner-tree/README.md)
+[Paper (PDF)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Verification](results/online-bin-packing/dispatch-deadlines/verification.md) · [Research path](results/online-bin-packing/README.md#ai-research-path) · [Prior work](results/online-bin-packing/README.md)
 
-## Steiner forests
+## [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)
 
-**[A 1.6885-Approximation for Steiner Forest](results/steiner-forests/approximation/README.md)** · AI research candidate
+**Additive Real RAM only.** Real addition, subtraction and comparison cost one step. Control and addresses use short words, but real registers can hold long coefficients. These bounds do not carry over to the Word RAM by the same argument.
 
-General prescribed-pair Steiner Forest (minimum-cost requirement join) with nonnegative rational edge costs. Deterministic polynomial-time 1.6885; LP guarantee for the generated cost-dependent relaxation, not the standard demand-cut LP. [PDF](results/steiner-forests/approximation/paper.pdf) · [TeX](results/steiner-forests/approximation/paper.tex) · [Lean statement map](results/steiner-forests/approximation/verification/theorems.md).
+For every target, return original indices of a matching pair or report that none exists. The Las Vegas algorithm takes $n^{3/2}\exp(O(\sqrt{\log n}))$ expected time per input. The deterministic algorithm takes $n^{5/3}\exp(O(\sqrt{\log n}))$ worst-case time.
 
-**[Witness Exchanges for Steiner Forests with Component or Facility Budgets](results/steiner-forests/paper/README.md)**
+[Paper (PDF)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Research path](results/3sum/README.md#ai-research-path) · [Real-All-Nums-3SUM and model](results/3sum/README.md)
 
-[Read the paper (PDF, 15 pages)](results/steiner-forests/paper/paper.pdf) · [LaTeX source](results/steiner-forests/paper/paper.tex) · [AI research path](results/steiner-forests/README.md#ai-research-path) · [Compare the models](results/steiner-forests/README.md)
+## [Integer Min-Plus Convolution with Unbounded Integer Registers](results/min-plus-convolution/integer-registers/README.md)
 
-| Research note | Problem and contribution |
-| --- | --- |
-| [k-Sum-of-Steiner (minimum q-Steiner forest)](results/steiner-forests/k-sum/README.md) | Find a minimum-cost Steiner forest with exactly k components covering all terminals, with a terminal in each component and no prescribed demand pairs. The approximation algorithm also returns a dual lower bound. |
-| [k-median Steiner forest](results/steiner-forests/k-median/README.md) | Facility location with a strict facility budget and opening costs. Every client must reach an open facility through the purchased network. |
+**Unbounded integer registers.** For two signed binary arrays, MinConv returns a minimum, an original-index witness and the exact tie count for every index sum. Addition, subtraction and comparison on the auxiliary registers have unit cost. Ordinary work is charged by bit length. The bounds do not extend by this argument to a short-word Word RAM or arbitrary real inputs.
 
-**[Lean 4 proofs for both problems](results/steiner-forests/paper/formal/README.md)** · [Main statements](results/steiner-forests/paper/formal/Steiner.lean) · [Verification record](results/steiner-forests/paper/verification.md)
+For total length $L$ and width parameter $B$ covering input and address lengths, Theorem B gives deterministic worst-case time $O((L+1)^{3/2}\mathrm{poly}(B))$.
 
-The paper’s v2 release covers K1, K2, F1 and F2. For the two approximation algorithms, the Lean proofs count steps from the input bits to the complete output. The [guide](results/steiner-forests/paper/formal/README.md#how-the-proofs-differ-from-the-manuscript) explains where the algorithms and proofs differ from the manuscript.
+[Paper (PDF)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Verification](results/min-plus-convolution/integer-registers/verification.md) · [Research path](results/min-plus-convolution/README.md#ai-research-path) · [Both time bounds](results/min-plus-convolution/README.md)
 
-In clustering terms, the first problem partitions the terminals into k nonempty groups to minimize the sum of the minimum Steiner tree costs. The name *minimum weight k-Steiner forest* here refers to the component-count version.
+## Verification and credit
 
-The facility model extends the zero-opening-cost setting in [Lai and Xu, *Improved algorithms for joint optimization of facility locations and network connections*](https://doi.org/10.1016/j.ejor.2015.10.003).
+These are AI research candidates curated by LamKappa. Contributions vary by paper. Each record separates the mathematical argument, formal coverage and independent checks. No complete human proof review, peer review or priority is claimed. A model run alone cannot establish correctness, originality or the difficulty of a problem.
 
-## Scope and verification
-
-Each entry specifies the claim and model and links to a complete argument, a verification record, a short AI disclosure and the terms for reuse. The verification record separates a mathematical argument from what a small executable check can establish.
-
-## Credit and corrections
-
-A model's output alone cannot establish correctness or originality. How quickly it produced an argument says little about the difficulty of the problem or the value of earlier work. No priority claim is intended.
-
-Cite the specific note and version. The repository citation describes the catalog. [Reuse terms](LICENSE.md) vary by material. See each entry for the license covering its Lean sources and build files.
-
-Please [report an error or missing reference](https://github.com/LamKappa/research-results/issues) with the tag, claim ID and first disputed step. For sensitive matters, request a private channel without posting details. Substantive corrections will be linked from the affected problem page and recorded in the release history.
+Cite the specific paper and version. [Reuse terms](LICENSE.md) vary by material. [Report errors or missing references](https://github.com/LamKappa/research-results/issues) with the tag, claim ID and first disputed step. For sensitive matters, request a private channel without posting details.
