@@ -49,7 +49,7 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 
 **Online decisions.** First-Fit is optimal among deterministic rules for OBP-DD at every item size cap. The unrestricted competitive ratio is **16/7**. It stays there for caps just above **1/3** and drops to **29/13** at **1/3**. The [parametric analysis for bounded item sizes](results/online-bin-packing/README.md#bounded-item-sizes) gives the full curve.
 
-[Paper (PDF)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Verification](results/online-bin-packing/dispatch-deadlines/verification.md) · [Research path](results/online-bin-packing/README.md#ai-research-path) · [Prior work](results/online-bin-packing/README.md)
+[Paper (PDF)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [Hexagon 2612.03502v1](https://hexagonmath.org/2612.03502v1) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Verification](results/online-bin-packing/dispatch-deadlines/verification.md) · [Research path](results/online-bin-packing/README.md#ai-research-path) · [Prior work](results/online-bin-packing/README.md)
 
 ## [All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses](results/3sum/word-ram/README.md)
 

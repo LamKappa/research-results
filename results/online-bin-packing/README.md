@@ -42,7 +42,7 @@ The following absolute and asymptotic ratios apply when items may have any size 
 
 **Best-Fit credit.** A contributor recalls that Chiang et al. announced the tight value 27/10 at their [ISAAC 2026 Best Paper Award Presentation](https://www.algo-door.com/isaac2026/program.html). The program identifies the talk. The numerical attribution comes from that recollection. This paper gives a proof and Lean verification developed with the value known, without claiming priority or a different proof.
 
-[Paper](dispatch-deadlines/paper.pdf) · [Source](dispatch-deadlines/paper.tex) · [Lean statements](dispatch-deadlines/formal/Candidate/Dispatch.lean) · [Verification](dispatch-deadlines/verification.md) · [History](dispatch-deadlines/CHANGELOG.md)
+[Paper](dispatch-deadlines/paper.pdf) · [Hexagon 2612.03502v1](https://hexagonmath.org/2612.03502v1) · [Source](dispatch-deadlines/paper.tex) · [Lean statements](dispatch-deadlines/formal/Candidate/Dispatch.lean) · [Verification](dispatch-deadlines/verification.md) · [History](dispatch-deadlines/CHANGELOG.md)
 
 ## AI research path
 
