@@ -29,7 +29,7 @@ The deterministic algorithm returns a forest costing at most **1.6885** times th
 
 Both problems allow shared edges and have no prescribed pairs. The [Lean project](results/steiner-forests/paper/formal/README.md) covers both algorithms and documents [differences from the paper](results/steiner-forests/paper/formal/README.md#how-the-proofs-differ-from-the-manuscript).
 
-[Joint paper (PDF)](results/steiner-forests/paper/paper.pdf) · [LaTeX](results/steiner-forests/paper/paper.tex) · [Lean statements](results/steiner-forests/paper/formal/Steiner.lean) · [Verification](results/steiner-forests/paper/verification.md) · [Research path](results/steiner-forests/README.md#path-paper) · [Compare models](results/steiner-forests/README.md)
+[Joint paper (PDF)](results/steiner-forests/paper/paper.pdf) · [Hexagon 2612.03282v1](https://hexagonmath.org/2612.03282v1) · [LaTeX](results/steiner-forests/paper/paper.tex) · [Lean statements](results/steiner-forests/paper/formal/Steiner.lean) · [Verification](results/steiner-forests/paper/verification.md) · [Research path](results/steiner-forests/README.md#path-paper) · [Compare models](results/steiner-forests/README.md)
 
 ### [k-Sum-of-Steiner](results/steiner-forests/k-sum/README.md)
 

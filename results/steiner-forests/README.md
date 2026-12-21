@@ -12,7 +12,7 @@ Version 2 documents Chang Xu’s mathematical direction, candidate algorithms an
 
 **[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v4 · AI research candidate
 
-[PDF, v1](paper/paper.pdf) · [Research path](#path-paper) · [LaTeX, v1](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
+[PDF, v1](paper/paper.pdf) · [Hexagon 2612.03282v1](https://hexagonmath.org/2612.03282v1) · [Research path](#path-paper) · [LaTeX, v1](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
 
 The budget $k$ has two different meanings. In the first problem it specifies the number of terminal groups. In the second it limits the facilities one may open. Neither problem prescribes demand pairs.
 
