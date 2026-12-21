@@ -10,7 +10,7 @@ A short-word **Word RAM** program processes three integer lists. For each origin
 
 For fixed integer exponents $\kappa\ge 1$ and $h\ge 0$, each list has length at most $n$, entries have magnitude at most $n^\kappa$ and source weights have magnitude at most $(n+2)^h$. One deterministic execution takes $O(n^{1.8357})$ worst-case time and $O(n^{1.663})$ writable words, including the output. The word length is $O(\log(n+2))$ bits. The constants are large.
 
-[Paper](word-ram/paper.pdf) · [LaTeX](word-ram/paper.tex) · [W1 in Lean](word-ram/formal/Word3/Theorem.lean#L13) · [Build](word-ram/formal/README.md) · [Verification](word-ram/verification.md) · [Version history](word-ram/CHANGELOG.md) · [Research path](#path-word-ram)
+[Paper](word-ram/paper.pdf) · [Hexagon 2612.05326v1](https://hexagonmath.org/2612.05326v1) · [LaTeX](word-ram/paper.tex) · [W1 in Lean](word-ram/formal/Word3/Theorem.lean#L13) · [Build](word-ram/formal/README.md) · [Verification](word-ram/verification.md) · [Version history](word-ram/CHANGELOG.md) · [Research path](#path-word-ram)
 
 ### One witness and all targets
 

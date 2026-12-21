@@ -57,7 +57,7 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 
 For three lists of at most $n$ polynomially bounded integers and polynomially bounded integer weights, the same deterministic run takes $O(n^{1.8357})$ worst-case time and $O(n^{1.663})$ writable words, including the output. The program uses no Real RAM operations.
 
-[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean proof](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Comparison with Liu and related work](results/3sum/word-ram/README.md#comparison-with-prior-work)
+[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [Hexagon 2612.05326v1](https://hexagonmath.org/2612.05326v1) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean proof](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Comparison with Liu and related work](results/3sum/word-ram/README.md#comparison-with-prior-work)
 
 ## [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)
 
