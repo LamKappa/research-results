@@ -1,0 +1,39 @@
+All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses
+3sum/word-ram/v1
+AI-generated research manuscript. Maintained by LamKappa.
+
+This distribution includes adaptations from OpenAI, openai/math,
+revision d8a83e95f2784780115951f4e26343f0de305676, Apache License 2.0.
+https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
+https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/LICENSE
+
+Local files below are under formal/Word3/. Upstream paths are relative
+to lean/OAI/ at the revision above. Source notices are retained.
+
+GeomBase.lean
+  Geometry/HyperbolicGroups/Basic.lean, lines 84-98, and
+  Geometry/HyperbolicGroups/CATZero.lean through pairing_translates_opposite.
+  Selected definitions and lemmas, narrowed imports and adapted sections.
+GeomRay.lean
+  Geometry/HyperbolicGroups/TangentRay.lean.
+  Narrowed imports and adapted sections for this proof.
+GeomCone.lean
+  Geometry/HyperbolicGroups/TangentCone.lean.
+  Narrowed imports and adapted sections for this proof.
+AtlasTriangle.lean
+  LinearAlgebra/SpectralBooks/TriangleSemiperimeter.lean.
+  Adapted the diagonal price transfer for repeated marks in the atlas.
+Submodular.lean
+  LinearAlgebra/SpectralBooks/IntersectingSubmodularity.lean.
+  Adapted the price transfer to the translated point on a finite placement.
+Transforms.lean
+  LinearAlgebra/SpectralBooks/Interpolation.lean.
+  The coefficient extraction argument is specialized to fixed rational
+  nodes for the residue convolution. This attribution includes the
+  mathematical source of that specialization.
+
+The 251 upstream modules listed by hash in formal/oai.json are external
+build dependencies. The reader preparation tool copies them unchanged
+into a separate build directory. No upstream package configuration,
+binaries or unneeded source tree are distributed here. See LICENSE.md
+for documentation, layout credit and other dependency terms.

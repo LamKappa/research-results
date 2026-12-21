@@ -4,7 +4,8 @@ Each diagram is on its subject page. The linked record gives the editable graph,
 
 | Research | Diagram | Record | Evidence |
 | --- | --- | --- | --- |
-| [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md) | [Diagram](results/3sum/README.md#ai-research-path) | [Sources](results/3sum/real-ram/research/route.md) | [Verification](results/3sum/real-ram/verification.md) |
+| [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md) | [Diagram](results/3sum/README.md#path-real-ram) | [Sources](results/3sum/real-ram/research/route.md) | [Verification](results/3sum/real-ram/verification.md) |
+| [All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses](results/3sum/word-ram/README.md) | [Diagram](results/3sum/README.md#path-word-ram) | [Sources](results/3sum/word-ram/research/route.md) | [Verification](results/3sum/word-ram/verification.md) |
 | [Integer Min-Plus Convolution with Unbounded Integer Registers](results/min-plus-convolution/integer-registers/README.md) | [Diagram](results/min-plus-convolution/README.md#ai-research-path) | [Sources](results/min-plus-convolution/integer-registers/research/route.md) | [Verification](results/min-plus-convolution/integer-registers/verification.md) |
 | [Optimal Rules for Online Bin Packing with Dispatch Deadlines](results/online-bin-packing/dispatch-deadlines/README.md) | [Diagram](results/online-bin-packing/README.md#ai-research-path) | [Sources](results/online-bin-packing/dispatch-deadlines/research/route.md) | [Verification](results/online-bin-packing/dispatch-deadlines/verification.md) |
 | [A 1.6885-Approximation for Steiner Forest](results/steiner-forests/approximation/README.md) | [Diagram](results/steiner-forests/README.md#path-approximation) | [Sources](results/steiner-forests/approximation/research/route.md) | [Verification](results/steiner-forests/approximation/verification.md) |

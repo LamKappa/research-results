@@ -1,0 +1,237 @@
+{
+  "checks": {
+    "auxiliary_queries_outside_project": 49,
+    "built_from_source": {
+      "OAI": 251,
+      "Word3": 925
+    },
+    "checked_utc": "2026-12-20T20:43:13.842589+00:00",
+    "independent_list_readings": 2,
+    "initial_state": "No Word3 or OAI build products. No inherited Lean search paths.",
+    "leanchecker": {
+      "OAI": 251,
+      "Word3": 925
+    },
+    "queries": 38,
+    "reused": "Build cache of the nine pinned Lake packages including Mathlib.",
+    "root_file": "Word3.lean",
+    "warnings_in_article_modules": 0,
+    "warnings_in_external_modules": 3
+  },
+  "claim": "W1",
+  "diagnostic": {
+    "OAI": 179,
+    "Word3": 893,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "constants": 64584,
+    "module_origins": 2531,
+    "scope": "Constants reachable from the type and body of the principal declaration. This is smaller than the import closure.",
+    "separately_checked_queries": [
+      "Word3.Completion.deterministic",
+      "Word3.all_targets_joint"
+    ]
+  },
+  "entry": "3sum/word-ram/v1",
+  "external_inventory_sha256": "8d41683aa0bb01f6434d1a55c7f5e3936240fc79873bfed64a49076dfaac865f",
+  "external_revision": "d8a83e95f2784780115951f4e26343f0de305676",
+  "lean_project_sha256": "1b7a80f56ace3abc2e0fb171af89608f8cdaea5374660b8492c3c25ac8e40293",
+  "lean_root_lines_sha256": "c1e812c6c024e2ce9e29a358158a4b245a04a36d59285b4642eec3aa623d6d03",
+  "limits": "Dependency packages and compilers were not bootstrapped. The proof concerns a machine model. No execution at the asymptotic cutoff is claimed.",
+  "paper_sha256": "fa08747e1358581a0d48ef35cb5723ad7de006e6a2fb393068074d030e619773",
+  "preparation_sha256": "e84bea0542bf3e6fbf6a2328ccc876f8befa5f201522711b6e3e1383487d9d85",
+  "review": "Independent non-author AI. Same Lean implementation. No human proof review is claimed.",
+  "root": "Word3.word_ram_theorem",
+  "system": "macOS 15.7.4 arm64",
+  "tex_sha256": "5b355934d3eb36b0f751ed37d770c78ebdc51336ea175c93b55b354e4705a3c1",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "transitive_axioms": {
+    "Word3.Completion.deterministic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Entry.wrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Instance.Answers.flag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Instance.Answers.index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Instance.Answers.rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Instance.matches_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.combined": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.computed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.emitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.fill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.finish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.install": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.invocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.monomials": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.produce": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.solve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Main.sweep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Ram.Run.outside": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Ram.Run.safe": [],
+    "Word3.Resolve.Turn.final": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Resolve.Turn.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Routes.prepare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Setup.Selection.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Setup.cold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.Solves.readJoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.all_targets_joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.all_targets_word_ram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.power_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.word_ram_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Word3.word_width": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

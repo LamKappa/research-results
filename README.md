@@ -2,7 +2,7 @@
 
 **Algorithms and combinatorial optimization** · [Research paths](RESEARCH.md) · [Verification and credit](#verification-and-credit)
 
-Seven problems in six papers. Each result is an AI research candidate with a versioned proof and verification record.
+Eight problems in seven papers. Each result is an AI research candidate with a versioned proof and verification record.
 
 | Problem | Main result | Paper | Lean 4 |
 | :--- | :--- | :---: | :---: |
@@ -11,6 +11,7 @@ Seven problems in six papers. Each result is an AI research candidate with a ver
 | **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
 | **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
 | **[Online bin packing](#optimal-rules-for-online-bin-packing-with-dispatch-deadlines)** | **16/7** · First-Fit with dispatch deadlines | [PDF](results/online-bin-packing/dispatch-deadlines/paper.pdf) | [1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) |
+| **[Integer 3SUM](#all-target-integer-3sum-on-the-word-ram-with-counts-signed-sums-and-witnesses)** | Counts, signed sums and witnesses on the **Word RAM** | [PDF](results/3sum/word-ram/paper.pdf) | [W1](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) |
 | **[Real 3SUM](#real-3sum-on-the-additive-real-ram-via-prescribed-matrix-entries)** | All-target search on the **additive Real RAM** | [PDF](results/3sum/real-ram/paper.pdf) | [R, D, S](results/3sum/real-ram/formal/RealT4/Paper.lean) |
 | **[Integer MinConv](#integer-min-plus-convolution-with-unbounded-integer-registers)** | Minima and tie counts on **unbounded integer registers** | [PDF](results/min-plus-convolution/integer-registers/paper.pdf) | [A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) |
 
@@ -50,13 +51,21 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 
 [Paper (PDF)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Verification](results/online-bin-packing/dispatch-deadlines/verification.md) · [Research path](results/online-bin-packing/README.md#ai-research-path) · [Prior work](results/online-bin-packing/README.md)
 
+## [All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses](results/3sum/word-ram/README.md)
+
+**Short-word Word RAM.** For each original target position, count all matching pairs of source indices, sum their signed weight products and return one matching pair if any exists. Repeated values retain their positions. A signed sum of zero can still have a witness.
+
+For three lists of at most $n$ polynomially bounded integers and polynomially bounded integer weights, the same deterministic run takes $O(n^{1.8357})$ worst-case time and $O(n^{1.663})$ writable words, including the output. The program uses no Real RAM operations.
+
+[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean proof](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Comparison with Liu and related work](results/3sum/word-ram/README.md#comparison-with-prior-work)
+
 ## [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)
 
 **Additive Real RAM only.** Real addition, subtraction and comparison cost one step. Control and addresses use short words, but real registers can hold long coefficients. These bounds do not carry over to the Word RAM by the same argument.
 
 For every target, return original indices of a matching pair or report that none exists. The Las Vegas algorithm takes $n^{3/2}\exp(O(\sqrt{\log n}))$ expected time per input. The deterministic algorithm takes $n^{5/3}\exp(O(\sqrt{\log n}))$ worst-case time.
 
-[Paper (PDF)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Research path](results/3sum/README.md#ai-research-path) · [Real-All-Nums-3SUM and model](results/3sum/README.md)
+[Paper (PDF)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Research path](results/3sum/README.md#path-real-ram) · [Real-All-Nums-3SUM and model](results/3sum/README.md)
 
 ## [Integer Min-Plus Convolution with Unbounded Integer Registers](results/min-plus-convolution/integer-registers/README.md)
 
