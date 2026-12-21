@@ -73,7 +73,7 @@ For every target, return original indices of a matching pair or report that none
 
 For total length $L$ and width parameter $B$ covering input and address lengths, Theorem B gives deterministic worst-case time $O((L+1)^{3/2}\mathrm{poly}(B))$.
 
-[Paper (PDF)](results/min-plus-convolution/integer-registers/paper.pdf) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Verification](results/min-plus-convolution/integer-registers/verification.md) · [Research path](results/min-plus-convolution/README.md#ai-research-path) · [Both time bounds](results/min-plus-convolution/README.md)
+[Paper (PDF)](results/min-plus-convolution/integer-registers/paper.pdf) · [Hexagon 2612.05420v1](https://hexagonmath.org/2612.05420v1) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Verification](results/min-plus-convolution/integer-registers/verification.md) · [Research path](results/min-plus-convolution/README.md#ai-research-path) · [Both time bounds](results/min-plus-convolution/README.md)
 
 ## Verification and credit
 
