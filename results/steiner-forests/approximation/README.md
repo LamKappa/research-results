@@ -1,43 +1,64 @@
-# A 1.6885-Approximation for Steiner Forest
+# A 1.67835-Approximation for Steiner Forest
 
-**steiner-forests/approximation · v2 · AI research candidate · SF-RP-16885**
+**steiner-forests/approximation · v3 · AI research candidate · SF-RP-167835**
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean statement](formal/RP/Tempo/SyncFinal.lean#L71) · [Build](formal/README.md) · [Verification](verification.md) · [Research path](research/route.md)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Model](model.md) · [Proof guide](proof.md) · [Lean statements](formal/RP/SF167/Ratio.lean#L9) · [Programs](formal/RP/SF167/SyncFinal.lean#L71) · [Build](formal/README.md) · [Verification](verification.md) · [Research path](research/route.md)
 
 ## Result
 
-Given a finite undirected multigraph with nonnegative rational edge costs and a list of required vertex pairs, buy a set of original edges connecting every pair. Count the cost of an edge once, however many paths use it. The input supplies no partition and no reference solution. This is the prescribed-pair Steiner Forest problem, also known as the minimum-cost requirement join in [Agrawal, Klein and Ravi](https://doi.org/10.1137/S0097539792236237).
+In prescribed-pair **Steiner Forest**, also called the [minimum-cost requirement join](https://doi.org/10.1137/S0097539792236237) for unit requirements, the input is a finite undirected multigraph with nonnegative rational edge costs. Choose original edges of minimum total cost that connect every specified pair. Pay once for an edge even when many paths use it. The algorithm receives no partition. Separate indices allow parallel edges, repeated requests, coincident endpoints and loops. All demands are mandatory.
 
-Write $O$ for the minimum feasible cost, $L_0$ for the ordinary demand-cut optimum, and $L$ for the optimum of the cost-dependent LP constructed from the instance. The following three results concern the [same model](model.md).
+Write $O$ for the integer minimum, $L_0$ for the ordinary demand-cut minimum and $L$ for the optimum of the cost-dependent LP printed by the algorithm. On every feasible input the deterministic output $H$ satisfies
 
-| Claim | What is guaranteed | Scope |
-| --- | --- | --- |
-| [A. Deterministic algorithm and LP](verification/theorems.md#thm-forest) | On every feasible input the output forest $H$ satisfies $L_0 \le L \le O \le c(H) \le (3377/2000)L$. Every feasible edge set lifts with its original coordinates and both real minima have rational witnesses. | The LP is generated on both outcomes. Infeasibility is detected, and in this case the LP is infeasible. The improved upper bound uses the new LP. |
-| [B. Sampling one path](verification/theorems.md#thm-random) | For every feasible input, each prescribed-length bit string gives a forest meeting every demand. The uniform mean is at most $(3377/2000)O$. The program also detects infeasibility. | The seed length depends only on the graph and demand list. On feasible zero-optimum inputs all strings and the deterministic algorithm give the same zero-cost forest. |
-| [C. Computation](verification/theorems.md#thm-resources) | Fixed programs produce the outputs in polynomial time, including a joint run for the deterministic answer, LP and bit count. | The statement covers specified arithmetic and binary models. The fixed parameters are far beyond practical expansion. It includes writing the LP, with no need to optimize it. |
+$$
+L_0 \le L \le O \le c(H) \le \frac{33567}{20000} L.
+$$
 
-## What changed in v2
+| Claim | Guarantee |
+| --- | --- |
+| [A. Deterministic algorithm and LP](verification/theorems.md#thm-forest) | Each feasible edge set lifts with its given incidence vector, even if redundant. Both real minima have rational minimizers. A disconnected request gives an infeasibility report and an infeasible LP. |
+| [B. Sampling a single path](verification/theorems.md#thm-random) | Each seed gives a feasible forest on a feasible input. The uniform mean is at most $1.67835 O$. The sampler also detects infeasibility. At optimum zero, all seeds give the same zero-cost forest as the deterministic algorithm. |
+| [C. Computation](verification/theorems.md#thm-resources) | A joint run returns the deterministic answer, the LP and the seed length. A second program uses the input and the prescribed bits. The proof gives polynomial arithmetic and bit bounds, including a separate LP writer. No LP optimization is needed. |
 
-This edition expands the contribution statement in [v1](https://github.com/LamKappa/research-results/releases/tag/steiner-forests/approximation/v1) and expands the [research path](research/route.md). The algorithms, theorem statements, proofs, Lean inputs and numerical certificates are unchanged.
+The rows used in $L$ depend on the edge costs. The result leaves open an improved gap for the ordinary cut LP or [Forest-BCR](https://arxiv.org/abs/2412.06518v1).
 
-Chang Xu initiated the investigation and made the choice of which demands should share a tree a central question. He developed and revised early algorithms, tested counterexamples against the full set of available choices and identified how outside connections can change a local decision. His questions about pruning and replay helped motivate a joint analysis of grouping and connection costs. He also initiated and connected parallel studies of stronger relaxations and requested formalization.
+## What changed
 
-AI systems, including OpenAI Codex, developed the final constructions, proofs, computational certificates and Lean formalization. Separate AI reviewers checked specified arguments and program interfaces. See [human and AI contributions](AI.md) for the division of work and the scope of review.
+On the same [problem and computational model](model.md), the approximation factor against the integer optimum improves from 1.6885 in [v2](https://github.com/LamKappa/research-results/tree/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation) to 1.67835 in v3, both for the deterministic algorithm and for the mean cost of a single sampled path. The deterministic algorithms in the two editions generate different cost-dependent LPs. The guarantee in A uses the LP generated by v3. We make no claim that either LP dominates the other.
 
-## Comparison and method
+We retain the v2 comparison of stopping and purchasing on the same forest, its short lists of original demands and its search for physical connections. We adapt its graph, table and computation libraries. The new order tests distinguish a binary space of rank at most three even when its rows involve arbitrarily many demands.
 
-Two published same-model reference points are [Ahmadi et al., v1, Theorem 1](https://arxiv.org/pdf/2504.11398v1#page=4), with factor $2-10^{-11}$, and [Gupta and Traub, v1, Theorem 1.1](https://arxiv.org/pdf/2511.18460v1#page=2), with factor 1.994. The closest additional result identified in the 18 December 2026 comparison is Cheshm Jahan, Keshavarz Hedayati, Safari and Shahrezaei, [*Improved Steiner Forest Approximation via Cut Spaces*, Theorem 1.1](https://prove2.me/missions/Improved_Steiner_Forest_Approximation_via_Cut_Spaces), a publicly listed STOC 2027 submission. It gives a deterministic polynomial-time factor of about 1.94295 relative to integer optimum. The present 1.6885 bound applies to the same optimization problem. This numerical comparison makes no claim of exhaustive coverage, acceptance or priority.
+The key case is a cut crossed twice. On the hidden comparison tree the two edge labels may coincide with a pair of earlier labels, or merely agree after we restrict to a few demand coordinates. [One measurement](verification/theorems.md#lem-guard) separates the cases simultaneously. It leaves an edge unused or lets the calculation credit the earlier labels. [One refund vector](verification/theorems.md#lem-deletes) works for every later choice of a subset of orders.
 
-The cut-space approach of Cheshm Jahan and coauthors also informed the deletion test. The [public account of Lemma 5.1](https://prove2.me/missions/Improved_Steiner_Forest_Approximation_via_Cut_Spaces) describes how to use purchased demand coordinates. Our [proof of Lemma 8](paper.pdf#page=14) gives the test used here. [Lemma 9](paper.pdf#page=15) adds the requirement that every retained subset can rely on its own short lists.
+## Resource bounds in v3
 
-The key issue is buying a connection before knowing which pairs share an optimal tree. The procedure tests small lists of named demands. For any later selection of rows in one table, their own lists suffice to check which paths can be replaced. The stopping and purchasing estimates then use the very same groups of one comparison forest. A single vector of refunds has to fit every child of a decision. The [research path](research/route.md) distinguishes the mathematical construction from the checks that followed.
+Write $s=m+d_0$, $N=2+3s$ and $w(t)=\lceil\log_2\max(1,t)\rceil$. The computational model defines the input parameters and the two ways of charging a single execution. The v3 arithmetic and control bounds are polynomial in $s$. Intermediate bit lengths and five-stack bit time, including input and output, are polynomial in $s+w(n)+B$.
 
-## Evidence and use
+| Resource | [v2](https://github.com/LamKappa/research-results/blob/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation/paper.pdf#page=2) | [v3](paper.pdf#page=2) |
+| --- | ---: | ---: |
+| Upper bound on seed length | $m(261+8w(N))$ | $m(430+8w(N))$ |
+| Fixed depth of the full deterministic recursion | 789,263,126 | 34,404,638,728,046,247,189,885,449 |
 
-The [proof guide](proof.md) and [statement map](verification/theorems.md) link the three results and their supporting arguments to Lean. The [verification record](verification.md) separates the checks repeated for v2 from earlier builds and proof replays. No human proof review is claimed for the manuscript as a whole. See the [disclosure](AI.md) and [rights notice](LICENSE.md).
+The [archived v2 algorithm and proofs](https://github.com/LamKappa/research-results/tree/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation) retain the smaller seed bound and recursion depth. These are theoretical guarantees. The full recursion has not been benchmarked.
 
-## Cite or report a problem
+The v3 LP has $O(N^2)$ rows and $O(N^4)$ constraint terms. Its separate stream uses $O(N^4(B+N))$ bits. The [formal project](formal/README.md) distinguishes the program semantics and the recorded checks.
 
-Cite *A 1.6885-Approximation for Steiner Forest*, AI research candidate, SF-RP-16885 v2, claims A–C, [GitHub release](https://github.com/LamKappa/research-results/releases/tag/steiner-forests/approximation/v2). The manuscript and the evidence are separately identified by the digests in the [statement map](verification/theorems.md). For corrections, [open an issue](https://github.com/LamKappa/research-results/issues) with the version, statement and first disputed step. Do not post restricted materials or private logs. No peer review or priority is claimed.
+## Sources and credit
 
-Build the single-file PDF with three runs of `pdflatex -no-shell-escape -halt-on-error paper.tex` in a clean directory. See [reproduction instructions](verification.md#reproduction) for the Lean project and exact certificate check.
+[Agrawal, Klein and Ravi](https://doi.org/10.1137/S0097539792236237) studied the minimum-cost requirement join. Comparable results include [Ahmadi et al., Theorem 1](https://arxiv.org/pdf/2504.11398v1#page=4) and [Gupta and Traub, Theorem 1.1](https://arxiv.org/pdf/2511.18460v1#page=2). The [public account of Cheshm Jahan, Keshavarz Hedayati, Safari and Shahrezaei](https://prove2.me/missions/Improved_Steiner_Forest_Approximation_via_Cut_Spaces) lists a STOC 2027 submission. Its deletion criterion informed the use of purchased demand coordinates. [Li, Zeng, Zhang and Zhang](https://arxiv.org/abs/2612.27841v1) study Steiner tree for a single prescribed terminal set. Their rounding argument prompted a comparison of shared paths. The forest proof derives its own price and deletion inequalities.
+
+For related work, see Tomás Correia, [*A Deterministic 39/20-Approximation for Undirected Steiner Forest*](https://github.com/Toolbloxindex/solved-problems/blob/main/research/steiner-forest-39-20-approximation/paper.tex) (manuscript dated 16 December 2026). We added this reading reference after completing the manuscript. The proof does not rely on it.
+
+Chang Xu initiated the project, framed the grouping question, developed and examined early algorithms and challenged the way their costs were combined. AI systems developed the final construction, mathematical proofs, price data and Lean development. See [contributions and limits](AI.md), [verification](verification.md) and [rights](LICENSE.md). No human proof review is claimed for the entire manuscript. No peer review or priority is claimed.
+
+## Building and citing the paper
+
+In a clean directory with the TeX source, run the command below three times. It uses pdfLaTeX with newpx, microtype, TikZ, enumitem, booktabs, caption, fancyhdr, titlesec and hyperref. All figures are drawn in the source. See the [reproduction commands](verification.md#reproduction) for the proof and tables.
+
+~~~sh
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
+~~~
+
+Chang Xu maintains this release through the LamKappa account. See the [license terms](LICENSE.md) for CC BY 4.0 and Apache 2.0 coverage.
+
+Cite *A 1.67835-Approximation for Steiner Forest*, AI-generated research manuscript, SF-RP-167835 v3, 22 December 2026, steiner-forests/approximation/v3. For a [correction](https://github.com/LamKappa/research-results/issues), identify the version, claim and first disputed step. Keep private materials and logs out of public reports.

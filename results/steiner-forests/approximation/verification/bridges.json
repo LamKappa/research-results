@@ -1,0 +1,64 @@
+{
+  "axioms": {
+    "R67.Era.Season.Scene.audit_thin_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R67.Guard.audit_one_tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R67.Market.audit_round": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R67.Market.audit_slot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "candidate": "2c0cf77083284c90cfad549821ded6a947d51c4a5f60c7f645084ee45a4eac11",
+  "declarations": {
+    "R67.Era.Season.Scene.audit_thin_support": {
+      "lemma": 21,
+      "line": 104,
+      "link": "lem:guard",
+      "page": 51,
+      "purpose": "Use at most three output coordinates and at most 25 times the pivot budget for names, simultaneously for all pairs of labels with the prescribed sum.",
+      "tex_line": 4005
+    },
+    "R67.Guard.audit_one_tree": {
+      "lemma": 21,
+      "line": 17,
+      "link": "lem:guard",
+      "page": 51,
+      "purpose": "Compress the measurement after projection to the owner. All returned masks vanish outside the selected names of that owner. The double-crossing implication uses the same map.",
+      "tex_line": 4005
+    },
+    "R67.Market.audit_round": {
+      "lemma": 2,
+      "line": 191,
+      "link": "lem:round",
+      "page": 6,
+      "purpose": "Sum all slots and apply the simultaneous estimator. The two final inequalities of the node are not hypotheses of this estimate.",
+      "tex_line": 509
+    },
+    "R67.Market.audit_slot": {
+      "lemma": 2,
+      "line": 171,
+      "link": "lem:round",
+      "page": 6,
+      "purpose": "Bound the physical cost of one rounded slot minus its net refund using just the individual refund cap and the residual estimate.",
+      "tex_line": 509
+    }
+  },
+  "edition": "f59839af981a6bfdfbded2585128d91835f075ae23369a7aefc569bb8868b8f0",
+  "module": "RP.SF167.PaperLinks",
+  "scope": "Two supplementary proof combinations for the same paper. These declarations are not imported by Candidate and do not change the algorithm, proof index, parameters or numerical data.",
+  "source": "formal/RP/SF167/PaperLinks.lean",
+  "source_sha256": "afa32cc9ad18b686cb6ac7060e52ecf69c0611e9dc4c0e4907922a3df8b7441f"
+}

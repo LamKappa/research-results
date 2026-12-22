@@ -1,168 +1,1102 @@
 {
-  "ai_replay_receipt_sha256": "3235865dd2ec8e15ef6072f0c6e63d49e7ffca17a0b83eff049afed65eee5730",
-  "axioms": {
-    "code": 0,
-    "log": "25ca160de4ac36a0eb82c5234bcf0af28f00137feda86d0e5d47f6e6386b172e"
+  "actual_configs": {
+    "full": "8ef79d4ba292aba49daba69308582ac3aa9b04a027c73e5f388ac903e0aa065b",
+    "partial": "908efcfb9843df9cd0d5a28ee3ec8b1930a1c9471b593c2bbd9a8fd7113d84e0"
   },
-  "build": {
-    "code": 0,
-    "log": "18ebffd1be3e07228b17d78dd6945edc866dc40eac55c079f11897768e2e7c95"
+  "additional_scopes": {
+    "constructor_nanoda_bin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blocks": 0,
+      "config": "923d16b6f2bafd735aca5f0a50046507993714a337c3c5eac5818f708aade45e",
+      "declaration_names": 2312,
+      "export_bytes": 7673364,
+      "export_id": "d5d8fdedcd814f05ae53239691ea5d6610e7e009790c15426c2dae154719a82e",
+      "indexed": 1,
+      "main": [],
+      "mapped": 0,
+      "names_sha256": "757dd9d5b07fb05221331966abccc6a78c294960603d58c2027081c5f8435041",
+      "path": [
+        "Tickets.Good.size",
+        "Tickets.Good",
+        "Tickets.Good.mk",
+        "Finset.instSetLike",
+        "Finset.instSetLike._proof_1",
+        "Multiset.Nodup.ext",
+        "List.perm_ext_iff_of_nodup",
+        "Classical.propDecidable",
+        "Classical.choice"
+      ],
+      "record_count": 2071,
+      "records": {
+        "axiom": 3,
+        "def": 874,
+        "inductive": 106,
+        "opaque": 1,
+        "quot": 4,
+        "thm": 1083
+      },
+      "root_count": 1,
+      "roots": [
+        "Tickets.Good.size"
+      ],
+      "run": {
+        "cmd": [
+          "nanoda_bin",
+          "checked.json"
+        ],
+        "config": "923d16b6f2bafd735aca5f0a50046507993714a337c3c5eac5818f708aade45e",
+        "err": "d20fff5ff4c47a85747ab990f9243675f7e543652ac4a2d7f35d32330411b33d",
+        "out": "c2d9c75145c669047392ee6a0c396cb58ef84aece8c345683f7611c296eaf974",
+        "peak_footprint_bytes": 19104296,
+        "result": "Checked 2312 declarations with no errors",
+        "seconds": 0.424,
+        "start": "2026-12-21T22:48:30+00:00",
+        "status": 0,
+        "stop": "2026-12-21T22:48:30+00:00"
+      }
+    },
+    "mixed_con-ron": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blocks": 0,
+      "config": "cea11ee6d285d4e76e7ba56d0029bb94475b2fa11cd01fbdb61c272c0ebb298a",
+      "declaration_names": 4492,
+      "export_bytes": 14985524,
+      "export_id": "a633910eebd13d6c5df87e57b743287ddf218cb5fafc822733cda8547bf002bf",
+      "indexed": 13,
+      "main": [],
+      "mapped": 4,
+      "names_sha256": "cb49f6d445dea06de029895f96d5513afab696e72a4590bb9f7ce3008e897819",
+      "record_count": 3983,
+      "records": {
+        "axiom": 3,
+        "def": 1403,
+        "inductive": 234,
+        "opaque": 1,
+        "quot": 4,
+        "thm": 2338
+      },
+      "root_count": 2,
+      "roots": [
+        "R67.Price.mixed_known",
+        "R67.Price.mixed_unknown"
+      ],
+      "run": {
+        "cmd": [
+          "con-ron",
+          "--verified",
+          "--jobs=1",
+          "--progress=200",
+          "signature-export.log"
+        ],
+        "err": "02cbd5ee87c3b78d64cca6056a1bd5633233e2e2a1095322d2196aa89f8dd682",
+        "out": "4c84994c1341e21b44526d1aaaee3600391dffd9c809a070e35d5c80e659b89f",
+        "peak_footprint_bytes": 277004960,
+        "result": "con-ron: accepted 3983 declarations (--verified)",
+        "seconds": 1.252,
+        "start": "2026-12-21T22:40:50+00:00",
+        "status": 0,
+        "stop": "2026-12-21T22:40:51+00:00"
+      }
+    },
+    "smallprice_con-ron": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blocks": 4,
+      "config": "644f93debc3bf010eb5b5ab33c59ef172f339b0422be2c79f8c9eb4a5fe21759",
+      "declaration_names": 2264,
+      "export_bytes": 6577806,
+      "export_id": "200533765e101d06ee873529d4061ef16a6b4abf12344730d01bfbd3e9f4fca3",
+      "indexed": 6,
+      "main": [],
+      "mapped": 2,
+      "names_sha256": "601effc131015574281f6da5b89696bd71fb4e73b236c6d95cc07425f906d671",
+      "record_count": 2043,
+      "records": {
+        "axiom": 3,
+        "def": 941,
+        "inductive": 95,
+        "opaque": 1,
+        "quot": 4,
+        "thm": 999
+      },
+      "root_count": 4,
+      "roots": [
+        "R67.Price.Tables.ok6",
+        "R67.Price.Tables.ok9",
+        "R67.Price.Tables.ok13",
+        "R67.Price.Tables.ok16"
+      ],
+      "run": {
+        "cmd": [
+          "con-ron",
+          "--verified",
+          "--jobs=1",
+          "--progress=200",
+          "signature-export.log"
+        ],
+        "err": "4b3f8fcabde38cf729137e0a3404e136820717bd8bc58d552fb75a46dd23aa6b",
+        "out": "c267ccacb636e41e845454833c561b922e26359896915744ab454a59dc1b384d",
+        "peak_footprint_bytes": 1515374368,
+        "result": "con-ron: accepted 2043 declarations (--verified)",
+        "seconds": 10.495,
+        "start": "2026-12-21T22:40:51+00:00",
+        "status": 0,
+        "stop": "2026-12-21T22:41:01+00:00"
+      }
+    },
+    "smallprice_nanoda_bin": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blocks": 4,
+      "config": "644f93debc3bf010eb5b5ab33c59ef172f339b0422be2c79f8c9eb4a5fe21759",
+      "declaration_names": 2264,
+      "export_bytes": 6577806,
+      "export_id": "200533765e101d06ee873529d4061ef16a6b4abf12344730d01bfbd3e9f4fca3",
+      "indexed": 6,
+      "main": [],
+      "mapped": 2,
+      "names_sha256": "601effc131015574281f6da5b89696bd71fb4e73b236c6d95cc07425f906d671",
+      "record_count": 2043,
+      "records": {
+        "axiom": 3,
+        "def": 941,
+        "inductive": 95,
+        "opaque": 1,
+        "quot": 4,
+        "thm": 999
+      },
+      "root_count": 4,
+      "roots": [
+        "R67.Price.Tables.ok6",
+        "R67.Price.Tables.ok9",
+        "R67.Price.Tables.ok13",
+        "R67.Price.Tables.ok16"
+      ],
+      "run": {
+        "cmd": [
+          "nanoda_bin",
+          "checked.json"
+        ],
+        "config": "644f93debc3bf010eb5b5ab33c59ef172f339b0422be2c79f8c9eb4a5fe21759",
+        "err": "fffef640080ddbd469f9aca003cdbde0459db4dc59f6a5904dd34894ee928414",
+        "out": "f32b3c998fd495ea3e758d7577b49e7baba82ce8b39dcae305704241be95a7ae",
+        "peak_footprint_bytes": 750601152,
+        "result": "Checked 2264 declarations with no errors",
+        "seconds": 12.622,
+        "start": "2026-12-21T22:39:51+00:00",
+        "status": 0,
+        "stop": "2026-12-21T22:40:03+00:00"
+      }
+    }
   },
-  "clean_project_objects_before": 0,
-  "common_export": {
+  "axiom_sets_main": {
+    "Classical.choice": 2,
+    "Classical.choice Quot.sound propext": 9021,
+    "Quot.sound": 1,
+    "Quot.sound propext": 235,
+    "none": 57,
+    "propext": 104
+  },
+  "candidate_portable": "b58adf86411053f3db4b9bde07aa99c4053a60d8857ae469f72b972661292a20",
+  "candidate_project": "2c0cf77083284c90cfad549821ded6a947d51c4a5f60c7f645084ee45a4eac11",
+  "constructor_queries": {
+    "Tickets.Good": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Tickets.Good.mk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Tickets.Good.size": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "controls": {
+    "data": "ee194f6fc7e535694a8bcbf1ca1214d27fc54ab303fbd3a46586bbbd8fcac3ef",
+    "export_reader": "5b0d3cb75080dd59e3c540ca62c06c1c09cb8b58ce61e1ee313e0df39ac5da97",
+    "rates_reader": "5ab87c07b00f94e70e04a7282258d973b84b8fa06090be522422db6f353d343b",
+    "wrapper": "8e638d3502705c2d881d67ca346acf213b515f2f0d2c56e17be7afdcbc26c965"
+  },
+  "crosswalk": "f5572b9255330df4f2f322c6da84fd0f0e05130fa5da1bf889ffe6d8de4ed242",
+  "dependencies": {
+    "actual_report_hash": "ec50e97f5afbb8f92131400af6ee3d030d1f7e2430e9299df755fa3ca1851abf",
+    "comment": "Syntactic dependency checks only. For one field the constructor contributes an extra reference to Classical.choice.",
+    "constructor_inclusive_map": "c955f18ab75992d9d8850cd2c45636eb8ba223b74898a7d138082e1c699b8784",
+    "difference": {
+      "Tickets.Good.size": {
+        "query": [
+          "Quot.sound",
+          "propext"
+        ],
+        "traced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "local_graph_sha256": "4afed3345a028bbfe1a9365737ca6a3e5d8127c8cbd22e99b63080d01a1f5621",
+    "local_nodes": 46510,
+    "reader_hash": "906bd7c8136f9f552ec6a7ca1f12d6e04a98ee07b9384da20f00af8f49dab7fb",
+    "records": 45249
+  },
+  "dependency_note": "Same machine, SDK and precompiled public dependencies. All new project statements are supplied as Lean source.",
+  "entry_note": "Main evidence refers to Candidate. Supplementary evidence refers to RP.SF167.PaperLinks. The main dependency and numerical counts do not include the four later combinations.",
+  "export_sha256": "7ce37607f0759fc458188c93c91de69cecab9593ec23e9f6d8000706116ca598",
+  "files": 1376,
+  "incomplete_attempts": {
+    "full": {
+      "cmd": [
+        "nanoda_bin",
+        "checked.json"
+      ],
+      "config": "8ef79d4ba292aba49daba69308582ac3aa9b04a027c73e5f388ac903e0aa065b",
+      "err": "e2976ef17aae0109c75486a9adf8ad9e238abb5e2093efda473d105357a039b5",
+      "export_id": "7ce37607f0759fc458188c93c91de69cecab9593ec23e9f6d8000706116ca598",
+      "out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_footprint_bytes": 38679670624,
+      "result": "stopped for memory pressure",
+      "root_count": 9420,
+      "seconds": 6416.391,
+      "start": "2026-12-21T20:47:04+00:00",
+      "status": -15,
+      "stop": "2026-12-21T22:34:00+00:00"
+    },
+    "without_mixed_known_61440": {
+      "cmd": [
+        "nanoda_bin",
+        "checked.json"
+      ],
+      "config": "908efcfb9843df9cd0d5a28ee3ec8b1930a1c9471b593c2bbd9a8fd7113d84e0",
+      "err": "100f3219687862fc36dee1f8589e82a3af490b1306c2c8abf79c64816dca486f",
+      "export_id": "0f667a81fe938a57e4301ae2c79cf58a33f737cbd756b0ca4e8b37f9f278459a",
+      "out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_footprint_bytes": 2521024888,
+      "result": "aborted on stack exhaustion",
+      "root_count": 9178,
+      "seconds": 24.623,
+      "stack_kib": 61440,
+      "start": "2026-12-21T22:45:49+00:00",
+      "status": -6,
+      "stop": "2026-12-21T22:46:14+00:00"
+    },
+    "without_mixed_known_8176": {
+      "cmd": [
+        "nanoda_bin",
+        "checked.json"
+      ],
+      "config": "908efcfb9843df9cd0d5a28ee3ec8b1930a1c9471b593c2bbd9a8fd7113d84e0",
+      "err": "30304a08a214a22cc1b8fac0efade8dfe72b19cb21b320c4790ff8faf4e25805",
+      "export_id": "0f667a81fe938a57e4301ae2c79cf58a33f737cbd756b0ca4e8b37f9f278459a",
+      "out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "peak_footprint_bytes": 724321360,
+      "result": "aborted on stack exhaustion",
+      "root_count": 9178,
+      "seconds": 17.96,
+      "stack_kib": 8176,
+      "start": "2026-12-21T22:45:16+00:00",
+      "status": -6,
+      "stop": "2026-12-21T22:45:34+00:00"
+    }
+  },
+  "kernel_checks": {
+    "con_ron": {
+      "cmd": [
+        "con-ron",
+        "--verified",
+        "--jobs=1",
+        "--progress=25",
+        "signature-export.log"
+      ],
+      "err": "6681758222ac504c45fa7d84ee9bf2e866adc21d2ee8be6798a689d4d667eaec",
+      "out": "c7ddc92689295501a3ac4f8859daa52b8a16fc05a396b2fa50e8f15ad428a7e8",
+      "peak_footprint_bytes": 2239809768,
+      "result": "con-ron: accepted 45249 declarations (--verified)",
+      "seconds": 6370.529,
+      "start": "2026-12-21T22:41:07+00:00",
+      "status": 0,
+      "stop": "2026-12-22T00:27:18+00:00"
+    },
+    "fresh": {
+      "cmd": [
+        "lake",
+        "--no-cache",
+        "env",
+        "leanchecker",
+        "--fresh",
+        "--verbose",
+        "Candidate"
+      ],
+      "err": "5771676912425345eed8af9baa7aaa0178bfc7ea12d21939d9d7da3a9b57dfdb",
+      "out": "e9883c00a459475cd86504e7d900bb8c94330bb29a96decf3fb25111cc92280d",
+      "peak_footprint_bytes": 132260952,
+      "result": "replaying Candidate with --fresh",
+      "seconds": 7821.083,
+      "start": "2026-12-22T01:39:26+00:00",
+      "status": 0,
+      "stop": "2026-12-22T03:49:47+00:00"
+    },
+    "kernel": {
+      "cmd": [
+        "leanchecker",
+        "--from-export",
+        "signature-export.log"
+      ],
+      "err": "df85c0aae44a4a4f86451c024d91c7374c849040ab035a4ebaebf5ee4d09730e",
+      "out": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "peak_footprint_bytes": 1412924952,
+      "result": "Lean default kernel accepts the solution",
+      "seconds": 9810.689,
+      "start": "2026-12-21T22:34:00+00:00",
+      "status": 0,
+      "stop": "2026-12-22T01:17:31+00:00"
+    },
+    "paranoid": {
+      "cmd": [
+        "leanchecker-paranoid",
+        "--from-export",
+        "signature-export.log"
+      ],
+      "err": "538de48c3ee5b2531ec50e162b63f9cc632bdd855cf3b60cdd404406341020ff",
+      "out": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "peak_footprint_bytes": 1701070504,
+      "result": "Lean default kernel accepts the solution",
+      "seconds": 9627.251,
+      "start": "2026-12-22T01:17:31+00:00",
+      "status": 0,
+      "stop": "2026-12-22T03:57:58+00:00"
+    }
+  },
+  "labels": 26,
+  "layout": "74 pages, A4, pdfLaTeX, TeX Live 2026",
+  "lean": "4.35.0",
+  "lean_project_sha256": "f59839af981a6bfdfbded2585128d91835f075ae23369a7aefc569bb8868b8f0",
+  "lean_root_lines_sha256": "9b9d290f9e917661d2046da7fda487b438d901c4c21317493c61cb5ba2a804a7",
+  "main_author_build": {
+    "incremental": true,
+    "lake_jobs": 3109,
+    "result": "passed",
+    "stdout_sha256": "e54d3bd82964fe826d519677d098fbe8adac4be080ecf1cec48515a79c673a57",
+    "unabridged_queries_sha256": "397ef16c432cddcb8cb8a396e0acbea94a85f7cf0470cd0e6e020c97121f2c2d",
+    "utc": "2026-12-21T20:44:57+00:00"
+  },
+  "main_entry_source_sha256": "fd3bb414fc7f78d08a2c61ec7309c8dc7607a25af2ae75b35fcf75254ba31f7b",
+  "main_export_sha256": "3a37f56f4d281c5b79ab45afa02b114e20112a32f6c425715d4c1e5a1605fda5",
+  "main_files": 1375,
+  "main_independent_build": {
+    "clean_project_objects_before": 0,
+    "dependency_files": 28824,
+    "dependency_metadata": {
+      "Cli": {
+        "config": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186",
+        "manifest_commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "precompiled_artifacts": 0,
+        "precompiled_hash_list": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "public_modules": [],
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      "LeanSearchClient": {
+        "config": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d",
+        "manifest_commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "precompiled_artifacts": 48,
+        "precompiled_hash_list": "4a9ea8b231ba12c0f5c3713a1686eee6dd6ed23818078112c1a535618b726354",
+        "public_modules": [
+          "LeanSearchClient"
+        ],
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      "Qq": {
+        "config": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15",
+        "manifest_commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "precompiled_artifacts": 168,
+        "precompiled_hash_list": "ab45f39611e5c36706878757e1486e9652911abec2d4bc7bc6bc86e8da743fc2",
+        "public_modules": [
+          "Qq"
+        ],
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      "aesop": {
+        "config": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00",
+        "manifest_commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "precompiled_artifacts": 1584,
+        "precompiled_hash_list": "8faf7d1b5e2e2f38ce64f0178303b47ef385e40c1b85946e0db437fc7a5a4c42",
+        "public_modules": [
+          "Aesop"
+        ],
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      "batteries": {
+        "config": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015",
+        "manifest_commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "precompiled_artifacts": 876,
+        "precompiled_hash_list": "e2b19b9da87e6bc4c6442370e4b221abce845a3e1e684fa0e82db579bfeb9375",
+        "public_modules": [
+          "Batteries"
+        ],
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      "importGraph": {
+        "config": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff",
+        "manifest_commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "precompiled_artifacts": 420,
+        "precompiled_hash_list": "9756dc388b51f55056f0cf21f984bde492aa6ab3ff3b9140a38f54ad3d0452a7",
+        "public_modules": [
+          "ImportGraph"
+        ],
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      "mathlib": {
+        "config": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6",
+        "manifest_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "precompiled_artifacts": 25452,
+        "precompiled_hash_list": "b8c59d54fcdf0150458461319a6de90f76118af344f3d881b082b5bc2be5e3f5",
+        "public_modules": [
+          "Cache",
+          "Mathlib"
+        ],
+        "url": "https://github.com/leanprover-community/mathlib4"
+      },
+      "plausible": {
+        "config": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f",
+        "manifest_commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "precompiled_artifacts": 156,
+        "precompiled_hash_list": "ad8db21fcdda45e9300b04187fda552bc23a55f275c95952f982630fa66ce078",
+        "public_modules": [
+          "Plausible"
+        ],
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      "proofwidgets": {
+        "config": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca",
+        "manifest_commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "precompiled_artifacts": 120,
+        "precompiled_hash_list": "07d728dccd1296acf64d690c9e0382c7f26cfd8fad97ec0c7fca97bf54fe182d",
+        "public_modules": [
+          "ProofWidgets"
+        ],
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    },
+    "imports_sha256": "acc88b72aaa350bf577b9e1428f2f10c4173eb3c2fbc57bbf6d1681473ba10d0",
+    "independent_review_report_sha256": "4250442a31c5b314807555b08ccd3887c319e6633c7cfbcde3999223b9ace947",
+    "modules": 1372,
+    "objects_sha256": "04f1c5e1971201d5c94a8865534549cdbc120a2ca9e881c238215c774960fd0a",
+    "public_object_list_sha256": "04f147a8c20829e4136ded81c5761a864da7f09531657be075ac5ea69196c5e2",
+    "public_source_list_sha256": "e5509583af68c8f060a9bc1d21c81f14c304b153b6100ae84761d5dfabba441d",
+    "queries": 9420,
+    "role": "Separate AI reviewer with no participation in the implementation",
+    "runs": {
+      "after": {
+        "end": "2026-12-22T01:01:00Z",
+        "log_sha256": "f60b9bea9c5e582ebccd4e07f07ab24ec401979e8a519272326565d9a0728349",
+        "start": "2026-12-22T01:00:59Z",
+        "status": 0
+      },
+      "axioms": {
+        "end": "2026-12-22T01:00:59Z",
+        "log_sha256": "397ef16c432cddcb8cb8a396e0acbea94a85f7cf0470cd0e6e020c97121f2c2d",
+        "start": "2026-12-22T01:00:50Z",
+        "status": 0
+      },
+      "clean": {
+        "end": "2026-12-22T01:00:33Z",
+        "log_sha256": "c693e77922694d6c4adf5c57bd117990338cab6c18f5ad62d181921ebf8e68ae",
+        "start": "2026-12-21T20:42:31Z",
+        "status": 0
+      },
+      "declarations": {
+        "end": "2026-12-22T01:04:33Z",
+        "log_sha256": "99a6a7ba2ae96e86bc7713d63c3ed280375cf3a555a47b63c95bec8d9fb357cd",
+        "start": "2026-12-22T01:04:32Z",
+        "status": 0
+      },
+      "final": {
+        "end": "2026-12-22T01:02:45Z",
+        "log_sha256": "4d96bb4e349d55a16b22f4f95df821d7217aa98794cff00197434787dda8504a",
+        "start": "2026-12-22T01:02:44Z",
+        "status": 0
+      },
+      "inspect": {
+        "end": "2026-12-22T01:02:19Z",
+        "log_sha256": "e737d3db540c9d768d8ae9d2562b24db298a9fa8d403801a2f87bded7a09e149",
+        "start": "2026-12-22T01:01:24Z",
+        "status": 0
+      },
+      "paper-links": {
+        "end": "2026-12-22T01:02:41Z",
+        "log_sha256": "f1962fe2efc43a6ac35f909d514357e821afac57addd5de79cca34d38f16b03a",
+        "start": "2026-12-22T01:02:38Z",
+        "status": 0
+      },
+      "postclean": {
+        "end": "2026-12-22T01:00:35Z",
+        "log_sha256": "98aa5b1b9df37ffc37827d86f6385cd3956a96b1d9c0a3c060f57c126548d7a1",
+        "start": "2026-12-22T01:00:33Z",
+        "status": 0
+      },
+      "postdeps": {
+        "end": "2026-12-22T01:01:07Z",
+        "log_sha256": "4cbfefce8e2352bc8bbb2f18e06b80dac48a9e3e343a7cf4a10c610440dfb732",
+        "start": "2026-12-22T01:01:00Z",
+        "status": 0
+      },
+      "predeps": {
+        "end": "2026-12-21T20:42:31Z",
+        "log_sha256": "4cbfefce8e2352bc8bbb2f18e06b80dac48a9e3e343a7cf4a10c610440dfb732",
+        "start": "2026-12-21T20:42:23Z",
+        "status": 0
+      },
+      "project": {
+        "end": "2026-12-22T01:00:50Z",
+        "log_sha256": "637def4bcc26db1b70b6b3286d4d2f638b0d55ac85ee5eab3c9166f99031c005",
+        "start": "2026-12-22T01:00:35Z",
+        "status": 0
+      },
+      "projections": {
+        "end": "2026-12-22T01:03:03Z",
+        "log_sha256": "41ebdf05f17859669a4fc5ae5cc29bf92fdbd28c5b5cfed8a38e50ed211d9e13",
+        "start": "2026-12-22T01:02:59Z",
+        "status": 0
+      },
+      "setup": {
+        "end": "2026-12-22T01:04:32Z",
+        "log_sha256": "3b6d6dbe67c88722ed91ef72568135d3f70f3e1606bc964572673a11605a20af",
+        "start": "2026-12-22T01:04:24Z",
+        "status": 0
+      },
+      "signatures": {
+        "end": "2026-12-22T01:02:38Z",
+        "log_sha256": "08f9df249b2f4fb9ac4b223363da76a9650dc6909abaaf179f0ceacd22daa37e",
+        "start": "2026-12-22T01:02:22Z",
+        "status": 0
+      },
+      "tickets-good": {
+        "end": "2026-12-22T01:02:44Z",
+        "log_sha256": "51842ae127286f190817f44b3b120d645e271cce2bc3745eaf409cf4205f4e57",
+        "start": "2026-12-22T01:02:41Z",
+        "status": 0
+      },
+      "typed-target": {
+        "end": "2026-12-22T01:02:22Z",
+        "log_sha256": "6bf0df8f749598028f8f4475d68e5f1d72588fbdf79efcca1d0fe975e3ab5880",
+        "start": "2026-12-22T01:02:19Z",
+        "status": 0
+      }
+    },
+    "shared": "Same host and SDK, reused pinned public dependency objects. No prior project objects.",
+    "source_files": 1375,
+    "status": 0
+  },
+  "main_modules": 1372,
+  "main_query_count": 9420,
+  "main_query_kinds": {
+    "D": 15,
+    "I": 2,
+    "O": 1,
+    "T": 9402
+  },
+  "main_query_output": "56ed871829c51d548882c056eb5a2867a8316c73289263d441daa8df254dc2f2",
+  "manifest": {
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+  },
+  "manifest_sha256": "76465a7ec890d8305280bdaddea11e9aba9eae01d9e5addba3a2f21164381c41",
+  "modules": 1373,
+  "named_links": 388,
+  "negative_tests": 11,
+  "object_readback": {
+    "author_and_independent_objects_equal": 1372,
+    "early_inspection_attempts": {
+      "ilean-first-setup": {
+        "diagnostic": "AssertionError",
+        "log_sha256": "90d059ac706e812e1c86f633801a5224dbeeac69c9801d083b04f33f7e81144b",
+        "status": 1
+      },
+      "syntax-declarations": {
+        "diagnostic": "SyntaxError",
+        "log_sha256": "59c7937e835f49055f5a3a68943f8a5c9759c79683788ac75c86a45b284eeba6",
+        "status": 1
+      },
+      "unique-first-declarations": {
+        "diagnostic": "Tempo.Op.effect.eq_6",
+        "log_sha256": "1092c80f150927f845d0f9c90b795bf0de09e963f320dacdc9ef32ce0dee321a",
+        "status": 1
+      }
+    },
+    "field_projections": 894,
+    "generated_partial_helpers": 109,
+    "helpers_in_exports": 0,
+    "helpers_reached_by_queries": 0,
+    "later_inspection": {
+      "checks": [
+        "setup",
+        "projections",
+        "declarations"
+      ],
+      "result": "passed"
+    },
+    "manuscript_checks_sha256": "bad530e4d2cab614f2b5ee2e240da294d71fcb84021bad0893c8aacd2d2cff23",
+    "objects_sha256": "04f1c5e1971201d5c94a8865534549cdbc120a2ca9e881c238215c774960fd0a",
+    "projection_output_sha256": "41ebdf05f17859669a4fc5ae5cc29bf92fdbd28c5b5cfed8a38e50ed211d9e13",
+    "raw_project_declarations": 29160,
+    "repeated_generated_names": 52,
+    "repeated_names_sha256": "4f23b2a5e7abe9eab659a676e44d4c8c609d0d546358ab496a17c42efeff6440",
+    "scope": "Counts distinguish project objects, generated names in project metadata, queried declarations and their exported dependencies.",
+    "setup_sha256": "3b6d6dbe67c88722ed91ef72568135d3f70f3e1606bc964572673a11605a20af",
+    "signature_map_sha256": "cd3f1328c8182280b7474a3c4f32dda1e7f37cbf08e51c2b44c784e69aba34be",
+    "source_locations": 8526,
+    "unique_project_names": 29108
+  },
+  "paper": "5392f2914a25641980a108e460bac148b23105ed600c473fd9379f9c91a6ef49",
+  "partial_nanoda": {
     "axioms": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "declaration_records": {
+    "blocks": 2227,
+    "config": "908efcfb9843df9cd0d5a28ee3ec8b1930a1c9471b593c2bbd9a8fd7113d84e0",
+    "declaration_names": 42200,
+    "export_bytes": 341383320,
+    "export_id": "bbe77ba0fde2cc3060e5b3203b45e2eb7d4ce7836436549806916f8bb48127f3",
+    "indexed": 9131,
+    "main": [
+      "R67.Wire.table_sep"
+    ],
+    "mapped": 295,
+    "names_sha256": "0cea2da781b8a1ed14c309c4bb872a2b1ded6ae8d6c62d7383a5e8c5e62a2b9e",
+    "record_count": 40259,
+    "records": {
       "axiom": 3,
-      "def": 9322,
-      "inductive": 861,
+      "def": 11130,
+      "inductive": 875,
       "opaque": 17,
       "quot": 4,
-      "thm": 24630
+      "thm": 28230
     },
-    "exe": [
-      "R85.Input.Sparse.draw",
-      "R85.Input.Sparse.encode",
-      "R85.Input.Sparse.program",
-      "R85.Input.Sparse.solve"
-    ],
-    "export_bytes": 305552776,
-    "fixed_maximum": "opaque",
-    "roots": 1264,
-    "sha256": "d84fd2e5a2bc12169390cfd58f29d681fef05932f628069f2b4a4f4af0ba5404",
-    "types": {
-      "def": 19,
-      "inductive": 2,
-      "opaque": 1,
-      "thm": 1242
-    }
+    "root_count": 9131,
+    "run": {
+      "cmd": [
+        "nanoda_bin",
+        "checked.json"
+      ],
+      "config": "908efcfb9843df9cd0d5a28ee3ec8b1930a1c9471b593c2bbd9a8fd7113d84e0",
+      "err": "87db9edbdcc30a91a6ebc53cbaf278305963c1fa2dd6d116adaf0f24d652e83f",
+      "out": "de4f364b96a33784ca9f8ce4ed1256620d884d7b5a5f42c1242da152ff1309de",
+      "peak_footprint_bytes": 1460618968,
+      "result": "Checked 42200 declarations with no errors",
+      "seconds": 9196.641,
+      "start": "2026-12-21T22:47:24+00:00",
+      "status": 0,
+      "stop": "2026-12-22T01:20:41+00:00"
+    },
+    "scope": "Only the queries whose dependency graph avoids both R67.Price.mixed_known and R67.Price.Tables.certified. No axiom or assumed declaration replaces either.",
+    "stack_kib": 61440
   },
-  "compiled_project": "88688d24bc9134eed3d7da67579645f8d8468c9ef15b2ba2c19862bae5104b55",
-  "dependencies": {
-    "Cli": {
-      "config": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186",
-      "manifest_commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
-      "precompiled_artifacts": 0,
-      "precompiled_hash_list": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-      "public_modules": [],
-      "url": "https://github.com/leanprover/lean4-cli"
-    },
-    "LeanSearchClient": {
-      "config": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d",
-      "manifest_commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
-      "precompiled_artifacts": 48,
-      "precompiled_hash_list": "4a9ea8b231ba12c0f5c3713a1686eee6dd6ed23818078112c1a535618b726354",
-      "public_modules": [
-        "LeanSearchClient"
-      ],
-      "url": "https://github.com/leanprover-community/LeanSearchClient"
-    },
-    "Qq": {
-      "config": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15",
-      "manifest_commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
-      "precompiled_artifacts": 168,
-      "precompiled_hash_list": "ab45f39611e5c36706878757e1486e9652911abec2d4bc7bc6bc86e8da743fc2",
-      "public_modules": [
-        "Qq"
-      ],
-      "url": "https://github.com/leanprover-community/quote4"
-    },
-    "aesop": {
-      "config": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00",
-      "manifest_commit": "4a174c490d8707121c4a9290800489f105d85e07",
-      "precompiled_artifacts": 1584,
-      "precompiled_hash_list": "8faf7d1b5e2e2f38ce64f0178303b47ef385e40c1b85946e0db437fc7a5a4c42",
-      "public_modules": [
-        "Aesop"
-      ],
-      "url": "https://github.com/leanprover-community/aesop"
-    },
-    "batteries": {
-      "config": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015",
-      "manifest_commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
-      "precompiled_artifacts": 876,
-      "precompiled_hash_list": "e2b19b9da87e6bc4c6442370e4b221abce845a3e1e684fa0e82db579bfeb9375",
-      "public_modules": [
-        "Batteries"
-      ],
-      "url": "https://github.com/leanprover-community/batteries"
-    },
-    "importGraph": {
-      "config": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff",
-      "manifest_commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
-      "precompiled_artifacts": 420,
-      "precompiled_hash_list": "9756dc388b51f55056f0cf21f984bde492aa6ab3ff3b9140a38f54ad3d0452a7",
-      "public_modules": [
-        "ImportGraph"
-      ],
-      "url": "https://github.com/leanprover-community/import-graph"
-    },
-    "mathlib": {
-      "config": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6",
-      "manifest_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-      "precompiled_artifacts": 25452,
-      "precompiled_hash_list": "b8c59d54fcdf0150458461319a6de90f76118af344f3d881b082b5bc2be5e3f5",
-      "public_modules": [
-        "Cache",
-        "Mathlib"
-      ],
-      "url": "https://github.com/leanprover-community/mathlib4"
-    },
-    "plausible": {
-      "config": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f",
-      "manifest_commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
-      "precompiled_artifacts": 156,
-      "precompiled_hash_list": "ad8db21fcdda45e9300b04187fda552bc23a55f275c95952f982630fa66ce078",
-      "public_modules": [
-        "Plausible"
-      ],
-      "url": "https://github.com/leanprover-community/plausible"
-    },
-    "proofwidgets": {
-      "config": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca",
-      "manifest_commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
-      "precompiled_artifacts": 120,
-      "precompiled_hash_list": "07d728dccd1296acf64d690c9e0382c7f26cfd8fad97ec0c7fca97bf54fe182d",
-      "public_modules": [
-        "ProofWidgets"
-      ],
-      "url": "https://github.com/leanprover-community/ProofWidgets4"
-    }
+  "pdf": "71b3ad6e4490630248ff6652d7d5a07c7945456121ff9d8106b350549e9a23ac",
+  "portable": "9b9d290f9e917661d2046da7fda487b438d901c4c21317493c61cb5ba2a804a7",
+  "price_data_files": 378,
+  "price_input": "dddab4ac05f5fd9032887756f7faf8bd8ceb0356c20da41287275569c97b2c58",
+  "price_result": "7067cae7f34ed803ba62b9d3db56d199dfa59cee980918ca6fc84d1e8968998e",
+  "programs_sha256": {
+    "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8",
+    "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
+    "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+    "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+    "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
+    "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
+    "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627"
   },
-  "environment": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
-  "equal_objects": 1227,
-  "fresh_project_modules": 1227,
-  "lean_version": {
-    "code": 0,
-    "log": "469679dd8c6cec218a7a5e9a36c7a27decc968dacfe057ab3083f0ef43600dac"
+  "project": "f59839af981a6bfdfbded2585128d91835f075ae23369a7aefc569bb8868b8f0",
+  "projection_control": {
+    "interpretation": "Both Lean variants and con-ron reported a type mismatch. Nanoda stopped on a definitional equality assertion. This diagnostic is separate from full-file rechecks.",
+    "negative_control": {
+      "file_sha256": "77c068708f37658ea3240f042d527364374b1d16bb6cb1786e90063e2f28f39b",
+      "runs": {
+        "con-ron": {
+          "bin": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8",
+          "cmd": [
+            "con-ron",
+            "--verified",
+            "--jobs=1",
+            "signature-export.log"
+          ],
+          "err": "942f3c0ed3b590a60cb08d16c676f2426842cc9894cacbfddce834de52a58276",
+          "out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 1
+        },
+        "leanchecker": {
+          "bin": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+          "cmd": [
+            "leanchecker",
+            "--from-export",
+            "signature-export.log"
+          ],
+          "err": "8f743e88a6ab4bf1842da8bf76eabed55be8097982c30182a8eaff3fa748abe4",
+          "out": "b39f2cfac07015a846b18c8d47fe18ff793bcf08c17d39c87568b37dc33eff29",
+          "status": 1
+        },
+        "leanchecker-paranoid": {
+          "bin": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
+          "cmd": [
+            "leanchecker-paranoid",
+            "--from-export",
+            "signature-export.log"
+          ],
+          "err": "7045a2a7d651b5fe3744895de4a3463f1c86506d78bd0aee970ecaeaa3323eb0",
+          "out": "40b4a5de9854382eacf2adae4fbe54e24d3b4e3f982ba09fdc67f6f91a41add6",
+          "status": 1
+        },
+        "nanoda_bin": {
+          "bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
+          "cmd": [
+            "nanoda_bin",
+            "checked.json"
+          ],
+          "err": "e141f71628cb4d45316e1277d3b2de464becb591607313372190cfd4e67d830d",
+          "out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 101
+        }
+      }
+    },
+    "original": {
+      "file_sha256": "d5d8fdedcd814f05ae53239691ea5d6610e7e009790c15426c2dae154719a82e",
+      "runs": {
+        "con-ron": {
+          "bin": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8",
+          "cmd": [
+            "con-ron",
+            "--verified",
+            "--jobs=1",
+            "signature-export.log"
+          ],
+          "err": "8677c0ab42081b08080ee124e8ee1f6be3dfbbf230ad3f57dc221e751abe4d3e",
+          "out": "a69b0250e483d2e3584b0d9d19ba414918d8db8b8ea68a534ae9585b23279b6d",
+          "status": 0
+        },
+        "leanchecker": {
+          "bin": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+          "cmd": [
+            "leanchecker",
+            "--from-export",
+            "signature-export.log"
+          ],
+          "err": "8918889625addaf4426530828f13e9570d7a4617bf6e24db19dbf7fad18be020",
+          "out": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+          "status": 0
+        },
+        "leanchecker-paranoid": {
+          "bin": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
+          "cmd": [
+            "leanchecker-paranoid",
+            "--from-export",
+            "signature-export.log"
+          ],
+          "err": "de90941dcc2119cd424c0aabb086969251a40a776cfbfd82224497d43d239760",
+          "out": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+          "status": 0
+        },
+        "nanoda_bin": {
+          "bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
+          "cmd": [
+            "nanoda_bin",
+            "checked.json"
+          ],
+          "err": "b5a9997181426df2c53d4fe0b796b238d6cbae1f4f2c8f8a924a2b3840b8a938",
+          "out": "c2d9c75145c669047392ee6a0c396cb58ef84aece8c345683f7611c296eaf974",
+          "status": 0
+        }
+      }
+    },
+    "scope": "Single-root export of Tickets.Good.size. In a separate copy only the final theorem value changed from expression 130895 to its type at 130887."
   },
-  "lines": "acbff95a89dabbcc24500a8c9fa16f5c22cef102025f14eb489d4b5a9dc7c1ea",
-  "local_public_cache_changes": {},
-  "passed": true,
-  "project": "9055a70e5a4fa7f5b2a8413997f81a3a562a44bb391424fc4bb754b5164fec6d",
-  "proof_replay": {
-    "leanchecker-fresh": {
-      "code": 0,
-      "sha256": "e9883c00a459475cd86504e7d900bb8c94330bb29a96decf3fb25111cc92280d"
-    },
-    "leanchecker-from-export": {
-      "code": 0,
-      "sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
-    },
-    "leanchecker-paranoid-from-export": {
-      "code": 0,
-      "sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
-    },
-    "nanoda-checked": {
-      "code": 0,
-      "sha256": "8b48f9892afc17399d92a10673085fa35a5ad9ef1597252085b84e93d72700ce"
-    }
+  "query_count": 9424,
+  "receipt_reader": "54827718b8867d7e5478f9e1691daa7050ffdd980cd546c9ba254bc36aea1978",
+  "review_receipts_sha256": {
+    "constructor_trace": "1b994cdb6bfd6d58297fc3d74dc14ee1e457b774ebaa78a987c996e57a8856f1",
+    "formal": "2bca4ecf00e49a05eedc01508bccbf7f57ea64b91560d548a2793f456d0642fb",
+    "indexed_stream": "2f093b13d3d83b8f0f7bf97389bcbb510958386ef1073f88bb72aca8be1cf64a",
+    "manuscript_and_credits": "a70dc5e42c13c1213bf60b1dd0b177ac01ba647cb8101140b9620214c8ff50cf",
+    "prices_and_transfers": "a426d5350b32860e9068783548a5c9b627f1bb87efcdcee9813c836bc48a2dba",
+    "second_entry": "a345c7f67bc76a8ad5e9e541ebe3c6a2545b27dc5b4be81753b318798e4fb603"
   },
-  "signatures": {
-    "code": 0,
-    "log": "5afa746765b0cf5a558bf14d3441d987d096bb2811d1ad16ac8d1bf140a873e3"
-  }
+  "supplement": {
+    "author_begin": "2026-12-21T23:01:53+00:00",
+    "author_cold_modules": 628,
+    "author_dependency_objects_equal": 627,
+    "author_end": "2026-12-21T23:38:16+00:00",
+    "author_graph_sha256": "8ebb9c20aa11a4f3d0218a5eedb21d26e73ed742fa35d3aa8f55bfefdb7505ce",
+    "author_log_sha256": "562b0ecf9a69c7944a4385703061c676a510ea15567b8e07e2c1a81c4040749e",
+    "author_objects_sha256": "cb62a133e099fc978a82add5a4bec5dfeb8edb65a82def470388daf6c57abbc6",
+    "author_official_import_log_sha256": "3e7b28505bbc977e151f64370ed53e7bab123406df9868707f13323dabd6e8c9",
+    "checks": {
+      "leanchecker": {
+        "cmd": [
+          "leanchecker",
+          "--from-export",
+          "links-export.log"
+        ],
+        "err": "f7bc8b72a457a729dc151d3de106e799f32dda1521ea44459b53cd223a0b78bc",
+        "out": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+        "result": "Lean default kernel accepts the solution",
+        "seconds": 13.278,
+        "start": "2026-12-21T23:06:08+00:00",
+        "status": 0,
+        "stop": "2026-12-21T23:06:22+00:00"
+      },
+      "nano": {
+        "cmd": [
+          "nanoda_bin",
+          "checked.json"
+        ],
+        "err": "87acad8a287353701f05d25385a251d600686661a23466da8ea7c235b6af8b0e",
+        "out": "3b0278239d826de6f4769c9e803a938d1f99bcaf342264d2e2430b26e8d59c4f",
+        "result": "Checked 20081 declarations with no errors",
+        "seconds": 8.206,
+        "start": "2026-12-21T23:06:45+00:00",
+        "status": 0,
+        "stop": "2026-12-21T23:06:53+00:00"
+      },
+      "paranoid": {
+        "cmd": [
+          "leanchecker-paranoid",
+          "--from-export",
+          "links-export.log"
+        ],
+        "err": "a062c63b7413e99fdd0268464c999297c77736f4de0ba9a821e93e1d6aa53984",
+        "out": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+        "result": "Lean default kernel accepts the solution",
+        "seconds": 15.996,
+        "start": "2026-12-21T23:06:22+00:00",
+        "status": 0,
+        "stop": "2026-12-21T23:06:38+00:00"
+      },
+      "ron": {
+        "cmd": [
+          "con-ron",
+          "--verified",
+          "--jobs=1",
+          "links-export.log"
+        ],
+        "err": "5edca21cad928893ae607e2f4626db2546ba36c786ee06e61137847b0fe35708",
+        "out": "6ed8c7416bc180c6e17d7fefa24c1e87e2be399fc8e80f55c92daa4caadf5a20",
+        "result": "con-ron: accepted 18877 declarations (--verified)",
+        "seconds": 6.222,
+        "start": "2026-12-21T23:06:38+00:00",
+        "status": 0,
+        "stop": "2026-12-21T23:06:44+00:00"
+      }
+    },
+    "edition": "f59839af981a6bfdfbded2585128d91835f075ae23369a7aefc569bb8868b8f0",
+    "entry_imports": 627,
+    "export": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bytes": 104235185,
+      "declared": 20081,
+      "expression_count": 1817185,
+      "import_check": "ecca9faae60a1eb4332e50b244e3b86c3559aa5187a87d8a22ccd292bbeeea45",
+      "inherits_main_queries": 274,
+      "meta": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "version": "4.35.0"
+        }
+      },
+      "record_count": 18877,
+      "records": {
+        "axiom": 3,
+        "def": 5236,
+        "inductive": 566,
+        "opaque": 6,
+        "quot": 4,
+        "thm": 13062
+      },
+      "roots": [
+        "R67.Era.Season.Scene.audit_thin_support",
+        "R67.Guard.audit_one_tree",
+        "R67.Market.audit_round",
+        "R67.Market.audit_slot"
+      ],
+      "sha256": "988262acbae0a1bce1218431d84ca16ae81bf193d6513236c7342cdac0932c40"
+    },
+    "export_sha256": "988262acbae0a1bce1218431d84ca16ae81bf193d6513236c7342cdac0932c40",
+    "formula_scope": {
+      "2": "For all bounded refund vectors and component budgets, with no PublicRows balance hypothesis. No extra sign requirement on T or slot residuals.",
+      "21": "One certificate for all complementary actual edge labels, restricted to one owner and at most three masks, with the stated support, coverage and designated-pair conditions. Read with finite_image, purchase, column_pair and the definition of designated."
+    },
+    "independent_commands": {
+      "after": {
+        "code": 0,
+        "sha256": "74f5019c1bd22257f2f8aa5e0f0aecbd04491959a8529a897e73b9caf34e684b",
+        "start": "2026-12-22T01:10:43Z",
+        "stop": "2026-12-22T01:10:47Z"
+      },
+      "before": {
+        "code": 0,
+        "sha256": "dcd19da155d0ec253289b02cd7f5a49f6f2e61e06dece41b48a77fdc51d596be",
+        "start": "2026-12-22T01:10:21Z",
+        "stop": "2026-12-22T01:10:24Z"
+      },
+      "build": {
+        "code": 0,
+        "sha256": "cf56c575ca21eaf6b48559b8374500e5a36e95bb452ec5d74f67f45322a15618",
+        "start": "2026-12-22T01:10:24Z",
+        "stop": "2026-12-22T01:10:31Z"
+      },
+      "imported": {
+        "code": 0,
+        "sha256": "f1962fe2efc43a6ac35f909d514357e821afac57addd5de79cca34d38f16b03a",
+        "start": "2026-12-22T01:10:35Z",
+        "stop": "2026-12-22T01:10:37Z"
+      },
+      "metadata": {
+        "code": 0,
+        "sha256": "e33b22db2623faf516d275000cd24ef6550ba59650ca37844569cff2ea12d68c",
+        "start": "2026-12-22T01:10:37Z",
+        "stop": "2026-12-22T01:10:43Z"
+      },
+      "source": {
+        "code": 0,
+        "sha256": "f1962fe2efc43a6ac35f909d514357e821afac57addd5de79cca34d38f16b03a",
+        "start": "2026-12-22T01:10:31Z",
+        "stop": "2026-12-22T01:10:35Z"
+      }
+    },
+    "independent_objects_sha256": "8721a1b13749ca1fa77e369e288a0777a2e32ffe79c1438c62a01a8ce86042d8",
+    "independent_olean": "2d2e5df3915d104e4b8cf2664f2047e5a1773c30f3dcbe55150726ee8267fcac",
+    "independent_queries": {
+      "R67.Era.Season.Scene.audit_thin_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "R67.Guard.audit_one_tree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "R67.Market.audit_round": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "R67.Market.audit_slot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "independent_receipt_sha256": "a345c7f67bc76a8ad5e9e541ebe3c6a2545b27dc5b4be81753b318798e4fb603",
+    "independent_report_sha256": "88549e977638b82aaed3fe3b82c6463cd68a0d1e942916164b55820529f43314",
+    "module": "RP.SF167.PaperLinks",
+    "module_count": 1373,
+    "nanoda_configuration": {
+      "export_file_path": "links-export.log",
+      "nat_extension": true,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "pp_declars": [
+        "R67.Era.Season.Scene.audit_thin_support",
+        "R67.Guard.audit_one_tree",
+        "R67.Market.audit_round",
+        "R67.Market.audit_slot"
+      ],
+      "pp_to_stdout": true,
+      "print_success_message": true,
+      "string_extension": true,
+      "unpermitted_axiom_hard_error": true
+    },
+    "nanoda_stack_kib": 61440,
+    "portable": "9b9d290f9e917661d2046da7fda487b438d901c4c21317493c61cb5ba2a804a7",
+    "reviewed_type_map_sha256": "2a67dd1d3ab8b2155b57e9af75a724ae96673e117212528aaa82c2de14906a2b",
+    "reviewer_objects_before_extension": 1372,
+    "scope": "Additional entry only. Four proofs combine named ingredients for Lemmas 2 and 21. The original 1,375 inputs are identical in the two inventories. The independent check uses the new proof calls on top of its own clean build.",
+    "setup_control": {
+      "with": {
+        "delta": "2d2e5df3915d104e4b8cf2664f2047e5a1773c30f3dcbe55150726ee8267fcac",
+        "expected": "2d2e5df3915d104e4b8cf2664f2047e5a1773c30f3dcbe55150726ee8267fcac",
+        "stdout": "f1962fe2efc43a6ac35f909d514357e821afac57addd5de79cca34d38f16b03a"
+      },
+      "without": {
+        "delta": "6d8dbb32bc8a5994c6390db4e947b1147c403feadfe6ee6337a375d030f8fa87",
+        "expected": "6d8dbb32bc8a5994c6390db4e947b1147c403feadfe6ee6337a375d030f8fa87",
+        "stdout": "f1962fe2efc43a6ac35f909d514357e821afac57addd5de79cca34d38f16b03a"
+      }
+    },
+    "setup_note": "Specifying the package name in the compilation setup reproduced the different object bytes of the proof entry. Both builds have identical exported terms and printed axioms.",
+    "source": "afa32cc9ad18b686cb6ac7060e52ecf69c0611e9dc4c0e4907922a3df8b7441f",
+    "status": 0,
+    "supplemental_claims": "ccc2996d2c142195a1a21c1fa042c726adc13173fa166ba5f17bc7ada958ffa9",
+    "supplemental_query_log_sha256": "f1962fe2efc43a6ac35f909d514357e821afac57addd5de79cca34d38f16b03a",
+    "unchanged_parent_files": 10976
+  },
+  "supplemental_scope_checks": {
+    "axioms": {
+      "R67.Era.Season.Scene.audit_thin_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "R67.Guard.audit_one_tree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "R67.Market.audit_round": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "R67.Market.audit_slot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "imported_by_candidate": false,
+    "included_in_edition": true,
+    "scope": "Separate combinations of declarations for Lemmas 2 and 21. No extra assumptions or new algorithmic result.",
+    "source_sha256": "afa32cc9ad18b686cb6ac7060e52ecf69c0611e9dc4c0e4907922a3df8b7441f"
+  },
+  "system": "macOS 15.7.4, arm64",
+  "toolchain_revision": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "version": 3
 }

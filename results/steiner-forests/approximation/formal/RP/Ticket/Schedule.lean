@@ -25,7 +25,7 @@ theorem admits (hb : bounded F k) (A : Finset I) (d t : ℕ) :
     intro z hz
     rw [stabilize] at hz
     rcases List.mem_cons.mp hz with rfl|h
-    · exact weighted_correct hb .. 
+    · exact weighted_correct hb ..
     exact ih z h
 
 theorem stabilizes (hb : bounded F k) (hd : 0<d) (A : Finset I) (t : ℕ) :
@@ -53,7 +53,7 @@ def schedule (A : Finset I) (F : Fam I) (k d : ℕ) :=
   stabilize A F k (2*d) (steps A.card d)
 
 theorem schedule_length (A : Finset I) (F : Fam I) (k d : ℕ) :
-    (schedule A F k d).length = 1 + A.card*(2*d)^2 := duration .. 
+    (schedule A F k d).length = 1 + A.card*(2*d)^2 := duration ..
 
 theorem schedule_useful (hb : bounded F k) (A : Finset I) (d : ℕ) :
     ∀ z ∈ schedule A F k d, Useful A F z (width k (2*d)) := admits hb A _ _

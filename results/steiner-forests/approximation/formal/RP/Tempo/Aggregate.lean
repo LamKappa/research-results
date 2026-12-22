@@ -57,7 +57,7 @@ theorem Ready.setSum (h : Ready m x S) (f : ∀ i,A i → ℚ)
   classical
   exact (h.serial.map f (fun r a ha hm =>
     body r a ha (fun i => mem_serial.mp (hm i)))).sum.change
-      fun _ => serial_sum .. 
+      fun _ => serial_sum ..
 
 theorem Ready.setProd (h : Ready m x S) (f : ∀ i,A i → ℚ)
     (body : ∀ {J : Type} {j : J → I} {y : J → Word},

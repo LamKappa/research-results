@@ -1,8 +1,8 @@
 import RP.Ticket.Literal
-import RP.SF18.PortMasks
-import RP.SF18.Cographic
+import RP.SF167.PortMasks
+import RP.SF167.Cographic
 namespace Tickets
-open Finset RSF
+open Finset R67
 
 variable {I D : Type} [DecidableEq I] [QCode I] [Fintype D] [DecidableEq D] [QCode D]
     {A S : Finset I} {r : I → Mask D} {z : Selection I} {k d : ℕ} {i : I}
@@ -56,7 +56,7 @@ theorem faithful_set (hu : Useful A (fields A r) z k) (hs : S ⊆ z.kept) :
 
 omit [QCode I] in
 theorem coupled (hu : Useful A (fields A r) z k) (hs : S ⊆ z.kept) :
-    RSF.Port.Resolves (S.biUnion (named A r z)) (S.image r) := by
+    R67.Port.Resolves (S.biUnion (named A r z)) (S.image r) := by
   have he : rows id (S.image r) ≤ rows r S := by
     apply rows_le.mpr
     intro x hx
@@ -76,7 +76,7 @@ theorem all_subsets (h : small A r k) (hd : 0<d) :
     ∀ z ∈ L, z.kept ⊆ A ∧
       (∀ i ∈ z.kept, (named A r z i).card ≤ width k (2*d) ∧
           ∀ j ∈ named A r z i,r i j ≠ 0) ∧
-      ∀ S ⊆ z.kept, RSF.Port.Resolves (S.biUnion (named A r z)) (S.image r) := by
+      ∀ S ⊆ z.kept, R67.Port.Resolves (S.biUnion (named A r z)) (S.image r) := by
   intro L
   refine ⟨schedule_length ..,?_,?_⟩
   · intro i hi

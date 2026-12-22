@@ -1,92 +1,80 @@
-# Steiner Forest with prescribed pairs
+# Steiner Forest with prescribed demand pairs
 
-Solid arrows show development steps or technical dependencies. Dashed arrows mark a change of approach or feedback from a check.
+Solid arrows show a construction or mathematical dependence. Dashed arrows mark a motivation, a failed inference or a revision prompted by review. The stages summarize overlapping lines of work.
 
 ```mermaid
 flowchart TD
-    subgraph S1["1 · Choosing which pairs share a tree"]
-        A["When should a group<br/>be split?"]
-        B["Recurse on both sides<br/>and reprice after buying"]
-        C["Try dropping a<br/>purchase branch"]
-        D["An outside link changes<br/>which route costs less"]
-        F["Test all options against<br/>the same optimum"]
-        E["Withdraw the proposed<br/>simplification"]
-        A --> B
+    subgraph S1["1 · What should be grouped?"]
+        A["Choose groups and reprice<br/>the remaining demands"]
+        B["A shared path upsets<br/>a proposed simplification"]
+        C["Test every option against<br/>the same comparison forest"]
+        D["Version 2 combines<br/>stopping and purchases"]
         A --> C
-        B --> F
-        C -.-> D
-        D -.-> E
-        F -.-> E
+        A -.-> B
+        C --> D
+        B -.-> D
     end
-    subgraph S2["2 · Comparing stopping and buying"]
-        G["Record cuts and tight edges<br/>from moat growth"]
-        H["Track how long each<br/>representative is active"]
-        Ix["Use lifetimes to<br/>admit trial links"]
-        I["Price exchanges in<br/>a trial forest"]
-        R["Replay tight edges<br/>for the original pairs"]
-        J["Label cuts by the<br/>pairs they separate"]
-        Bx["Test deletions on<br/>purchased coordinates"]
-        K["Fix short lists before<br/>choosing a subset"]
-        M["One refund vector for<br/>all subsets of orders"]
-        L["Price shared paths<br/>without double counting"]
-        U["Use both sales and<br/>failed price tests"]
-        N["Cancel the group charge<br/>on one comparison forest"]
-        G --> H
-        H --> Ix
-        Ix --> I
-        I --> R
+    subgraph S2["2 · Limits of separate payments"]
+        E["Study several contacts<br/>along a shared path"]
+        F["A path can leave a block<br/>and return to it"]
+        G["Count crossings and<br/>prove access separately"]
+        H["Test a single mask<br/>on a last cut"]
+        I["The one-mask rule falls<br/>short at two prices"]
+        J["Combine path prices<br/>and joint label tests"]
+        E -.-> F
+        E -.-> H
+        F -.-> G
         G --> J
-        J --> Bx
-        Bx --> K
-        K --> M
+        H --> I
+        I -.-> J
+    end
+    subgraph S3["3 · One purchase, several tests"]
+        K["Test purchases at a<br/>common price vector"]
+        L["Use extra names to tell<br/>label pairs apart"]
+        M["Rank-three tests spare an<br/>edge or pay earlier labels"]
+        N["Balance price transfers<br/>using one maximum closure"]
+        O["Joint cost bound with<br/>one fixed refund vector"]
         K --> L
-        M --> U
-        L --> U
-        R --> N
-        U --> N
+        K --> N
+        L --> M
+        M --> O
+        N --> O
     end
-    subgraph S3["3 · Two algorithms"]
-        P["Use the orders computed<br/>at each prefix"]
-        Q["Round the orders into<br/>weighted batches"]
-        V["Sample one order<br/>or stop at each step"]
-        X["Certify deterministic cost<br/>against the generated LP"]
-        Y["Serve all pairs per seed<br/>and bound the mean cost"]
-        Z["Prove arithmetic and<br/>bit-time bounds for both"]
-        P --> Q
-        P --> V
-        Q --> X
-        V --> Y
-        X --> Z
-        Y --> Z
+    subgraph S4["4 · Output and verification"]
+        P["Batch purchases<br/>and print the LP"]
+        Q["Sample one order<br/>or stop at each step"]
+        R["Bound the time of<br/>both programs"]
+        T["Replace all masks with<br/>a short cycle list"]
+        U["Check the price tables<br/>and replay the Lean proofs"]
+        T --> P
+        T --> Q
+        P --> R
+        Q --> R
+        R --> U
     end
-    subgraph S4["4 · Proof verification"]
-        W["Memory pressure<br/>halts a proof replay"]
-        O["Refactor one<br/>induction proof"]
-        T["Rebuild and recheck<br/>the proof export"]
-        W -.-> O
-        O --> T
-    end
-    E -.->|joint cost analysis| S2
-    N --> S3
-    Z -.-> S4
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
     classDef reuse fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef candidate fill:#f3e8ff,stroke:#9333ea,color:#581c87
     classDef broken fill:#fee2e2,stroke:#dc2626,color:#991b1b
     classDef turn fill:#fff1cd,stroke:#bf8b24,color:#634300
     classDef verified fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class G,J,Bx reuse
-    class B,C,H,I,R,K,L,M,Q,V candidate
-    class D,W broken
-    class E,N,O turn
-    class T verified
+    class D,P,Q reuse
+    class A,H,K,L,N candidate
+    class B,F,I broken
+    class C,E,G,J,M,T turn
+    class U verified
 ```
 
 ## Evidence and limits
 
-The team’s records trace two early questions. How should an algorithm split demands and reprice the remaining connections? How can its options compensate for one another on the same instance? Both questions preceded a test of a proposed simplification. Adding a shared path made the cheaper local route depend on an outside connection. The team withdrew the argument for dropping a recursive option. Later, work on pruning and replay for the original pairs helped bring grouping and connection costs into one analysis.
+The [v2 research path](https://github.com/LamKappa/research-results/blob/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation/research/route.md) records the withdrawal of an argument for dropping a recursive option. The requirement to test all options on the same instance preceded the shared-path example. That example exposed a flaw in a particular simplification. Version 2 used one comparison forest for stopping and buying. This remains the starting point of [the joint estimate](../verification/theorems.md#prop-common).
 
-* The [stopping argument](../formal/RP/SF85/TrialReplay.lean#L70) replays tight edges after an exchange. On the purchase side, [deletion](../formal/RP/SF85/Parity.lean#L122) requires actual connections for the named pairs. [Short lists](../formal/RP/Ticket/Matrix.lean#L72) are fixed before any subset is chosen. The [shared edge charges](../formal/RP/SF85/SharedWindow.lean#L38) and [common refunds](../formal/RP/SF85/BadgeRefund.lean#L50) support the purchase estimate. Both estimates use the same comparison forest in [Proposition 1](../paper.pdf#page=4). The algorithm computes the orders without knowing that forest.
-* Work on stronger relaxations informed the [LP constraints](../formal/RP/SF85/OfferRows.lean#L62) across possible purchases. The deterministic proof controls a [weighted sum over batches](../formal/RP/SF85/UniformBound.lean#L44). The [sampler](../formal/RP/SF85/Execution.lean#L180) uses individual orders. On feasible inputs every seed serves every pair, and the expected cost is compared with integer optimum.
-* The [running-time proof](../formal/RP/Tempo/SyncFinal.lean#L71) covers both programs. A replay of an earlier proof was stopped for memory use. Refactoring the [induction step](../formal/RP/Tempo/SyncClip.lean#L64) preserved the existing statement types. The [verification record](../verification.md) identifies the successful checks.
+A comparison with [Steiner tree rounding](https://arxiv.org/abs/2612.27841v1) prompted a closer look at shared paths. The team found that using two boundary edges need not give a path inside a block. The revised [capacity argument](../verification/theorems.md#lem-transport) separates proximity from access. An earlier design already tested several labels together. A simplified design used one mask. Comparing two prices exposed a limitation of that payment rule, so the team returned to joint tests, this time combining the last label with specific earlier labels.
 
-The [first public paper](https://github.com/LamKappa/research-results/blob/73df9e93172ad698b7d79846b84486612c710e26/results/steiner-forests/approximation/paper.pdf) and [v2](../paper.pdf) have the same mathematical content. See the [contribution statement](../AI.md) for credit and review scope.
+The new [bounded-rank search](../verification/theorems.md#lem-lift) handles many original demands. The [common measurement](../verification/theorems.md#lem-guard) distinguishes actual pairs using extra names. Given a comparison forest, the proof fixes [one refund vector](../formal/RP/SF167/AutomaticRefund.lean#L60) independently of the prices, tables and eventual subset of orders. The public [closure calculation](../formal/RP/SF167/MinimalChoice.lean#L93) sees only the instance-derived table. The proof combines [the income estimates](../formal/RP/SF167/JoinedBudget.lean#L70) and evaluates the response against the [same fixed refunds](../formal/RP/SF167/ActualPanel.lean#L55).
+
+During formalization of the bounded-rank search, the family of all realizable masks was replaced by a [finite list with exactly the same detection tests](../formal/RP/SF167/Saturation.lean#L49). The [deterministic result](../verification/theorems.md#thm-forest) compares to a generated LP. The [one-path result](../verification/theorems.md#thm-random) bounds the mean against the integer optimum. See the [program statement](../formal/RP/SF167/SyncFinal.lean#L71) and [verification record](../verification.md).
+
+The descriptions of discarded approaches come from the team's development records. The links identify the retained results. The [contribution statement](../AI.md) describes attribution and review scope.

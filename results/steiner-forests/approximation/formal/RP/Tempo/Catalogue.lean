@@ -50,7 +50,7 @@ theorem arms (hf : Ready m x F) (hc : Ready m x C) :
 theorem book (k d h r : ℕ) (hf : Ready m x F) (hc : Ready m x C) :
     Ready m x (fun i => listAt (F i) k d h r (C i)) := by
   induction h generalizing I r with
-  | zero => exact vac .. 
+  | zero => exact vac ..
   | succ h ih =>
     have ha := hf.arms hc
     have hb := ha.hull.biUnion (fun i a =>

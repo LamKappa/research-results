@@ -1,0 +1,37 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bytes": 358657701,
+  "indexed_declarations": 9420,
+  "kinds": {
+    "def": 15,
+    "inductive": 2,
+    "opaque": 1,
+    "thm": 9402
+  },
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "records": {
+    "axiom": 3,
+    "def": 15663,
+    "inductive": 876,
+    "opaque": 17,
+    "quot": 4,
+    "thm": 28686
+  },
+  "sha256": "7ce37607f0759fc458188c93c91de69cecab9593ec23e9f6d8000706116ca598"
+}

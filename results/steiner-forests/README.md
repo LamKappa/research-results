@@ -1,12 +1,14 @@
 # Steiner forests
 
-**[A 1.6885-Approximation for Steiner Forest](approximation/README.md)** · v2 · AI research candidate
+## Approximation for prescribed pairs
 
-**Prescribed pairs.** In the minimum-cost requirement join problem, every listed pair must be connected. The input does not say which pairs should share a tree. The deterministic 1.6885 guarantee uses a cost-dependent relaxation. The separate sampler gives the same factor in expectation against integer optimum.
+**[A 1.67835-Approximation for Steiner Forest](approximation/README.md)** · v3 · AI research candidate
 
-[Paper](approximation/paper.pdf) · [LaTeX](approximation/paper.tex) · [Research path](#path-approximation) · [Contributions](approximation/AI.md) · [Lean entry](approximation/formal/README.md) · [Statement map](approximation/verification/theorems.md) · [Verification](approximation/verification.md)
+Connect every prescribed pair and pay once per selected edge. No partition of the demands is given. For this minimum-cost requirement join problem, the deterministic algorithm returns a forest of cost at most **1.67835** times the optimum of the LP it generates. Its rows depend on the input costs. The sampler is feasible for every seed, with the same factor in expectation against the integer optimum.
 
-Version 2 documents Chang Xu’s mathematical direction, candidate algorithms and scrutiny of counterexamples alongside the AI work on the final proof and formalization. The mathematical results are unchanged.
+The algorithm now tests several demand labels together and uses a single refund vector for all later subsets of purchases. [Version 2](https://github.com/LamKappa/research-results/releases/tag/steiner-forests/approximation/v2) used a different LP, fewer random bits in its upper bound and a smaller fixed recursion depth. The [resource comparison](approximation/README.md#resource-bounds-in-v3) records both sets of parameters. No dominance relation between the two LPs is claimed.
+
+[Paper](approximation/paper.pdf) · [LaTeX](approximation/paper.tex) · [Model](approximation/model.md) · [Research path](#path-approximation) · [Contributions](approximation/AI.md) · [Lean entry](approximation/formal/README.md) · [Statement map](approximation/verification/theorems.md) · [Verification](approximation/verification.md) · [Versions](approximation/CHANGELOG.md)
 
 ## Component and facility budgets
 
@@ -37,13 +39,13 @@ Both the terminal set and $k$ are part of the input. The graph may have zero-cos
 
 ### Path approximation
 
-**A 1.6885-Approximation for Steiner Forest**
+**A 1.67835-Approximation for Steiner Forest**
 
 [Research record and sources](approximation/research/route.md) · [Paper](approximation/paper.pdf) · [Verification](approximation/verification.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/approximation/7836863990ac5164-dark.png">
-  <img src="../../assets/research/steiner-forests/approximation/7836863990ac5164-light.png" alt="Research path for A 1.6885-Approximation for Steiner Forest">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/approximation/32566d3940e9c84a-dark.png">
+  <img src="../../assets/research/steiner-forests/approximation/32566d3940e9c84a-light.png" alt="Research path for A 1.67835-Approximation for Steiner Forest">
 </picture>
 
 ### Path paper

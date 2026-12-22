@@ -54,7 +54,7 @@ theorem tail (h : Ready m x l) : Ready m x (fun i => (l i).tail) := by
   dsimp only
   cases l i with
   | nil => rfl
-  | cons a t => exact rest_pair .. 
+  | cons a t => exact rest_pair ..
 
 theorem singleOpt {q : ∀ i,Option (A i)} (h : Ready m x q) :
     Judge m x (fun i => (q i).isSome=true) := by

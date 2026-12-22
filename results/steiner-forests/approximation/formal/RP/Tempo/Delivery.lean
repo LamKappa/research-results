@@ -40,7 +40,7 @@ def Valid (a : Input) (k d : ℕ) (L : List (Page (Fin a.n) (Fin a.d))) : Prop :
     (∀ i : Fin a.n,∀ J,(i,J) ∈ t ↔ i ∈ users t ∧ J=choice t i) ∧
     (∀ i ∈ users t, (choice t i).card ≤ Tickets.width k (2*d) ∧
         ∀ j ∈ choice t i, a.entry i j ≠ 0) ∧
-    ∀ S ⊆ users t, RSF.Port.Resolves (S.biUnion (choice t)) (S.image a.entry)
+    ∀ S ⊆ users t, R67.Port.Resolves (S.biUnion (choice t)) (S.image a.entry)
 
 theorem valid (a : Input) {k d : ℕ} (hk : a.Promised k) (hd : 0<d) :
     a.Valid k d (result k d a) := by

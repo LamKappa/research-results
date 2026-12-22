@@ -15,13 +15,13 @@ def price (a : Cell) := 14*a.wire.length+5
 variable (a : Cell) (A B P : Tape)
 
 theorem erase_ok : Does erase (state (a.wire++A) B P) (state A B P) (price a) :=
-  transport .erase .. 
+  transport .erase ..
 theorem save_ok :
     Does save (state (a.wire++A) B P) (state A (a.wire++B) P) (price a) :=
-  transport .move .. 
+  transport .move ..
 theorem dup_ok : Does duplicate
     (state (a.wire++A) B P) (state (a.wire++A) (a.wire++B) P) (price a) :=
-  transport .copy .. 
+  transport .copy ..
 theorem back_ok : Does back
     (state A (a.wire++B) P) (state (a.wire++A) B P) (price a) :=
   (save_ok a B A P).rename .top

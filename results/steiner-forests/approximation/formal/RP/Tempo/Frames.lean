@@ -4,7 +4,7 @@ open QCode
 def room (m : Scale) {α : Type} [QCode α] (a : α) := m.size (word a)
 namespace room
 variable {α β : Type} [QCode α] [QCode β] (m : Scale)
-theorem fst (a : α) (b : β) : room m a ≤ room m (a,b) := m.left .. 
+theorem fst (a : α) (b : β) : room m a ≤ room m (a,b) := m.left ..
 theorem snd (a : α) (b : β) : room m b ≤ room m (a,b) := m.right ..
 theorem pair_le (a : α) (b : β) : room m (a,b) ≤ 4+2*room m a + room m b :=
   m.upper ..
@@ -53,7 +53,7 @@ def Ready (m : Scale) (x : I → Word) {A : I → Type} [∀ i, QCode (A i)]
 namespace Ready
 
 theorem start (m : Scale) (v : ∀ i,A i) :
-    Ready m (fun i => word (v i)) v := Fast.self .. 
+    Ready m (fun i => word (v i)) v := Fast.self ..
 
 theorem use (h : Ready m x v) : Fast m x (fun i => word (v i)) := h
 

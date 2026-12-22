@@ -1,4 +1,4 @@
-import RP.Ticket.Attach
+import RP.Ticket.Reports
 namespace Tickets
 open Finset
 variable {I : Type} [DecidableEq I]
@@ -72,10 +72,10 @@ theorem series_equal (A : Finset I) (F : Fam I) (k d t : ℕ) :
   induction t <;> simp only [series,stabilize,select_equal, *]
 
 variable {D : Type} [Fintype D]
-def fast (A : Finset I) (r : I → RSF.Mask D) (k d : ℕ) :=
+def fast (A : Finset I) (r : I → R67.Mask D) (k d : ℕ) :=
   series A (fields A r) k (2*d) (steps A.card d)
 
-theorem fast_equal (A : Finset I) (r : I → RSF.Mask D) (k d : ℕ) :
-    fast A r k d = menu A r k d := series_equal .. 
+theorem fast_equal (A : Finset I) (r : I → R67.Mask D) (k d : ℕ) :
+    fast A r k d = menu A r k d := series_equal ..
 
 end Tickets

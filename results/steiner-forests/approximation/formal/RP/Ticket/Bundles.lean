@@ -1,6 +1,6 @@
 import RP.Ticket.Matrix
 namespace Tickets
-open Finset RSF
+open Finset R67
 variable {I D : Type} [DecidableEq I] [QCode I] [Fintype D] [DecidableEq D] [QCode D]
   {A S : Finset I} {r : I → Mask D} {B : I → Finset (Mask D)} {k m : ℕ} {i : I}
 
@@ -67,7 +67,7 @@ theorem tags_order (h : Expansion A r B m)
 omit [QCode I] in
 theorem together (hz : Useful (replicas A B) (fields (replicas A B) Prod.snd) z k)
     (hs : S ⊆ filled A B z) :
-    RSF.Port.Resolves (S.biUnion (tags A B z)) (S.biUnion B) := by
+    R67.Port.Resolves (S.biUnion (tags A B z)) (S.biUnion B) := by
   have hsub : replicas S B ⊆ z.kept := by
     rintro ⟨i,w⟩ h
     have he := rep_mem.mp h

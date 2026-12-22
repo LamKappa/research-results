@@ -96,7 +96,7 @@ theorem space_upper (m : Scale) (a : ℚ) : room m a ≤ 4+2*digits m a := by
 theorem sum_digits (m : Scale) (a b : ℚ) : digits m (a+b) ≤ digits m a+digits m b+2 := by
   cases m
   · simp [digits]
-  exact add_width .. 
+  exact add_width ..
 
 theorem prod_digits (m : Scale) (a b : ℚ) : digits m (a*b) ≤ digits m a+digits m b+2 := by
   cases m

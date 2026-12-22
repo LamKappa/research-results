@@ -1,8 +1,8 @@
 # Human and AI contributions
 
-**AI research candidate · v2 · 20 December 2026**
+**AI research candidate · v3 · 22 December 2026**
 
-Chang Xu initiated and directed the investigation of Steiner Forest with prescribed demand pairs. This account expands the [v1 disclosure](https://github.com/LamKappa/research-results/blob/73df9e93172ad698b7d79846b84486612c710e26/results/steiner-forests/approximation/AI.md). It describes contributions to the research. The manuscript retains its AI research candidate designation and byline.
+Chang Xu initiated and directed the investigation of Steiner Forest with prescribed demand pairs. The summary of the earlier work is adapted from the [v2 contribution statement](https://github.com/LamKappa/research-results/blob/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation/AI.md) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It describes contributions to the research. The manuscript retains its AI research candidate designation and byline.
 
 ## Mathematical direction and scrutiny
 
@@ -12,16 +12,18 @@ Xu tested claimed counterexamples against the moves available at every stage. Fo
 
 Xu pressed for a guarantee for one executable procedure on general instances. He asked how its alternatives could compensate for one another when compared with the same optimum. His questions about pruning and replaying moat growth for the original pairs helped motivate joint analysis of grouping errors and the cost of connecting each group. He initiated parallel work on strengthened relaxations, identified results to bring back into the main investigation and requested formalization in Lean.
 
-## Construction, proof and implementation
+For this revision, Xu asked for a structural advance on general instances, pointed to new work on the Steiner tree problem, and requested a paper and Lean proofs for the improved result.
 
-AI systems, including OpenAI Codex, developed the recorded algorithms and proofs using earlier project work, materials selected by Xu and the literature. In an early experiment, AI systems proposed sampling demand pairs and computing a minimum-cost T-join for the resulting odd endpoints. The [final sampling algorithm](paper.pdf#page=55) selects individual orders from a finite ticket list.
+## Algorithms, proof and implementation
 
-Earlier work on active connections and contraction gains by Gupta and Traub informed the use of a growth history. The project also studied the cut-space approach of Cheshm Jahan, Keshavarz Hedayati, Safari and Shahrezaei. Its [public description of Lemma 5.1](https://prove2.me/missions/Improved_Steiner_Forest_Approximation_via_Cut_Spaces) identifies a deletion test based on purchased demand coordinates. Related rank tests occur in earlier project work as well. The manuscript proves its own version of the test and does not invoke either paper's approximation guarantee.
+AI systems, including OpenAI Codex, drew on previous project work, the literature and material selected by Xu. Earlier experiments involved sampling demand pairs and finding a minimum-cost T-join. The [single-path algorithm here](verification/theorems.md#thm-random) draws one purchase or stops at each step. The masks of a purchase have physical witnesses. Serving a prescribed pair remains an explicit requirement.
 
-AI systems developed the final short lists for all retained subsets, the joint comparison of stopping and purchases, the common refund vector and the accounting for shared edges and transfers across time. They derived the six response tables and verified the numerical certificate. They constructed and analyzed the cost-dependent LP, the deterministic recursion and the single-path sampler. They also wrote the Lean development and checking scripts, proved the time bounds for the specified programs, and drafted the English paper and diagrams.
+The stopping argument draws on earlier work by Gupta and Traub on active components and gains from contraction. The cut-space approach of Cheshm Jahan, Keshavarz Hedayati, Safari and Shahrezaei informed the deletion test, as discussed in [the preceding manuscript](https://github.com/LamKappa/research-results/blob/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation/paper.pdf). See the [public account of Lemma 5.1](https://prove2.me/missions/Improved_Steiner_Forest_Approximation_via_Cut_Spaces). The team also examined [the Steiner tree algorithm of Li, Zeng, Zhang and Zhang](https://arxiv.org/abs/2612.27841v1) when investigating shared paths. The new bound relies on its own comparison on prescribed pairs.
 
-## Review and limits
+AI systems developed the algorithms and proofs in this edition. In particular they devised the bounded-rank search, the simultaneous test for several earlier labels, the payments from double crossings, and the closure calculation used in the price response. They derived and checked the rational data, proved the cost and execution bounds, adapted the earlier proof libraries and wrote the new Lean files, verification software, manuscript and diagram.
 
-AI reviewers who did not write the arguments they examined checked specific proofs and program interfaces. A separate AI review rebuilt the formal project without prior project objects, using the same machine, toolchain and compiled public dependencies. Shared systems can have common blind spots. The [verification record](verification.md) describes which checks apply to each version.
+## Review and responsibility
 
-Xu's scrutiny covered particular mathematical arguments and proposed algorithms. No human proof review is claimed for the complete manuscript. No peer review, institutional endorsement or priority is claimed.
+Separate AI readers reviewed specified proof arguments, computational data and program interfaces. They did not write the arguments they examined. The [verification record](verification.md) identifies the fixed versions, the scope of the reviews, the shared environment and the limitations of these checks. AI systems can have common blind spots.
+
+Xu examined particular mathematical arguments and early algorithmic choices. No human proof review is claimed for the manuscript as a whole. This account records research contributions. It makes no claim of peer review, human authorship of the final proofs, institutional endorsement or priority.

@@ -6,7 +6,7 @@ Eight problems in seven papers. Each result is an AI research candidate with a v
 
 | Problem | Main result | Paper | Lean 4 |
 | :--- | :--- | :---: | :---: |
-| **[Steiner Forest](#a-16885-approximation-for-steiner-forest)** | **1.6885** for prescribed demand pairs | [PDF](results/steiner-forests/approximation/paper.pdf) | [A–C](results/steiner-forests/approximation/verification/theorems.md) |
+| **[Steiner Forest](#a-167835-approximation-for-steiner-forest)** | **1.67835** for prescribed demand pairs | [PDF](results/steiner-forests/approximation/paper.pdf) | [A–C](results/steiner-forests/approximation/verification/theorems.md) |
 | **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
 | **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
 | **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
@@ -17,11 +17,11 @@ Eight problems in seven papers. Each result is an AI research candidate with a v
 
 *The two budget problems share one paper. Each linked title below opens the full result and its version history.*
 
-## [A 1.6885-Approximation for Steiner Forest](results/steiner-forests/approximation/README.md)
+## [A 1.67835-Approximation for Steiner Forest](results/steiner-forests/approximation/README.md)
 
-**Prescribed pairs.** Every listed pair must be connected. The input does not say which pairs should share a tree. This is the minimum-cost requirement join problem on undirected graphs with nonnegative rational edge costs.
+**Prescribed pairs.** Connect every specified pair in an undirected graph with nonnegative rational edge costs. Which pairs should share a tree is part of the solution. This is the minimum-cost requirement join problem.
 
-The deterministic algorithm returns a forest costing at most **1.6885** times the optimum of a new cost-dependent LP. This guarantee does not use the standard demand-cut LP as its benchmark. The separate sampler meets the same factor in expectation against integer optimum.
+The deterministic algorithm costs at most **1.67835** times the optimum of the cost-dependent LP it constructs. The sampler attains the same factor in expectation against the integer optimum. The [version comparison](results/steiner-forests/approximation/README.md#resource-bounds-in-v3) gives the larger seed budget and recursion depth.
 
 [Paper (PDF)](results/steiner-forests/approximation/paper.pdf) · [LaTeX](results/steiner-forests/approximation/paper.tex) · [Lean statement map](results/steiner-forests/approximation/verification/theorems.md) · [Verification](results/steiner-forests/approximation/verification.md) · [Research path](results/steiner-forests/README.md#path-approximation) · [Contributions](results/steiner-forests/approximation/AI.md)
 

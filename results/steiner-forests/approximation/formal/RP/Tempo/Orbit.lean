@@ -23,7 +23,7 @@ theorem Easy.orbit (hl : Easy x l) (hb : Easy x b) {N : I → ℕ}
     rw [iterate_fold]
     exact hbound i _ ht.length_le
   exact (hl.iterate hb h (fun r _ t _ ht _ => step r t ht)).post
-    fun _ => iterate_fold .. 
+    fun _ => iterate_fold ..
 
 theorem encoder {a : List Bool} (n : ℕ) :
     a.foldr Nat.bit n=decode (a++n.bits) := by

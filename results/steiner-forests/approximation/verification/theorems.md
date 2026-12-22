@@ -1,506 +1,674 @@
-# Correspondence between the paper and Lean
-
-**steiner-forests/approximation · v2 · AI research candidate**
-
-This index covers three main results and seventeen named supporting statements. Each locator gives a PDF page and the line on which the claim begins in the single-file source. The formal source is the same for all entries. These comparisons are by AI. No human proof review is claimed for the manuscript as a whole.
-
-| Bound item | SHA-256 |
-| --- | --- |
-| [Manuscript](../paper.tex) | `6b33587414be65f606d588554107ae5a3a4ff9888765ad6e13059d02e9b18dcb` |
-| [PDF](../paper.pdf) | `45ee7fcea57dac814920c8ea5b3afb77b550993f3ecbe98083dd4fd0bd985d49` |
-| [Lean and Lake inputs](inputs.json) | `9055a70e5a4fa7f5b2a8413997f81a3a562a44bb391424fc4bb754b5164fec6d` |
-
-A **joint** entry uses multiple declarations for the parts of one statement. A **chain** entry is the conclusion of linked declarations at the parameters stated in the paper. A **specialization** uses more specific inputs. A pointer concerns the mathematical assertion and the relevant time contract. It does not assert a line-by-line translation of a prose proof.
-
-There are 200 distinct linked theorems. The project entry prints the transitive axioms of 140 of these names. The 60 additional names are checked by importing the same compiled project and querying them explicitly. The [machine-readable index](claims.json) specifies the declaration name, source and line, axiom set and query group. The [verification record](../verification.md) explains the builds, checks and limits.
-
-| Paper statement | PDF page | Source line | Correspondence |
-| --- | ---: | ---: | --- |
-| [Theorem A](#thm-forest) | [1](../paper.pdf#page=1) | [154](../paper.tex#L154) | Joint |
-| [Theorem B](#thm-random) | [2](../paper.pdf#page=2) | [183](../paper.tex#L183) | Joint |
-| [Theorem C](#thm-resources) | [2](../paper.pdf#page=2) | [194](../paper.tex#L194) | Joint |
-| [Proposition 1. Common comparison](#prop-common) | [4](../paper.pdf#page=4) | [385](../paper.tex#L385) | Chain |
-| [Lemma 2. Simultaneous rounding](#lem-round) | [5](../paper.pdf#page=5) | [452](../paper.tex#L452) | Chain |
-| [Lemma 3. Descent](#lem-descent) | [6](../paper.pdf#page=6) | [509](../paper.tex#L509) | Chain |
-| [Lemma 4. Replay](#lem-replay) | [7](../paper.pdf#page=7) | [616](../paper.tex#L616) | Chain |
-| [Lemma 5. Group identity](#lem-identity) | [8](../paper.pdf#page=8) | [681](../paper.tex#L681) | Chain |
-| [Lemma 6. Simultaneous prices](#lem-prices) | [9](../paper.pdf#page=9) | [767](../paper.tex#L767) | Chain |
-| [Lemma 7. Search without a prescribed root](#lem-scanner) | [11](../paper.pdf#page=11) | [906](../paper.tex#L906) | Chain |
-| [Lemma 8. Deletion test](#lem-delete) | [14](../paper.pdf#page=14) | [1161](../paper.tex#L1161) | Specialization |
-| [Lemma 9. Simultaneous lists](#lem-lists) | [15](../paper.pdf#page=15) | [1240](../paper.tex#L1240) | Joint |
-| [Proposition 10. Search and rejection](#prop-reject) | [19](../paper.pdf#page=19) | [1496](../paper.tex#L1496) | Chain |
-| [Lemma 11. Sparsity](#lem-cographic) | [21](../paper.pdf#page=21) | [1641](../paper.tex#L1641) | Chain |
-| [Proposition 12. Physical comparison](#prop-physical) | [23](../paper.pdf#page=23) | [1860](../paper.tex#L1860) | Chain |
-| [Lemma 13. Common edge capacities](#lem-transport) | [24](../paper.pdf#page=24) | [1950](../paper.tex#L1950) | Chain |
-| [Lemma 14. Realization](#lem-send) | [28](../paper.pdf#page=28) | [2213](../paper.tex#L2213) | Chain |
-| [Lemma 15. Local concentration](#lem-density) | [34](../paper.pdf#page=34) | [2730](../paper.tex#L2730) | Chain |
-| [Lemma 16. Response rule](#lem-rates) | [39](../paper.pdf#page=39) | [3129](../paper.tex#L3129) | Chain |
-| [Lemma 17. Loss in separating meetings](#lem-partition) | [43](../paper.pdf#page=43) | [3386](../paper.tex#L3386) | Chain |
-
-<a id="thm-forest"></a>
-
-## Theorem A
-
-Page [1](../paper.pdf#page=1), [source line 154](../paper.tex#L154).
-
-For every graph word, including zero costs, repeated pairs and isolated vertex identifiers, the same deterministic edge set and the same LP occur in the inequalities. optimal_values supplies both rational minimizers for the real objectives. valid_for_all fixes every original incidence coordinate, even on a redundant support. genuine and impossible handle disconnection. Sparse support preserves the cost, walks and ordinary bound. The support rows test each signed flow separately. The preliminary and infeasible exits need only the initial rows. This comparison is between optimum values and leaves the ordinary cut LP without an improved gap claim.
-
-Joint.complete produces the forest and LP to which the quality theorem applies. The program returns neither an optimum value nor a proof as output. No input certificate or LP solving time is used.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Input.Sparse.optimal_values` | [Sparse.lean L15](../formal/RP/SF85/Sparse.lean#L15) | entry |
-| `R85.Input.Sparse.approximation` | [Sparse.lean L32](../formal/RP/SF85/Sparse.lean#L32) | entry |
-| `R85.Input.Sparse.valid_for_all` | [Sparse.lean L39](../formal/RP/SF85/Sparse.lean#L39) | entry |
-| `R85.Input.Sparse.genuine` | [Sparse.lean L43](../formal/RP/SF85/Sparse.lean#L43) | entry |
-| `R85.Input.Sparse.impossible` | [Sparse.lean L46](../formal/RP/SF85/Sparse.lean#L46) | entry |
-| `R85.Input.Instance.point_count` | [Support.lean L22](../formal/RP/SF85/Support.lean#L22) | entry |
-| `R85.Input.Instance.same_walk` | [Support.lean L54](../formal/RP/SF85/Support.lean#L54) | entry |
-| `R85.Input.Instance.same_opt` | [Support.lean L79](../formal/RP/SF85/Support.lean#L79) | entry |
-| `R85.Input.Instance.same_ordinary` | [Support.lean L105](../formal/RP/SF85/Support.lean#L105) | entry |
-| `R85.Input.Instance.same_bill` | [Support.lean L77](../formal/RP/SF85/Support.lean#L77) | entry |
-| `R85.Input.Instance.same_serves` | [Support.lean L68](../formal/RP/SF85/Support.lean#L68) | entry |
-| `R85.Input.Instance.same_forest` | [Support.lean L73](../formal/RP/SF85/Support.lean#L73) | entry |
-| `R85.Input.Instance.same_capacity` | [Support.lean L116](../formal/RP/SF85/Support.lean#L116) | entry |
-| `R85.Solver.take_min` | [BothOpt.lean L42](../formal/RP/SF85/BothOpt.lean#L42) | entry |
-| `R85.Solver.initial_all` | [QuickRows.lean L30](../formal/RP/SF85/QuickRows.lean#L30) | entry |
-| `R85.Solver.initial_price` | [QuickRows.lean L39](../formal/RP/SF85/QuickRows.lean#L39) | entry |
-| `R85.Matrix.supports_eq` | [FlowRows.lean L100](../formal/RP/SF85/FlowRows.lean#L100) | entry |
-| `R85.Matrix.control_eq` | [OfferRows.lean L54](../formal/RP/SF85/OfferRows.lean#L54) | entry |
-| `R85.Matrix.gate_eq` | [OfferRows.lean L68](../formal/RP/SF85/OfferRows.lean#L68) | entry |
-| `R85.Matrix.lifts_all` | [WrittenLP.lean L60](../formal/RP/SF85/WrittenLP.lean#L60) | entry |
-| `R85.Matrix.sound_real` | [Projection.lean L8](../formal/RP/SF85/Projection.lean#L8) | entry |
-| `Tempo.Joint.complete` | [SyncFinal.lean L71](../formal/RP/Tempo/SyncFinal.lean#L71) | entry |
-
-<a id="thm-random"></a>
-
-## Theorem B
-
-Page [2](../paper.pdf#page=2), [source line 183](../paper.tex#L183).
-
-The program computes a bit count from the input. For each valid seed the output is a forest serving every indexed pair if feasible. expected uses a sum over the full integer interval. The two inverse identities of Tempo.Source.allSeeds (FairBits.lean, line 53) identify it with the uniform fixed-length mean. The low-bit split passes a uniform suffix to each ticket. The comparator is integer optimum. impossible applies to every seed. zero identifies the same deterministic forest for all seeds on feasible zero-optimum inputs.
-
-budget is the explicit linear-times-width bound. drawing and the single-path evaluator take a graph and that many bits, without expanding the family of seeds. The integer-seed feasibility result is stronger than needed.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Input.Sparse.impossible` | [Sparse.lean L46](../formal/RP/SF85/Sparse.lean#L46) | entry |
-| `R85.Input.Sparse.zero` | [Sparse.lean L67](../formal/RP/SF85/Sparse.lean#L67) | entry |
-| `R85.Input.Sparse.always` | [Sparse.lean L54](../formal/RP/SF85/Sparse.lean#L54) | entry |
-| `R85.Input.Sparse.expected` | [Sparse.lean L61](../formal/RP/SF85/Sparse.lean#L61) | entry |
-| `R85.Input.Sparse.budget` | [Sparse.lean L80](../formal/RP/SF85/Sparse.lean#L80) | entry |
-| `Tempo.Source.Toss.requested` | [Toss.lean L58](../formal/RP/Tempo/Toss.lean#L58) | entry |
-| `Tempo.Source.Toss.expected` | [Toss.lean L62](../formal/RP/Tempo/Toss.lean#L62) | entry |
-| `Tempo.Joint.drawing` | [SyncFinal.lean L55](../formal/RP/Tempo/SyncFinal.lean#L55) | entry |
-| `Tempo.Joint.Given.sample` | [SyncRandom.lean L81](../formal/RP/Tempo/SyncRandom.lean#L81) | entry |
-| `Tempo.Source.little` | [FairBits.lean L29](../formal/RP/Tempo/FairBits.lean#L29) | entry |
-| `Tempo.Source.roundTrip` | [FairBits.lean L45](../formal/RP/Tempo/FairBits.lean#L45) | entry |
-| `R85.Program.expected` | [Random.lean L134](../formal/RP/SF85/Random.lean#L134) | additional |
-| `R85.Lottery.identity` | [CoinRead.lean L43](../formal/RP/SF85/CoinRead.lean#L43) | additional |
-| `R85.Solver.sampling` | [Sample.lean L34](../formal/RP/SF85/Sample.lean#L34) | entry |
-| `R85.Orders.size` | [Orders.lean L11](../formal/RP/SF85/Orders.lean#L11) | entry |
-| `R85.Menu.rounded_bound` | [Dyadic.lean L217](../formal/RP/SF85/Dyadic.lean#L217) | additional |
-
-<a id="thm-resources"></a>
-
-## Theorem C
-
-Page [2](../paper.pdf#page=2), [source line 194](../paper.tex#L194).
-
-One graph-only program emits the answer, the actual LP and the number of bits. A second takes also the prescribed bits. For each program the same trace pays both charges. same_program hides the tariff from the input word. The trace covers the executed tests, operators and folds. bounded_record gives reduced numerator and denominator bounds. Operational includes arithmetic evaluation and a fixed binary implementation. The output and the LP are not supplied as advice.
-
-The two bounds use the list lengths and the larger parameter including identifier and rational widths. Compilation, lowering and Complete include input and output. The raw LP printer is separate. printed counts rows and constraint terms, all_coefficients bounds the entries, and table_sep plus storage give prefix separation with dimensions fixed and the claimed stream length. These are uniform existence statements for finite programs.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `Tempo.Joint.complete` | [SyncFinal.lean L71](../formal/RP/Tempo/SyncFinal.lean#L71) | entry |
-| `Tempo.Report.whole` | [Whole.lean L58](../formal/RP/Tempo/Whole.lean#L58) | entry |
-| `Tempo.Joint.one_run` | [SyncFinal.lean L60](../formal/RP/Tempo/SyncFinal.lean#L60) | entry |
-| `Tempo.Joint.drawing` | [SyncFinal.lean L55](../formal/RP/Tempo/SyncFinal.lean#L55) | entry |
-| `Tempo.Joint.Trace.accounts` | [SyncBill.lean L54](../formal/RP/Tempo/SyncBill.lean#L54) | entry |
-| `Tempo.Joint.same_program` | [SyncBoth.lean L41](../formal/RP/Tempo/SyncBoth.lean#L41) | entry |
-| `Tempo.Joint.bounded_record` | [SyncBoth.lean L17](../formal/RP/Tempo/SyncBoth.lean#L17) | entry |
-| `Tempo.Joint.Arithmetic.computes` | [SyncRead.lean L84](../formal/RP/Tempo/SyncRead.lean#L84) | entry |
-| `Tempo.Bin.compiled` | [Compiler.lean L25](../formal/RP/Tempo/Compiler.lean#L25) | entry |
-| `Tempo.Stack.stack_transfer` | [Five.lean L15](../formal/RP/Tempo/Five.lean#L15) | entry |
-| `Tempo.Stack.single_output` | [Five.lean L38](../formal/RP/Tempo/Five.lean#L38) | entry |
-| `Tempo.Joint.Strong.lowered` | [SyncFinal.lean L20](../formal/RP/Tempo/SyncFinal.lean#L20) | entry |
-| `Tempo.Source.Sheet.read_unique` | [SolverTime.lean L9](../formal/RP/Tempo/SolverTime.lean#L9) | entry |
-| `Tempo.Joint.certified_step` | [SyncClip.lean L50](../formal/RP/Tempo/SyncClip.lean#L50) | entry |
-| `Tempo.Joint.certified_sales` | [SyncClip.lean L80](../formal/RP/Tempo/SyncClip.lean#L80) | entry |
-| `Tempo.Joint.Given.control` | [SyncFile.lean L347](../formal/RP/Tempo/SyncFile.lean#L347) | entry |
-| `Tempo.Joint.Given.linear` | [SyncFile.lean L432](../formal/RP/Tempo/SyncFile.lean#L432) | entry |
-| `Tempo.Write.exact` | [Fields.lean L78](../formal/RP/Tempo/Fields.lean#L78) | entry |
-| `Tempo.Stack.raw` | [RawBits.lean L38](../formal/RP/Tempo/RawBits.lean#L38) | entry |
-| `Tempo.Source.Sheet.print` | [PrintLP.lean L50](../formal/RP/Tempo/PrintLP.lean#L50) | entry |
-| `R85.Input.Sparse.printed` | [Sparse.lean L115](../formal/RP/SF85/Sparse.lean#L115) | entry |
-| `R85.Input.Sparse.all_coefficients` | [TableBits.lean L57](../formal/RP/SF85/TableBits.lean#L57) | entry |
-| `R85.Input.Sparse.distinct` | [Wire.lean L83](../formal/RP/SF85/Wire.lean#L83) | entry |
-| `R85.Input.Sparse.storage` | [Envelope.lean L84](../formal/RP/SF85/Envelope.lean#L84) | entry |
-| `R85.Wire.table_sep` | [Wire.lean L32](../formal/RP/SF85/Wire.lean#L32) | entry |
-
-<a id="prop-common"></a>
-
-## Proposition 1. Common comparison
-
-Page [4](../paper.pdf#page=4), [source line 385](../paper.tex#L385).
-
-For each fixed prefix the high pass and the list are public. For each minimal completion choose one high comparison and its group charge and use its routing in the sale calculation. posted receipts and simultaneously cover every finite subset of the authorized list, with the same refund vector. The latter inclusion even excludes already paid or newly bought edges from the residual. book_ready includes empty exposure.
-
-The public construction at a prefix is timed by the fixed program in C. The comparison completion is a proof parameter only.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.Track.levels_ok` | [TrackStage.lean L59](../formal/RP/SF85/TrackStage.lean#L59) | entry |
-| `R85.Net.sold_book` | [Ordering.lean L66](../formal/RP/SF85/Ordering.lean#L66) | entry |
-| `R85.Net.book_ready` | [Ordered.lean L21](../formal/RP/SF85/Ordered.lean#L21) | additional |
-| `R85.Net.ordered_valid` | [Ordered.lean L53](../formal/RP/SF85/Ordered.lean#L53) | entry |
-| `R85.Orders.valid` | [GeneralGraph.lean L38](../formal/RP/SF85/GeneralGraph.lean#L38) | entry |
-| `R85.Market.Posted.receipt` | [Postings.lean L16](../formal/RP/SF85/Postings.lean#L16) | entry |
-| `R85.Net.simultaneously` | [BadgeRefund.lean L50](../formal/RP/SF85/BadgeRefund.lean#L50) | entry |
-| `R85.Bid.noticed` | [Bids.lean L49](../formal/RP/SF85/Bids.lean#L49) | additional |
-| `R85.Bid.seen_cost` | [Bids.lean L55](../formal/RP/SF85/Bids.lean#L55) | additional |
-| `R85.Net.y_cover` | [Cuts.lean L111](../formal/RP/SF85/Cuts.lean#L111) | additional |
-| `Tempo.Joint.Public.upper` | [SyncProposal.lean L765](../formal/RP/Tempo/SyncProposal.lean#L765) | entry |
-| `Tempo.Joint.Given.row` | [SyncProposal.lean L789](../formal/RP/Tempo/SyncProposal.lean#L789) | entry |
-
-<a id="lem-round"></a>
-
-## Lemma 2. Simultaneous rounding
-
-Page [5](../paper.pdf#page=5), [source line 452](../paper.tex#L452).
-
-The order index is an occurrence, with its own mask list and physical set. universal applies to every admissible vector of refunds after one public corner has been chosen. The slot inequality uses the child bound and charges a union at most the sum of the prices. The public and sparse objectives agree.
-
-The recorded decisions give the same corner as the successive comparisons. The schedules and explicit LP use this corner.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Pack.universal` | [UniformBound.lean L44](../formal/RP/SF85/UniformBound.lean#L44) | entry |
-| `R85.Pack.point_bill` | [Compression.lean L163](../formal/RP/SF85/Compression.lean#L163) | additional |
-| `R85.Pack.point_conflict` | [Compression.lean L171](../formal/RP/SF85/Compression.lean#L171) | additional |
-| `R85.Pack.refund_error` | [Compression.lean L212](../formal/RP/SF85/Compression.lean#L212) | additional |
-| `R85.Orders.exact_objective` | [SparsePack.lean L18](../formal/RP/SF85/SparsePack.lean#L18) | entry |
-| `R85.Jobs.same` | [Rolling.lean L41](../formal/RP/SF85/Rolling.lean#L41) | entry |
-| `R85.Market.PublicRows.slot` | [Execution.lean L58](../formal/RP/SF85/Execution.lean#L58) | additional |
-
-<a id="lem-descent"></a>
-
-## Lemma 3. Descent
-
-Page [6](../paper.pdf#page=6), [source line 509](../paper.tex#L509).
-
-Apply the drift inequality with the common group variable, then use Outcomes.step for an arbitrary nonnegative excess. The formal delta equals the certified descent allowance ν. The exact available margin strictly exceeds it. The overhang is zero at the chosen depth, including when the reference cost is zero.
-
-This is an inequality on the chosen children. The tree size is accounted for in C.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Market.PublicRows.drift` | [Execution.lean L79](../formal/RP/SF85/Execution.lean#L79) | additional |
-| `R85.Pack.numeric` | [UniformBound.lean L60](../formal/RP/SF85/UniformBound.lean#L60) | entry |
-| `R85.Outcomes.step` | [Node.lean L27](../formal/RP/SF85/Node.lean#L27) | additional |
-| `R85.overhang_end` | [Node.lean L68](../formal/RP/SF85/Node.lean#L68) | additional |
-| `R85.Program.cost` | [Deterministic.lean L82](../formal/RP/SF85/Deterministic.lean#L82) | additional |
-| `R85.Program.cost_at_depth` | [Deterministic.lean L97](../formal/RP/SF85/Deterministic.lean#L97) | additional |
-
-<a id="lem-replay"></a>
-
-## Lemma 4. Replay
-
-Page [7](../paper.pdf#page=7), [source line 616](../paper.tex#L616).
-
-The trial keeps actual vertices. Its real part and the prefix are available to replay. The bill is bounded by the real bill, the ghost-link bill and the sum of maximum prizes. With the empty trial the ordinary upper bound is twice total growth.
-
-Only a recorded history and the trial are used. The final pruning step is separate.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.replay_result` | [Replay.lean L82](../formal/RP/SF85/Replay.lean#L82) | additional |
-| `R85.Net.ordinaryUpper` | [Replay.lean L104](../formal/RP/SF85/Replay.lean#L104) | additional |
-| `R85.Net.trial_delivery` | [TrialReplay.lean L70](../formal/RP/SF85/TrialReplay.lean#L70) | additional |
-| `R85.Net.Track.read_ok` | [TrackLeaders.lean L42](../formal/RP/SF85/TrackLeaders.lean#L42) | additional |
-
-<a id="lem-identity"></a>
-
-## Lemma 5. Group identity
-
-Page [8](../paper.pdf#page=8), [source line 681](../paper.tex#L681).
-
-The comparison starts with the real indices in the prefix and the completion. The group charge is the ghost bill plus rent. Clock.build turns the same charge into a sum over the positive intervals. A live position identifies one chamber and different live chambers have disjoint active positions.
-
-The comparison grouping is existential and does not select the public solution.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.comparison_trial` | [ComparisonFee.lean L70](../formal/RP/SF85/ComparisonFee.lean#L70) | additional |
-| `R85.Net.original_trial` | [ComparisonFee.lean L36](../formal/RP/SF85/ComparisonFee.lean#L36) | additional |
-| `R85.Net.group_price` | [ComparisonFee.lean L13](../formal/RP/SF85/ComparisonFee.lean#L13) | additional |
-| `R85.Net.group_rank` | [Groups.lean L59](../formal/RP/SF85/Groups.lean#L59) | additional |
-| `R85.Clock.build` | [RecordClock.lean L59](../formal/RP/SF85/RecordClock.lean#L59) | additional |
-| `R85.Era.chamber_group` | [Cohort.lean L33](../formal/RP/SF85/Cohort.lean#L33) | additional |
-| `R85.Era.total_ages` | [TrafficBill.lean L64](../formal/RP/SF85/TrafficBill.lean#L64) | additional |
-
-<a id="lem-prices"></a>
-
-## Lemma 6. Simultaneous prices
-
-Page [9](../paper.pdf#page=9), [source line 767](../paper.tex#L767).
-
-For fixed nonnegative prizes and a stable forest the price vector precedes the new request. Stable marked edges have the endpoint bounds. The actual zero-prize pruning and exchange lemma even keep an extra overlap credit, which can be discarded. Subsequent stabilization never raises the score.
-
-The explicit price table and tree label routine replace the existential withdrawal set. Their cost is included in the high-pass program.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.stable_exchange` | [StableExchange.lean L26](../formal/RP/SF85/StableExchange.lean#L26) | additional |
-| `R85.Net.Track.price_ok` | [TrackPrice.lean L60](../formal/RP/SF85/TrackPrice.lean#L60) | additional |
-| `R85.Net.prices_total` | [TreeOffer.lean L74](../formal/RP/SF85/TreeOffer.lean#L74) | additional |
-| `R85.Net.Anchored.prune_opt` | [AnchorProgram.lean L73](../formal/RP/SF85/AnchorProgram.lean#L73) | additional |
-| `R85.Net.Anchored.exchange` | [AnchorExchange.lean L78](../formal/RP/SF85/AnchorExchange.lean#L78) | additional |
-| `R85.Net.Track.change_ok` | [TrackSwap.lean L31](../formal/RP/SF85/TrackSwap.lean#L31) | additional |
-| `Tempo.Joint.Given.salesPrice` | [SyncGraph.lean L432](../formal/RP/Tempo/SyncGraph.lean#L432) | entry |
-| `Tempo.Joint.Given.settle` | [SyncGraph.lean L799](../formal/RP/Tempo/SyncGraph.lean#L799) | entry |
-
-<a id="lem-scanner"></a>
-
-## Lemma 7. Search without a prescribed root
-
-Page [11](../paper.pdf#page=11), [source line 906](../paper.tex#L906).
-
-The high search tests each choice of largest prize and each gap shift. The Gain interface gives a joining set and positive claims. Keeping a spanning tree on the component of the claims preserves the strict inequality. The empty answer implies Settled for every joining subgraph, including the empty request.
-
-The certified width and shift count are absolute constants. The program scans the represented vertices, uses stored pair tables and returns actual indices. Numeric magnitudes do not determine the number of empty scales to traverse.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.Band.Desk.trial_ok` | [DeskScanner.lean L39](../formal/RP/SF85/DeskScanner.lean#L39) | additional |
-| `R85.Net.Band.Desk.blank` | [DeskScanner.lean L78](../formal/RP/SF85/DeskScanner.lean#L78) | additional |
-| `R85.Net.Band.Desk.verified` | [DeskScanner.lean L93](../formal/RP/SF85/DeskScanner.lean#L93) | additional |
-| `R85.Net.Band.Covered.all` | [BandGuarantee.lean L43](../formal/RP/SF85/BandGuarantee.lean#L43) | additional |
-| `R85.Net.Band.band_separation` | [BandGuarantee.lean L69](../formal/RP/SF85/BandGuarantee.lean#L69) | additional |
-| `R85.Net.Collection.found_gain` | [FindGain.lean L83](../formal/RP/SF85/FindGain.lean#L83) | additional |
-| `Tempo.Joint.Given.bandChart` | [SyncProposal.lean L595](../formal/RP/Tempo/SyncProposal.lean#L595) | additional |
-| `Tempo.Joint.Given.reader` | [SyncProposal.lean L641](../formal/RP/Tempo/SyncProposal.lean#L641) | entry |
-
-<a id="lem-delete"></a>
-
-## Lemma 8. Deletion test
-
-Page [14](../paper.pdf#page=14), [source line 1161](../paper.tex#L1161).
-
-The general retirement theorem takes a routing of the original names, a set of edges to retire, physically realized masks and a zero-kernel test. Use one coordinate mask for each acquired demand name. This gives every original demand on the single remaining support. No rank-only or parity-only solution is being returned.
-
-This lemma is for the comparison. The algorithm tests the public restrictions and physical witnesses, without reading the hidden labels.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.retire` | [Parity.lean L122](../formal/RP/SF85/Parity.lean#L122) | additional |
-| `R85.Net.routes_of_completion` | [Parity.lean L63](../formal/RP/SF85/Parity.lean#L63) | additional |
-| `R85.Net.mask_orthogonal` | [Parity.lean L97](../formal/RP/SF85/Parity.lean#L97) | additional |
-| `R85.Port.on_attachments` | [PortMasks.lean L84](../formal/RP/SF85/PortMasks.lean#L84) | additional |
-
-<a id="lem-lists"></a>
-
-## Lemma 9. Simultaneous lists
-
-Page [15](../paper.pdf#page=15), [source line 1240](../paper.tex#L1240).
-
-For every binary matrix with the promised column bound and every positive integer parameter the same pages give the omission bound, short lists of meeting columns and simultaneous faithfulness for every subset of the retained rows. The fast implementation equals the mathematical menu, including its exact length. The Resolves predicate uses the original coordinates.
-
-The fixed-parameter result uses all_tables for the input pair of parameters, together with valid. The distinct tolerance variant simultaneous would only choose some sufficient parameter, so it is not used for the exact page count.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `Tickets.all_subsets` | [Matrix.lean L72](../formal/RP/Ticket/Matrix.lean#L72) | entry |
-| `Tickets.fast_equal` | [Tape.lean L78](../formal/RP/Ticket/Tape.lean#L78) | entry |
-| `Tickets.weighted_correct` | [Weighted.lean L22](../formal/RP/Ticket/Weighted.lean#L22) | entry |
-| `Tickets.schedule_length` | [Schedule.lean L55](../formal/RP/Ticket/Schedule.lean#L55) | entry |
-| `Tickets.schedule_rate` | [Schedule.lean L61](../formal/RP/Ticket/Schedule.lean#L61) | entry |
-| `Tempo.Matrix.Input.valid` | [Delivery.lean L45](../formal/RP/Tempo/Delivery.lean#L45) | entry |
-| `Tempo.Matrix.Input.bit_program` | [BitMenu.lean L45](../formal/RP/Tempo/BitMenu.lean#L45) | entry |
-| `Tempo.Matrix.Input.all_tables` | [Five.lean L49](../formal/RP/Tempo/Five.lean#L49) | entry |
-
-<a id="prop-reject"></a>
-
-## Proposition 10. Search and rejection
-
-Page [19](../paper.pdf#page=19), [source line 1496](../paper.tex#L1496).
-
-For one fixed history and minimal completion the refund is constructed from the routing and last labels before choosing prices. The authorized-subset deletion theorem applies at once. On rejection the charges of all positive intervals use one comparison. The full-pivot maximization dominates the mixture only in the sum. sponsor, every_time, enough_slots, covered_total and tier_space account for the four error contributions. The formal price_after statement reserves 5005 epsilon units per table plus ten times the missing mass. The manuscript displays how the four terms fit and invokes that conservative allowance. The two averages prove the 10000 epsilon bound.
-
-The hidden grouping is for the inequality. The timed price loop uses only the actual named tables and the results of public tests.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.simultaneously` | [BadgeRefund.lean L50](../formal/RP/SF85/BadgeRefund.lean#L50) | entry |
-| `R85.Net.GeneralRows.expanded_actions` | [FullDelete.lean L22](../formal/RP/SF85/FullDelete.lean#L22) | entry |
-| `R85.Era.Season.Scene.personal` | [FullSweep.lean L31](../formal/RP/SF85/FullSweep.lean#L31) | entry |
-| `R85.Era.Season.Scene.receipt` | [AllLevels.lean L55](../formal/RP/SF85/AllLevels.lean#L55) | entry |
-| `R85.Era.Season.Scene.price_after` | [Wage.lean L66](../formal/RP/SF85/Wage.lean#L66) | entry |
-| `R85.Era.Season.Scene.total_cost` | [AllLevels.lean L40](../formal/RP/SF85/AllLevels.lean#L40) | entry |
-| `R85.Parcel.failed` | [Dive.lean L65](../formal/RP/SF85/Dive.lean#L65) | entry |
-| `R85.Parcel.applies` | [Quoted.lean L90](../formal/RP/SF85/Quoted.lean#L90) | entry |
-| `R85.Era.Season.Scene.Board.sponsor` | [AllAges.lean L46](../formal/RP/SF85/AllAges.lean#L46) | entry |
-| `R85.Era.Season.Scene.Board.every_time` | [PaidEverywhere.lean L73](../formal/RP/SF85/PaidEverywhere.lean#L73) | entry |
-| `R85.Era.Season.Scene.Board.enough_slots` | [MatchedSlots.lean L61](../formal/RP/SF85/MatchedSlots.lean#L61) | entry |
-| `R85.Era.Season.Scene.Board.covered_total` | [NetIncome.lean L72](../formal/RP/SF85/NetIncome.lean#L72) | entry |
-| `R85.Era.Season.Scene.tier_space` | [Wage.lean L51](../formal/RP/SF85/Wage.lean#L51) | entry |
-| `R85.Era.Season.Scene.universal` | [GeneralGraph.lean L23](../formal/RP/SF85/GeneralGraph.lean#L23) | entry |
-| `R85.Era.Season.Scene.all_tests` | [GeneralGraph.lean L27](../formal/RP/SF85/GeneralGraph.lean#L27) | entry |
-
-<a id="lem-cographic"></a>
-
-## Lemma 11. Sparsity
-
-Page [21](../paper.pdf#page=21), [source line 1641](../paper.tex#L1641).
-
-Use an edge routing for one owner or a laminar family for the public signatures. After quotient and restriction, choose one representative per distinct nonzero image. Both potential codes obey the stronger disjunction that the count is at most the rank or at most three times the rank minus three. In the distinguished case the rank is positive. This yields both displayed bounds, even though Hierarchy.sparse itself prints only the first.
-
-A rank bound for the proof only. It requires no enumeration of all supports.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.user_code` | [Cographic.lean L145](../formal/RP/SF85/Cographic.lean#L145) | additional |
-| `R85.Net.class_bound` | [Cographic.lean L161](../formal/RP/SF85/Cographic.lean#L161) | additional |
-| `R85.Hierarchy.code` | [PublicRank.lean L15](../formal/RP/SF85/PublicRank.lean#L15) | entry |
-| `R85.Hierarchy.sparse` | [PublicRank.lean L25](../formal/RP/SF85/PublicRank.lean#L25) | entry |
-| `R85.Hierarchy.represented` | [PublicRank.lean L51](../formal/RP/SF85/PublicRank.lean#L51) | entry |
-| `R85.PotentialCode.sparse` | [SparseCode.lean L156](../formal/RP/SF85/SparseCode.lean#L156) | additional |
-
-<a id="prop-physical"></a>
-
-## Proposition 12. Physical comparison
-
-Page [23](../paper.pdf#page=23), [source line 1860](../paper.tex#L1860).
-
-One enabled packet and one root family with the printed bounds are fixed. Under the request and disjointness conditions a sale passes the actual test, or the same choice of optional sets controls their path unions and the sum of unselected charges. Moving the latter and the purchased rewards to the left gives the displayed inequality. For a sale use the strict test in Sells with sum_prizes, keeping the rows above the threshold. The later accounting predicate Used alone would only give a weaker inequality. The empty-vertex case has no positive record or pivot and reduces to the empty comparison.
-
-Only failure is compared to the hidden forest. The finite searches use the graph, registered base and table. Different owner estimates are realized against common posted prices.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Era.Docket.all_physical` | [TrueQuote.lean L63](../formal/RP/SF85/TrueQuote.lean#L63) | entry |
-| `R85.Era.Docket.clearance` | [TrueQuote.lean L51](../formal/RP/SF85/TrueQuote.lean#L51) | entry |
-| `R85.Era.Docket.underwritten` | [TrueQuote.lean L27](../formal/RP/SF85/TrueQuote.lean#L27) | entry |
-| `R85.Era.Docket.settlement` | [HandOff.lean L64](../formal/RP/SF85/HandOff.lean#L64) | entry |
-| `R85.Net.Tower.final_job` | [FullSum.lean L50](../formal/RP/SF85/FullSum.lean#L50) | entry |
-| `R85.Net.Folded.print` | [FullSum.lean L81](../formal/RP/SF85/FullSum.lean#L81) | entry |
-| `R85.Parcel.first_sell` | [ScreenAll.lean L40](../formal/RP/SF85/ScreenAll.lean#L40) | entry |
-| `R85.Parcel.no_sell` | [ScreenAll.lean L48](../formal/RP/SF85/ScreenAll.lean#L48) | entry |
-| `R85.Parcel.sells_at` | [Dive.lean L50](../formal/RP/SF85/Dive.lean#L50) | entry |
-| `R85.Parcel.collect` | [TakeOrder.lean L53](../formal/RP/SF85/TakeOrder.lean#L53) | entry |
-| `R85.Parcel.sum_prizes` | [TakeOrder.lean L28](../formal/RP/SF85/TakeOrder.lean#L28) | additional |
-| `R85.Parcel.sum_offers` | [AllRoots.lean L33](../formal/RP/SF85/AllRoots.lean#L33) | entry |
-| `R85.Parcel.Denied.groups` | [RootJoint.lean L23](../formal/RP/SF85/RootJoint.lean#L23) | entry |
-
-<a id="lem-transport"></a>
-
-## Lemma 13. Common edge capacities
-
-Page [24](../paper.pdf#page=24), [source line 1950](../paper.tex#L1950).
-
-The simultaneous transfer uses a single capacity per original edge. Restrict it to unselected rows and the owner tree. Row totals are preserved. For nonnegative thresholds the two upper bounds follow from bounded_all and bounded_small using the initial price cap, the window bound and p plus epsilon at most one. The endpoint estimate is a real distance estimate. return_to_base is the separate connectivity assertion for each arm in the enlarged material.
-
-The capacity assignment depends on the comparison and is never requested as part of an input.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Era.Docket.weighted_cuts` | [SharedWindow.lean L38](../formal/RP/SF85/SharedWindow.lean#L38) | entry |
-| `R85.Convey.distribute` | [TokensBack.lean L83](../formal/RP/SF85/TokensBack.lean#L83) | entry |
-| `R85.Era.Docket.possible` | [SharedWindow.lean L59](../formal/RP/SF85/SharedWindow.lean#L59) | entry |
-| `R85.Era.Docket.actual_edge` | [SharedWindow.lean L65](../formal/RP/SF85/SharedWindow.lean#L65) | entry |
-| `R85.Era.Docket.bounded_all` | [SharedWindow.lean L77](../formal/RP/SF85/SharedWindow.lean#L77) | entry |
-| `R85.Era.Docket.bounded_small` | [SharedWindow.lean L84](../formal/RP/SF85/SharedWindow.lean#L84) | entry |
-| `R85.Era.Docket.cash_nn` | [Credited.lean L31](../formal/RP/SF85/Credited.lean#L31) | additional |
-| `R85.Era.Docket.cash_full` | [Credited.lean L45](../formal/RP/SF85/Credited.lean#L45) | entry |
-| `R85.Era.Docket.cash_limit` | [Credited.lean L50](../formal/RP/SF85/Credited.lean#L50) | entry |
-| `R85.Era.Docket.endpoint` | [Credited.lean L89](../formal/RP/SF85/Credited.lean#L89) | entry |
-| `R85.Era.Docket.return_to_base` | [Credited.lean L102](../formal/RP/SF85/Credited.lean#L102) | entry |
-
-<a id="lem-send"></a>
-
-## Lemma 14. Realization
-
-Page [28](../paper.pdf#page=28), [source line 2213](../paper.tex#L2213).
-
-Use the multi-name packet version. A call starts pinned and each previously claimed packet already has its prescribed material. Advance accounts for the decrease in the number of anchor components. The window and surcharge hypotheses come from the price construction. Early and final delivery use the same physical prefix, with original indices united and each claim made only once. dispatch_ok gives the simultaneous task budget.
-
-The costed dispatch and timed lane include shortcut tests, recomputation of a witness from the stored table and actual lower calls. This does not assert that arbitrary price tables can be executed.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Parcel.Cord.account` | [MultiDecode.lean L79](../formal/RP/SF85/MultiDecode.lean#L79) | additional |
-| `R85.Parcel.window_delivery` | [MultiWindow.lean L52](../formal/RP/SF85/MultiWindow.lean#L52) | additional |
-| `R85.Parcel.Deliver.early` | [MultiEarly.lean L80](../formal/RP/SF85/MultiEarly.lean#L80) | additional |
-| `R85.Parcel.post` | [MultiPanel.lean L80](../formal/RP/SF85/MultiPanel.lean#L80) | entry |
-| `R85.Parcel.Dispatch.fulfill_ok` | [CostItem.lean L55](../formal/RP/SF85/CostItem.lean#L55) | additional |
-| `R85.Parcel.Dispatch.panel_ok` | [CostPanel.lean L50](../formal/RP/SF85/CostPanel.lean#L50) | additional |
-| `R85.Parcel.Dispatch.attempt_ok` | [RouteMove.lean L78](../formal/RP/SF85/RouteMove.lean#L78) | additional |
-| `R85.Parcel.Dispatch.route_run` | [RouteRun.lean L25](../formal/RP/SF85/RouteRun.lean#L25) | additional |
-| `R85.Parcel.Dispatch.alert_ok` | [ShipAlert.lean L58](../formal/RP/SF85/ShipAlert.lean#L58) | additional |
-| `R85.Parcel.Dispatch.dispatch_ok` | [ShipOutput.lean L49](../formal/RP/SF85/ShipOutput.lean#L49) | entry |
-| `Tempo.Joint.Lane.resolve` | [SyncLaunch.lean L390](../formal/RP/Tempo/SyncLaunch.lean#L390) | entry |
-| `Tempo.Joint.Lane.delivery` | [SyncLaunch.lean L642](../formal/RP/Tempo/SyncLaunch.lean#L642) | entry |
-
-<a id="lem-density"></a>
-
-## Lemma 15. Local concentration
-
-Page [34](../paper.pdf#page=34), [source line 2730](../paper.tex#L2730).
-
-new_density advances a bound on the selected scales and visible cost in a rack of forests when newly activated rows are adjoined. Start with the empty active set. The powerLoad and inflation recurrences and the inclusion of larger layers give the displayed constants after the fixed number of rounds. The radius is enlarged before multiplying the cost. The statement concerns the selected forest and the indicated band levels only.
-
-A comparison inequality. The timed algorithm uses stored price tables, without computing the minimizing auxiliary forests.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Net.density_empty` | [Density.lean L51](../formal/RP/SF85/Density.lean#L51) | additional |
-| `R85.Net.Source.new_density` | [Density.lean L72](../formal/RP/SF85/Density.lean#L72) | entry |
-| `R85.Net.Tower.screen` | [RateTower.lean L77](../formal/RP/SF85/RateTower.lean#L77) | additional |
-| `R85.Net.Source.Record.until_stop` | [CampaignFinish.lean L52](../formal/RP/SF85/CampaignFinish.lean#L52) | entry |
-| `R85.Net.Source.launch` | [CampaignFinish.lean L68](../formal/RP/SF85/CampaignFinish.lean#L68) | additional |
-| `R85.Net.Tower.budget` | [CloseCount.lean L30](../formal/RP/SF85/CloseCount.lean#L30) | entry |
-| `R85.Net.Tower.final_job` | [FullSum.lean L50](../formal/RP/SF85/FullSum.lean#L50) | entry |
-
-<a id="lem-rates"></a>
-
-## Lemma 16. Response rule
-
-Page [39](../paper.pdf#page=39), [source line 3129](../paper.tex#L3129).
-
-At positive exposure with the stated price and status conditions, the rate is that of the corresponding split tree and interpolated segment. The closed and absent cases fix the effective pressure. read_all uses every certified subtree. The range, zero-denominator convention and the zero-money adjustment are included. The endpoint checks, concavity and transfer to the exact parameters establish the inequalities for every permitted rational value.
-
-The six trees and all their coefficients are fixed data. The list of prices varies with the graph. The formal time analysis charges the evaluation on each reached entry, not the generation of the proof certificate.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `Rates.read_all` | [Resolve.lean L15](../formal/RP/Receipt/Resolve.lean#L15) | entry |
-| `Rates.supply` | [Resolve.lean L28](../formal/RP/Receipt/Resolve.lean#L28) | entry |
-| `Rates.ratio_spec` | [Resolve.lean L51](../formal/RP/Receipt/Resolve.lean#L51) | entry |
-| `Rates.table` | [Resolve.lean L66](../formal/RP/Receipt/Resolve.lean#L66) | entry |
-| `Rates.Window.cut_test` | [NoMoney.lean L14](../formal/RP/Receipt/NoMoney.lean#L14) | entry |
-| `Rates.valid` | [NoMoney.lean L36](../formal/RP/Receipt/NoMoney.lean#L36) | entry |
-| `Rates.inequalities` | [NoMoney.lean L44](../formal/RP/Receipt/NoMoney.lean#L44) | entry |
-| `Tempo.Joint.AuctionTime.raiseRate` | [SyncRow.lean L441](../formal/RP/Tempo/SyncRow.lean#L441) | entry |
-
-<a id="lem-partition"></a>
-
-## Lemma 17. Loss in separating meetings
-
-Page [43](../paper.pdf#page=43), [source line 3386](../paper.tex#L3386).
-
-Apply the width-two condition in the current scene to the requested pair relation. The exception estimate is on whole exposed words. The weighted fence and lifetime rescaling give the bounded partition and its single global loss allowance. Only known two-owner requests with the required edge are covered. A different witnessing meeting cannot collect the same word twice.
-
-The partition certifies comparison revenue and is not computed from the unknown optimum.
-
-| Lean theorem | Source | Axiom query |
-| --- | --- | --- |
-| `R85.Clusters.Fan.divide` | [Peel.lean L40](../formal/RP/SF85/Peel.lean#L40) | entry |
-| `R85.Clusters.Fan.weighted` | [BucketWeight.lean L12](../formal/RP/SF85/BucketWeight.lean#L12) | entry |
-| `R85.Era.Season.rescale` | [SizedGroups.lean L31](../formal/RP/SF85/SizedGroups.lean#L31) | entry |
-| `R85.Era.Season.Scene.budget_for` | [ThinTransfer.lean L31](../formal/RP/SF85/ThinTransfer.lean#L31) | entry |
-| `R85.Era.Season.Scene.for_thin` | [ThinTransfer.lean L43](../formal/RP/SF85/ThinTransfer.lean#L43) | entry |
-| `R85.Era.Season.Tracks.extra_thin` | [ProtectedArc.lean L78](../formal/RP/SF85/ProtectedArc.lean#L78) | entry |
-| `R85.Era.Season.Scene.Board.enough_slots` | [MatchedSlots.lean L61](../formal/RP/SF85/MatchedSlots.lean#L61) | entry |
-
-The program-level statements use formal encodings. They make no claim about the time to parse a free-form text file or to optimize an LP. Results about the internal calculations are used at the feasibility, nonnegativity, membership and scale hypotheses established at their call sites. The reference values in the introduction are attributed to their cited papers. No external paper is used as a checked Lean axiom.
+# From the manuscript to Lean
+
+**Steiner Forest · v3 · AI research candidate**
+
+The map covers three main theorems, three propositions and twenty lemmas. Start with [A](#thm-forest), [B](#thm-random) and [C](#thm-resources). The [verification record](../verification.md) describes the checks and their limits. The [machine-readable map](claims.json) fixes the manuscript and proof inputs. The [declaration index](declarations.json) and [axiom replies](axioms.json) include the broader set of queries.
+
+Each statement uses several declarations. A joint entry combines model-specific results for the same outputs. A chain points to the lemmas and bridge statements that establish the claim in its stated setting. Some proofs use a finite sum for an integral of a step function, or a general statement specialized by the listed definitions. The map includes the supporting definitions where helpful. It does not identify every intermediate line of exposition with a single Lean command.
+
+The public lists, prices, choices, prefixes and forests are defined from the given instance. The comparison forest is a variable of the proof. The additional order-selection bounds apply before any batch or seed is chosen. In particular, the deletion result for this edition uses the original measured rows with the new receipt vector.
+
+## thm-forest
+
+**Theorem A. Deterministic forest and linear program.** [PDF page 1](../paper.pdf#page=1) · [TeX line 159](../paper.tex#L159)
+
+The input is an indexed list of nonnegative rational edges and an indexed list of mandatory pairs. The projection fixes all original incidence coordinates of every feasible set. On feasible inputs both real minima have rational witnesses. The ordinary bound, the generated LP, integer optimum and the cost of the actual returned forest occur in a single chain with coefficient 33567/20000. On infeasible inputs the answer is empty in the option type and the LP is infeasible. The ordinary cut bound is compared in value.
+
+The graph-only joint program computes the answer and this LP. Neither an optimal point nor a reference partition is supplied to the program. See C for execution. Sparse support drops only unused ambient identifiers. Free components appear in the root support equations and all original edge coordinates remain available.
+
+- [`R67.Input.Sparse.complete`](../formal/RP/SF167/Ratio.lean#L30)
+- [`R67.Input.Sparse.guarantee`](../formal/RP/SF167/Ratio.lean#L9) · definition
+- [`R67.Input.Sparse.solve`](../formal/RP/SF167/Sparse.lean#L10) · definition
+- [`R67.Input.Sparse.program`](../formal/RP/SF167/Sparse.lean#L13) · definition
+- [`R67.Orders.uniform`](../formal/RP/SF167/GeneralGraph.lean#L21)
+- [`R67.Orders.valid`](../formal/RP/SF167/GeneralGraph.lean#L18)
+- [`R67.Matrix.complete`](../formal/RP/SF167/CellTree.lean#L71)
+- [`R67.Matrix.sound`](../formal/RP/SF167/CellTree.lean#L59)
+- [`Tempo.Report.correct`](../formal/RP/SF167/InterfaceData.lean#L119)
+- [`Tempo.Report.quality`](../formal/RP/SF167/InterfaceData.lean#L104) · definition
+- [`Tempo.Joint.one_run`](../formal/RP/SF167/SyncFinal.lean#L60)
+- [`R67.Input.Sparse.optimal_values`](../formal/RP/SF167/Sparse.lean#L15)
+- [`R67.Input.Sparse.approximation`](../formal/RP/SF167/Sparse.lean#L32)
+- [`R67.Input.Sparse.valid_for_all`](../formal/RP/SF167/Sparse.lean#L39)
+- [`R67.Input.Sparse.genuine`](../formal/RP/SF167/Sparse.lean#L43)
+- [`R67.Input.Sparse.impossible`](../formal/RP/SF167/Sparse.lean#L46)
+- [`R67.Input.Instance.point_count`](../formal/RP/SF167/Support.lean#L22)
+- [`R67.Input.Instance.same_walk`](../formal/RP/SF167/Support.lean#L54)
+- [`R67.Input.Instance.same_opt`](../formal/RP/SF167/Support.lean#L79)
+- [`R67.Input.Instance.same_ordinary`](../formal/RP/SF167/Support.lean#L105)
+- [`R67.Input.Instance.same_bill`](../formal/RP/SF167/Support.lean#L77)
+- [`R67.Input.Instance.same_serves`](../formal/RP/SF167/Support.lean#L68)
+- [`R67.Input.Instance.same_forest`](../formal/RP/SF167/Support.lean#L73)
+- [`R67.Input.Instance.same_capacity`](../formal/RP/SF167/Support.lean#L116)
+- [`R67.Solver.take_min`](../formal/RP/SF167/BothOpt.lean#L42)
+- [`R67.Solver.initial_all`](../formal/RP/SF167/QuickRows.lean#L30)
+- [`R67.Solver.initial_price`](../formal/RP/SF167/QuickRows.lean#L39)
+- [`R67.Matrix.supports_eq`](../formal/RP/SF167/FlowRows.lean#L100)
+- [`R67.Matrix.control_eq`](../formal/RP/SF167/OfferRows.lean#L54)
+- [`R67.Matrix.gate_eq`](../formal/RP/SF167/OfferRows.lean#L68)
+- [`R67.Matrix.lifts_all`](../formal/RP/SF167/WrittenLP.lean#L60)
+- [`R67.Matrix.sound_real`](../formal/RP/SF167/Projection.lean#L8)
+- [`Tempo.Joint.complete`](../formal/RP/SF167/SyncFinal.lean#L71)
+
+## thm-random
+
+**Theorem B. One path of purchases.** [PDF page 2](../paper.pdf#page=2) · [TeX line 188](../paper.tex#L188)
+
+The integer seed interval corresponds bijectively to all Boolean lists of the prescribed length. Every seed returns a feasible original forest on feasible inputs. Its mean is bounded by 33567/20000 times the integer optimum. At zero optimum every seed and the deterministic program give the same forest. The refusal branch holds for all seeds.
+
+The bit count is at most $m(430+8w(N))$. The order cap depends only on list lengths and the number of used identifiers. The charge for a continuation uses the single-order inequality, even when later lists depend on the ticket. See C for the common input and sampling program.
+
+- [`R67.Input.Sparse.complete`](../formal/RP/SF167/Ratio.lean#L30)
+- [`R67.Input.Sparse.draw`](../formal/RP/SF167/Sparse.lean#L11) · definition
+- [`R67.Input.Sparse.bits`](../formal/RP/SF167/Sparse.lean#L12) · definition
+- [`R67.seed_lemma`](../formal/RP/SF167/Scale.lean#L91)
+- [`R67.need_width`](../formal/RP/SF167/Scale.lean#L116)
+- [`R67.bits_minimal`](../formal/RP/SF167/Dyadic.lean#L35)
+- [`R67.tickets_polynomial`](../formal/RP/SF167/Dyadic.lean#L40)
+- [`R67.locate_spec`](../formal/RP/SF167/Dyadic.lean#L74)
+- [`R67.Solver.per_seed`](../formal/RP/SF167/Sample.lean#L25)
+- [`Tempo.Source.allSeeds`](../formal/RP/SF167/SyncCoins.lean#L50) · definition
+- [`Tempo.Joint.seedCount`](../formal/RP/SF167/SyncFinal.lean#L51)
+- [`Tempo.Joint.complete`](../formal/RP/SF167/SyncFinal.lean#L71)
+- [`R67.Input.Sparse.impossible`](../formal/RP/SF167/Sparse.lean#L46)
+- [`R67.Input.Sparse.zero`](../formal/RP/SF167/Sparse.lean#L68)
+- [`R67.Input.Sparse.always`](../formal/RP/SF167/Sparse.lean#L55)
+- [`R67.Input.Sparse.expected`](../formal/RP/SF167/Sparse.lean#L62)
+- [`R67.Input.Sparse.budget`](../formal/RP/SF167/Sparse.lean#L81)
+- [`Tempo.Source.Toss.requested`](../formal/RP/SF167/InterfaceData.lean#L75)
+- [`Tempo.Source.Toss.expected`](../formal/RP/SF167/InterfaceData.lean#L79)
+- [`Tempo.Joint.drawing`](../formal/RP/SF167/SyncFinal.lean#L55)
+- [`Tempo.Joint.Given.sample`](../formal/RP/SF167/SyncRandom.lean#L81)
+- [`Tempo.Source.little`](../formal/RP/SF167/SyncCoins.lean#L26)
+- [`Tempo.Source.roundTrip`](../formal/RP/SF167/SyncCoins.lean#L42)
+- [`R67.Program.expected`](../formal/RP/SF167/Random.lean#L132)
+- [`R67.Lottery.identity`](../formal/RP/SF167/CoinRead.lean#L43)
+- [`R67.Solver.sampling`](../formal/RP/SF167/Sample.lean#L34)
+- [`R67.Orders.size`](../formal/RP/SF167/Orders.lean#L11)
+- [`R67.Menu.rounded_bound`](../formal/RP/SF167/Dyadic.lean#L221)
+
+## thm-resources
+
+**Theorem C. Programs, time and output size.** [PDF page 2](../paper.pdf#page=2) · [TeX line 199](../paper.tex#L199)
+
+Fixed programs are quantified before the input. One graph-only computation produces the deterministic answer, the LP and the required number of bits. Another consumes the graph and the specified bits. The same trace satisfies both charges. The bit simulation uses five stacks, with a separate program that writes the actual LP stream. For known edge and demand counts the stream is self-delimiting.
+
+Cell and control charges are polynomial in list sizes. Limb charges and intermediate digit bounds are polynomial in the binary size parameters. The bit implementation includes reading and writing. The LP has a quadratic row bound and quartic constraint term bound in N. Its separate stream has length O(N⁴(B+N)). The existential implementation theorem is for the formal syntax and valid encodings. The feasibility of expanding the fixed constants on current hardware is outside the claim.
+
+- [`Tempo.Joint.complete`](../formal/RP/SF167/SyncFinal.lean#L71)
+- [`Tempo.Joint.Operational`](../formal/RP/SF167/SyncFinal.lean#L7) · definition
+- [`Tempo.Joint.bundle`](../formal/RP/SF167/SyncFinal.lean#L59) · definition
+- [`Tempo.Joint.Executes`](../formal/RP/SF167/SyncBoth.lean#L29) · structure
+- [`Tempo.Joint.common`](../formal/RP/SF167/SyncResults.lean#L59)
+- [`Tempo.Report.whole`](../formal/RP/SF167/Complete.lean#L31)
+- [`Tempo.Report.Executes`](../formal/RP/SF167/Complete.lean#L16) · structure
+- [`Tempo.Source.Sheet.supply`](../formal/RP/SF167/TimeOriginal.lean#L14) · definition
+- [`Tempo.Joint.Public.shop`](../formal/RP/SF167/MarketTime.lean#L127)
+- [`Tempo.Joint.Accessible.run`](../formal/RP/SF167/ActualSales.lean#L41)
+- [`Tempo.Joint.Priced.choose`](../formal/RP/SF167/TablePrice.lean#L81)
+- [`Tempo.Joint.Priced.response`](../formal/RP/SF167/PriceQuery.lean#L47)
+- [`Tempo.Joint.Public.rankSale`](../formal/RP/SF167/SaleTime.lean#L66)
+- [`Tempo.Joint.Given.liftMenu`](../formal/RP/SF167/SimpleMenu.lean#L41)
+- [`Tempo.Joint.Ready.priceTree`](../formal/RP/SF167/TablePrice.lean#L15)
+- [`R67.Closure.exact`](../formal/RP/SF167/MinimumClosure.lean#L99)
+- [`R67.Closure.terminal`](../formal/RP/SF167/Fuel.lean#L85)
+- [`R67.Price.Board.intended`](../formal/RP/SF167/MinimalChoice.lean#L93)
+- [`R67.Lift.compact_same`](../formal/RP/SF167/Saturation.lean#L49)
+- [`R67.Sweep.bound`](../formal/RP/SF167/Limits.lean#L36) · opaque definition with a checked value
+- [`R67.Sweep.value_preserved`](../formal/RP/SF167/Limits.lean#L42)
+- [`R67.Input.Sparse.encode`](../formal/RP/SF167/Wire.lean#L81) · definition
+- [`R67.Wire.table`](../formal/RP/SF167/Wire.lean#L9) · definition
+- [`R67.Wire.faithful`](../formal/RP/SF167/Wire.lean#L39)
+- [`R67.Input.Sparse.shape`](../formal/RP/SF167/Sparse.lean#L97)
+- [`R67.Wire.volume_bound`](../formal/RP/SF167/Envelope.lean#L50)
+- [`Tempo.Joint.one_run`](../formal/RP/SF167/SyncFinal.lean#L60)
+- [`Tempo.Joint.drawing`](../formal/RP/SF167/SyncFinal.lean#L55)
+- [`Tempo.Joint.Trace.accounts`](../formal/RP/SF167/SyncBill.lean#L54)
+- [`Tempo.Joint.same_program`](../formal/RP/SF167/SyncBoth.lean#L41)
+- [`Tempo.Joint.bounded_record`](../formal/RP/SF167/SyncBoth.lean#L17)
+- [`Tempo.Joint.Arithmetic.computes`](../formal/RP/SF167/SyncRead.lean#L84)
+- [`Tempo.Bin.compiled`](../formal/RP/Tempo/Compiler.lean#L25)
+- [`Tempo.Stack.stack_transfer`](../formal/RP/Tempo/Five.lean#L15)
+- [`Tempo.Stack.single_output`](../formal/RP/Tempo/Five.lean#L38)
+- [`Tempo.Joint.Strong.lowered`](../formal/RP/SF167/SyncFinal.lean#L20)
+- [`Tempo.Source.Sheet.read_unique`](../formal/RP/SF167/InterfaceData.lean#L10)
+- [`Tempo.Joint.Given.control`](../formal/RP/SF167/SyncFile.lean#L347)
+- [`Tempo.Joint.Given.linear`](../formal/RP/SF167/SyncFile.lean#L432)
+- [`Tempo.Write.exact`](../formal/RP/SF167/WriteData.lean#L148)
+- [`Tempo.Stack.raw`](../formal/RP/SF167/RawBits.lean#L38)
+- [`Tempo.Source.Sheet.print`](../formal/RP/SF167/SyncResults.lean#L94)
+- [`R67.Input.Sparse.printed`](../formal/RP/SF167/Sparse.lean#L116)
+- [`R67.Input.Sparse.all_coefficients`](../formal/RP/SF167/ExplicitSize.lean#L70)
+- [`R67.Input.Sparse.distinct`](../formal/RP/SF167/Wire.lean#L83)
+- [`R67.Input.Sparse.storage`](../formal/RP/SF167/Envelope.lean#L84)
+- [`R67.Wire.table_sep`](../formal/RP/SF167/Wire.lean#L32)
+
+## prop-common
+
+**Proposition 1. Common comparison.** [PDF page 5](../paper.pdf#page=5) · [TeX line 445](../paper.tex#L445)
+
+Fix the history and the public orders. For each minimal completion the stopping and purchase inequalities use the same groups. A single refund vector precedes all batch choices. The residual set is dominated by the comparison set after removal of the prefix and the bought edges. Zero-volume histories have the empty order list.
+
+The numeric reply theorem is used through all_paid, with the concrete certified atlas, the proved bounds on the settings and the ordered list of all edges. This discharges the conditional market interface. The current proof uses actual_removal on the original measured claims.
+
+- [`R67.Orders.valid`](../formal/RP/SF167/GeneralGraph.lean#L18)
+- [`R67.Orders.uniform`](../formal/RP/SF167/GeneralGraph.lean#L21)
+- [`R67.Price.Tables.certified`](../formal/RP/SF167/PriceTable.lean#L1492) · definition
+- [`R67.Net.outcomes`](../formal/RP/SF167/Ordered.lean#L74)
+- [`R67.Pricing.Response.ledger`](../formal/RP/SF167/Tender.lean#L121)
+- [`R67.Pricing.Response.ready`](../formal/RP/SF167/Tender.lean#L133)
+- [`R67.Era.Season.Scene.admissible`](../formal/RP/SF167/Sizing.lean#L25)
+- [`R67.Era.Season.Scene.proper`](../formal/RP/SF167/ActualPanel.lean#L55)
+- [`R67.Era.Season.Scene.all_paid`](../formal/RP/SF167/MixedLedger.lean#L88)
+- [`R67.Era.Season.Scene.front_valid`](../formal/RP/SF167/ActualPanel.lean#L74)
+- [`R67.Era.actual_removal`](../formal/RP/SF167/AutomaticRefund.lean#L60)
+- [`R67.Net.Track.levels_ok`](../formal/RP/SF167/TrackStage.lean#L67)
+- [`R67.Net.book_ready`](../formal/RP/SF167/Ordered.lean#L27)
+- [`R67.Net.ordered_valid`](../formal/RP/SF167/Ordered.lean#L62)
+- [`R67.Market.Posted.receipt`](../formal/RP/SF167/Postings.lean#L16)
+- [`R67.Bid.noticed`](../formal/RP/SF167/Bids.lean#L49)
+- [`R67.Bid.seen_cost`](../formal/RP/SF167/Bids.lean#L55)
+- [`R67.Net.y_cover`](../formal/RP/SF167/Cuts.lean#L111)
+- [`Tempo.Joint.Public.upper`](../formal/RP/SF167/SyncProposal.lean#L766)
+- [`Tempo.Joint.Given.row`](../formal/RP/SF167/FrontTime.lean#L83)
+
+## lem-round
+
+**Lemma 2. Simultaneous rounding.** [PDF page 6](../paper.pdf#page=6) · [TeX line 509](../paper.tex#L509)
+
+The estimator is affine in each coordinate. The public choice works for every admissible refund vector and every allowed collection of residual costs simultaneously. Interference is directed and charged on occurrences. The purchase is the union of edge identifiers.
+
+The sparse evaluator has the same estimator on positive signatures. The slot comparison uses the common cap M times exposure. Each slot has a fixed index even when its purchase is empty.
+
+- [`R67.Orders.same_menu`](../formal/RP/SF167/SparsePack.lean#L47)
+- [`R67.Orders.exact_schedule`](../formal/RP/SF167/SparsePack.lean#L56)
+- [`R67.Pack.universal`](../formal/RP/SF167/UniformBound.lean#L44)
+- [`R67.Pack.point_bill`](../formal/RP/SF167/Compression.lean#L163)
+- [`R67.Pack.point_conflict`](../formal/RP/SF167/Compression.lean#L171)
+- [`R67.Pack.refund_error`](../formal/RP/SF167/Compression.lean#L212)
+- [`R67.Orders.exact_objective`](../formal/RP/SF167/SparsePack.lean#L18)
+- [`R67.Jobs.same`](../formal/RP/SF167/Rolling.lean#L41)
+- [`R67.Market.PublicRows.slot`](../formal/RP/SF167/Execution.lean#L58)
+
+## lem-descent
+
+**Lemma 3. Descent.** [PDF page 6](../paper.pdf#page=6) · [TeX line 569](../paper.tex#L569)
+
+The one-step drift uses the same scalar in the two inequalities. The minimum of the options pays the weighted average bound with the residual excess and also works when T vanishes.
+
+The numeric lemma proves the rational margin. The descent depth removes all the initial excess. For the generated LP the child variables satisfy the same hypotheses as the integral comparison.
+
+- [`R67.Market.PublicRows.drift`](../formal/RP/SF167/Execution.lean#L79)
+- [`R67.Pack.numeric`](../formal/RP/SF167/UniformBound.lean#L60)
+- [`R67.Outcomes.step`](../formal/RP/SF167/Node.lean#L27)
+- [`R67.overhang_end`](../formal/RP/SF167/Node.lean#L68)
+- [`R67.Program.cost`](../formal/RP/SF167/Deterministic.lean#L82)
+- [`R67.Program.cost_at_depth`](../formal/RP/SF167/Deterministic.lean#L97)
+
+## lem-replay
+
+**Lemma 4. Replay.** [PDF page 8](../paper.pdf#page=8) · [TeX line 685](../paper.tex#L685)
+
+The trial may use temporary pairs. Their cost pays for actual tight edges in the specified order. The completion serves the original demands and keeps the actual union price.
+
+Trial cost and physical cost are different objects. Zero-cost and already purchased edges need no new payment.
+
+- [`R67.Net.replay_result`](../formal/RP/SF167/Replay.lean#L82)
+- [`R67.Net.ordinaryUpper`](../formal/RP/SF167/Replay.lean#L104)
+- [`R67.Net.trial_delivery`](../formal/RP/SF167/TrialReplay.lean#L70)
+- [`R67.Net.Track.read_ok`](../formal/RP/SF167/TrackLeaders.lean#L42)
+
+## lem-identity
+
+**Lemma 5. Group identity.** [PDF page 9](../paper.pdf#page=9) · [TeX line 750](../paper.tex#L750)
+
+The links at mergers identify the history groups. At any positive interval all participants in one block belong to a common live group. The group quantity is twice the integrated count and is bounded by ordinary growth.
+
+The comparison depends on the chosen minimal completion. The representative links are used in this comparison and give no free physical edges.
+
+- [`R67.Net.group_volume`](../formal/RP/SF167/Groups.lean#L50)
+- [`R67.Net.comparison_trial`](../formal/RP/SF167/ComparisonFee.lean#L70)
+- [`R67.Net.original_trial`](../formal/RP/SF167/ComparisonFee.lean#L36)
+- [`R67.Net.group_price`](../formal/RP/SF167/ComparisonFee.lean#L13)
+- [`R67.Net.group_rank`](../formal/RP/SF167/Groups.lean#L59)
+- [`R67.Clock.build`](../formal/RP/SF167/RecordClock.lean#L59)
+- [`R67.Era.chamber_group`](../formal/RP/SF167/Cohort.lean#L33)
+- [`R67.Era.total_ages`](../formal/RP/SF167/TrafficBill.lean#L64)
+
+## lem-prices
+
+**Lemma 6. Simultaneous prices.** [PDF page 10](../paper.pdf#page=10) · [TeX line 836](../paper.tex#L836)
+
+The sum of the individual vertex prices is at least the stated lower bound. The prices certify a replacement for each feasible proposed connection. Excess components of the old trial are removed under the same rules as in the stopping procedure.
+
+The indexed choices in the forest calculation and the subsequent stopping search are justified separately. The algorithm does not enumerate hidden comparison labels.
+
+- [`R67.Net.stable_exchange`](../formal/RP/SF167/StableExchange.lean#L26)
+- [`R67.Net.Track.price_ok`](../formal/RP/SF167/TrackPrice.lean#L60)
+- [`R67.Net.prices_total`](../formal/RP/SF167/TreeOffer.lean#L74)
+- [`R67.Net.Anchored.prune_opt`](../formal/RP/SF167/AnchorProgram.lean#L73)
+- [`R67.Net.Anchored.exchange`](../formal/RP/SF167/AnchorExchange.lean#L78)
+- [`R67.Net.Track.change_ok`](../formal/RP/SF167/TrackSwap.lean#L31)
+- [`Tempo.Joint.Given.salesPrice`](../formal/RP/SF167/SyncGraph.lean#L433)
+- [`Tempo.Joint.Given.settle`](../formal/RP/SF167/SyncGraph.lean#L800)
+
+## lem-scanner
+
+**Lemma 7. Search without a prescribed root.** [PDF page 12](../paper.pdf#page=12) · [TeX line 977](../paper.tex#L977)
+
+The finite scan either returns an actual profitable connection or bounds all trees on the remaining claims. It accounts for the largest claim only once.
+
+The shifted tables operate on a finite list of nonempty levels. The program proof includes unsuccessful tests and delivery of real edge witnesses.
+
+- [`R67.Net.Band.Desk.trial_ok`](../formal/RP/SF167/DeskScanner.lean#L39)
+- [`R67.Net.Band.Desk.blank`](../formal/RP/SF167/DeskScanner.lean#L78)
+- [`R67.Net.Band.Desk.verified`](../formal/RP/SF167/DeskScanner.lean#L93)
+- [`R67.Net.Band.Covered.all`](../formal/RP/SF167/BandGuarantee.lean#L43)
+- [`R67.Net.Band.band_separation`](../formal/RP/SF167/BandGuarantee.lean#L69)
+- [`R67.Net.Collection.found_gain`](../formal/RP/SF167/FindGain.lean#L83)
+- [`Tempo.Joint.Given.bandChart`](../formal/RP/SF167/SyncProposal.lean#L596)
+- [`Tempo.Joint.Given.reader`](../formal/RP/SF167/SyncProposal.lean#L642)
+
+## lem-delete
+
+**Lemma 8. Deletion test.** [PDF page 15](../paper.pdf#page=15) · [TeX line 1238](../paper.tex#L1238)
+
+Every closed separating cut of a failed completion would be a nonzero combination of removed labels annihilated by the purchase. The original walk semantics makes this impossible. Surviving order claims are jointly distinguished by the batch.
+
+The measurement need only be injective on the span in question. Realization uses the prefix and the actual set of bought edges.
+
+- [`R67.Badge.group`](../formal/RP/SF167/BadgeJoin.lean#L61)
+- [`R67.Bid.noticed`](../formal/RP/SF167/Bids.lean#L49)
+- [`R67.Net.retire`](../formal/RP/SF167/Parity.lean#L122)
+- [`R67.Net.routes_of_completion`](../formal/RP/SF167/Parity.lean#L63)
+- [`R67.Net.mask_orthogonal`](../formal/RP/SF167/Parity.lean#L97)
+- [`R67.Port.on_attachments`](../formal/RP/SF167/PortMasks.lean#L84)
+
+## lem-lift
+
+**Lemma 9. Pricing a binary space.** [PDF page 16](../paper.pdf#page=16) · [TeX line 1308](../paper.tex#L1308)
+
+For generators from the ordinary signatures the lifted graph has at most eight states over a vertex. At most three disagreements and at most twelve pairs of lifted vertices suffice. The projected edges are charged by original index. Combining the price comparison with detection gives optimality, including dependent generators.
+
+The executable link scan preserves every test of the full mask family. The hidden comparison has no bound on the number of names involved. Enumeration, reachability, prices and tie choices are included.
+
+- [`R67.Lift.sound`](../formal/RP/SF167/RankMenu.lean#L41)
+- [`R67.Lift.complete`](../formal/RP/SF167/RankMenu.lean#L47)
+- [`R67.Lift.offers_exact`](../formal/RP/SF167/RankMenu.lean#L65)
+- [`R67.Lift.restored`](../formal/RP/SF167/LiftPay.lean#L72)
+- [`R67.Lift.supply_cost`](../formal/RP/SF167/LiftPay.lean#L62)
+- [`R67.Lift.detection_iff`](../formal/RP/SF167/RankMenu.lean#L58)
+- [`R67.Lift.cheapest`](../formal/RP/SF167/RealQuote.lean#L43)
+- [`R67.Lift.rejected`](../formal/RP/SF167/RealQuote.lean#L54)
+- [`R67.Cycles.represented`](../formal/RP/SF167/MaskList.lean#L53)
+- [`R67.Cycles.certified`](../formal/RP/SF167/CyclePaths.lean#L70)
+- [`R67.Cycles.no_response`](../formal/RP/SF167/MaskList.lean#L63)
+- [`R67.Cycles.same_test`](../formal/RP/SF167/MaskList.lean#L85)
+- [`R67.Cycles.covers`](../formal/RP/SF167/MaskList.lean#L92)
+- [`R67.Cycles.masks_short`](../formal/RP/SF167/MaskList.lean#L102)
+- [`R67.Lift.compact_same`](../formal/RP/SF167/Saturation.lean#L49)
+- [`R67.Pricing.rank_menu`](../formal/RP/SF167/RankSale.lean#L43)
+- [`R67.Pricing.rank_hit`](../formal/RP/SF167/Saturation.lean#L71)
+- [`R67.Pricing.rank_miss`](../formal/RP/SF167/Saturation.lean#L87)
+- [`R67.Era.Season.Scene.rank_bound`](../formal/RP/SF167/ActualPanel.lean#L44)
+- [`Tempo.Joint.Given.liftMenu`](../formal/RP/SF167/SimpleMenu.lean#L41)
+- [`Tempo.Joint.Public.rankMenu`](../formal/RP/SF167/SimpleMenu.lean#L50)
+- [`Tempo.Joint.Public.rankSale`](../formal/RP/SF167/SaleTime.lean#L66)
+
+## lem-lists
+
+**Lemma 10. Simultaneous lists.** [PDF page 18](../paper.pdf#page=18) · [TeX line 1437](../paper.tex#L1437)
+
+For every subfamily of retained rows, the lists held by that subfamily alone distinguish its span. The tables have equal weights and the omission bound holds for each displayed row. The auxiliary copies enter only in constructing lists.
+
+The finite degree and inverse error are fixed parameters of the list routine. The time proof is distinct from the weighted degree reduction. The graph application fixes the precision independently of the input.
+
+- [`R67.Badge.submitted`](../formal/RP/SF167/BadgeMenu.lean#L43)
+- [`R67.Badge.wanted_exp`](../formal/RP/SF167/BadgeBase.lean#L42)
+- [`R67.Badge.protects`](../formal/RP/SF167/BadgeMenu.lean#L9)
+- [`Tempo.Matrix.Input.for_rational_error`](../formal/RP/Tempo/Public.lean#L26)
+- [`Tickets.all_subsets`](../formal/RP/Ticket/Matrix.lean#L72)
+- [`Tickets.fast_equal`](../formal/RP/Ticket/Tape.lean#L78)
+- [`Tickets.weighted_correct`](../formal/RP/Ticket/Weighted.lean#L22)
+- [`Tickets.schedule_length`](../formal/RP/Ticket/Schedule.lean#L55)
+- [`Tickets.schedule_rate`](../formal/RP/Ticket/Schedule.lean#L61)
+- [`Tempo.Matrix.Input.valid`](../formal/RP/Tempo/Delivery.lean#L45)
+- [`Tempo.Matrix.Input.bit_program`](../formal/RP/Tempo/BitMenu.lean#L45)
+- [`Tempo.Matrix.Input.all_tables`](../formal/RP/Tempo/Five.lean#L49)
+
+## prop-reject
+
+**Proposition 11. Price response.** [PDF page 22](../paper.pdf#page=22) · [TeX line 1749](../paper.tex#L1749)
+
+For each minimal completion the same group quantity and refund vector cover every failed price test. A complete table is evaluated before averaging. The error from missing basic rows is integrated over tables and levels. The aggregate test feeds the actual update using internal capped prices.
+
+The one-table error is p times the sum of 183 times epsilon times comparison cost and 14 times missing exposure. It is weakened in the level estimate. The two closure comparisons share one maximizer. The time correction remains signed.
+
+- [`R67.Era.Season.Scene.proper`](../formal/RP/SF167/ActualPanel.lean#L55)
+- [`R67.Era.Season.Scene.front_valid`](../formal/RP/SF167/ActualPanel.lean#L74)
+- [`R67.Era.Season.Scene.all_paid`](../formal/RP/SF167/MixedLedger.lean#L88)
+- [`R67.Era.Season.Scene.actual_spectrum`](../formal/RP/SF167/RealBill.lean#L55)
+- [`R67.Era.Season.Scene.tier_bound`](../formal/RP/SF167/WeightedBill.lean#L28)
+- [`R67.Era.Season.Scene.bill_bound`](../formal/RP/SF167/WeightedBill.lean#L46)
+- [`R67.Era.Season.Scene.levels_eq`](../formal/RP/SF167/ActualPanel.lean#L31)
+- [`R67.Era.Season.Scene.sweep_loss`](../formal/RP/SF167/PhysicalMiss.lean#L93)
+- [`R67.Era.Season.Scene.total_tax`](../formal/RP/SF167/MissedPositions.lean#L64)
+- [`R67.Era.Season.Scene.compare_groups`](../formal/RP/SF167/JointGroups.lean#L42)
+- [`R67.Era.Season.Scene.Brief.actual_cost`](../formal/RP/SF167/MixedLedger.lean#L76)
+- [`R67.Era.Season.Scene.Brief.all_rows`](../formal/RP/SF167/MixedLedger.lean#L70)
+- [`R67.Era.Season.Scene.Brief.high_ledger`](../formal/RP/SF167/BaselinePay.lean#L97)
+- [`R67.Era.Season.Scene.Brief.movement`](../formal/RP/SF167/NetTransfer.lean#L58)
+- [`R67.Era.Season.Scene.Brief.early_hit`](../formal/RP/SF167/NetTransfer.lean#L40)
+- [`R67.Era.Season.Scene.Brief.taxed_bound`](../formal/RP/SF167/TimingErrors.lean#L68)
+- [`R67.Era.Season.Scene.Brief.global_cost`](../formal/RP/SF167/JoinedBudget.lean#L70)
+- [`R67.Era.Season.Scene.Brief.pure_cost`](../formal/RP/SF167/PureLedger.lean#L102)
+- [`R67.Era.Season.Scene.Brief.mixed_cost`](../formal/RP/SF167/MixedLedger.lean#L47)
+- [`R67.Era.Season.Scene.Brief.group_cost`](../formal/RP/SF167/GroupLedger.lean#L40)
+- [`R67.Era.Season.Scene.Brief.mixed_total`](../formal/RP/SF167/MixedSource.lean#L65)
+- [`R67.Era.Season.Scene.Brief.service_all`](../formal/RP/SF167/WidePrices.lean#L81)
+- [`R67.Era.Season.Scene.Brief.pair_service`](../formal/RP/SF167/DuoService.lean#L48)
+- [`R67.Era.Season.Scene.Brief.three_service`](../formal/RP/SF167/TripleService.lean#L32)
+- [`R67.Era.Season.Scene.Brief.eligible_pair`](../formal/RP/SF167/NamedTrigger.lean#L81)
+- [`R67.Era.Season.Scene.Brief.good_pair_pay`](../formal/RP/SF167/SeatPay.lean#L77)
+- [`R67.Era.booked`](../formal/RP/SF167/AutomaticRefund.lean#L27)
+- [`R67.Era.actual_removal`](../formal/RP/SF167/AutomaticRefund.lean#L60)
+- [`R67.Era.balanced`](../formal/RP/SF167/SplitRows.lean#L78)
+- [`R67.Era.alone_paid`](../formal/RP/SF167/PrivateIncome.lean#L42)
+- [`R67.Price.Board.bounded`](../formal/RP/SF167/Transfers.lean#L72)
+- [`R67.Price.Board.no_double_charge`](../formal/RP/SF167/Notifications.lean#L91)
+- [`R67.Price.Board.intended`](../formal/RP/SF167/MinimalChoice.lean#L93)
+- [`R67.Price.Board.paid`](../formal/RP/SF167/PublicRates.lean#L142)
+- [`R67.Closure.exact`](../formal/RP/SF167/MinimumClosure.lean#L99)
+- [`R67.Parcel.rejected`](../formal/RP/SF167/Quoted.lean#L85)
+- [`R67.Pricing.Response.ready`](../formal/RP/SF167/Tender.lean#L133)
+- [`R67.Orders.valid`](../formal/RP/SF167/GeneralGraph.lean#L18)
+- [`Tempo.Joint.Priced.choose`](../formal/RP/SF167/TablePrice.lean#L81)
+- [`Tempo.Joint.Priced.response`](../formal/RP/SF167/PriceQuery.lean#L47)
+
+## lem-compatibility
+
+**Lemma 12. Compatibility of receipts.** [PDF page 24](../paper.pdf#page=24) · [TeX line 1908](../paper.tex#L1908)
+
+For a priority mixed row with a separate double crossing, a first-kind recipient sharing a name must equal a side label. A second-kind recipient cannot share a name.
+
+The compatibility field is discharged using the real owners, the two-position interval and the two simultaneous pure positions.
+
+- [`R67.Era.booked`](../formal/RP/SF167/AutomaticRefund.lean#L27)
+- [`R67.Era.same_last`](../formal/RP/SF167/ClosingSide.lean#L55)
+- [`R67.Era.pair_avoids`](../formal/RP/SF167/PairPriority.lean#L20)
+- [`R67.Era.source_name`](../formal/RP/SF167/VoucherTypes.lean#L83)
+- [`R67.Era.pay_iff`](../formal/RP/SF167/VoucherTypes.lean#L49)
+- [`R67.Era.receivers_fit`](../formal/RP/SF167/VoucherTypes.lean#L56)
+- [`R67.Era.mentions_last`](../formal/RP/SF167/VoucherTypes.lean#L95)
+- [`R67.Era.terminal`](../formal/RP/SF167/LaterSolo.lean#L53)
+- [`R67.Net.Two.same_pair`](../formal/RP/SF167/TwoCrossings.lean#L78)
+
+## lem-cographic
+
+**Lemma 13. Sparsity.** [PDF page 24](../paper.pdf#page=24) · [TeX line 1958](../paper.tex#L1958)
+
+The cut representations apply to path labels and the laminar public signatures. Rank is taken after quotient and restriction to distinct nonzero classes. Equality of size and rank is an allowed alternative.
+
+The stronger count handles the seven-class contradiction. The marked-row version follows from the rank estimate for a nonempty family. Restricted coordinates in the guard argument use the path representation.
+
+- [`R67.Binary.triple_failure`](../formal/RP/SF167/TwinFree.lean#L25)
+- [`R67.Binary.no_dependence`](../formal/RP/SF167/TwinFree.lean#L64)
+- [`R67.Net.user_code`](../formal/RP/SF167/Cographic.lean#L145)
+- [`R67.Net.class_bound`](../formal/RP/SF167/Cographic.lean#L161)
+- [`R67.Hierarchy.code`](../formal/RP/SF167/PublicRank.lean#L15)
+- [`R67.Hierarchy.sparse`](../formal/RP/SF167/PublicRank.lean#L25)
+- [`R67.Hierarchy.represented`](../formal/RP/SF167/PublicRank.lean#L51)
+- [`R67.PotentialCode.sparse`](../formal/RP/SF167/SparseCode.lean#L156)
+
+## lem-deletes
+
+**Lemma 14. Simultaneous deletion.** [PDF page 25](../paper.pdf#page=25) · [TeX line 1991](../paper.tex#L1991)
+
+Given a faithful realized measurement on the surviving claims, the same preassigned refund vector can be paid by deleting material in the present completion. The remaining completion excludes earlier and newly purchased edge indices.
+
+The formal proof uses finite levels for the integral over prices. It separates direct payments, the remaining classes and the disjoint reservations. The chronological compatibility is supplied by the preceding lemma.
+
+- [`R67.Era.actual_removal`](../formal/RP/SF167/AutomaticRefund.lean#L60)
+- [`R67.Era.Plan.all`](../formal/RP/SF167/AllRefunds.lean#L19)
+- [`R67.Era.booked`](../formal/RP/SF167/AutomaticRefund.lean#L27)
+- [`R67.Era.tilt_bounds`](../formal/RP/SF167/AutomaticRefund.lean#L17)
+- [`R67.Era.split_budget`](../formal/RP/SF167/VoucherTypes.lean#L61)
+- [`R67.Net.Receipts.select`](../formal/RP/SF167/VoucherInvoice.lean#L55)
+- [`R67.Net.Receipts.charges`](../formal/RP/SF167/VoucherInvoice.lean#L26)
+- [`R67.Net.Receipts.pay_shared`](../formal/RP/SF167/VoucherCuts.lean#L74)
+- [`R67.Net.Receipts.twoDescriptions`](../formal/RP/SF167/VoucherSpace.lean#L29)
+- [`R67.Net.Receipts.prepaid`](../formal/RP/SF167/VoucherSpace.lean#L76)
+- [`R67.Net.Receipts.unraised`](../formal/RP/SF167/VoucherSpace.lean#L96)
+- [`R67.Net.Receipts.loads`](../formal/RP/SF167/VoucherLoads.lean#L52)
+- [`R67.Net.Receipts.closed_pair`](../formal/RP/SF167/VoucherLoads.lean#L23)
+- [`R67.pick_side`](../formal/RP/SF167/Sides.lean#L62)
+- [`R67.before_sides`](../formal/RP/SF167/Reserve.lean#L61)
+- [`R67.Badge.group`](../formal/RP/SF167/BadgeJoin.lean#L61)
+
+## prop-physical
+
+**Proposition 15. Physical comparison.** [PDF page 27](../paper.pdf#page=27) · [TeX line 2145](../paper.tex#L2145)
+
+For each permissible comparison the same witness sets of optional rows control the additional path union and the unchosen charges. Failure of the strict test bounds the net rewards. Restricting claims to positive net rewards preserves detection. The no-vertex instance has no pivot and no positive occurrence.
+
+The Docket comparison and its clearance step apply to both list types at the indicated rates. Selection by the public closure and selection by the physical comparison have different roles.
+
+- [`R67.Era.Docket.covered_sources`](../formal/RP/SF167/NotTaken.lean#L45)
+- [`R67.Era.Docket.through_user`](../formal/RP/SF167/ExposurePay.lean#L128)
+- [`R67.Era.Season.Scene.Brief.clearance`](../formal/RP/SF167/EligibleOffer.lean#L66)
+- [`R67.Era.Season.Scene.Brief.grouped`](../formal/RP/SF167/LocalPackage.lean#L58)
+- [`R67.Era.Docket.all_physical`](../formal/RP/SF167/TrueQuote.lean#L63)
+- [`R67.Era.Docket.clearance`](../formal/RP/SF167/TrueQuote.lean#L51)
+- [`R67.Era.Docket.underwritten`](../formal/RP/SF167/TrueQuote.lean#L27)
+- [`R67.Era.Docket.settlement`](../formal/RP/SF167/HandOff.lean#L64)
+- [`R67.Net.Tower.final_job`](../formal/RP/SF167/FullSum.lean#L50)
+- [`R67.Net.Folded.print`](../formal/RP/SF167/FullSum.lean#L81)
+- [`R67.Parcel.first_sell`](../formal/RP/SF167/ScreenAll.lean#L40)
+- [`R67.Parcel.no_sell`](../formal/RP/SF167/ScreenAll.lean#L48)
+- [`R67.Parcel.sells_at`](../formal/RP/SF167/Dive.lean#L50)
+- [`R67.Parcel.collect`](../formal/RP/SF167/TakeOrder.lean#L56)
+- [`R67.Parcel.sum_prizes`](../formal/RP/SF167/TakeOrder.lean#L29)
+- [`R67.Parcel.sum_offers`](../formal/RP/SF167/AllRoots.lean#L33)
+- [`R67.Parcel.Denied.groups`](../formal/RP/SF167/RootJoint.lean#L23)
+
+## lem-transport
+
+**Lemma 16. Common edge capacities.** [PDF page 27](../paper.pdf#page=27) · [TeX line 2232](../paper.tex#L2232)
+
+The unselected charges are placed simultaneously. The total capacity and the small-row bound apply to the same placement. Proximity to an endpoint of the edge carrying the assigned mass and physical access to installed material are separate obligations. That edge can lie outside the current path union.
+
+The two-crossing case includes an excursion out of and back into a block. Distances are used for the capacity window. Witness paths use actual original edge indices.
+
+- [`R67.Era.Docket.two_or_none`](../formal/RP/SF167/NotTaken.lean#L22)
+- [`R67.Era.Docket.enough_units`](../formal/RP/SF167/Receipts.lean#L90)
+- [`R67.Era.Docket.split_bill`](../formal/RP/SF167/Receipts.lean#L113)
+- [`R67.Era.Docket.weighted_cuts`](../formal/RP/SF167/SharedWindow.lean#L38)
+- [`R67.Convey.distribute`](../formal/RP/SF167/TokensBack.lean#L83)
+- [`R67.Era.Docket.possible`](../formal/RP/SF167/SharedWindow.lean#L59)
+- [`R67.Era.Docket.actual_edge`](../formal/RP/SF167/SharedWindow.lean#L65)
+- [`R67.Era.Docket.bounded_all`](../formal/RP/SF167/SharedWindow.lean#L77)
+- [`R67.Era.Docket.bounded_small`](../formal/RP/SF167/SharedWindow.lean#L84)
+- [`R67.Era.Docket.cash_nn`](../formal/RP/SF167/Credited.lean#L31)
+- [`R67.Era.Docket.cash_full`](../formal/RP/SF167/Credited.lean#L45)
+- [`R67.Era.Docket.cash_limit`](../formal/RP/SF167/Credited.lean#L50)
+- [`R67.Era.Docket.endpoint`](../formal/RP/SF167/Credited.lean#L87)
+- [`R67.Era.Docket.return_to_base`](../formal/RP/SF167/Credited.lean#L100)
+
+## lem-send
+
+**Lemma 17. Realization.** [PDF page 31](../paper.pdf#page=31) · [TeX line 2530](../paper.tex#L2530)
+
+Each call starts at a vertex connected to an anchor. The existing optional claims already have the required connections and an anchored representative. Net cost counts newly claimed rewards only once and accounts for the change in anchored components.
+
+The finite memories, early stop and final tasks are covered by the dispatch lemmas, including real path delivery. The fixed claims are supplied by the outer search.
+
+- [`R67.Parcel.Cord.account`](../formal/RP/SF167/MultiDecode.lean#L79)
+- [`R67.Parcel.window_delivery`](../formal/RP/SF167/MultiWindow.lean#L52)
+- [`R67.Parcel.Deliver.early`](../formal/RP/SF167/MultiEarly.lean#L80)
+- [`R67.Parcel.post`](../formal/RP/SF167/MultiPanel.lean#L80)
+- [`R67.Parcel.Dispatch.fulfill_ok`](../formal/RP/SF167/CostItem.lean#L55)
+- [`R67.Parcel.Dispatch.panel_ok`](../formal/RP/SF167/CostPanel.lean#L50)
+- [`R67.Parcel.Dispatch.attempt_ok`](../formal/RP/SF167/RouteMove.lean#L78)
+- [`R67.Parcel.Dispatch.route_run`](../formal/RP/SF167/RouteRun.lean#L25)
+- [`R67.Parcel.Dispatch.alert_ok`](../formal/RP/SF167/ShipAlert.lean#L58)
+- [`R67.Parcel.Dispatch.dispatch_ok`](../formal/RP/SF167/ShipOutput.lean#L49)
+- [`Tempo.Joint.Lane.resolve`](../formal/RP/SF167/SyncLaunch.lean#L391)
+- [`Tempo.Joint.Lane.delivery`](../formal/RP/SF167/SyncLaunch.lean#L643)
+
+## lem-density
+
+**Lemma 18. Local concentration.** [PDF page 38](../paper.pdf#page=38) · [TeX line 3048](../paper.tex#L3048)
+
+The comparison adds a set of rows when the total scale of its eligible rows is large. The bound follows from the empty case and the recurrences on radius, visible cost and numbers of incidences, applied for a bounded number of activation rounds. The number of distance levels may depend on the instance.
+
+The conclusion concerns the specified comparison forest and local levels. It bounds the number of items the search must retain together.
+
+- [`R67.Net.density_empty`](../formal/RP/SF167/Density.lean#L51)
+- [`R67.Net.Source.new_density`](../formal/RP/SF167/Density.lean#L72)
+- [`R67.Net.Tower.screen`](../formal/RP/SF167/RateTower.lean#L77)
+- [`R67.Net.Source.Record.until_stop`](../formal/RP/SF167/CampaignFinish.lean#L52)
+- [`R67.Net.Source.launch`](../formal/RP/SF167/CampaignFinish.lean#L68)
+- [`R67.Net.Tower.budget`](../formal/RP/SF167/CloseCount.lean#L30)
+- [`R67.Net.Tower.final_job`](../formal/RP/SF167/FullSum.lean#L50)
+
+## lem-rates
+
+**Lemma 19. Response rule.** [PDF page 45](../paper.pdf#page=45) · [TeX line 3583](../paper.tex#L3583)
+
+The closed rational boxes include both sides of split boundaries. The checked leaf inequalities extend to all relevant prices and fractions. Every terminal role that applies to a row uses the same response even when the plan differs. A missing second cap is extended with zero length.
+
+The literal plan and tree data are checked by kernel reduction and composition. At query time a tree traversal gives the public tariff, switch and response. The auxiliary plans are proof witnesses. The formal domain is rational and includes every actual query.
+
+- [`R67.Price.certificate`](../formal/RP/SF167/Certificate.lean#L70)
+- [`R67.Price.Tables.certified`](../formal/RP/SF167/PriceTable.lean#L1492) · definition
+- [`R67.Price.Table.verify`](../formal/RP/SF167/CoverTable.lean#L15) · definition
+- [`R67.Price.Table.enclosure`](../formal/RP/SF167/CoverTable.lean#L20)
+- [`R67.Price.check`](../formal/RP/SF167/MixedRules.lean#L74) · definition
+- [`R67.Price.leaf_sound`](../formal/RP/SF167/Certificate.lean#L54)
+- [`R67.Price.vertices_ok`](../formal/RP/SF167/Vertices.lean#L146)
+- [`R67.Price.combine_bound`](../formal/RP/SF167/ConvexPlans.lean#L7)
+- [`R67.Price.dominates`](../formal/RP/SF167/ConvexPlans.lean#L113)
+- [`R67.Price.early_all`](../formal/RP/SF167/EarlyPrices.lean#L73)
+- [`R67.Price.last_inside`](../formal/RP/SF167/PurePrices.lean#L20)
+- [`R67.Price.pure_inside`](../formal/RP/SF167/PurePrices.lean#L67)
+- [`R67.Price.between_corners`](../formal/RP/SF167/SlopePlanes.lean#L101)
+- [`R67.Price.mixed_known`](../formal/RP/SF167/MixedPrices.lean#L83)
+- [`R67.Price.mixed_unknown`](../formal/RP/SF167/MixedPrices.lean#L93)
+- [`R67.Price.paid_three`](../formal/RP/SF167/Certificate.lean#L10)
+- [`R67.Price.paid_large`](../formal/RP/SF167/Certificate.lean#L28)
+- [`R67.Price.Stats.forecast`](../formal/RP/SF167/Coupled.lean#L11)
+- [`R67.Price.Board.paid`](../formal/RP/SF167/PublicRates.lean#L142)
+- [`R67.Price.same_tariff`](../formal/RP/SF167/PublicRates.lean#L44)
+- [`Tempo.Joint.Ready.priceLookup`](../formal/RP/SF167/TablePrice.lean#L26)
+- [`Tempo.Joint.Priced.response`](../formal/RP/SF167/PriceQuery.lean#L47)
+
+## lem-partition
+
+**Lemma 20. Loss in separating meetings.** [PDF page 48](../paper.pdf#page=48) · [TeX line 3805](../paper.tex#L3805)
+
+The elimination condition uses three later neighbors. For the set of requested known two-owner rows the cost of separation is the exposure of entire rows. Each loss can be assigned once to a pivot in one endpoint budget. It is bounded by six times epsilon times the common cost.
+
+The weighted partition uses bounded later-neighbor sets and a lifetime shift. The application combines the two-track order with one possible later solo owner who is already in the group when another owner closes.
+
+- [`R67.Clusters.Diary.Supplement.size_three`](../formal/RP/SF167/LaterNeighbor.lean#L50)
+- [`R67.Clusters.Diary.Supplement.thin_three`](../formal/RP/SF167/LaterNeighbor.lean#L97)
+- [`R67.Era.Season.Tracks.sparse_family`](../formal/RP/SF167/Lineage.lean#L88)
+- [`R67.Era.Season.Tracks.later_owner`](../formal/RP/SF167/Lineage.lean#L42)
+- [`R67.Era.Season.Tracks.propagate`](../formal/RP/SF167/Lineage.lean#L57)
+- [`R67.Era.Season.Scene.contacts_needed`](../formal/RP/SF167/JointGroups.lean#L28)
+- [`R67.Era.Season.Scene.compare_groups`](../formal/RP/SF167/JointGroups.lean#L42)
+- [`R67.Clusters.Fan.divide`](../formal/RP/SF167/Peel.lean#L40)
+- [`R67.Clusters.Fan.weighted`](../formal/RP/SF167/BucketWeight.lean#L12)
+- [`R67.Era.Season.rescale`](../formal/RP/SF167/SizedGroups.lean#L31)
+- [`R67.Era.Season.Scene.budget_for`](../formal/RP/SF167/ThinTransfer.lean#L31)
+- [`R67.Era.Season.Scene.for_thin`](../formal/RP/SF167/ThinTransfer.lean#L43)
+- [`R67.Era.Season.Tracks.extra_thin`](../formal/RP/SF167/ProtectedArc.lean#L78)
+
+## lem-guard
+
+**Lemma 21. A common measurement.** [PDF page 51](../paper.pdf#page=51) · [TeX line 4005](../paper.tex#L4005)
+
+For a retained owner whose priority last row occurs as a real label, one set of additional original names and one measurement preserve every designated pair simultaneously. At least one crossing is detected in any pair summing to that last row. Two detections imply designation.
+
+The extremal tests use at most eighteen names per prescribed pair. The original pivots already distinguish the required span. The cographic argument is made after restriction. The resulting masks have rank at most three and are realized by a purchase from the tree.
+
+- [`R67.Era.Season.Scene.guarded`](../formal/RP/SF167/Designated.lean#L92)
+- [`R67.Era.Season.Scene.thin_support`](../formal/RP/SF167/RankSupport.lean#L49)
+- [`R67.Era.Season.Scene.pool_faithful`](../formal/RP/SF167/RankSupport.lean#L37)
+- [`R67.Era.Season.Scene.Upgrade.paired`](../formal/RP/SF167/Designated.lean#L79) · structure field
+- [`R67.Era.Season.Scene.Upgrade.rank`](../formal/RP/SF167/Designated.lean#L81) · structure field
+- [`R67.Era.Season.Scene.Upgrade.cert`](../formal/RP/SF167/Designated.lean#L77) · structure field
+- [`R67.Era.Season.Scene.Roots.special`](../formal/RP/SF167/Designated.lean#L90) · structure field
+- [`R67.Era.Season.Scene.pair_test`](../formal/RP/SF167/Designated.lean#L52)
+- [`R67.Era.Season.Scene.rebate_or_delete`](../formal/RP/SF167/UpgradedPayment.lean#L64)
+- [`R67.Era.Season.small_rank`](../formal/RP/SF167/FourSeats.lean#L98)
+- [`R67.Guard.eight_groups`](../formal/RP/SF167/GuardMonotone.lean#L61)
+- [`R67.Guard.eighteen`](../formal/RP/SF167/Protect.lean#L45)
+- [`R67.Guard.protect`](../formal/RP/SF167/Protect.lean#L62)
+- [`R67.Guard.shadow`](../formal/RP/SF167/ShadowSpace.lean#L60)
+- [`R67.Guard.side_selection`](../formal/RP/SF167/TwinSelect.lean#L31)
+- [`R67.Binary.triple_failure`](../formal/RP/SF167/TwinFree.lean#L25)
+- [`R67.Binary.no_dependence`](../formal/RP/SF167/TwinFree.lean#L64)
+
+## lem-joint
+
+**Lemma 22. Joint price bound.** [PDF page 57](../paper.pdf#page=57) · [TeX line 4478](../paper.tex#L4478)
+
+All comparisons use the same tree budget. Restoring gross rewards, grouping known rows, displacing by timely names, the common threshold and the three owner choices are combined with their exact lengths. Receipts spent here are debited in the row calculation.
+
+The mask average and common rank-three test are analytical comparisons. They rely on failure of the public bounded-rank search. They require no hidden identifying information as input.
+
+- [`R67.Era.Season.Scene.Brief.global_cost`](../formal/RP/SF167/JoinedBudget.lean#L70)
+- [`R67.Era.Season.Scene.Brief.same_owner`](../formal/RP/SF167/JoinedBudget.lean#L56)
+- [`R67.Era.Season.Scene.Brief.upgrade`](../formal/RP/SF167/JoinedBudget.lean#L17)
+- [`R67.Era.Season.Scene.Brief.filtered`](../formal/RP/SF167/JoinedBudget.lean#L44)
+- [`R67.Era.Season.Scene.Brief.odds`](../formal/RP/SF167/OddRevenue.lean#L72)
+- [`R67.Era.Season.Scene.Brief.per_mask`](../formal/RP/SF167/OddRevenue.lean#L29)
+- [`R67.Era.Season.Scene.Brief.all_spare`](../formal/RP/SF167/EarlyCapacity.lean#L77)
+- [`R67.Era.Season.Scene.Brief.basic_fair`](../formal/RP/SF167/CoinReadout.lean#L24)
+- [`R67.Era.Season.Scene.Brief.active_read`](../formal/RP/SF167/CoinReadout.lean#L33)
+- [`R67.Era.Season.Scene.Brief.no_duplicate`](../formal/RP/SF167/MaskDrift.lean#L102)
+- [`R67.Era.Season.Scene.Brief.idle_bound`](../formal/RP/SF167/IdleRevenue.lean#L108)
+- [`R67.Era.Season.Scene.Brief.balance_early`](../formal/RP/SF167/FullMixture.lean#L68)
+- [`R67.Era.Season.Scene.Brief.full_cost`](../formal/RP/SF167/FullMixture.lean#L52)
+- [`R67.Era.Season.Scene.Brief.partial_market`](../formal/RP/SF167/PeriodBudget.lean#L87)
+- [`R67.Era.Season.Scene.Brief.anchor_identity`](../formal/RP/SF167/PeriodBudget.lean#L71)
+- [`R67.Era.Season.Scene.Brief.available_funds`](../formal/RP/SF167/FullMixture.lean#L32)
+- [`R67.Era.Season.Scene.Brief.full_bound`](../formal/RP/SF167/Surplus.lean#L70)
+- [`R67.Era.Season.Scene.Brief.layers`](../formal/RP/SF167/Surplus.lean#L81)
+- [`R67.Era.Season.Scene.Brief.displaced_total`](../formal/RP/SF167/Surplus.lean#L44)
+- [`R67.Era.Season.Scene.Brief.all_full`](../formal/RP/SF167/ShiftedRow.lean#L73)
+- [`R67.Era.Season.Scene.Brief.capital_max`](../formal/RP/SF167/Allowance.lean#L76)
+- [`R67.Era.Season.Scene.Brief.clearance`](../formal/RP/SF167/EligibleOffer.lean#L66)
+- [`R67.Era.Season.Scene.guarded`](../formal/RP/SF167/Designated.lean#L92)
+- [`R67.Era.Season.Scene.rebate_or_delete`](../formal/RP/SF167/UpgradedPayment.lean#L64)
+- [`R67.level_majorization`](../formal/RP/SF167/Levels.lean#L61)
+
+## lem-pureincome
+
+**Lemma 23. Pure income.** [PDF page 59](../paper.pdf#page=59) · [TeX line 4679](../paper.tex#L4679)
+
+The charge over pure rows retains the sign of the last-row offset. Disjoint repeated positions receive a reduced payment. Short rows and missing basic rows have separate exposure allowances. The payment bound subtracts the exact integral of the signed adjustment.
+
+The critical pair check uses actual edge labels, notification and a lower bound on a sponsor rate. The statements about mixed rows and group time then close the total revenue bound in the price response proposition.
+
+- [`R67.Era.Season.Scene.Brief.pure_cost`](../formal/RP/SF167/PureLedger.lean#L102)
+- [`R67.Era.Season.Scene.Brief.pure_owner`](../formal/RP/SF167/PureLedger.lean#L58)
+- [`R67.Era.Season.Scene.Brief.offset_total`](../formal/RP/SF167/PureLedger.lean#L40)
+- [`R67.Era.Season.Scene.Brief.credit_time`](../formal/RP/SF167/ClockRate.lean#L61)
+- [`R67.Era.Season.Scene.Brief.charged`](../formal/RP/SF167/PriceReserve.lean#L82)
+- [`R67.Era.Season.Scene.Brief.last_lower`](../formal/RP/SF167/LastCharge.lean#L68)
+- [`R67.Era.Season.Scene.Brief.critical_rate`](../formal/RP/SF167/CriticalIncome.lean#L66)
+- [`R67.Era.Season.Scene.Brief.priority_cash`](../formal/RP/SF167/CriticalIncome.lean#L34)
+- [`R67.Era.Season.Scene.Brief.early_income`](../formal/RP/SF167/PureInflow.lean#L31)
+- [`R67.Era.Season.Scene.Brief.basic_bound`](../formal/RP/SF167/PureInflow.lean#L76)
+- [`R67.Era.Season.Scene.Brief.adjustment`](../formal/RP/SF167/ClockRate.lean#L80)
+- [`R67.Era.Season.Scene.Brief.small_time`](../formal/RP/SF167/TimingErrors.lean#L17)
+- [`R67.Era.Season.Scene.Brief.priority_disjoint`](../formal/RP/SF167/PriorityTime.lean#L44)
+- [`R67.Era.Season.Scene.Brief.eligible_pair`](../formal/RP/SF167/NamedTrigger.lean#L81)
+- [`R67.Era.Season.Scene.Brief.good_pair_pay`](../formal/RP/SF167/SeatPay.lean#L77)
+- [`R67.Era.Season.Scene.Brief.lost_one`](../formal/RP/SF167/PureLedger.lean#L70)
+- [`R67.Era.Season.Scene.Brief.gap_paid`](../formal/RP/SF167/PureLedger.lean#L89)
+- [`R67.Era.Season.small_rank`](../formal/RP/SF167/FourSeats.lean#L98)
+- [`R67.Era.alone_paid`](../formal/RP/SF167/PrivateIncome.lean#L42)
+- [`R67.Price.Stats.forecast`](../formal/RP/SF167/Coupled.lean#L11)

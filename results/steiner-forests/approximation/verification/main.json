@@ -1,0 +1,86 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bytes": 328190916,
+  "indexed_declarations": 7944,
+  "kinds": {
+    "def": 15,
+    "inductive": 1,
+    "opaque": 1,
+    "thm": 7927
+  },
+  "main_roots": [
+    "R67.Input.Sparse.complete",
+    "R67.Input.Sparse.printed",
+    "R67.Input.Sparse.storage",
+    "R67.Wire.table_sep",
+    "Tempo.Joint.complete",
+    "Tempo.Source.Toss.expected"
+  ],
+  "map_covered": 351,
+  "map_outside": [
+    "R67.Badge.group",
+    "R67.Cycles.masks_short",
+    "R67.Cycles.same_test",
+    "R67.Era.Docket.all_physical",
+    "R67.Era.Season.Tracks.extra_thin",
+    "R67.Input.Instance.same_bill",
+    "R67.Input.Sparse.distinct",
+    "R67.Input.Sparse.genuine",
+    "R67.Lift.cheapest",
+    "R67.Lift.compact_same",
+    "R67.Lift.detection_iff",
+    "R67.Lift.rejected",
+    "R67.Market.Posted.receipt",
+    "R67.Net.Anchored.exchange",
+    "R67.Net.Anchored.prune_opt",
+    "R67.Net.Band.Desk.verified",
+    "R67.Net.Band.band_separation",
+    "R67.Net.Track.levels_ok",
+    "R67.Net.outcomes",
+    "R67.Net.stable_exchange",
+    "R67.Orders.uniform",
+    "R67.Parcel.Deliver.early",
+    "R67.Parcel.sum_prizes",
+    "R67.Port.on_attachments",
+    "R67.Sweep.value_preserved",
+    "R67.Wire.faithful",
+    "Tempo.Joint.common",
+    "Tempo.Joint.seedCount",
+    "Tempo.Matrix.Input.all_tables",
+    "Tempo.Matrix.Input.bit_program",
+    "Tempo.Matrix.Input.for_rational_error",
+    "Tempo.Matrix.Input.valid",
+    "Tempo.Report.Executes",
+    "Tempo.Report.whole",
+    "Tempo.Source.Sheet.print",
+    "Tempo.Source.Sheet.read_unique",
+    "Tempo.Stack.single_output"
+  ],
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "rate_proof_blocks": 2227,
+  "records": {
+    "axiom": 3,
+    "def": 15387,
+    "inductive": 836,
+    "opaque": 17,
+    "quot": 4,
+    "thm": 26952
+  },
+  "sha256": "3a37f56f4d281c5b79ab45afa02b114e20112a32f6c425715d4c1e5a1605fda5"
+}

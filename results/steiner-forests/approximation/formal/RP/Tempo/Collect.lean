@@ -37,7 +37,7 @@ theorem Ready.filter (h : Ready m x l) (p : ∀ i,A i → Prop) [∀ i,Decidable
     (by intro i t;rw [retained];exact List.filter_sublist.length_le)
     (by intro i t;rw [retained];exact List.filter_sublist.subset)
   apply Ready.change (h.induct (Ready.nil m x A) hb ?_)
-  · exact fun _ => retained .. 
+  · exact fun _ => retained ..
   intro J j y r a b ha hb hm
   exact (body r a ha hm).ite (ha.cons hb) hb
 

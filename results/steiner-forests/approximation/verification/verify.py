@@ -1,211 +1,582 @@
-"""Local checks for the manuscript bundle. The default does not execute Lean."""
+"""Verify the v3 manuscript map, proof inputs and optional local replays.
+
+This tool checks integrity and pointers. Mathematical alignment is a separate review.
+"""
+
 from __future__ import annotations
+
 import argparse
-import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
-import tempfile
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-FORMAL = ROOT / "formal"
-PROJECT = "9055a70e5a4fa7f5b2a8413997f81a3a562a44bb391424fc4bb754b5164fec6d"
-ROOT_LINES = "acbff95a89dabbcc24500a8c9fa16f5c22cef102025f14eb489d4b5a9dc7c1ea"
-EXPORT = "d84fd2e5a2bc12169390cfd58f29d681fef05932f628069f2b4a4f4af0ba5404"
-EXPECTED = {"Quot.sound", "propext", "Classical.choice"}
+F = ROOT / "formal"
+STANDARD = {"Classical.choice", "propext", "Quot.sound"}
+INPUTS = "2c0cf77083284c90cfad549821ded6a947d51c4a5f60c7f645084ee45a4eac11"
+EDITION = "f59839af981a6bfdfbded2585128d91835f075ae23369a7aefc569bb8868b8f0"
+LINES = "9b9d290f9e917661d2046da7fda487b438d901c4c21317493c61cb5ba2a804a7"
+ADDED = "formal/RP/SF167/PaperLinks.lean"
+SECOND = "RP.SF167.PaperLinks"
+PORTABLE = "b58adf86411053f3db4b9bde07aa99c4053a60d8857ae469f72b972661292a20"
+PREVIOUS = "9055a70e5a4fa7f5b2a8413997f81a3a562a44bb391424fc4bb754b5164fec6d"
+MODEL = "ef45c25a12403eac001f043c82ef5c6f96cedaeab97dbf6aba362f915096f38c"
+CONFIG = {"lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain"}
+PYTHON = [sys.executable, "-BI"]
 
 
-def require(ok, message):
+def need(ok, message):
     if not ok:
-        raise SystemExit(message)
+        raise ValueError(message)
+
+
+def digest(blob):
+    return sha256(blob).hexdigest()
+
+
+def path(name):
+    result = ROOT / name
+    need(
+        not Path(name).is_absolute()
+        and result.is_relative_to(ROOT)
+        and result.resolve() == result
+        and result.is_file(),
+        "Bad file " + name,
+    )
+    return result
 
 
 def read(name):
-    return json.loads((ROOT / name).read_bytes())
+    return path(name).read_bytes()
 
 
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
+def data(name):
+    return json.loads(read("verification/" + name + ".json"))
 
 
-def file(name):
-    path = ROOT / name
-    require(path.resolve() == path and path.is_relative_to(ROOT) and path.is_file(),
-            "Missing or indirect bundle member " + name)
-    return path.read_bytes()
+def canonical(z):
+    return (
+        json.dumps(z, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n"
+    ).encode()
 
 
-def check_sources():
-    inventory = read("SHA256.json")
-    for key, value in inventory.items():
-        require(sha(file(key)) == value, "Bundle member changed " + key)
+def files():
+    payload = json.loads(read("SHA256.json"))
+    for name, h in payload.items():
+        need(digest(read(name)) == h, "Digest mismatch in " + name)
+    need(payload["model.md"] == MODEL, "Comparison specification changed")
+    expected = data("inputs")
     inputs = read("verification/inputs.json")
-    require(len(inputs) == 1230 and all(inventory[n] == x for n, x in inputs.items()), "Incorrect Lean input list")
-    require(sha(file("verification/inputs.json")) == PROJECT, "Wrong project")
-    lines = "".join(inputs[k] + "  " + k.removeprefix("formal/") + "\n" for k in sorted(inputs))
-    require(sha(lines.encode()) == ROOT_LINES, "Wrong input list, order or path")
-    cfgs = {"lean-toolchain", "lakefile.lean", "lakefile.toml", "lake-manifest.json"}
-    # After a build, dependency source trees are not additional project inputs.
+    need(inputs == canonical(expected) and digest(inputs) == INPUTS, "Formal input digest")
+    edition = data("edition")
+    need(
+        read("verification/edition.json") == canonical(edition)
+        and digest(canonical(edition)) == EDITION
+        and edition.keys() - expected.keys() == {ADDED}
+        and expected.items() <= edition.items(),
+        "Two-entry edition digest",
+    )
     actual = set()
-    for base, subdirs, names in os.walk(FORMAL):
-        if Path(base) == FORMAL and ".lake" in subdirs:
-            subdirs.remove(".lake")
-        require(not any((Path(base) / p).is_symlink() for p in subdirs), "Indirect formal source directory")
-        for n in names:
-            if n.endswith(".lean") or n in cfgs:
-                actual.add((Path(base) / n).relative_to(ROOT).as_posix())
-    require(actual == set(inputs), "Unexpected Lean or Lake files")
-    replay = read("verification/replay.json")
-    require(replay["passed"] and replay["project"] == PROJECT and replay["lines"] == ROOT_LINES, "Replay mismatch")
-    require(replay["clean_project_objects_before"] == 0 and
-            replay["fresh_project_modules"] == replay["equal_objects"] == 1227, "Object counts")
-    for lib in read("formal/lake-manifest.json")["packages"]:
-        require(replay["dependencies"][lib["name"]]["manifest_commit"] == lib["rev"], "Dependency revision")
-    proof = replay["common_export"]
-    require(proof["sha256"] == EXPORT and proof["roots"] == 1264 and
-            sum(proof["declaration_records"].values()) == 34837, "Export mismatch")
-    require(set(proof["axioms"]) == EXPECTED and all(x["code"] == 0 for x in replay["proof_replay"].values()),
-            "Saved kernel checks")
-    originals = read("verification/axioms.json")
-    references = re.findall(r"^#print axioms (\S+)", file("formal/Candidate.lean").decode(), re.M)
-    require(len(references) == len(originals) == 1264 and set(references) == set(originals), "Query inventory")
-    require(set().union(*(set(a) for a in originals.values())) == EXPECTED, "Unexpected axioms")
-    print("Checked", len(inventory), "files against the local inventory and 1230 inputs against the pinned project")
-    more = read("verification/extended.json")
-    require(more["status"] == 0 and more["all_results_equal"] and more["log_byte_equal"] and
-            more["project"] == PROJECT and more["original_1264_matched"] == len(originals), "Additional replay")
-    require(len(set(more["declared"])) == len(more["declared"]) == more["queries"] == 8045 and
-            set(originals) <= set(more["declared"]), "Additional query names")
-    require(sha(probe(more["declared"])) == more["input_sha256"], "Different supplemental query script")
-    return originals
+    for parent, dirs, fnames in os.walk(F):
+        if Path(parent) == F:
+            dirs[:] = [c for c in dirs if c not in (".lake", "ThirdParty")]
+        for d in dirs:
+            need(not (Path(parent) / d).is_symlink(), "Unexpected directory link")
+        for f in fnames:
+            if f.endswith(".lean") or f in CONFIG:
+                actual.add((Path(parent) / f).relative_to(ROOT).as_posix())
+    need(actual == edition.keys() and len(expected) == 1375, "Lean input set")
+    for k, val in edition.items():
+        need(k.startswith("formal/") and val == payload[k], "Formal file list mismatch in " + k)
+    portable = "".join(f"{expected[k]}  {k[7:]}\n" for k in sorted(expected))
+    need(digest(portable.encode()) == PORTABLE, "Relative input checksum")
+    rows = "".join(f"{edition[k]}  {k[7:]}\n" for k in sorted(edition))
+    need(digest(rows.encode()) == LINES, "Complete set of relative paths")
+    old = data("changes")
+    kinds = old["unchanged"] + old["changed"] + old["specific_to_v3"]
+    need(len(kinds) == len(edition) and set(kinds) == edition.keys(), "Change inventory")
+    need(
+        old["previous_inputs"] == PREVIOUS
+        and old["candidate_inputs"] == INPUTS
+        and old["current_inputs"] == EDITION,
+        "Version pair",
+    )
+    print("Matched", len(payload), "payload digests and", len(edition), "formal inputs")
+    modules = {
+        name[7:-5].replace("/", "."): name for name in expected if name.endswith(".lean")
+    }
+    done = set()
+    pending = ["Candidate"]
+    while pending:
+        key = pending.pop()
+        if key in done:
+            continue
+        need(key in modules, "Unsupplied module " + key)
+        done.add(key)
+        pending.extend(
+            re.findall(
+                r"^import ((?:Research|RP)(?:\.\w+)*)$", read(modules[key]).decode(), re.M
+            )
+        )
+    need(done == modules.keys() and len(done) == 1372, "Project import closure")
+    check_extension(edition, modules)
+    manifest = json.loads(read("formal/lake-manifest.json"))
+    pins = {d["name"]: d["rev"] for d in manifest["packages"]}
+    need(
+        len(pins) == 9 and pins["mathlib"] == "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "Package versions",
+    )
+    return payload, pins
 
 
-def check_map(originals):
-    chart = read("verification/claims.json")
-    require(chart["project"] == PROJECT and chart["paper"] == sha(file("paper.tex")) and
-            chart["pdf"] == sha(file("paper.pdf")), "Map belongs to a different version")
-    source = file("paper.tex").decode().splitlines()
-    found = {}
-    for i, text in enumerate(source, 1):
-        e = re.search(r"\\begin\{(?:main[ABC]|lemma|proposition|claim)\}(?:\[[^]]+\])?\\label\{([^}]+)\}", text)
-        if e:
-            require(e[1] not in found, "Duplicate manuscript label")
-            found[e[1]] = i
-    require(len(found) == 20 and found == {r["label"]: r["line"] for r in chart["claims"]},
-            "Mismatch between statement map and manuscript")
-    checks = dict(originals)
-    for row in chart["claims"]:
-        require(row["roots"] and row["statement"] and row["resources"], "Missing claim detail")
-        for name in row["roots"]:
-            ref = chart["roots"][name]
-            line = file(ref["file"]).decode().splitlines()[ref["line"] - 1]
-            require(re.search(r"\b(?:lemma|theorem)\s+", line) and name.rsplit(".", 1)[-1] in line,
-                    "Check source for " + name)
-            require(set(ref["axioms"]) <= EXPECTED and checks.setdefault(name, ref["axioms"]) == ref["axioms"],
-                    "Root mismatch " + name)
-    print("Matched 20 named statements and", len(chart["roots"]), "distinct Lean theorem locations")
-    print("This matches pointers. It does not decide whether a formal statement expresses the given mathematics.")
-    require(set(checks) <= set(read("verification/extended.json")["declared"]), "Unchecked proof pointer")
-    return checks
+def check_extension(edition, modules):
+    link = data("bridges")
+    text = read(ADDED).decode()
+    need(
+        link["candidate"] == INPUTS
+        and link["edition"] == EDITION
+        and link["source"] == ADDED
+        and link["source_sha256"] == edition[ADDED]
+        and link["module"] == SECOND,
+        "Supplementary entry",
+    )
+    entries = link["declarations"]
+    queries = re.findall(r"^#print axioms (.+)$", text, re.M)
+    need(
+        len(queries) == 4
+        and set(queries) == entries.keys() == link["axioms"].keys()
+        and set(queries).isdisjoint(data("declarations")),
+        "Supplementary names",
+    )
+    by_label = {item["label"]: item for item in data("claims")["claims"]}
+    for name, entry in entries.items():
+        need(1 <= entry["line"] <= len(text.splitlines()), name)
+        line = text.splitlines()[entry["line"] - 1]
+        need(line.startswith("theorem " + name.rsplit(".", 1)[-1] + " "), name)
+        need(link["axioms"][name] == sorted(STANDARD), "Supplementary axiom set")
+        target = by_label[entry["link"]]
+        need(
+            target["category"] == "Lemma"
+            and target["number"] == str(entry["lemma"])
+            and target["line"] == entry["tex_line"]
+            and int(target["page"]) == entry["page"],
+            "Supplementary position " + name,
+        )
+    need(
+        Counter(e["lemma"] for e in entries.values()) == {2: 2, 21: 2},
+        "Supplementary paper references",
+    )
+    # This entry depends only on modules in the main build. It is a second root.
+    done, pending = set(), [SECOND]
+    while pending:
+        key = pending.pop()
+        if key in done:
+            continue
+        done.add(key)
+        source = ADDED if key == SECOND else modules[key]
+        pending.extend(
+            re.findall(r"^import ((?:Research|RP)(?:\.\w+)*)$", read(source).decode(), re.M)
+        )
+    need(len(done) == 628 and done - modules.keys() == {SECOND}, "Second import closure")
+    print("Checked four additional declarations and their 627 shared project modules")
 
 
-def rates(negative):
-    report = subprocess.check_output([sys.executable, "-BI", str(HERE / "check_rates.py")])
-    require(report == file("verification/rates.json"), "Unexpected rate report")
-    j = json.loads(report)
-    require([j[x] for x in ("raw_blocks", "rectangles", "segments", "endpoints")] == [309, 2256, 3561, 7122],
-            "Rate table sizes")
-    require(sum(j["checks_by_formula"].values()) == 441442, "Counted comparisons")
-    print("Recomputed six response tables with exact fractions. All 7122 endpoint tests passed.")
+def declarations():
+    decl = data("declarations")
+    answers = data("axioms")
+    commands = re.findall(r"^#print axioms (.+)$", read("formal/Candidate.lean").decode(), re.M)
+    need(
+        commands == sorted(decl) == sorted(answers) and len(commands) == 9420, "Axiom query set"
+    )
+    need(
+        Counter(r["kind"] for r in decl.values()) == dict(T=9402, D=15, I=2, O=1),
+        "Declaration counts",
+    )
+    need(all(set(a) <= STANDARD for a in answers.values()), "Additional recorded axiom")
+    sources = {}
+    for name, d in decl.items():
+        key = d["source"]
+        if key not in sources:
+            sources[key] = read(key).decode().splitlines()
+        text = sources[key]
+        line = d["line"]
+        need(1 <= line <= d["end"] <= len(text) + 1, "Declaration range " + name)
+        short_name = name.split(".")[-1]
+        s = text[line - 1]
+        # Eight automatically generated field projections point to extends clauses.
+        inherited = short_name.startswith("to") and "extends" in s and short_name[2:] in s
+        need(short_name in s or inherited, "Declaration pointer " + name)
+    print("Matched", len(commands), "axiom queries, their replies and declaration ranges")
+    return decl, answers
+
+
+def paper(payload, decl, answers):
+    d = data("claims")
+    for key, file in [
+        ("paper", "paper.tex"),
+        ("pdf", "paper.pdf"),
+        ("project", "verification/inputs.json"),
+        ("declarations", "verification/declarations.json"),
+        ("axioms", "verification/axioms.json"),
+    ]:
+        need(d[key] == payload[file], "Paper index refers to a different " + file)
+    lines = read("paper.tex").decode().splitlines()
+    tags = {}
+    for n, s in enumerate(lines, 1):
+        for kind, title, key in re.findall(
+            r"\\begin\{(main[A-C]|lemma|theorem|proposition|corollary)\}(?:\[([^\]]+)\])?\\label\{([^}]+)\}",
+            s,
+        ):
+            need(key not in tags, "Duplicated label " + key)
+            tags[key] = (n, kind, title)
+    commands = re.findall(
+        r"\\begin\{(?:main[A-C]|lemma|theorem|proposition|corollary)\}", "\n".join(lines)
+    )
+    need(
+        len(tags) == len(commands) == 26 and list(tags) == [i["label"] for i in d["claims"]],
+        "Numbered statements",
+    )
+    guide = read("verification/theorems.md").decode()
+    used = set()
+    for j, c in enumerate(d["claims"]):
+        key = c["label"]
+        n, kind, title = tags[key]
+        need(
+            n == c["line"] and str(c["number"]) == ("ABC"[j] if j < 3 else str(j - 2)),
+            "Position " + key,
+        )
+        need(
+            c["category"] == ("Theorem" if kind.startswith("main") else kind.title()),
+            "Statement category",
+        )
+        need(kind.startswith("main") or title == c["title"], "Title " + key)
+        subsection = guide.split("## " + key.replace(":", "-") + "\n", 1)[1].split("\n## ", 1)[
+            0
+        ]
+        need(
+            c["statement"] in subsection and c["resources"] in subsection, "Description " + key
+        )
+        need(
+            f"../paper.tex#L{n}" in subsection
+            and f"../paper.pdf#page={c['page']}" in subsection,
+            "Paper anchors " + key,
+        )
+        need(c["roots"] and len(set(c["roots"])) == len(c["roots"]), "Empty or duplicate roots")
+        for root in c["roots"]:
+            v = d["roots"][root]
+            q = decl[root]
+            need(
+                answers[root] == v["axioms"] and v["file"] == q["source"], "Input link " + root
+            )
+            need(all(v[x] == q[x] for x in ("line", "end", "kind")), "Location " + root)
+            need(
+                "["
+                + chr(96)
+                + root
+                + chr(96)
+                + "](../"
+                + q["source"]
+                + "#L"
+                + str(q["line"])
+                + ")"
+                in subsection,
+                "Missing anchor " + root,
+            )
+            used.add(root)
+    need(used == d["roots"].keys(), "Unlinked proof pointers")
+    print("Matched 26 manuscript statements to", len(used), "direct declaration pointers")
+    print("These checks do not decide mathematical equivalence.")
+
+
+def receipts(pins, payload, decl, answers):
+    report = data("replay")
+    need(
+        report["project"] == report["lean_project_sha256"] == EDITION
+        and report["portable"] == report["lean_root_lines_sha256"] == LINES
+        and report["candidate_project"] == INPUTS
+        and report["candidate_portable"] == PORTABLE
+        and report["files"] == 1376
+        and report["modules"] == 1373,
+        "Run input set",
+    )
+    need(report["manifest"] == pins, "Recorded pins")
+    need(
+        report["main_query_output"] == digest(canonical(answers))
+        and report["main_query_count"] == len(decl)
+        and report["query_count"] == 9424,
+        "Recorded axiom output",
+    )
+    check = report["main_independent_build"]
+    need(
+        check["source_files"] == 1375
+        and check["clean_project_objects_before"] == 0
+        and check["modules"] == 1372
+        and check["status"] == 0
+        and check["queries"] == len(answers),
+        "Missing cold run",
+    )
+    supplement = report["supplement"]
+    need(
+        supplement["edition"] == EDITION
+        and supplement["portable"] == LINES
+        and supplement["source"] == payload[ADDED]
+        and supplement["status"] == 0
+        and supplement["module_count"] == 1373
+        and supplement["reviewer_objects_before_extension"] == 1372
+        and supplement["independent_queries"] == data("bridges")["axioms"]
+        and supplement["author_cold_modules"] == 628
+        and supplement["supplemental_claims"] == payload["verification/bridges.json"]
+        and report["receipt_reader"] == payload["verification/verify.py"],
+        "Missing or inconsistent second entry results",
+    )
+    need(
+        report["partial_nanoda"]["run"]["status"] == 0
+        and set(report["kernel_checks"]) == {"fresh", "kernel", "paranoid", "con_ron"}
+        and all(m["status"] == 0 for m in report["kernel_checks"].values())
+        and set(supplement["checks"]) == {"leanchecker", "paranoid", "ron", "nano"}
+        and all(m["status"] == 0 for m in supplement["checks"].values())
+        and supplement["export"]["sha256"] == supplement["export_sha256"]
+        and supplement["export"]["roots"] == sorted(supplement["independent_queries"]),
+        "Inconsistent recorded replay status",
+    )
+    common = data("export")
+    need(
+        common["indexed_declarations"] == len(decl)
+        and set(common["axioms"]) == STANDARD
+        and report["export_sha256"] == common["sha256"],
+        "Export identity",
+    )
+    dependency = data("dependencies")
+    need(
+        dependency["full_export"] == common["sha256"]
+        and dependency["records_reached"] == dependency["records"] == 45249
+        and report["dependencies"]["reader_hash"] == payload["verification/dependencies.py"]
+        and report["dependencies"]["actual_report_hash"]
+        == payload["verification/dependencies.json"]
+        and report["dependencies"]["difference"] == dependency["differences"],
+        "Constructor-inclusive references",
+    )
+    conservative = dict(answers)
+    for n, entry in dependency["differences"].items():
+        need(entry["query"] == answers[n] and set(entry["traced"]) <= STANDARD, n)
+        conservative[n] = entry["traced"]
+    need(digest(canonical(conservative)) == dependency["closure_sha256"], "Axiom set digest")
+    need(
+        report["incomplete_attempts"]["full"]["status"] != 0
+        and report["partial_nanoda"]["root_count"]
+        == dependency["partial_replay"]["subset_queries"]
+        and report["partial_nanoda"]["names_sha256"]
+        == dependency["partial_replay"]["subset_names_sha256"],
+        "Partial Nanoda scope",
+    )
+    small = data("main")
+    mapped = data("claims")["roots"]
+    outside = set(small["map_outside"])
+    need(
+        len(small["main_roots"]) == 6 and set(small["main_roots"]) <= decl.keys(),
+        "Six main entries",
+    )
+    need(
+        small["rate_proof_blocks"] == 2227 and small["indexed_declarations"] == 7944,
+        "Main dependencies",
+    )
+    need(
+        set(small["axioms"]) == STANDARD
+        and outside <= mapped.keys()
+        and len(mapped) - len(outside) == small["map_covered"],
+        "Selected-map partition",
+    )
+    prices = data("rates")
+    need(
+        prices["config_sha256"] == payload["verification/rates/config.json"]
+        and prices["stream_sha256"] == payload["verification/rates/tree.tsv"],
+        "Prices changed",
+    )
+    need(
+        len(prices["generated_lean"]) == 378
+        and all(
+            payload["formal/RP/SF167/" + f] == h for f, h in prices["generated_lean"].items()
+        ),
+        "Generated data inventory",
+    )
+    need(sum(prices["leaves"]) == 4811 and prices["tight"] == 1111, "Rate evidence")
+    need(len(prices["negative"]) == 11, "Missing negative controls")
+    print("Matched the two build records, export scope and numerical inputs")
+
+
+def arithmetic(negative):
+    cmd = PYTHON + [str(HERE / "check_rates.py")]
+    if negative:
+        cmd.append("--negative")
+    result = subprocess.check_output(cmd)
+    expected_report = data("rates")
     if not negative:
-        return
-    # Only the scratch copy is modified. The final endpoint of an absent-state
-    # interval is shortened by a single grid unit, leaving local values unchanged.
-    with tempfile.TemporaryDirectory() as scratch:
-        base = Path(scratch)
-        data = base / "formal/RP/Receipt"
-        data.mkdir(parents=True)
-        script = base / "verification/check_rates.py"
-        script.parent.mkdir()
-        shutil.copyfile(HERE / script.name, script)
-        for n, expected in j["receipt_data_sha256"].items():
-            b = file("formal/RP/Receipt/" + n)
-            require(sha(b) == expected, "Incorrect clean table")
-            (data / n).write_bytes(b)
-        path = data / "Raw04.lean"
-        left, right = path.read_text(encoding="utf-8").split("def cell0024 : Tree := ", 1)
-        changed = right.replace("⟨sc 2100000000000000,", "⟨sc 2099999999999999,", 1)
-        path.write_text(left + "def cell0024 : Tree := " + changed, encoding="utf-8")
-        require(sha(path.read_bytes()) == "4cc8b28efb6012ea2c5a38ab2c0791581ae1087e0b6d38a7cbf3f0f2262d7b15",
-                "Incorrect negative control")
-        run = subprocess.run([sys.executable, "-BI", str(script)], cwd=base, capture_output=True)
-        require(run.returncode and b"assert start==one" in run.stderr, "Missed coverage gap")
-        print("Rejected the negative control at the required interval-cover test")
+        del expected_report["negative"]
+    need(canonical(expected_report) == result, "Numerical results differ")
+    print("Recomputed the price inequalities and reconstructed all 378 formal data files")
+    if negative:
+        print("Rejected all eleven damaged copies at the specified tests")
 
 
-def probe(names):
-    return ("import Candidate\n" + "".join("#print axioms " + name + "\n" for name in sorted(names))).encode()
+def export_to(directory, env, decl, subset=False):
+    dst = directory.resolve()
+    need(not dst.is_relative_to(ROOT / "formal"), "Use a separate output directory")
+    dst.mkdir(parents=True, exist_ok=False)
+    tag = "main" if subset else "export"
+    recorded = data(tag)
+    names = recorded["main_roots"] if subset else sorted(decl)
+    output = dst / ("main-export.log" if subset else "signature-export.log")
+    with output.open("xb") as fp:
+        subprocess.run(
+            ["lake", "--no-cache", "env", "leanexport", "Candidate", "--", *names],
+            cwd=F,
+            stdout=fp,
+            env=env,
+            check=True,
+        )
+    cmd = PYTHON + [str(HERE / "inspect_export.py"), str(output)]
+    measured = subprocess.check_output(cmd + (["--main"] if subset else []))
+    need(
+        json.loads(measured) == recorded,
+        "Export differs from the recorded bytes or declaration set",
+    )
+    if not subset:
+        shutil.copyfile(HERE / "checked.json", dst / "checked.json")
+        extra = dst / "links-export.log"
+        roots = sorted(data("bridges")["declarations"])
+        with extra.open("xb") as fp:
+            subprocess.run(
+                ["lake", "--no-cache", "env", "leanexport", SECOND, "--", *roots],
+                cwd=F,
+                stdout=fp,
+                env=env,
+                check=True,
+            )
+        need(
+            digest(extra.read_bytes()) == data("replay")["supplement"]["export_sha256"],
+            "Supplementary export differs",
+        )
+    print("Matched the recorded Lean export and top-level declarations")
 
 
-def build(checks, fresh, export_dir):
-    require((FORMAL / ".lake/packages/mathlib").is_dir(), "Prepare the pinned public dependencies first")
+def build(args, decl, answers):
     env = os.environ.copy()
+    for key in ["LEAN_PATH", "LEAN_SRC_PATH", "LEAN_SYSROOT", "LAKE_HOME"]:
+        env.pop(key, None)
     env["LEAN_NUM_THREADS"] = "1"
     env["LEAN_ABORT_ON_PANIC"] = "1"
-    subprocess.run(["lake", "--no-cache", "--wfail", "build", "Candidate"], cwd=FORMAL, env=env, check=True)
-    more = read("verification/extended.json")
-    code = probe(more["declared"])
-    out = subprocess.check_output(["lake", "--no-cache", "env", "lean", "--stdin"], cwd=FORMAL,
-                                  input=code, env=env).decode()
-    observed = {}
-    for line in out.splitlines():
-        m = re.fullmatch(r"'(.+?)' (?:depends on axioms: \[([^]]*)\]|does not depend on any axioms)", line)
-        require(m and m[1] not in observed, "Invalid axiom response " + line)
-        observed[m[1]] = sorted(m[2].split(", ")) if m[2] else []
-    require(set(observed) == set(more["declared"]) and all(observed[n] == v for n, v in checks.items()),
-            "Transitive axioms differ from the recorded answers")
-    require(sha((json.dumps(observed, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()) ==
-            more["local_dict_sha256"], "Extended axiom inventory mismatch")
-    print("Built Candidate and matched", len(observed), "explicit transitive axiom queries")
-    if export_dir:
-        export_dir = Path(export_dir).resolve()
-        export_dir.mkdir(parents=True, exist_ok=False)
-        output = export_dir / "signature-export.log"
-        names = sorted(read("verification/axioms.json"))
-        with output.open("xb") as dest:
-            subprocess.run(["lake", "--no-cache", "env", "leanexport", "Candidate", "--", *names],
-                           cwd=FORMAL, env=env, stdout=dest, check=True)
-        h = hashlib.sha256()
-        with output.open("rb") as stream:
-            for block in iter(lambda: stream.read(1048576), b""):
-                h.update(block)
-        require(h.hexdigest() == EXPORT, "Re-export differs from the recorded bytes. Investigate the environment.")
-        shutil.copyfile(HERE / "checked.json", export_dir / "checked.json")
-        print("Reproduced the recorded export of the 1264 roots and their dependencies")
-    if fresh:
-        subprocess.run(["lake", "--no-cache", "env", "leanchecker", "--fresh", "--verbose", "Candidate"],
-                       cwd=FORMAL, check=True, env=env)
-        print("Rechecked imported modules with leanchecker --fresh")
+    if not args.existing:
+        subprocess.run(
+            PYTHON + [str(HERE / "bounded_build.py"), str(F), "--width", str(args.width)],
+            env=env,
+            check=True,
+        )
+        subprocess.run(
+            ["lake", "--no-cache", "--wfail", "build", "+" + SECOND],
+            env=env,
+            cwd=F,
+            check=True,
+        )
+    all_answers = answers | data("bridges")["axioms"]
+    commands = "import Candidate\nimport " + SECOND + "\n"
+    commands += "".join("#print axioms " + n + "\n" for n in sorted(all_answers))
+    observed = subprocess.check_output(
+        ["lake", "--no-cache", "env", "lean", "--stdin"],
+        cwd=F,
+        input=commands.encode(),
+        env=env,
+    ).decode()
+    actual = {}
+    for line in observed.splitlines():
+        q = re.fullmatch(
+            r"'(.+?)' (?:depends on axioms: \[([^]]*)\]|does not depend on any axioms)", line
+        )
+        need(q is not None, "Unexpected Lean output " + line)
+        need(q[1] not in actual, "Repeated axiom answer " + q[1])
+        actual[q[1]] = sorted(q[2].split(", ")) if q[2] else []
+    need(actual == all_answers, "Axiom answers differ from the recorded set")
+    print("Matched", len(actual), "live transitive axiom answers")
+    if args.export_to:
+        export_to(args.export_to, env, decl)
+    if args.main_export_to:
+        export_to(args.main_export_to, env, decl, subset=True)
+    if args.fresh:
+        subprocess.run(
+            ["lake", "--no-cache", "env", "leanchecker", "--fresh", "--verbose", "Candidate"],
+            cwd=F,
+            env=env,
+            check=True,
+        )
+        print("Replayed Candidate and its imports with leanchecker")
+        subprocess.run(
+            ["lake", "--no-cache", "env", "leanchecker", "--verbose", SECOND],
+            cwd=F,
+            env=env,
+            check=True,
+        )
+        print("Replayed the four extra proofs against their imports")
+    files()
 
 
 def main():
-    args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("--rates", action="store_true", help="re-evaluate the complete finite response certificate")
-    args.add_argument("--negative", action="store_true", help="also test a damaged copy, implies --rates")
-    args.add_argument("--build", action="store_true", help="build with the pinned dependencies and re-check declarations")
-    args.add_argument("--fresh", action="store_true", help="also run leanchecker --fresh, implies --build")
-    args.add_argument("--export-to", metavar="NEW_DIR", help="also reproduce the archived export, implies --build")
-    a = args.parse_args()
-    checks = check_map(check_sources())
-    if a.rates or a.negative:
-        rates(a.negative)
-    if a.build or a.fresh or a.export_to:
-        build(checks, a.fresh, a.export_to)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--prices",
+        action="store_true",
+        help="recheck all compact data and regenerate Lean inputs",
+    )
+    parser.add_argument(
+        "--negative", action="store_true", help="also run damaged controls, implies --prices"
+    )
+    parser.add_argument(
+        "--build", action="store_true", help="run the bounded build and live axiom queries"
+    )
+    parser.add_argument(
+        "--width",
+        type=int,
+        default=2,
+        choices=[1, 2, 3, 4],
+        help="maximum simultaneous build chains",
+    )
+    parser.add_argument(
+        "--existing",
+        action="store_true",
+        help="query prebuilt project objects, skip the build step",
+    )
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="replay imports with leanchecker after the axiom queries",
+    )
+    parser.add_argument(
+        "--export-to",
+        type=Path,
+        help="export terms to a new directory and compare them after the axiom queries",
+    )
+    parser.add_argument(
+        "--main-export-to",
+        type=Path,
+        help="inspect the export from just six main entries in a new directory",
+    )
+    args = parser.parse_args()
+    if args.existing and args.build:
+        parser.error("choose either --existing or --build")
+    payload, pins = files()
+    decl, answers = declarations()
+    paper(payload, decl, answers)
+    receipts(pins, payload, decl, answers)
+    if args.prices or args.negative:
+        arithmetic(args.negative)
+    if args.build or args.existing or args.fresh or args.export_to or args.main_export_to:
+        build(args, decl, answers)
+    print("Requested checks passed")
 
 
 if __name__ == "__main__":

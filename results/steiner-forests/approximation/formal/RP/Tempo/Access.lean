@@ -26,7 +26,7 @@ theorem CanCall.atValue (h : CanCall m x f) {a : ∀ i,A i} (ha : Ready m x a) :
 theorem CanCall.fixed (m : Scale) (x : I → Word) (A : I → Type) [∀ i,QCode (A i)]
     {β : Type} [QCode β] (b : β) :
     CanCall m x (fun i (_ : A i) => b) :=
-  fun ⦃_ _ _⦄ _ _ _ => Ready.fixed .. 
+  fun ⦃_ _ _⦄ _ _ _ => Ready.fixed ..
 
 namespace Ready
 theorem anyOf {S : (i:I) → Finset (A i)}

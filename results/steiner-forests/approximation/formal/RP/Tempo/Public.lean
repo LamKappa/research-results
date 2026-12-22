@@ -1,8 +1,9 @@
 import RP.Tempo.Supply
+import Mathlib.Algebra.Order.Archimedean.Basic
 namespace Tempo.Matrix.Input
 open QCode Tickets Finset
 
-theorem same_entries {n d : ℕ} (r t : Fin n → RSF.Mask (Fin d))
+theorem same_entries {n d : ℕ} (r t : Fin n → R67.Mask (Fin d))
     (h : (Input.mk n d r).supply=(Input.mk n d t).supply) : r=t := by
   have he : columns univ r = columns univ t := congrArg Prod.snd (QCode.sep h)
   funext i j
@@ -10,8 +11,8 @@ theorem same_entries {n d : ℕ} (r t : Fin n → RSF.Mask (Fin d))
   have h0 : r i j ≠ 0 ↔ t i j ≠ 0 := by
     have : i ∈ col univ r j ↔ i ∈ col univ t j := by rw [hc]
     simpa [col] using this
-  rcases RSF.bit_cases (r i j) with ha|ha <;>
-    rcases RSF.bit_cases (t i j) with hb|hb <;> simp_all
+  rcases R67.bit_cases (r i j) with ha|ha <;>
+    rcases R67.bit_cases (t i j) with hb|hb <;> simp_all
 
 theorem error_choice (δ : ℚ) (hd : 0<δ) :
     ∃ d : ℕ, 0<d ∧ (1:ℚ)/d ≤ δ := by

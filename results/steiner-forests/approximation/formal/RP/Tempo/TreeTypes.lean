@@ -81,7 +81,7 @@ theorem Pass.comp {z : K → Cell} {k : K → J} (h : Pass x y j) (g : Pass y z 
 namespace Easy
 theorem get (h : Easy x v) : Good x (fun i => enc (v i)) := h
 theorem bound (h : Easy x v) : Small (scale x) (width v) := h.get.bound
-theorem const (x : I → Cell) (v : α) : Easy x (fun _ => v) := Good.fixed .. 
+theorem const (x : I → Cell) (v : α) : Easy x (fun _ => v) := Good.fixed ..
 theorem post (h : Easy x v) {u : I → α} (e : ∀ i,v i=u i) : Easy x u := by
   rw [← funext e];exact h
 theorem via (h : Easy x v) (g : Pass x y j) : Easy y (fun i => v (j i)) :=

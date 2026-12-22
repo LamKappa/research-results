@@ -55,7 +55,7 @@ theorem Ready.decisions (hl : Ready m x l) (hw : CanCall m x w)
       Ready m y (fun t => T (j t) (f t))) :
     Ready m x (fun i => tape (T i) (w i) (l i)) := by
   refine (hl.induct (Ready.nil m x (fun i => A i × ℚ))
-    (Tame.decisions hl T w) ?_).change fun _ => record_eq .. 
+    (Tame.decisions hl T w) ?_).change fun _ => record_eq ..
   intro J j y r a b ha hb _
   have hc := (hw.via r).lookup hb
   have h1 := ht r _ (hc.toggle ha 1)

@@ -11,7 +11,7 @@ def emitted (a : Input) (L : List (Page (Fin a.n) (Fin a.d))) :=
 theorem faithful (a : Input) : Function.Injective a.emitted :=
   fun _ _ h => QCode.sep (Bin.inj_wire h)
 
-theorem faithful_input {n d : ℕ} (r t : Fin n → RSF.Mask (Fin d))
+theorem faithful_input {n d : ℕ} (r t : Fin n → R67.Mask (Fin d))
     (h : (Input.mk n d r).physical=(Input.mk n d t).physical) : r=t :=
   same_entries _ _ (Bin.inj_wire h)
 

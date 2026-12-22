@@ -55,7 +55,7 @@ theorem scale_walk {q : Program} {f : α → β → β}
       have ha := hs a t ht
       have hb := hcharge _ ht
       simp only [List.foldr_cons,word_cons] at hb
-      have ne : pair (word a) (word t) ≠ [] := by simp [pair,QCode.link] 
+      have ne : pair (word a) (word t) ≠ [] := by simp [pair,QCode.link]
       simp only [word_cons,walkAux,ite_eq_right ne,rest_pair,first_pair,hr.1,pay,
         List.foldr_cons,ha.1,true_and,List.length_cons]
       rw [Nat.succ_mul]

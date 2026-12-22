@@ -1,6 +1,6 @@
 import RP.Ticket.Bundles
 namespace Tickets
-open Finset RSF
+open Finset R67
 variable {I D : Type} [DecidableEq I] [QCode I] [Fintype D] [DecidableEq D] [QCode D]
   {A S : Finset I} {r : I → Mask D} {B : I → Finset (Mask D)} {k m d : ℕ} {i : I}
 
@@ -65,7 +65,7 @@ theorem packed (h : Expansion A r B m) (hf : small A r k) (hd : 0<d) :
     ∀ z ∈ l, filled A B z ⊆ A ∧
       (∀ i ∈ filled A B z, (tags A B z i).card ≤ m*width (k*m) (2*((m+1)*d)) ∧
         ∀ j ∈ tags A B z i,r i j ≠ 0) ∧
-      ∀ S ⊆ filled A B z, RSF.Port.Resolves (S.biUnion (tags A B z)) (S.biUnion B) := by
+      ∀ S ⊆ filled A B z, R67.Port.Resolves (S.biUnion (tags A B z)) (S.biUnion B) := by
   intro l
   have he : l.length=steps (replicas A B).card ((m+1)*d) := schedule_length ..
   refine ⟨he,?_,fun _ hi => rate h hf hd hi,?_⟩
