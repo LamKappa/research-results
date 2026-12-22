@@ -1,0 +1,223 @@
+{
+  "claims": [
+    {
+      "label": "thm:physical",
+      "line": 140,
+      "page": 1,
+      "roots": [
+        "Exchange.complete",
+        "Exchange.physical_theorem",
+        "Exchange.parameters",
+        "Exchange.sizes",
+        "Exchange.Family.physical",
+        "Exchange.Family.vertices",
+        "Exchange.vertex_size",
+        "Exchange.Diagram.all_connected",
+        "Exchange.Diagram.old_acyclic",
+        "Exchange.Diagram.star_acyclic",
+        "Exchange.Diagram.minimal",
+        "Exchange.Diagram.stars_opt",
+        "Exchange.Family.high",
+        "Exchange.Family.pointwise",
+        "Exchange.Family.strict",
+        "Exchange.Family.barrier",
+        "Exchange.Diagram.local_bound",
+        "Exchange.count_bill",
+        "Exchange.crossing",
+        "Exchange.from_edges"
+      ],
+      "scope": "All real positive tolerances, one fixed density before the size quantifier, arbitrary supports and all added terminal demands. A sequence may delete any number of old edges. Each spoke is counted once per support.",
+      "statement": "Theorem A",
+      "title": "Physical exchanges"
+    },
+    {
+      "label": "thm:metric",
+      "line": 486,
+      "page": 6,
+      "roots": [
+        "Exchange.complete",
+        "Exchange.metric_theorem",
+        "Exchange.Family.metric",
+        "Exchange.Family.short_metric",
+        "Exchange.Family.short_physical",
+        "Exchange.Family.metric_barrier",
+        "Exchange.changed_spokes",
+        "Exchange.Diagram.cap",
+        "Exchange.Diagram.no_discount",
+        "Exchange.Bounded.metric",
+        "Exchange.Bounded.switch",
+        "Exchange.restore"
+      ],
+      "scope": "Both strict thresholds are the two projections in the short-link lemmas. The abstract test is on the augmented graph. Arbitrarily overlapping physical paths are allowed in a single move. A finite sequence uses additive link costs.",
+      "statement": "Theorem B",
+      "title": "Metric links and path unions"
+    },
+    {
+      "label": "thm:trial",
+      "line": 551,
+      "page": 7,
+      "roots": [
+        "Exchange.complete",
+        "Exchange.Family.trial_result",
+        "Exchange.Family.apart",
+        "Exchange.Family.trial_old",
+        "Exchange.Family.trial_profit",
+        "Exchange.trial_star",
+        "Exchange.Family.trial_bound",
+        "Exchange.trial_empty",
+        "Exchange.trial_arithmetic",
+        "Exchange.penalty_rank",
+        "Exchange.penalty_active",
+        "Exchange.color_price"
+      ],
+      "scope": "The terminal component count includes singletons. Stability allows any physical mask and temporary links. The claim concerns the displayed trial function and does not assume or certify an initialization.",
+      "statement": "Theorem C",
+      "title": "Uniform prizes"
+    },
+    {
+      "label": "thm:degree",
+      "line": 607,
+      "page": 7,
+      "roots": [
+        "Exchange.complete",
+        "Exchange.Resolved.subcubic",
+        "Exchange.Resolved.order_le",
+        "Exchange.Resolved.order_ge",
+        "Exchange.Resolved.degree",
+        "Exchange.Resolved.symmetric",
+        "Exchange.Resolved.no_loop",
+        "Exchange.Resolved.unique",
+        "Exchange.Resolved.basic_usable",
+        "Exchange.Resolved.tree_touches",
+        "Exchange.Resolved.gap",
+        "Exchange.Resolved.split_stable",
+        "Exchange.Resolved.escape",
+        "Exchange.Resolved.metric_old",
+        "Exchange.Resolved.metric_cap",
+        "Exchange.Resolved.abstract_escape"
+      ],
+      "scope": "Separate graph with scaled physical costs. Each ordered demand has its reverse and a unique partner at a used endpoint. The size bound and cost comparison hold for arbitrarily large orders. The physical, metric and arbitrary realization statements concern one exchange.",
+      "statement": "Theorem D",
+      "title": "Maximum degree three"
+    },
+    {
+      "label": "lem:expansion",
+      "line": 211,
+      "page": 2,
+      "roots": [
+        "Exchange.expansion",
+        "Exchange.count_into",
+        "Exchange.into_le",
+        "Exchange.subsets_le",
+        "Exchange.hits_count",
+        "Exchange.numerical_bound",
+        "Exchange.bad_bound",
+        "Exchange.geometric"
+      ],
+      "scope": "The finite draw space is a product of permutation groups. The integer union bound excludes every bad set at every size up to the cutoff.",
+      "statement": "Lemma 1",
+      "title": "Few repeated arms"
+    },
+    {
+      "label": "lem:prices",
+      "line": 298,
+      "page": 3,
+      "roots": [
+        "Exchange.Diagram.minimal",
+        "Exchange.Diagram.stars_opt",
+        "Exchange.Diagram.optimal",
+        "Exchange.Diagram.extended",
+        "Exchange.rail_cost",
+        "Exchange.ratio_nat",
+        "Exchange.ratio_real",
+        "Exchange.Family.high"
+      ],
+      "scope": "All spokes and a single column connect every terminal.",
+      "statement": "Lemma 2",
+      "title": "Ratios and minimality"
+    },
+    {
+      "label": "lem:repeat",
+      "line": 353,
+      "page": 4,
+      "roots": [
+        "Exchange.Diagram.repetitions",
+        "Exchange.missing_arms",
+        "Exchange.Diagram.hubs_active"
+      ],
+      "scope": "Restricting stars to a subset of spokes and then to nonroot terminal pieces cannot increase the excess.",
+      "statement": "Lemma 3",
+      "title": "Repeated visits"
+    },
+    {
+      "label": "lem:arm",
+      "line": 380,
+      "page": 4,
+      "roots": [
+        "Exchange.deleted_bound",
+        "Exchange.early_special_bound",
+        "Exchange.stem_bound",
+        "Exchange.attachment",
+        "Exchange.piece_margin",
+        "Exchange.double_margin",
+        "Exchange.refund_eq",
+        "Exchange.arm_margin"
+      ],
+      "scope": "Nonroot marks give the terminal pieces. The exceptional surcharge has its own indicator.",
+      "statement": "Lemma 4",
+      "title": "The cost of a cut arm"
+    },
+    {
+      "label": "lem:refund",
+      "line": 405,
+      "page": 5,
+      "roots": [
+        "Exchange.special_one",
+        "Exchange.root_lost_load",
+        "Exchange.weighted_arm",
+        "Exchange.roots_paid",
+        "Exchange.Family.freeArms",
+        "Exchange.Diagram.special_hubs"
+      ],
+      "scope": "Counts a lost root component, including when demands are ignored.",
+      "statement": "Lemma 5",
+      "title": "Joint refund"
+    },
+    {
+      "label": "lem:components",
+      "line": 423,
+      "page": 5,
+      "roots": [
+        "Exchange.Diagram.no_marooned",
+        "Exchange.Diagram.collapse",
+        "Exchange.Diagram.class_edges",
+        "Exchange.identify"
+      ],
+      "scope": "A coloring obtained by merging references supplies the existential count. A coarser coloring suffices. The paper also describes the count using final components themselves.",
+      "statement": "Lemma 6",
+      "title": "Rejoining pieces"
+    },
+    {
+      "label": "lem:chains",
+      "line": 671,
+      "page": 8,
+      "roots": [
+        "Exchange.Resolved.basic_forced",
+        "Exchange.Resolved.basic_root",
+        "Exchange.Resolved.tree_touches",
+        "Exchange.Resolved.class_limit",
+        "Exchange.Resolved.separate",
+        "Exchange.Resolved.acyclic",
+        "Exchange.Resolved.minimal_split",
+        "Exchange.Chain.one_break"
+      ],
+      "scope": "Without spoke connectors the additional pairs force every old chain edge. Connectivity is on the support, with unused new-center vertices excluded.",
+      "statement": "Lemma 7",
+      "title": "Forcing chain edges"
+    }
+  ],
+  "inputs": "a0beb84660c9a6a53b97a10a45cba1a4bcb6f9047f4fe5c3bd98cb29c8fa366d",
+  "pdf": "7d5ae903dfaded652546cb417ffae8f172f6cda3920f2233dcf15a80e15fc92c",
+  "source": "f40ed0e3384dad1ccd6606e9ebe6480aa4ab4d99592024fdba41c6ea58405b46",
+  "version": 1
+}

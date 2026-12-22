@@ -1,0 +1,788 @@
+% AI-generated research manuscript. Version 1, 21 December 2026.
+% The layout adapts the article style of steiner-forests/paper/v1
+% (AI-generated manuscript, maintained at LamKappa/research-results).
+% https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
+% Layout source under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+% New title, metadata, notation, text, drawings, proofs and bibliographic entries.
+% Run pdfLaTeX three times. No external figures, styles, or shell escape.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
+            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm}
+% All figures are native TikZ. No external conversion is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\linespread{1.025}
+\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{153F54}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{rust}{HTML}{A33A27}
+\definecolor{slate}{HTML}{485761}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A Linear Lower Bound on Improving Exchanges in Steiner Forest},
+  pdfauthor={AI-generated research manuscript},
+  pdfsubject={AI research candidate. Physical costs, metric links and feasible trajectories.},
+  pdfkeywords={Steiner Forest, generalized Steiner tree, locality gap, exchanges, Lean}}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+\ifdefined\pdftrailerid \pdftrailerid{} \fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Exchanges in Steiner Forest}
+\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=1em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{mainA}{Theorem}
+\newtheorem{mainB}[mainA]{Theorem}
+\newtheorem{mainC}[mainA]{Theorem}
+\newtheorem{mainD}[mainA]{Theorem}
+\renewcommand{\themainA}{\Alph{mainA}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{claim}[lemma]{Claim}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dG}{\mathrm{dist}}
+\newcommand{\arms}{\mathcal A}
+\newcommand{\stars}{\mathcal G}
+\newcommand{\leafset}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\mathrm{trial}}
+\newcommand{\rad}{\mathop{\rm rad}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\defeq}{\mathrel{:=}}
+\tikzset{
+  tree/.style={line width=.75pt,draw=slate,line cap=round,line join=round},
+  term/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.8pt,line width=.85pt},
+  fork/.style={circle,fill=slate,inner sep=0pt,minimum size=3.8pt},
+  chosen/.style={circle,fill=ink,draw=ink,inner sep=0pt,minimum size=5.8pt},
+  guide/.style={draw=slate,densely dashed,line width=.6pt},
+  rededge/.style={draw=rust,line width=1.35pt},
+  emphline/.style={draw=sea,line width=1.35pt}
+}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A Linear Lower Bound on Improving Exchanges\\[2pt] in Steiner Forest\par}
+\vspace{10pt}
+{\large AI-generated research manuscript\par}
+\vspace{3pt}
+{\small AI research candidate \enspace$\cdot$\enspace Version 1
+ \enspace$\cdot$\enspace 21 December 2026\par}
+\end{center}
+
+\begin{abstract}
+For every \(\eps>0\) we construct arbitrarily large Steiner Forest
+instances containing an inclusion-minimal feasible tree of cost more
+than \(2-\eps\) times optimum. Every cheaper solution uses edges from a
+linear number of distinct stars of a fixed optimal forest. An exchange
+may discard any number of old edges, buy arbitrary parts of those
+stars and change the terminal partition. The obstruction persists
+under all additional demands among the terminals, including the
+Steiner Tree case. A sequence of smaller feasible moves must incur
+a linear cost increase before it can improve on the tree.
+We prove versions for metric links, shared physical paths, a uniform
+component penalty, and graphs of maximum degree three with a matching
+of demands. The construction uses independent permutations to control
+how often selected stars can return to the same arm of the tree.
+The principal statements have accompanying Lean proofs.
+\end{abstract}
+
+\section{The size of an exchange}\label{sec:results}
+Let \(G=(V,E)\) be an undirected graph with positive edge costs and
+a set of required vertex pairs. A support \(H\subseteq E\) is feasible
+if each pair is connected in \(H\). Write \(c(H)=\sum_{e\in H}c_e\).
+Multiple uses of one edge cost exactly as much as one use. Removing
+cycles shows that the minimum cost \(\OPT\) over supports equals the
+minimum over forests. We count only vertices incident to a tree when
+discussing that tree's connectedness.
+
+Suppose a current solution is a tree \(T\). One particularly generous
+local test picks a few components of a competing forest and opens
+\emph{all} their edges for possible use. It then chooses the cheapest
+feasible subset of those edges together with the old tree. Even an
+exact test of this kind, with an optimal forest available for proposing
+moves, can leave a tree whose cost is nearly twice optimum.
+
+\begin{mainA}[Physical exchanges]\label{thm:physical}
+For every \(\eps>0\) there is an integer \(W>0\) with the following
+property. For every integer \(s\ge1\) there is a connected graph on
+\(s\le N\le Ws\) vertices with positive integer costs, a set of
+terminal pairs, an inclusion-minimal feasible tree \(T\) and an
+optimal forest \(F\) of disjoint stars. The edges partition as
+\(E=T\mathbin{\dot\cup}F\). Write \(k(H)\) for the number of these
+stars touched by \(H\) and \(a(H)=|H\cap F|\). Then
+\[
+ c(T)>(2-\eps)\OPT,\qquad
+ k(H)\le s\quad\Longrightarrow\quad
+     4c(H)\ge 4c(T)+a(H)                                      \tag{1}
+\]
+for every feasible \(H\). Hence every strict improvement touches more
+than \(N/W\) stars.
+
+The same tree, inequality \((1)\) and ratio to the \emph{new} optimum
+hold simultaneously for every enlargement of the demand set on the
+same terminals. The stars in \(k(H)\) stay fixed. In any of these
+problems, a finite feasible sequence from \(T\) to a cheaper support
+that adds at most \(s/4\) new edges of \(F\) per move attains cost at
+least \(c(T)+s/8\).
+\end{mainA}
+
+The quantification over additional requests includes connecting all
+terminals. In that case the subproblem is Steiner Tree and one can
+seek an entirely new tree. Our statements concern a particular
+starting state. They imply no complexity lower bound on finding a cheap
+solution and no lower bound on the approximation ratio of an algorithm
+with a prescribed initialization or other permissible moves.
+
+\step{Related work}
+The prescribed-pair formulation goes back to work on the generalized
+Steiner problem, including Agrawal, Klein and Ravi~\cite{akr}.
+Gro{\ss} et al.~\cite{gross} allow exchanges that add a path and
+drop many edges. Their method also uses connecting moves and a
+potential with component charges. Traub and Zenklusen~\cite{tz}
+use witnesses and a non-oblivious potential in local search for
+Steiner Tree. These algorithms motivate two questions here. How
+many additions does a strict reduction in physical cost require?
+What happens if an added link is certified by a path that shares
+material with other paths? We keep track of the exact cost convention
+in each answer. Algorithms with guarantees below two for Steiner
+Forest~\cite{ahmadi,gt} use additional structure. Our examples do not
+analyze their executions.
+
+\step{Why the construction works}
+Every leaf belongs to a new star and sits on an old arm. One spoke
+can provide an exit for a piece cut off from that arm. On the first
+visit to an arm, fewer old edges can be removed than on subsequent
+visits. A small family of stars has nearly as many neighboring arms
+as incidences. Its limited number of repeat visits almost cancels
+the cost of the first spoke at each star, which by itself joins
+nothing. A second count controls the number of new connected
+components in the final solution. Both counts apply to the same
+support, including solutions that split the old tree.
+
+\section{The incidence pattern}\label{sec:incidence}
+Choose an integer \(m\ge4\) with \(\eps m>3\), and put
+\[
+ d=10m,\qquad n=2d-2,\qquad
+ B=2(16d^2)^d,\qquad L=2d+B^{4m},\qquad b=Ls.
+\]
+We use \(d\) columns of \(b\) arms each. Write \([j]=\{1,\ldots,j\}\).
+There are \(2d\) layers, indexed by \(\ell\in[d]\times\{0,1\}\).
+The arms are \(\arms=[d]\times[b]\) and the stars are
+\(\stars=([d]\times\{0,1\})\times[b]\). For each column \(i\)
+and layer \(\ell\), choose a permutation \(\pi_{i,\ell}\) of \([b]\).
+Star \((\ell,x)\) meets arm \((i,\pi_{i,\ell}(x))\) in column \(i\).
+Each arm therefore meets one star in every layer.
+
+\begin{lemma}[Few repeated arms]\label{lem:expansion}
+The permutations can be chosen so that every set \(J\subseteq\stars\)
+of \(k\le s\) stars meets a set \(\Gamma(J)\) of arms satisfying
+\[
+ d k-|\Gamma(J)|\le k+\lfloor k/(4m)\rfloor.                    \tag{2}
+\]
+\end{lemma}
+
+\begin{proof}
+Use independent uniform permutations. For \(1\le k\le s\) put
+\(h=\lfloor k/(4m)\rfloor+1\) and \(t=dk-k-h\).
+Then \(k\le t\le dk\le db\), \(2k\le b\), and \(k\le4mh\).
+Failure for a fixed \(J\) implies that all its neighbors belong
+to some \(t\)-set of arms \(U\). If \(j\) of the stars are in a
+particular layer, the corresponding \(j\) images in one column
+form a uniform \(j\)-subset. The chance that all are in \(U\)
+is at most \((2t/b)^j\), since each successive image has at least
+\(b-j+1\ge b/2\) choices. Across columns and layers the exponents sum to
+\(dk\).
+
+For \(q\ge1\) we use \(\binom aq q^q\le(4a)^q\).
+Indeed, \(q^q\le(2q)(2q-1)\cdots(q+1)=q!\binom{2q}{q}\le4^q q!\).
+Summing over \(J,U\), the probability of failure at size \(k\)
+is at most
+\begin{align*}
+ \binom{2db}{k}\binom{db}{t}\Big(\frac{2dk}{b}\Big)^{dk}
+ &\le (8db/k)^{k+t}(2dk/b)^{dk}\\
+ &\le (16d^2)^{dk}(k/b)^h \le 2^{-k}.
+\end{align*}
+The last step follows from \(B^k k^h\le (B^{4m}k)^h\le b^h\).
+The finite sum from \(1\) to \(s\) is strictly below one.
+For \(k=0\) the inequality holds with equality.
+\end{proof}
+
+\section{The two competing solutions}\label{sec:graph}
+Fix permutations from Lemma~\ref{lem:expansion}. Start with a vertex
+\(o\). Each arm has a path from \(o\) through \(v_0,\ldots,v_n\).
+Attach an ordinary terminal to each \(v_j\), \(j<n\), and two end
+terminals to \(v_n\). The arms share only \(o\). Their union is the
+old tree \(T\). Each of the \(n+2=2d\) terminals of an arm represents
+one layer. In column \(i\), give the two end terminals the layers
+\((i,0)\) and \((i,1)\). Assign the remaining layers in any order.
+Every star uses exactly one end terminal.
+
+For each star introduce a new center and run a spoke to each of the
+\(d\) terminals assigned to it by the permutations. These spokes
+form \(F\). Require every pair of terminals in a common star to be
+connected. A request adds no edge. Write \(\leafset\) for the
+set of terminals.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[fork,label=left:\(o\)] (o) at (0,0) {};
+\foreach \i/\p/\nm in {0/1.7/0,1/3.5/1,2/7.0/{n-2},3/8.8/{n-1},4/11.0/n}{
+  \node[fork,label=below:\(v_{\nm}\)] (v\i) at (\p,0) {};
+}
+\draw[tree] (o)--node[above]{\(m\)}(v0)--node[above]{\(m\)}(v1)--(4.7,0);
+\draw[tree] (5.8,0)--(v2)--(v3)--node[above]{\(m-2\)}(v4);
+\node at (5.25,0) {\(\cdots\)};
+\foreach \i in {0,1,2,3}{
+  \node[term] (t\i) at ([yshift=1.1cm]v\i) {};
+  \draw[tree] (v\i)--node[right]{\(m\)}(t\i);
+}
+\node[term] (ta) at (11,1.1) {};
+\node[term] (tb) at (12.9,0) {};
+\draw[tree] (ta)--node[right]{\(m+1\)}(v4)--node[below,pos=.57]{\(m+1\)}(tb);
+\foreach \i in {0,1,2,3,a}{\draw[emphline,densely dashed] (t\i)--++(0,.64);}
+\draw[emphline,densely dashed] (tb)--++(.63,0);
+\node[anchor=west,text=sea] at (4.05,1.54){to distinct stars};
+\end{tikzpicture}
+\caption{One arm of \(T\). Solid edges are old. Each dashed segment
+starts a spoke of cost \(m+1\) to a new center. Each star uses
+terminals on \(d\) distinct arms.}
+\label{fig:arm}
+\end{figure}
+
+Every old edge costs \(m\), with three exceptions per arm. The final
+path edge costs \(m-2\) and the two end pendants cost \(m+1\) each.
+These changes sum to zero. Every spoke costs \(m+1\). In particular,
+\begin{align}
+ c(T)&=db\,m(2n+3), & c(F)&=db(n+2)(m+1), \nonumber\\
+ N&=1+db(4d+1), & W&=1+dL(4d+1).                           \tag{3}
+\end{align}
+The sizes in Theorem~\ref{thm:physical} follow from \(b=Ls\).
+Every graph vertex can reach \(o\).
+
+\begin{lemma}[Cost of the two solutions]\label{lem:prices}
+The tree \(T\) is inclusion-minimal and \(F\) is optimal. After
+adding any demands on \(\leafset\), the same tree is inclusion-minimal
+and its cost is strictly greater than \(2-\eps\) times the new optimum.
+\end{lemma}
+\begin{proof}
+The part below any edge of \(T\) contains a terminal and lies on a
+single arm. Another member of its star lies on a different arm.
+This proves minimality even when further requests are added.
+
+Charge \(m+1\) for every terminal in any feasible support. If its
+spoke is present, use that spoke. Otherwise its pendant must be
+present. An end pendant pays the full charge. An ordinary pendant
+pays \(m\) and its parent must have at least one incident path
+edge present. Without such an edge the parent and the terminal
+could reach no other arm. Charge the remaining unit to one such
+path edge. Each path edge receives at most two unit charges, within
+its cost since \(m\ge4\). Summing proves optimality of \(F\).
+
+A single column of arms meets \emph{every} star. Adding to \(F\)
+the \(b\) full arms of that column joins every terminal to \(o\).
+A common upper bound on all the new optima is therefore
+\[
+ U=c(F)+b\,m(2n+3).
+\]
+Substitution of \(d=10m\) and \(n+2=2d\) gives
+\(m c(T)-(2m-3)U=b(110m^3+722m^2-3m)>0\).
+Thus \(c(T)/\OPT\ge c(T)/U>2-3/m>2-\eps\).
+\end{proof}
+
+\section{Counting what an exchange can remove}\label{sec:count}
+Consider an arbitrary support \(H\), initially without assuming
+feasibility. Let \(R=T\setminus H\) and \(Q=c(R)\). Of the
+\(a=a(H)\) purchased spokes, keep for the count only those at centers
+where at least two were purchased. Denote the set so kept by \(A\),
+its size by \(h\) and the number of its centers by \(k\). Hence
+\(h\ge2k\). At a center with just one spoke, the spoke cannot join
+two old pieces. Its full cost remains in the identity
+\[
+ c(H)+Q=c(T)+(m+1)a.                                          \tag{4}
+\]
+Assume \(k(H)\le s\) when applying the bounds that use expansion.
+
+Cut \(T\) at \(R\). The piece containing \(o\) is the root piece.
+For every arm \(i\), let \(p_i\) count nonroot pieces carrying at
+least one terminal and \(y_i\) those carrying an endpoint of \(A\).
+Write
+\[
+ p=\sum_i p_i,\qquad y=\sum_i y_i,\qquad
+ l=|\{i:y_i>0\}|,\qquad I=\one\{\text{the root piece has no terminal}\}.
+\]
+A nonroot piece belongs to only one arm. A terminal on the root
+piece contributes to neither count. Let \(J\) be the set of the
+\(k\) centers and put \(f=\lfloor k/(4m)\rfloor\).
+
+\begin{lemma}[Repeated visits]\label{lem:repeat}
+We have \(y-l\le k+f\).
+\end{lemma}
+\begin{proof}
+Restrict the incidences of the full stars in \(J\) to \(A\).
+Removing an incidence removes at most one neighboring arm, so the
+number of incidences minus the number of arms cannot increase.
+If \(h_i\) is the number of kept spokes on arm \(i\), then
+\[
+ y-l=\sum_i(y_i-1)_+\le\sum_i(h_i-1)_+
+ \le dk-|\Gamma(J)|\le k+f .
+\]
+In particular the bound applies to partially purchased stars.
+\end{proof}
+
+\subsection{The count on a single arm}
+Fix an arm. In this subsection let \(D\) count its removed pendants,
+\(K\) its removed path edges, \(e\) its removed end pendants and
+\(j\in\{0,1\}\) the removal of the last path edge. Set \(q=K+D\) and
+\(P=p_i\). The refund \(Q_i\) on the arm satisfies
+\[
+ Q_i=mq+e-2j.
+\]
+We need a one-unit exception only for an arm whose sole removed edge
+is an end pendant. Set \(\sigma_i=1\) for this configuration and
+zero otherwise.
+
+\begin{lemma}[Arm inequality]\label{lem:arm}
+If \(q>0\), then \(q+1\le2P\) and
+\(Q_i+m\le2mP+\sigma_i\).
+\end{lemma}
+\begin{proof}
+Every removed pendant isolates its terminal, so \(D\le P\).
+For a removed path edge entering \(v_t\), use the terminal at
+\(v_t\), taking the first of the two if \(t=n\). It is isolated or
+it stays at \(v_t\). Different such cuts give distinct nonroot
+terminal pieces. Thus \(K\le P\). If we use only cuts entering
+\(v_t\) with \(t<n\), we can also count every isolated end terminal.
+Consequently \(K-j+e\le P\). Finally, when \(K>0\) and \(e<2\),
+some attached end terminal lies off the root piece, so \(D+1\le P\).
+
+If \(K=0\), then \(q=D\le P\). If \(K>0\) we have \(D+1\le P\)
+or \(e=2\) and \(K+1\le P\). In all cases \(q+1\le2P\).
+For the price bound we need only examine \(e>0\) and \(j=0\).
+When \(e=2\), we have \(K+2\le P\). When \(e=1\) and \(K>0\),
+we have both \(K+1\le P\) and \(D+1\le P\). When \(K=0\)
+and \(D\ge2\), again \(q+2\le2P\). The extra unit of slack in
+each of these cases has value \(m\ge e\). The remaining case is
+precisely \(\sigma_i=1\).
+\end{proof}
+
+\subsection{A refund bound without demand feasibility}
+\begin{lemma}[Total refund]\label{lem:refund}
+For every support using at most \(s\) stars,
+\[
+                 Q+ml+2mI\le2mp+k .                           \tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:arm} on every arm with \(y_i>0\). A unit
+exception there means the sole nonroot terminal piece is the isolated
+end terminal. This terminal has a spoke in \(A\). Each star has only
+one end terminal, so there are at most \(k\) such units.
+An arm with \(y_i=0\) can be charged at most \(2mp_i\), with
+slack at least \(m-1\) if it has a cut. When \(I=1\), every arm
+has a cut, and at least \(db-ds\ge3\) arms are untouched by \(A\).
+Their combined slack is at least \(2m\). This proves \((5)\).
+\end{proof}
+
+\section{Feasibility and the cost increase}\label{sec:physical}
+\begin{lemma}[Rejoining the pieces]\label{lem:components}
+If \(H\) is feasible, then \(p=y\) and there is a nonnegative
+integer \(r\) for which
+\[
+                       y+k\le h+r,\qquad dr\le h.              \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+A nonroot terminal piece with no endpoint of \(A\) cannot reach
+another arm. Every terminal has a required partner on another arm,
+which proves \(p=y\). Count the root piece, even if it contains no
+terminal. Start with it and the \(y\) nonroot terminal pieces. A
+center with \(h'\ge2\) spokes can reduce the count by at most
+\(h'-1\). The first spoke reaches the center and each of the others
+can identify at most two current pieces. Let \(r\) count final components carrying terminals and omitting \(o\).
+The final count is \(1+r\), so \(1+y-(h-k)\le1+r\).
+
+Each of the \(r\) components contains all the terminals of at least
+one star. Those terminals occupy \(d\) distinct arms. Within this
+component each arm needs its own spoke of \(A\) to reach any other
+arm, since the component excludes \(o\). Spokes counted in different
+components are disjoint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:physical}]
+Lemma~\ref{lem:prices} gives the ratio and minimality. Combining
+\((5)\), Lemma~\ref{lem:repeat} and \((6)\) gives
+\begin{align*}
+ Q&\le 2my-ml+k\\
+  &\le m(y+k)+mf+k\\
+  &\le mh+mr+mf+k\\
+  &\le mh+h/10+k/4+k \le (m+3/4)h .
+\end{align*}
+Here \(d=10m\), \(4mf\le k\), and \(2k\le h\). By \((4)\) and
+\(h\le a\), the cost increase is at least \(a/4\). Every step
+used only the original demands, so the conclusion holds after
+arbitrary additions to them.
+
+For a sequence \(H_0=T,\ldots,H_j\) ending at smaller cost, the
+spoke count starts at zero and ends above \(s\). It increases by
+at most \(s/4\) per move. At the first index with at least \(s/2\)
+spokes it is at most \(3s/4\), so \((1)\) gives the required
+increase of \(s/8\).
+\end{proof}
+
+The count in \((6)\) is the place where the actual requests matter.
+The number of identifications at the new centers alone does not
+control how many final terminal components may remain. The product
+\(dr\) uses the requirement that all \(d\) terminals of one star
+reach each other. It allows the old tree to split.
+
+\section{Metric links and shared paths}\label{sec:metric}
+A link joins any two graph vertices and has length equal to their
+shortest-path distance. Fix a retained subset \(P\subseteq T\) and
+a finite family \(K\) of links. The abstract graph uses \(P\) and
+the links with their displayed endpoints. Require this graph to
+satisfy the demands. A physical realization is any support containing
+\(P\) in which the endpoints of each link can reach each other.
+Thus different links may share arbitrary portions of their paths.
+A point used to join abstract links must appear in the abstract
+graph. Counting a set of directed pairs suffices, since identical
+copies can be dropped when looking for a cheaper solution.
+
+\begin{mainB}[Metric and physical costs]\label{thm:metric}
+For the graphs of Theorem~\ref{thm:physical}, put \(D_0=2(n+3)\).
+If the abstract graph is feasible and either
+\[
+ c(P)+\sum_{xy\in K}\dG(x,y)<c(T)
+ \quad\text{or}\quad
+ \text{some physical realization has cost below }c(T),
+\]
+then \(D_0|K|>s\) and \(WD_0|K|>N\). The metric length of every
+old edge equals its original cost. A feasible sequence starting with
+\(P=T\) and no links, adding at most \(s/(4D_0)\) links per step
+and ending at smaller \emph{additive metric cost}, incurs additive
+metric cost at least \(c(T)+s/8\) somewhere. These conclusions
+permit the additional requests in Theorem~\ref{thm:physical}.
+\end{mainB}
+
+\begin{proof}
+A route bypassing an old edge must use a spoke. Each spoke costs
+\(m+1\), at least the cost of any old edge. Every vertex can reach
+\(o\) within \((n+3)(m+1)\) by first going to a terminal if needed.
+The diameter is at most \(D_0(m+1)\).
+
+For each link fix a shortest path. The union of their paths and \(P\)
+is one physical realization. If another realization is supplied,
+choose the cheaper of the two. In either case obtain a feasible
+support of cost below \(c(T)\) and at most
+\[
+                    c(P)+(m+1)D_0 |K|.
+\]
+Every spoke is outside \(P\) and costs \(m+1\), so at most \(D_0|K|\)
+spokes occur in the chosen union. Apply Theorem~\ref{thm:physical}.
+
+For the sequence, use the same fixed shortest path for a link each
+time it occurs. Restoring old edges adds no spokes, and each new
+link adds at most \(D_0\). The physical cost is bounded above by
+the additive cost at every step. The sequence conclusion now follows
+from Theorem~\ref{thm:physical}.
+\end{proof}
+
+\step{Accounting for references}
+If a potential dominates the physical cost and starts at \(c(T)\),
+a strict one-step decrease satisfies the second test in
+Theorem~\ref{thm:metric}. For example, a charge \(c_e H_{q_e}\)
+with \(H_j=\sum_{i=1}^j1/i\) for \(j\) nonnegative and \(q_e\)
+the number of references to edge \(e\) has this property when
+each old edge is initially its own sole witness. An encoding with
+higher initial potential may have room to decrease while physical
+cost stays unchanged. The sequence proof also relies on the
+fixed paths. Replacing a whole family of overlapping paths at
+one step can change many actual spokes.
+
+\section{A uniform component penalty}\label{sec:trial}
+Here we drop feasibility altogether. For a physical support \(H\)
+and a set \(K\) of temporary links on the graph vertices, let
+\(C(H,K)\) be the number of connected components containing a terminal
+after adjoining the temporary links. Isolated terminals count.
+Define
+\[
+          \tr(H,K)=c(H)+2m\big(C(H,K)+|K|\big).
+\]
+A temporary link has a fixed charge \(2m\), independently of its
+metric length. This objective models a trial in which each component
+is charged its largest terminal prize and all prizes agree. It is a
+separate test from physical feasibility.
+
+\begin{mainC}[Uniform prizes]\label{thm:trial}
+On the same graphs, all distinct terminals are at distance at least
+\(2(m+1)\). The tree strictly improves on the empty trial, yet
+\[
+ \tr(T,\varnothing)=c(T)+2m\le\tr(H,K)
+              \qquad\text{whenever } k(H)\le s                 \tag{7}
+\]
+for arbitrary \(H,K\). The star trial has value at most
+\(c(F)+2m(2db)\).
+\end{mainC}
+
+\begin{proof}
+For each terminal \(x\) put potential \(m+1\) at \(x\), one at
+its parent if \(x\) is ordinary, and zero elsewhere. For distinct
+\(x,y\) the difference of their two potential functions changes
+by at most the cost of each edge. On an old path edge it changes by
+at most two. On a pendant only the potential of its own terminal
+can change, and on a spoke the change is at most \(m+1\). The
+difference between its values at \(x\) and \(y\) is \(2(m+1)\).
+The empty trial pays \(2mdb(n+2)\), exceeding the tree trial by
+\(m(db-2)>0\). Each star connects its own terminals, proving the
+star bound.
+
+Use the notation of Section~\ref{sec:count}. Put \(u=p+1-I\)
+and \(c_0=C(H,K)+|K|\). Two bounds hold without feasibility,
+\[
+                     u+k\le c_0+h,\qquad u\le c_0+y .            \tag{8}
+\]
+There are \(u\) old pieces carrying terminals. The \(h\) spokes at
+the \(k\) counted centers merge at most \(h-k\) of these pieces,
+and a temporary link reduces their count by at most one. This is
+the first bound. For the second, only the \(y\) nonroot pieces with
+kept spokes and possibly the root piece can be merged by the centers.
+At most \(y\) mergers between terminal pieces result, including
+mergers through an empty root piece. Again charge at most one
+additional merger per temporary link.
+
+Adding \((8)\) gives \(2p+2-2I\le2c_0+h+y-k\). Combining
+this with \((5)\) yields
+\[
+ Q+2m\le 2mc_0+mh + m(y-l-k)+k
+          \le 2mc_0+mh+mf+k\le 2mc_0+(m+1)a.
+\]
+For the last inequality use \(mf\le k/4\) and \(2k\le h\le a\).
+Equation \((4)\) proves \((7)\).
+\end{proof}
+
+The scale of this test matches a trial with edge costs divided by
+\(m/(m+1)\), component prizes \(2(m+1)\), and the same temporary
+edge price, after multiplying the whole trial by \(m/(m+1)\).
+Stability concerns the stated trial value at \(T\).
+
+\section{Resolving high degrees}\label{sec:split}
+We finish by changing the graph so that neither high degrees nor
+repeated demand endpoints are needed for the one-step obstruction.
+
+\begin{mainD}[Maximum degree three]\label{thm:degree}
+For every \(\eps>0\) there are a constant \(U_0>0\) and connected
+graphs of unbounded order \(N'\) with positive integer costs, maximum
+degree three and a matching of demands. They have an inclusion-minimal
+feasible tree \(T'\) with \(c'(T')>(2-\eps)\OPT'\).
+Every cheaper feasible support adds more than \(N'/U_0\) edges
+outside \(T'\). With the abstract feasibility requirement of
+Theorem~\ref{thm:metric}, every cheaper additive or physically realized
+exchange needs more than \(N'/U_0\) links. The edges of \(T'\) retain
+their costs in the metric closure.
+\end{mainD}
+
+\subsection{Ports and requests}
+Give every incidence of an original edge its own port. At a terminal
+\(x\) give each of the \(d\) columns a separate request port
+\((x,i)\), including the unused port for its own column. Replace
+each vertex \(v\) by a chain with two fresh ends and with all its
+ports at distinct interior positions. An original edge becomes a
+connector between its two incidence ports. This gives degree at most
+three. Write \(q_0\) for the total number of chain edges. Charge one
+per chain edge and multiply original costs by \(M=8(q_0+1)\)
+on the connectors.
+
+For different terminals \(x,y\) in one star, join by a request the
+port \((x,i_y)\) to \((y,i_x)\), where \(i_x,i_y\) are their
+columns. Each column supplies exactly one terminal to the star.
+Thus these requests form a matching. At each vertex of the old
+tree add one more demand between the two fresh ends of its chain.
+New star centers have no such demand. No endpoint is used twice.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[tree] (0,0)--(12,0);
+\foreach \x in {0,12}{\node[term] at (\x,0) {};}
+\foreach \x in {2,4.5,9.5}{
+  \draw[tree] (\x,0)--++(0,.88);
+  \node[fork] at (\x,0) {};
+}
+\node[chosen] at (7,0) {};
+\draw[guide] (7,0)--(7,1.03);
+\node[above] at (7,1.03){partner port};
+\node[above] at (3.25,.88){connectors};
+\draw[rededge,densely dashed] (0,-.12) to[out=-18,in=-162] (12,-.12);
+\node[below,text=rust] at (6,-1.35){one demand across the chain};
+\node[above] at (0,0){first};
+\node[above] at (12,0){last};
+\end{tikzpicture}
+\caption{Resolving an old vertex. Each interior position supports at
+most one connector or one demand endpoint. Dashed lines depict
+requests and carry no material. The port count is schematic.}
+\label{fig:chain}
+\end{figure}
+
+Let \(T'\) consist of the old connectors and precisely the chains
+of old vertices. The graph is connected, and \(T'\) connects all
+requests. Contracting the chains sends every feasible support to
+one satisfying the original requests. Buying the star connectors and
+all chains gives a competing support of cost at most
+\(M c(F)+q_0\le MU\), with \(U\) from Lemma~\ref{lem:prices}.
+Since \(c'(T')\ge M c(T)\), the ratio is strictly greater than
+\(2-\eps\).
+
+\subsection{Forcing the chain edges}
+\begin{lemma}\label{lem:chains}
+The support \(T'\) is a tree. Every feasible support without a
+spoke connector contains \(T'\).
+\end{lemma}
+\begin{proof}
+Add the chains of all unused star centers to \(T'\) and call the
+result \(M_0\). Its components are the connected old part and one
+isolated chain per star. Replacing a vertex by a chain increases the
+vertex and edge counts by the same amount. Thus \(M_0\) has exactly
+\(N'-1-|\stars|\) edges, and it is a forest. In particular the
+old part is a tree.
+
+Any feasible support with no spoke connector lies in \(M_0\).
+On contraction it must contain all old edges by minimality of \(T\).
+In \(M_0\) the unique path joining the fresh ends of each old
+chain uses the entire chain. The additional requests therefore
+force every old chain edge. This proves both the assertion and
+inclusion-minimality of \(T'\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree}]
+Write \(H\) for the projection of a cheaper feasible support \(H'\).
+If it uses a spoke, then \(k(H)>s\). Otherwise \((1)\) would imply
+\[
+ c'(H')\ge Mc(H)\ge Mc(T)+M/4>Mc(T)+q_0\ge c'(T').
+\]
+If it uses no spoke, Lemma~\ref{lem:chains} precludes improvement.
+Hence every cheaper support adds more than \(s\) spoke connectors.
+A path bypassing any one edge of \(T'\) must also use a spoke
+connector, and so the old lengths remain shortest.
+
+There are \(2|E|+d|\leafset|\) ports and exactly two further vertices
+per original vertex, so \(N\le N'\le(6+d)N\). Write
+\(D=(m+1)D_0\) and \(D'=2D+2\). The new diameter is at most \(MD'\).
+To see this, lift walks between original vertices using the first
+point of each chain. A lifted edge of cost \(c_e\) uses its
+connector and at most two whole chains, at cost at most \(2Mc_e\)
+since \(c_e\ge1\). Reaching arbitrary endpoints adds at most
+\(2q_0\).
+
+As in Theorem~\ref{thm:metric}, compare any given physical realization
+to the simultaneous shortest-path replacement. Beyond the retained
+subset of \(T'\) the cheaper realization costs at most \(MD'|K|\).
+Every spoke connector costs \(M(m+1)\). Thus \(s<D'|K|\) whenever
+the exchange improves. Taking \(U_0=(6+d)W(1+D')\) proves both
+bounds on the number of additions.
+\end{proof}
+
+\section{Evidence and scope}\label{sec:verification}
+The Lean entry point is \code{Exchange.complete} in
+\code{RP/Exchange/Subcubic.lean}. It binds the four statements to
+the same choice of parameters. The first three use the original graph
+and the fourth uses its port expansion. The proof of existence uses
+integer counts of permutations. No random search for a particular
+instance is required. The formal proof counts the images of colors
+that are constant along purchased edges. In the proof of \((6)\)
+it can use a coarsening of the final components, since each remaining
+nonroot color still needs \(d\) distinct incident spokes. The
+verification record gives declaration names, dependency versions,
+axiom checks and reproducible commands.
+
+The construction rules out an inference from local optimality and
+physical cost alone. It leaves open what one can infer from a
+particular algorithm's initial state, a different potential with
+room to decrease, or the ability to change a larger part of the
+support. The statements are existential and carry no bound on the
+time needed to generate the permutation family.
+
+\step{Contributions and review}
+Chang Xu initiated the broader investigation of Steiner Forest,
+emphasized the role of the demand partition and shared physical
+edges, and requested analysis beyond special cases and formal
+verification. The specific examples, proofs, Lean development
+and manuscript were produced by AI systems including OpenAI Codex.
+Separate AI checks are described in the accompanying verification
+record. No human review of the complete proof, peer review or
+priority is claimed.
+
+\step{Reuse}
+The article adapts the layout of
+\href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{the k-Sum and k-median paper}
+in the LamKappa research archive, supplied under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The text, figures, mathematics, metadata and references were replaced.
+The formalization uses the finite graph and reachability definitions
+of the earlier \href{https://github.com/LamKappa/research-results/tree/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation/formal/Research/Graph.lean}{Steiner Forest development}.
+See the included rights notice for license terms.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\markright{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+\bibitem{akr} A.~Agrawal, P.~Klein and R.~Ravi.
+When trees collide: An approximation algorithm for the generalized
+Steiner problem on networks.
+\emph{SIAM Journal on Computing} 24(3), 440--456 (1995).
+\doi{10.1137/S0097539792236237}.
+\bibitem{ahmadi} A.~Ahmadi, I.~Gholami, M.~Hajiaghayi,
+P.~Jabbarzade and M.~Mahdavi. Breaking a long-standing barrier:
+\(2-\varepsilon\) approximation for Steiner Forest.
+\arxiv{2504.11398}.
+\bibitem{gross} M.~Gro{\ss}, A.~Gupta, A.~Kumar, J.~Matuschke,
+D.~R.~Schmidt, M.~Schmidt and J.~Verschae.
+A local-search algorithm for Steiner Forest. ITCS 2018, article 31.
+\doi{10.4230/LIPIcs.ITCS.2018.31}. \arxiv{1707.02753}.
+\bibitem{gt} A.~Gupta and V.~Traub. Steiner Forest: A simplified
+better-than-2 approximation. \arxiv{2511.18460}.
+\bibitem{tz} V.~Traub and R.~Zenklusen. Local search for weighted
+tree augmentation and Steiner Tree. \arxiv{2107.07403}.
+\end{thebibliography}
+\endgroup
+\end{document}

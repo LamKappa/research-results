@@ -1,0 +1,1186 @@
+{
+  "Exchange.Bounded.access": {
+    "line": 46,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.Bounded.actual": {
+    "line": 52,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.Bounded.bound": {
+    "line": 22,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Bounded.capCost": {
+    "line": 57,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.Bounded.direct": {
+    "line": 45,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Bounded.metric": {
+    "line": 25,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Bounded.routes": {
+    "line": 41,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Bounded.shortest": {
+    "line": 17,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Bounded.switch": {
+    "line": 65,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.Chain.at_owner": {
+    "line": 21,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.const_on_chain": {
+    "line": 86,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.count_links": {
+    "line": 80,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.count_points": {
+    "line": 75,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.count_width": {
+    "line": 71,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.distinct_ends": {
+    "line": 41,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.in_middle": {
+    "line": 22,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.inject_first": {
+    "line": 38,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.inject_last": {
+    "line": 39,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.inject_left": {
+    "line": 28,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.inject_place": {
+    "line": 57,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.inject_right": {
+    "line": 33,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.one_break": {
+    "line": 94,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.place_first": {
+    "line": 45,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Chain.place_last": {
+    "line": 49,
+    "source": "formal/RP/Exchange/Chain.lean"
+  },
+  "Exchange.Diagram.active_sub": {
+    "line": 73,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.add_step": {
+    "line": 124,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.adjacent": {
+    "line": 74,
+    "source": "formal/RP/Exchange/Separation.lean"
+  },
+  "Exchange.Diagram.all_charged": {
+    "line": 117,
+    "source": "formal/RP/Exchange/Separation.lean"
+  },
+  "Exchange.Diagram.all_connected": {
+    "line": 65,
+    "source": "formal/RP/Exchange/Optimum.lean"
+  },
+  "Exchange.Diagram.all_contacts": {
+    "line": 109,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.all_stars": {
+    "line": 152,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.arm_lower": {
+    "line": 12,
+    "source": "formal/RP/Exchange/Optimum.lean"
+  },
+  "Exchange.Diagram.arm_root": {
+    "line": 145,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.attached": {
+    "line": 42,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.Diagram.base_admissible": {
+    "line": 36,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.Diagram.cap": {
+    "line": 104,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Diagram.class_edges": {
+    "line": 112,
+    "source": "formal/RP/Exchange/Collapse.lean"
+  },
+  "Exchange.Diagram.collapse": {
+    "line": 73,
+    "source": "formal/RP/Exchange/Collapse.lean"
+  },
+  "Exchange.Diagram.colored": {
+    "line": 108,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.contact_count": {
+    "line": 114,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.disconnected_paid": {
+    "line": 59,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.Diagram.distinct_rail": {
+    "line": 85,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.Diagram.extended": {
+    "line": 52,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.Diagram.full_admissible": {
+    "line": 39,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.Diagram.full_card": {
+    "line": 99,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.full_touched": {
+    "line": 106,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.hubs_active": {
+    "line": 74,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.invariant": {
+    "line": 91,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.leaf_short": {
+    "line": 79,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Diagram.local_bound": {
+    "line": 106,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.Diagram.located": {
+    "line": 81,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.Diagram.minimal": {
+    "line": 42,
+    "source": "formal/RP/Exchange/Optimum.lean"
+  },
+  "Exchange.Diagram.multiple": {
+    "line": 76,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.no_discount": {
+    "line": 110,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Diagram.no_marooned": {
+    "line": 83,
+    "source": "formal/RP/Exchange/Collapse.lean"
+  },
+  "Exchange.Diagram.old_acyclic": {
+    "line": 81,
+    "source": "formal/RP/Exchange/Optimum.lean"
+  },
+  "Exchange.Diagram.old_all": {
+    "line": 149,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.old_connected": {
+    "line": 76,
+    "source": "formal/RP/Exchange/Optimum.lean"
+  },
+  "Exchange.Diagram.old_extended": {
+    "line": 58,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.Diagram.old_serves": {
+    "line": 61,
+    "source": "formal/RP/Exchange/Optimum.lean"
+  },
+  "Exchange.Diagram.old_step": {
+    "line": 122,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.one_edge": {
+    "line": 57,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Diagram.optimal": {
+    "line": 31,
+    "source": "formal/RP/Exchange/Optimum.lean"
+  },
+  "Exchange.Diagram.optimum_exists": {
+    "line": 71,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.Diagram.original": {
+    "line": 64,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.Diagram.rail": {
+    "line": 76,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.Diagram.repetitions": {
+    "line": 117,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.restrict_colors": {
+    "line": 88,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.Diagram.reverse": {
+    "line": 127,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.root_short": {
+    "line": 88,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Diagram.special_count": {
+    "line": 100,
+    "source": "formal/RP/Exchange/Separation.lean"
+  },
+  "Exchange.Diagram.special_hubs": {
+    "line": 71,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.Diagram.spine_root": {
+    "line": 132,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.Diagram.spine_short": {
+    "line": 60,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.Diagram.star_acyclic": {
+    "line": 106,
+    "source": "formal/RP/Exchange/Optimum.lean"
+  },
+  "Exchange.Diagram.stars_opt": {
+    "line": 78,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.Diagram.sum_spike": {
+    "line": 90,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.Diagram.supply": {
+    "line": 77,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.Diagram.two_sides": {
+    "line": 85,
+    "source": "formal/RP/Exchange/Separation.lean"
+  },
+  "Exchange.Family.apart": {
+    "line": 81,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.Family.barrier": {
+    "line": 89,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.Family.freeArms": {
+    "line": 21,
+    "source": "formal/RP/Exchange/Trial.lean"
+  },
+  "Exchange.Family.high": {
+    "line": 39,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.Family.large": {
+    "line": 22,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.Family.large_b": {
+    "line": 23,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.Family.metric": {
+    "line": 88,
+    "source": "formal/RP/Exchange/Sequences.lean"
+  },
+  "Exchange.Family.metric_barrier": {
+    "line": 39,
+    "source": "formal/RP/Exchange/Sequences.lean"
+  },
+  "Exchange.Family.physical": {
+    "line": 36,
+    "source": "formal/RP/Exchange/Physical.lean"
+  },
+  "Exchange.Family.pointwise": {
+    "line": 48,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.Family.short_metric": {
+    "line": 128,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.Family.short_physical": {
+    "line": 104,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.Family.strict": {
+    "line": 54,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.Family.trial_bound": {
+    "line": 41,
+    "source": "formal/RP/Exchange/Trial.lean"
+  },
+  "Exchange.Family.trial_old": {
+    "line": 70,
+    "source": "formal/RP/Exchange/Trial.lean"
+  },
+  "Exchange.Family.trial_profit": {
+    "line": 108,
+    "source": "formal/RP/Exchange/Trial.lean"
+  },
+  "Exchange.Family.trial_result": {
+    "line": 96,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.Family.vertices": {
+    "line": 26,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.Resolved.abstract_escape": {
+    "line": 118,
+    "source": "formal/RP/Exchange/SplitMetric.lean"
+  },
+  "Exchange.Resolved.access": {
+    "line": 76,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.acyclic": {
+    "line": 127,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.added_bound": {
+    "line": 77,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.all_inl": {
+    "line": 25,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.all_inr": {
+    "line": 27,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.all_int": {
+    "line": 32,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.all_mat": {
+    "line": 31,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.along": {
+    "line": 78,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.backup_bound": {
+    "line": 83,
+    "source": "formal/RP/Exchange/SplitMetric.lean"
+  },
+  "Exchange.Resolved.backup_cap": {
+    "line": 60,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.backup_ok": {
+    "line": 11,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.base_mat": {
+    "line": 30,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.basic_forced": {
+    "line": 23,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.basic_high": {
+    "line": 47,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.basic_inl": {
+    "line": 21,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.basic_inr": {
+    "line": 23,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.basic_low": {
+    "line": 53,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.basic_root": {
+    "line": 42,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.basic_subset": {
+    "line": 9,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.basic_usable": {
+    "line": 50,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.class_limit": {
+    "line": 90,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.cost_cap": {
+    "line": 47,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.cost_split": {
+    "line": 37,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.degree": {
+    "line": 63,
+    "source": "formal/RP/Exchange/SplitGraph.lean"
+  },
+  "Exchange.Resolved.escape": {
+    "line": 113,
+    "source": "formal/RP/Exchange/SplitMetric.lean"
+  },
+  "Exchange.Resolved.gap": {
+    "line": 93,
+    "source": "formal/RP/Exchange/SplitMetric.lean"
+  },
+  "Exchange.Resolved.home": {
+    "line": 9,
+    "source": "formal/RP/Exchange/SplitMetric.lean"
+  },
+  "Exchange.Resolved.int": {
+    "line": 19,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.lift_all": {
+    "line": 91,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.lift_feasible": {
+    "line": 104,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.mat": {
+    "line": 17,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.metric_cap": {
+    "line": 50,
+    "source": "formal/RP/Exchange/SplitMetric.lean"
+  },
+  "Exchange.Resolved.metric_old": {
+    "line": 63,
+    "source": "formal/RP/Exchange/SplitMetric.lean"
+  },
+  "Exchange.Resolved.minimal_split": {
+    "line": 116,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.no_loop": {
+    "line": 38,
+    "source": "formal/RP/Exchange/SplitGraph.lean"
+  },
+  "Exchange.Resolved.old_inclusion": {
+    "line": 65,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.old_only": {
+    "line": 16,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.old_parents": {
+    "line": 14,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.order_ge": {
+    "line": 117,
+    "source": "formal/RP/Exchange/SplitGraph.lean"
+  },
+  "Exchange.Resolved.order_le": {
+    "line": 104,
+    "source": "formal/RP/Exchange/SplitGraph.lean"
+  },
+  "Exchange.Resolved.original": {
+    "line": 68,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.positive_new": {
+    "line": 72,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.project": {
+    "line": 51,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.separate": {
+    "line": 106,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.size_aug": {
+    "line": 64,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.split_stable": {
+    "line": 97,
+    "source": "formal/RP/Exchange/SplitCosts.lean"
+  },
+  "Exchange.Resolved.subcubic": {
+    "line": 31,
+    "source": "formal/RP/Exchange/Subcubic.lean"
+  },
+  "Exchange.Resolved.symmetric": {
+    "line": 32,
+    "source": "formal/RP/Exchange/SplitGraph.lean"
+  },
+  "Exchange.Resolved.transfer": {
+    "line": 21,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.tree_touches": {
+    "line": 56,
+    "source": "formal/RP/Exchange/SplitTree.lean"
+  },
+  "Exchange.Resolved.trip_lift": {
+    "line": 28,
+    "source": "formal/RP/Exchange/SplitMetric.lean"
+  },
+  "Exchange.Resolved.unique": {
+    "line": 44,
+    "source": "formal/RP/Exchange/SplitGraph.lean"
+  },
+  "Exchange.Resolved.unit_pos": {
+    "line": 98,
+    "source": "formal/RP/Exchange/SplitGraph.lean"
+  },
+  "Exchange.Resolved.walk_in": {
+    "line": 85,
+    "source": "formal/RP/Exchange/Projection.lean"
+  },
+  "Exchange.Resolved.weight_pos": {
+    "line": 99,
+    "source": "formal/RP/Exchange/SplitGraph.lean"
+  },
+  "Exchange.add_cost": {
+    "line": 81,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.add_surcharges": {
+    "line": 26,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.advance": {
+    "line": 19,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.amount_le": {
+    "line": 38,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.amount_many": {
+    "line": 43,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.amount_one": {
+    "line": 41,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.amount_union": {
+    "line": 33,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.arm_cost": {
+    "line": 27,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.arm_margin": {
+    "line": 129,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.arm_size": {
+    "line": 19,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.at_center": {
+    "line": 19,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.at_leaf": {
+    "line": 16,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.at_pair": {
+    "line": 35,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.at_parent": {
+    "line": 27,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.at_stem": {
+    "line": 22,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.attachment": {
+    "line": 112,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.backwards": {
+    "line": 61,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.bad_bound": {
+    "line": 21,
+    "source": "formal/RP/Exchange/Expansion.lean"
+  },
+  "Exchange.branch_size": {
+    "line": 42,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.changed_spokes": {
+    "line": 8,
+    "source": "formal/RP/Exchange/Sequences.lean"
+  },
+  "Exchange.charges": {
+    "line": 67,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.cheap_piece_count": {
+    "line": 97,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.class_count": {
+    "line": 62,
+    "source": "formal/RP/Exchange/Collapse.lean"
+  },
+  "Exchange.color_price": {
+    "line": 81,
+    "source": "formal/RP/Exchange/Penalties.lean"
+  },
+  "Exchange.complete": {
+    "line": 72,
+    "source": "formal/RP/Exchange/Subcubic.lean"
+  },
+  "Exchange.cost_new": {
+    "line": 113,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.count_bill": {
+    "line": 9,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.count_into": {
+    "line": 48,
+    "source": "formal/RP/Exchange/Counting.lean"
+  },
+  "Exchange.crossing": {
+    "line": 67,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.cut_nonroot": {
+    "line": 48,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.cut_stem": {
+    "line": 40,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.deleted_bound": {
+    "line": 30,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.diagram_of_draw": {
+    "line": 28,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.double_margin": {
+    "line": 115,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.early_card": {
+    "line": 55,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.early_special_bound": {
+    "line": 77,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.early_sub": {
+    "line": 68,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.end_card": {
+    "line": 62,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.end_sub": {
+    "line": 72,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.exchange_theorem": {
+    "line": 104,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.expansion": {
+    "line": 72,
+    "source": "formal/RP/Exchange/Expansion.lean"
+  },
+  "Exchange.from_edges": {
+    "line": 109,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.geometric": {
+    "line": 53,
+    "source": "formal/RP/Exchange/Expansion.lean"
+  },
+  "Exchange.has_cut": {
+    "line": 104,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.hits_count": {
+    "line": 79,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.hits_of_subset": {
+    "line": 71,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.hub_size": {
+    "line": 20,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.hub_where": {
+    "line": 30,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.identify": {
+    "line": 9,
+    "source": "formal/RP/Exchange/Collapse.lean"
+  },
+  "Exchange.image_mono_map": {
+    "line": 33,
+    "source": "formal/RP/Exchange/Penalties.lean"
+  },
+  "Exchange.images_size": {
+    "line": 26,
+    "source": "formal/RP/Exchange/Counting.lean"
+  },
+  "Exchange.indicator'": {
+    "line": 37,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.into_le": {
+    "line": 75,
+    "source": "formal/RP/Exchange/Counting.lean"
+  },
+  "Exchange.is_on": {
+    "line": 22,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.kept_count": {
+    "line": 49,
+    "source": "formal/RP/Exchange/Separation.lean"
+  },
+  "Exchange.kept_new": {
+    "line": 106,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.kept_old": {
+    "line": 104,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.larger": {
+    "line": 24,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.lastCut_le": {
+    "line": 22,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.layer_size": {
+    "line": 21,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.leaf_size": {
+    "line": 45,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.lift_color": {
+    "line": 67,
+    "source": "formal/RP/Exchange/Penalties.lean"
+  },
+  "Exchange.link_labels": {
+    "line": 10,
+    "source": "formal/RP/Exchange/Penalties.lean"
+  },
+  "Exchange.listed_on": {
+    "line": 19,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.local_pieces": {
+    "line": 11,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.mark_in": {
+    "line": 26,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.mark_leaf": {
+    "line": 44,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.mark_local": {
+    "line": 51,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.mem_listed": {
+    "line": 14,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.mem_neighbors": {
+    "line": 36,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.metric_theorem": {
+    "line": 98,
+    "source": "formal/RP/Exchange/Sequences.lean"
+  },
+  "Exchange.missing_arms": {
+    "line": 52,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.new_count": {
+    "line": 57,
+    "source": "formal/RP/Exchange/Separation.lean"
+  },
+  "Exchange.new_held": {
+    "line": 110,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.new_part": {
+    "line": 107,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.no_deletion": {
+    "line": 147,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.no_spike": {
+    "line": 126,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.no_stem_tag": {
+    "line": 10,
+    "source": "formal/RP/Exchange/EmptyRoot.lean"
+  },
+  "Exchange.numerical_bound": {
+    "line": 25,
+    "source": "formal/RP/Exchange/Numerics.lean"
+  },
+  "Exchange.on_listed": {
+    "line": 16,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.paid_set": {
+    "line": 95,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.paid_sub": {
+    "line": 46,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.parameters": {
+    "line": 107,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.parent_color": {
+    "line": 69,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.penalty_active": {
+    "line": 118,
+    "source": "formal/RP/Exchange/Penalties.lean"
+  },
+  "Exchange.penalty_rank": {
+    "line": 112,
+    "source": "formal/RP/Exchange/Penalties.lean"
+  },
+  "Exchange.physical_read": {
+    "line": 92,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.physical_set": {
+    "line": 101,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.physical_theorem": {
+    "line": 57,
+    "source": "formal/RP/Exchange/Physical.lean"
+  },
+  "Exchange.piece_margin": {
+    "line": 103,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.pieces_sub": {
+    "line": 20,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.positive": {
+    "line": 24,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.price_F": {
+    "line": 91,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.price_T": {
+    "line": 88,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.probe_edge": {
+    "line": 46,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.quoted": {
+    "line": 98,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.rail_cost": {
+    "line": 23,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.ratio_nat": {
+    "line": 85,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.ratio_real": {
+    "line": 103,
+    "source": "formal/RP/Exchange/Coarsen.lean"
+  },
+  "Exchange.refund_eq": {
+    "line": 42,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.restore": {
+    "line": 20,
+    "source": "formal/RP/Exchange/Links.lean"
+  },
+  "Exchange.root_lost_load": {
+    "line": 52,
+    "source": "formal/RP/Exchange/EmptyRoot.lean"
+  },
+  "Exchange.roots_paid": {
+    "line": 95,
+    "source": "formal/RP/Exchange/EmptyRoot.lean"
+  },
+  "Exchange.route_lip": {
+    "line": 65,
+    "source": "formal/RP/Exchange/Uniform.lean"
+  },
+  "Exchange.safety": {
+    "line": 14,
+    "source": "formal/RP/Exchange/Numerics.lean"
+  },
+  "Exchange.same_marked": {
+    "line": 55,
+    "source": "formal/RP/Exchange/Trial.lean"
+  },
+  "Exchange.scale_pos": {
+    "line": 11,
+    "source": "formal/RP/Exchange/Numerics.lean"
+  },
+  "Exchange.sizes": {
+    "line": 115,
+    "source": "formal/RP/Exchange/Family.lean"
+  },
+  "Exchange.slice_bound": {
+    "line": 43,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.slice_total": {
+    "line": 50,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.small_indices": {
+    "line": 61,
+    "source": "formal/RP/Exchange/Numerics.lean"
+  },
+  "Exchange.special_one": {
+    "line": 21,
+    "source": "formal/RP/Exchange/EmptyRoot.lean"
+  },
+  "Exchange.specials_le": {
+    "line": 23,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.spike_le": {
+    "line": 127,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.stemTag_cut": {
+    "line": 34,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.stemTag_local": {
+    "line": 22,
+    "source": "formal/RP/Exchange/Components.lean"
+  },
+  "Exchange.stem_bound": {
+    "line": 90,
+    "source": "formal/RP/Exchange/ArmCount.lean"
+  },
+  "Exchange.subsets_le": {
+    "line": 92,
+    "source": "formal/RP/Exchange/Counting.lean"
+  },
+  "Exchange.sum_indicator": {
+    "line": 33,
+    "source": "formal/RP/Exchange/Costs.lean"
+  },
+  "Exchange.sum_local": {
+    "line": 14,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.sum_pieces": {
+    "line": 17,
+    "source": "formal/RP/Exchange/Supports.lean"
+  },
+  "Exchange.tag_balance": {
+    "line": 60,
+    "source": "formal/RP/Exchange/Penalties.lean"
+  },
+  "Exchange.tag_bound": {
+    "line": 23,
+    "source": "formal/RP/Exchange/Locality.lean"
+  },
+  "Exchange.tip_size": {
+    "line": 41,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.total_perms": {
+    "line": 70,
+    "source": "formal/RP/Exchange/Counting.lean"
+  },
+  "Exchange.trial_arithmetic": {
+    "line": 8,
+    "source": "formal/RP/Exchange/Trial.lean"
+  },
+  "Exchange.trial_empty": {
+    "line": 89,
+    "source": "formal/RP/Exchange/Trial.lean"
+  },
+  "Exchange.trial_star": {
+    "line": 80,
+    "source": "formal/RP/Exchange/Trial.lean"
+  },
+  "Exchange.two_le_scale": {
+    "line": 10,
+    "source": "formal/RP/Exchange/Numerics.lean"
+  },
+  "Exchange.union_size": {
+    "line": 9,
+    "source": "formal/RP/Exchange/Expansion.lean"
+  },
+  "Exchange.unpaid_arm": {
+    "line": 56,
+    "source": "formal/RP/Exchange/EmptyRoot.lean"
+  },
+  "Exchange.upper_dist": {
+    "line": 11,
+    "source": "formal/RP/Exchange/Distance.lean"
+  },
+  "Exchange.vertex_size": {
+    "line": 47,
+    "source": "formal/RP/Exchange/Shape.lean"
+  },
+  "Exchange.weighted_arm": {
+    "line": 66,
+    "source": "formal/RP/Exchange/EmptyRoot.lean"
+  },
+  "Exchange.where_hub": {
+    "line": 28,
+    "source": "formal/RP/Exchange/Incidence.lean"
+  },
+  "Exchange.witness": {
+    "line": 66,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.zero_trip": {
+    "line": 84,
+    "source": "formal/RP/Exchange/Routes.lean"
+  },
+  "Exchange.zone_new": {
+    "line": 39,
+    "source": "formal/RP/Exchange/Separation.lean"
+  },
+  "Exchange.zone_old": {
+    "line": 16,
+    "source": "formal/RP/Exchange/Separation.lean"
+  },
+  "Research.PhysicalGraph.Reach.eq_or_touches": {
+    "line": 72,
+    "source": "formal/Research/Graph.lean"
+  },
+  "Research.PhysicalGraph.Reach.trans": {
+    "line": 66,
+    "source": "formal/Research/Graph.lean"
+  },
+  "Research.PhysicalGraph.adj_symm": {
+    "line": 47,
+    "source": "formal/Research/Graph.lean"
+  },
+  "Research.PhysicalGraph.adj_union": {
+    "line": 52,
+    "source": "formal/Research/Graph.lean"
+  }
+}

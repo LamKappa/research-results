@@ -2,11 +2,12 @@
 
 **Algorithms and combinatorial optimization** · [Research paths](RESEARCH.md) · [Verification and credit](#verification-and-credit)
 
-Eight problems in seven papers. Each result is an AI research candidate with a versioned proof and verification record.
+Nine research questions in eight papers. Each result is an AI research candidate with a versioned proof and verification record.
 
 | Problem | Main result | Paper | Lean 4 |
 | :--- | :--- | :---: | :---: |
 | **[Steiner Forest](#a-167835-approximation-for-steiner-forest)** | **1.67835** for prescribed demand pairs | [PDF](results/steiner-forests/approximation/paper.pdf) | [A–C](results/steiner-forests/approximation/verification/theorems.md) |
+| **[Steiner Forest exchanges](#a-linear-lower-bound-on-improving-exchanges-in-steiner-forest)** | A cheaper solution can require **linearly many changes** | [PDF](results/steiner-forests/linear-exchanges/paper.pdf) | [A–D](results/steiner-forests/linear-exchanges/verification/theorems.md) |
 | **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
 | **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
 | **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
@@ -24,6 +25,14 @@ Eight problems in seven papers. Each result is an AI research candidate with a v
 The deterministic algorithm costs at most **1.67835** times the optimum of the cost-dependent LP it constructs. The sampler attains the same factor in expectation against the integer optimum. The [version comparison](results/steiner-forests/approximation/README.md#resource-bounds-in-v3) gives the larger seed budget and recursion depth.
 
 [Paper (PDF)](results/steiner-forests/approximation/paper.pdf) · [LaTeX](results/steiner-forests/approximation/paper.tex) · [Lean statement map](results/steiner-forests/approximation/verification/theorems.md) · [Verification](results/steiner-forests/approximation/verification.md) · [Research path](results/steiner-forests/README.md#path-approximation) · [Contributions](results/steiner-forests/approximation/AI.md)
+
+## [A Linear Lower Bound on Improving Exchanges in Steiner Forest](results/steiner-forests/linear-exchanges/README.md)
+
+**Local search.** How much of a particular feasible tree must change before its cost can fall? For every $\varepsilon>0$, there are arbitrarily large instances with a starting tree costing more than $(2-\varepsilon)$ times optimum. Any cheaper solution uses edges from a linear number of distinct stars of a fixed optimum, even if every old edge may be dropped.
+
+The obstruction concerns the size of an exchange from that tree. An algorithm that avoids the starting tree need not encounter it.
+
+[Paper (PDF)](results/steiner-forests/linear-exchanges/paper.pdf) · [LaTeX](results/steiner-forests/linear-exchanges/paper.tex) · [Joint Lean statement](results/steiner-forests/linear-exchanges/formal/RP/Exchange/Subcubic.lean#L72) · [Verification](results/steiner-forests/linear-exchanges/verification.md) · [Research path](results/steiner-forests/README.md#path-linear-exchanges)
 
 ## [Witness Exchanges for Steiner Forests with Component or Facility Budgets](results/steiner-forests/paper/README.md)
 

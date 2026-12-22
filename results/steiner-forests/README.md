@@ -10,6 +10,16 @@ The algorithm now tests several demand labels together and uses a single refund 
 
 [Paper](approximation/paper.pdf) · [LaTeX](approximation/paper.tex) · [Model](approximation/model.md) · [Research path](#path-approximation) · [Contributions](approximation/AI.md) · [Lean entry](approximation/formal/README.md) · [Statement map](approximation/verification/theorems.md) · [Verification](approximation/verification.md) · [Versions](approximation/CHANGELOG.md)
 
+## How large must an improving exchange be?
+
+**[A Linear Lower Bound on Improving Exchanges in Steiner Forest](linear-exchanges/README.md)** · v1 · AI research candidate
+
+Start at a specified inclusion-minimal tree. On some instances its cost is almost twice optimum. Even if a move can buy part of each chosen star of an optimal forest, discard arbitrary old edges and regroup the demands, any improvement has to touch linearly many stars. The constant depends on the desired proximity to two.
+
+The paper also treats metric links and shared physical paths. A separate construction has maximum degree three and disjoint demand endpoints. This is a lower bound on moves from a particular state. It leaves algorithms free to start elsewhere or use a different potential.
+
+[Paper](linear-exchanges/paper.pdf) · [LaTeX](linear-exchanges/paper.tex) · [Research path](#path-linear-exchanges) · [Contributions](linear-exchanges/AI.md) · [Lean entry](linear-exchanges/formal/README.md) · [Theorems A–D](linear-exchanges/verification/theorems.md) · [Verification](linear-exchanges/verification.md) · [Versions](linear-exchanges/CHANGELOG.md)
+
 ## Component and facility budgets
 
 **[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v4 · AI research candidate
@@ -46,6 +56,17 @@ Both the terminal set and $k$ are part of the input. The graph may have zero-cos
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/approximation/32566d3940e9c84a-dark.png">
   <img src="../../assets/research/steiner-forests/approximation/32566d3940e9c84a-light.png" alt="Research path for A 1.67835-Approximation for Steiner Forest">
+</picture>
+
+### Path linear-exchanges
+
+**A Linear Lower Bound on Improving Exchanges in Steiner Forest**
+
+[Research record and sources](linear-exchanges/research/route.md) · [Paper](linear-exchanges/paper.pdf) · [Verification](linear-exchanges/verification.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/linear-exchanges/b1f1950b6402dc2d-dark.png">
+  <img src="../../assets/research/steiner-forests/linear-exchanges/b1f1950b6402dc2d-light.png" alt="Research path for A Linear Lower Bound on Improving Exchanges in Steiner Forest">
 </picture>
 
 ### Path paper

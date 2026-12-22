@@ -1,0 +1,1437 @@
+{
+  "Exchange.Bounded.access": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Bounded.actual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Bounded.bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Bounded.capCost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Bounded.direct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Bounded.metric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Bounded.routes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Bounded.shortest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Bounded.switch": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.at_owner": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.const_on_chain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.count_links": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.count_points": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.count_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.distinct_ends": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.in_middle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.inject_first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.inject_last": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.inject_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.inject_place": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.inject_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.one_break": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.place_first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Chain.place_last": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.active_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.add_step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.adjacent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.all_charged": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.all_connected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.all_contacts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.all_stars": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.arm_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.arm_root": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.attached": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.base_admissible": [
+    "Quot.sound"
+  ],
+  "Exchange.Diagram.cap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.class_edges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.collapse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.colored": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.contact_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.disconnected_paid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.distinct_rail": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.extended": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.full_admissible": [
+    "Quot.sound"
+  ],
+  "Exchange.Diagram.full_card": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.full_touched": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.hubs_active": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.invariant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.leaf_short": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.local_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.located": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.minimal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.multiple": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.no_discount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.no_marooned": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.old_acyclic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.old_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.old_connected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.old_extended": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.old_serves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.old_step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.one_edge": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.optimal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.optimum_exists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.original": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.rail": [
+    "Quot.sound"
+  ],
+  "Exchange.Diagram.repetitions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.restrict_colors": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.reverse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.root_short": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.special_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.special_hubs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.spine_root": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.spine_short": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.star_acyclic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.stars_opt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.sum_spike": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.supply": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Diagram.two_sides": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.apart": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.barrier": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.freeArms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.high": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.large": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.large_b": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.metric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.metric_barrier": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.physical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.pointwise": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.short_metric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.short_physical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.strict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.trial_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.trial_old": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.trial_profit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.trial_result": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Family.vertices": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.abstract_escape": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.access": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.acyclic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.added_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.all_inl": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.all_inr": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.all_int": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.all_mat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.along": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.backup_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.backup_cap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.backup_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.base_mat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.basic_forced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.basic_high": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.basic_inl": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.basic_inr": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.basic_low": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.basic_root": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.basic_subset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.basic_usable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.class_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.cost_cap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.cost_split": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.degree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.escape": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.gap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.home": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.int": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.lift_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.lift_feasible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.mat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.metric_cap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.metric_old": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.minimal_split": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.no_loop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.old_inclusion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.old_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.old_parents": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.order_ge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.order_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.original": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.positive_new": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.project": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.separate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.size_aug": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.split_stable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.subcubic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.symmetric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.transfer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.tree_touches": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.trip_lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.unit_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.walk_in": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.Resolved.weight_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.add_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.add_surcharges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.advance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.amount_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.amount_many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.amount_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.amount_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.arm_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.arm_margin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.arm_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.at_center": [
+    "propext"
+  ],
+  "Exchange.at_leaf": [
+    "propext"
+  ],
+  "Exchange.at_pair": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.at_parent": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.at_stem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.attachment": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.backwards": [],
+  "Exchange.bad_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.branch_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.changed_spokes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.charges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.cheap_piece_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.class_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.color_price": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.complete": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.cost_new": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.count_bill": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.count_into": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.crossing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.cut_nonroot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.cut_stem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.deleted_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.diagram_of_draw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.double_margin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.early_card": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.early_special_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.early_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.end_card": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.end_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.exchange_theorem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.expansion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.from_edges": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.geometric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.has_cut": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.hits_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.hits_of_subset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.hub_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.hub_where": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.identify": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.image_mono_map": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.images_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.indicator'": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.into_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.is_on": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.kept_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.kept_new": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.kept_old": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.larger": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.lastCut_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.layer_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.leaf_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.lift_color": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.link_labels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.listed_on": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.local_pieces": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.mark_in": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.mark_leaf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.mark_local": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.mem_listed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.mem_neighbors": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.metric_theorem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.missing_arms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.new_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.new_held": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.new_part": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.no_deletion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.no_spike": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.no_stem_tag": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.numerical_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.on_listed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.paid_set": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.paid_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.parameters": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.parent_color": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.penalty_active": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.penalty_rank": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.physical_read": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.physical_set": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.physical_theorem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.piece_margin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.pieces_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.positive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.price_F": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.price_T": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.probe_edge": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.quoted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.rail_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.ratio_nat": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.ratio_real": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.refund_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.restore": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.root_lost_load": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.roots_paid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.route_lip": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.safety": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.same_marked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.scale_pos": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.sizes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.slice_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.slice_total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.small_indices": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.special_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.specials_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.spike_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.stemTag_cut": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.stemTag_local": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.stem_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.subsets_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.sum_indicator": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.sum_local": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.sum_pieces": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.tag_balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.tag_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.tip_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.total_perms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.trial_arithmetic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.trial_empty": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.trial_star": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.two_le_scale": [
+    "propext"
+  ],
+  "Exchange.union_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.unpaid_arm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.upper_dist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.vertex_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.weighted_arm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.where_hub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.zero_trip": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.zone_new": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Exchange.zone_old": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Research.PhysicalGraph.Reach.eq_or_touches": [],
+  "Research.PhysicalGraph.Reach.trans": [],
+  "Research.PhysicalGraph.adj_symm": [],
+  "Research.PhysicalGraph.adj_union": [
+    "propext"
+  ]
+}
