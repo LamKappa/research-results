@@ -1,6 +1,6 @@
 # Online Flow Time with Finite Lists of Processing Times
 
-**AI research candidate · `online-flow-time/paper/v1` · 23 December 2026**
+**AI research candidate · Web edition `online-flow-time/paper/v2` · Paper and Lean proofs `online-flow-time/paper/v1` · 23 December 2026**
 
 [Paper, 16 pages](paper.pdf) · [Source](paper.tex) · [Model](model.md) · [Main Lean statement](formal/OFT/Main.lean#L45) · [Build the proofs](formal/README.md) · [Verification](verification.md) · [Research path](research/route.md)
 
@@ -16,7 +16,7 @@ $$
 s\ \le\ \mathrm{CR}_{\mathrm{rand}}(\mathcal L(m,\mu))\ \le\ \mathrm{CR}_{\mathrm{det}}(\mathcal L(m,\mu))\ \le\ 24(1+s).
 $$
 
-One policy works without either bound or the number of jobs. It tracks the largest gap seen so far, counting the gap from zero. The $i$th candidate is the sum of the first $i$ gaps. Dividing it by their maximum gives at most $i$ and at most the span of the list. The rule handles long lists with narrow spans and short lists with wide spans in the same instance.
+One policy works without either bound or the number of jobs. It tracks the largest gap seen so far, counting the gap from zero. Candidate $i$ is the sum of the first $i$ gaps. Dividing it by their maximum gives at most $i$ and at most the span of the list. The rule handles long lists with narrow spans and short lists with wide spans in the same instance.
 
 | Range | A single common list in real time | Lower bound |
 |---|---|---|

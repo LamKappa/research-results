@@ -1,6 +1,6 @@
 # Online flow time
 
-**[Online Flow Time with Finite Lists of Processing Times](paper/README.md)** · v1 · AI research candidate
+**[Online Flow Time with Finite Lists of Processing Times](paper/README.md)** · Web v2 · [Paper and Lean v1](https://github.com/LamKappa/research-results/releases/tag/online-flow-time/paper/v1) · AI research candidate
 
 [Paper (PDF)](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean theorem](paper/formal/OFT/Main.lean#L45) · [Verification](paper/verification.md) · [Model](paper/model.md) · [Contributions](paper/AI.md) · [History](paper/CHANGELOG.md)
 

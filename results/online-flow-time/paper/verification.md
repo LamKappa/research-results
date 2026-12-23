@@ -1,6 +1,6 @@
-# Verification of online-flow-time/paper/v1
+# Verification for web edition online-flow-time/paper/v2
 
-**AI research candidate · `online-flow-time/paper/v1` · 23 December 2026**
+**AI research candidate · Web edition `online-flow-time/paper/v2` · Paper and Lean proofs `online-flow-time/paper/v1` · 23 December 2026**
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Formal statement map](formal/README.md) · [Source-side checks](formal/checks.json) · [Non-author replay](formal/reader-check.json)
 

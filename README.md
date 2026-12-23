@@ -77,7 +77,7 @@ For this closed online release-time TSP (Online RTSP), a deterministic algorithm
 
 **One machine, uncertain job sizes.** Each job discloses a finite list of possible processing times when it arrives. The machine can preempt jobs. The objective is total flow time, the sum of times from arrival to completion.
 
-If each list has at most **m** entries and the ratio of its largest to smallest entry is at most **μ**, the optimal deterministic and randomized competitive ratios both have order **min(m, μ)**. The algorithm needs neither bound in advance. In the separate model of **operation flow time scheduling**, each job reveals one operation at a time. The paper gives a linear competitive ratio in the number of operations per job.
+If each list has at most **m** entries and the ratio of its largest to smallest entry is at most **μ**, the optimal deterministic and randomized competitive ratios both have order **min(m, μ)**. The algorithm needs neither bound in advance. For **operation flow time scheduling** with **gradually revealed jobs**, only the current operation is visible. The competitive ratio grows at most linearly with the number of operations per job.
 
 [Paper (PDF)](results/online-flow-time/paper/paper.pdf) · [LaTeX](results/online-flow-time/paper/paper.tex) · [Lean theorem](results/online-flow-time/paper/formal/OFT/Main.lean#L45) · [Verification](results/online-flow-time/paper/verification.md) · [Research path](results/online-flow-time/README.md#ai-research-path) · [Model and prior work](results/online-flow-time/README.md)
 
