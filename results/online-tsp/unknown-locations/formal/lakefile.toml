@@ -1,0 +1,100 @@
+name = "unknown_locations"
+defaultTargets = ["Scope", "Smoke"]
+[[lean_lib]]
+name = "Batch"
+[[lean_lib]]
+name = "Bridge"
+[[lean_lib]]
+name = "Candidate"
+[[lean_lib]]
+name = "Canonical"
+[[lean_lib]]
+name = "Checkpoint"
+[[lean_lib]]
+name = "CommandTime"
+[[lean_lib]]
+name = "Companion"
+[[lean_lib]]
+name = "Compare"
+[[lean_lib]]
+name = "CopiesTime"
+[[lean_lib]]
+name = "Device"
+[[lean_lib]]
+name = "Divide"
+[[lean_lib]]
+name = "Engine"
+[[lean_lib]]
+name = "Extract"
+[[lean_lib]]
+name = "Front"
+[[lean_lib]]
+name = "Gadget"
+[[lean_lib]]
+name = "General"
+[[lean_lib]]
+name = "JobTime"
+[[lean_lib]]
+name = "Observed"
+[[lean_lib]]
+name = "Offline"
+[[lean_lib]]
+name = "OpenPath"
+[[lean_lib]]
+name = "OpenTime"
+[[lean_lib]]
+name = "Packets"
+[[lean_lib]]
+name = "Physical"
+[[lean_lib]]
+name = "PlanTime"
+[[lean_lib]]
+name = "Poster"
+[[lean_lib]]
+name = "PrimTime"
+[[lean_lib]]
+name = "Priority"
+[[lean_lib]]
+name = "Projection"
+[[lean_lib]]
+name = "Protocol"
+[[lean_lib]]
+name = "Rates"
+[[lean_lib]]
+name = "RealService"
+[[lean_lib]]
+name = "Reduction"
+[[lean_lib]]
+name = "Replay"
+[[lean_lib]]
+name = "Result"
+[[lean_lib]]
+name = "ReverseTime"
+[[lean_lib]]
+name = "RowLift"
+[[lean_lib]]
+name = "Simulation"
+[[lean_lib]]
+name = "Simultaneous"
+[[lean_lib]]
+name = "Sites"
+[[lean_lib]]
+name = "StaticCore"
+[[lean_lib]]
+name = "StaticTime"
+[[lean_lib]]
+name = "Streaming"
+[[lean_lib]]
+name = "TraceTime"
+[[lean_lib]]
+name = "Tree"
+[[lean_lib]]
+name = "TwoDates"
+[[lean_lib]]
+name = "Width"
+[[lean_lib]]
+name = "Wire"
+[[lean_lib]]
+name = "Scope"
+[[lean_lib]]
+name = "Smoke"

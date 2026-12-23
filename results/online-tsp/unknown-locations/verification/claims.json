@@ -1,0 +1,88 @@
+{
+  "Figure 1": [
+    "UnknownLocations.Cost.test_eq",
+    "UnknownLocations.Cost.fast_eq"
+  ],
+  "Lemma 1": [
+    "UnknownLocations.Paper.lemma_one",
+    "UnknownLocations.Paper.minimum",
+    "UnknownLocations.Paper.W_path"
+  ],
+  "Lemma 2": [
+    "UnknownLocations.Reverse.total_travel",
+    "UnknownLocations.Reverse.only_old",
+    "UnknownLocations.Reverse.charge",
+    "UnknownLocations.Reverse.extraction_bill"
+  ],
+  "Lemma 3": [
+    "UnknownLocations.Checkpoint.path_price",
+    "UnknownLocations.Checkpoint.plan_spec",
+    "UnknownLocations.Checkpoint.plan_time",
+    "UnknownLocations.Checkpoint.First.price",
+    "UnknownLocations.Checkpoint.Second.changed"
+  ],
+  "Model": [
+    "UnknownLocations.optimum",
+    "UnknownLocations.attain",
+    "UnknownLocations.no_faster"
+  ],
+  "Theorem 1": [
+    "UnknownLocations.Cost.main",
+    "UnknownLocations.Cost.U1",
+    "UnknownLocations.Static.plain",
+    "UnknownLocations.Cost.baseline_program",
+    "UnknownLocations.five_halves_unconditional",
+    "OnlineRTSP.Network.static_route",
+    "OnlineRTSP.Bit.Pool.staticTrip"
+  ],
+  "Theorem 2": [
+    "UnknownLocations.Cost.general_transfer",
+    "UnknownLocations.Cost.U2",
+    "UnknownLocations.Cost.wired",
+    "UnknownLocations.Cost.wrap",
+    "UnknownLocations.Cost.unwrapped",
+    "UnknownLocations.Sim.simulate",
+    "UnknownLocations.Cost.no_overlap",
+    "UnknownLocations.Cost.posted_size",
+    "UnknownLocations.Cost.unique_response",
+    "UnknownLocations.from_static_causal"
+  ],
+  "Theorem 3": [
+    "UnknownLocations.Observed.U4",
+    "UnknownLocations.Observed.reverse",
+    "UnknownLocations.Observed.forward",
+    "UnknownLocations.Observed.batch_priority",
+    "UnknownLocations.Observed.old_kept",
+    "UnknownLocations.Observed.batch_feed",
+    "UnknownLocations.Observed.feed_replay",
+    "UnknownLocations.Observed.forget",
+    "UnknownLocations.Reverse.valid_both",
+    "UnknownLocations.Reverse.old_compare",
+    "UnknownLocations.Reverse.new_compare",
+    "UnknownLocations.Reverse.reduction",
+    "UnknownLocations.Reverse.witness",
+    "UnknownLocations.Reverse.table_result",
+    "UnknownLocations.Reverse.translated",
+    "UnknownLocations.Reverse.solver_time",
+    "UnknownLocations.Reverse.reverse_fixed",
+    "UnknownLocations.Observed.shifted_infimum",
+    "UnknownLocations.Observed.sandwich",
+    "UnknownLocations.Observed.both_domains",
+    "UnknownLocations.Observed.implemented_infima"
+  ],
+  "Theorem 4": [
+    "UnknownLocations.Checkpoint.U6",
+    "UnknownLocations.Checkpoint.packets",
+    "UnknownLocations.Checkpoint.cut",
+    "UnknownLocations.Checkpoint.split_time",
+    "UnknownLocations.Checkpoint.arrival",
+    "UnknownLocations.Checkpoint.First.bounds",
+    "UnknownLocations.Checkpoint.First.silent",
+    "UnknownLocations.Checkpoint.Second.executes",
+    "UnknownLocations.Checkpoint.Second.causal",
+    "UnknownLocations.Checkpoint.Second.bound",
+    "UnknownLocations.Checkpoint.second_time",
+    "UnknownLocations.Checkpoint.installed",
+    "UnknownLocations.Checkpoint.machines"
+  ]
+}

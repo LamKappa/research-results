@@ -1,0 +1,364 @@
+{
+  "axiom_sets": {
+    "Classical.choice + Quot.sound + propext": 1754,
+    "Quot.sound": 28,
+    "Quot.sound + propext": 534,
+    "none": 1683,
+    "propext": 159
+  },
+  "claims": {
+    "OnlineRTSP.Bit.Pool.staticTrip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OnlineRTSP.Network.static_route": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.First.bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.First.price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.First.silent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.Second.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.Second.causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.Second.changed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.Second.executes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.U6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.arrival": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.installed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.machines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.packets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.path_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.plan_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.plan_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.second_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Checkpoint.split_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.U1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.U2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.baseline_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.fast_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.general_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.main": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.no_overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.posted_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.test_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.unique_response": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.unwrapped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.wired": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Cost.wrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.U4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.batch_feed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.batch_priority": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.both_domains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.feed_replay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.implemented_infima": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.old_kept": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Observed.shifted_infimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Paper.W_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Paper.lemma_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Paper.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.extraction_bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.new_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.old_compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.only_old": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.reverse_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.solver_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.table_result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.total_travel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.translated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.valid_both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Reverse.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Sim.simulate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.Static.plain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.attain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.five_halves_unconditional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.from_static_causal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.no_faster": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UnknownLocations.optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "claims_sha256": "88090954b7cb85e89026b03247204542bc3cd71535b254d60936f8956bd929ca",
+  "examples": [
+    "[]",
+    "[(4, [(1, 4), (2, 7)], 10)]",
+    "[(4, [(2, 7), (1, 7)], 10), (10, [(3, 12)], 14)]",
+    "[(4, [(1, 7)], 10), (10, [(3, 14), (2, 14)], 18)]",
+    "'UnknownLocations.Cost.test_eq' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "input_map_sha256": "dbf1e77c31cb0527c4bd81729f73616057500a52bd19af28a09f447d9436e64a",
+  "inventory_sha256": "de5b0d56ac2c7d0235f257e3cc88234502eb3097cdec9139077710a2b6d4c4ca",
+  "names": 4158,
+  "project_inputs": 186,
+  "source_modules": 183
+}

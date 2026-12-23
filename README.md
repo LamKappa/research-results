@@ -2,7 +2,7 @@
 
 **Algorithms and combinatorial optimization** · [Research paths](RESEARCH.md) · [Verification and credit](#verification-and-credit)
 
-Ten research questions in nine papers. Each result is an AI research candidate with a versioned proof and verification record.
+Eleven entries in ten papers. Each result is an AI research candidate with a versioned proof and verification record.
 
 | Problem | Main result | Paper | Lean 4 |
 | :--- | :--- | :---: | :---: |
@@ -11,6 +11,7 @@ Ten research questions in nine papers. Each result is an AI research candidate w
 | **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
 | **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
 | **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
+| **[Online TSP · unknown locations](#a-52-competitive-algorithm-for-closed-online-tsp-with-unknown-locations)** | **5/2** deterministic on every finite input | [PDF](results/online-tsp/unknown-locations/paper.pdf) | [Lean · Theorem 1](results/online-tsp/unknown-locations/formal/Result.lean#L75) |
 | **[Online TSP · known locations](#a-219-competitive-algorithm-for-closed-online-tsp-with-known-locations)** | **2.19** competitive with known service times | [PDF](results/online-rtsp/known-locations/paper.pdf) | [Theorem](results/online-rtsp/known-locations/formal/Candidate/SealD.lean#L9) |
 | **[Online bin packing](#optimal-rules-for-online-bin-packing-with-dispatch-deadlines)** | **16/7** · First-Fit with dispatch deadlines | [PDF](results/online-bin-packing/dispatch-deadlines/paper.pdf) | [1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) |
 | **[Integer 3SUM](#all-target-integer-3sum-on-the-word-ram-with-counts-signed-sums-and-witnesses)** | Counts, signed sums and witnesses on the **Word RAM** | [PDF](results/3sum/word-ram/paper.pdf) | [W1](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) |
@@ -54,6 +55,14 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 **One tree.** The Steiner problem in graphs asks for a tree connecting all terminals, with other vertices allowed. For undirected graphs with nonnegative rational costs, the deterministic algorithm achieves a ratio strictly below **1.385** at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
 [Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#ai-research-path)
+
+## [A 5/2-Competitive Algorithm for Closed Online TSP with Unknown Locations](results/online-tsp/unknown-locations/README.md)
+
+**Unknown locations.** Each request reveals its location at release. The server gets no advance count or final signal. Service is instantaneous and the server must return to the depot.
+
+For this closed online traveling salesman problem (OLTSP), the return requirement matches the homing objective (H-OLTSP). A deterministic algorithm achieves **5/2** on arbitrary finite inputs in polynomial total bit time. A static approximation ratio ρ yields 1 + ρ under the paper's assumptions. A separate **29/12** guarantee requires at most two distinct release times.
+
+[Paper (PDF)](results/online-tsp/unknown-locations/paper.pdf) · [LaTeX](results/online-tsp/unknown-locations/paper.tex) · [Lean theorem](results/online-tsp/unknown-locations/formal/Result.lean#L75) · [Verification](results/online-tsp/unknown-locations/verification.md) · [Research path](results/online-tsp/README.md#ai-research-path) · [Model and prior work](results/online-tsp/README.md)
 
 ## [A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations](results/online-rtsp/known-locations/README.md)
 

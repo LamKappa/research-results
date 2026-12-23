@@ -1,0 +1,57 @@
+{
+  "algorithm": "project_sha256 hashes sorted JSON with two-space indentation, terminal LF, and paths starting with formal/. relative_to_formal hashes lines of SHA-256, two spaces, path relative to formal, LF, sorted by path.",
+  "build": "lake --no-cache --wfail build",
+  "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "dependencies": "preinstalled Std, no external Lake packages",
+  "edition": 1,
+  "jobs": 186,
+  "pinned_lean": "4.35.0",
+  "project_sha256": "2caf68a44ecfc42d9c0187a5ecf5a43590f3fc6b08028c8c2c63122b46b88a65",
+  "relative_to_formal": "3433b9779bd7c736d0d2c843a81c8db9094dd92c9f3e77cbd608bb74d23064d9",
+  "review_date": "2026-12-23",
+  "runs": [
+    {
+      "clean": true,
+      "role": "source",
+      "same_host": true,
+      "sha256": {
+        "axioms.txt": "c72c6166de0c49809f64e1ec2c5dc13640b5c1ab8be6c97cdd63ff8021bf31b0",
+        "build.txt": "54d759a3585beb3f01dfe1fa9a545f40fd57e642da0924dbc376c30efeea6bbb",
+        "examples.txt": "06e28c4b62ccd504843ba4eb7a1c82f645ba775fdfdb466896f9f46cd0f48313",
+        "result.json": "49c9b54f6e82711d19c2d80b3d156a7e5573a53d378d862b93e066b2d213ba59",
+        "statements.txt": "aa58d46dc53a7b4822f3a0cd01049b86f15cf53af8e2600fb8f242e6fd6c727f"
+      }
+    },
+    {
+      "clean": true,
+      "role": "independent AI",
+      "same_host": true,
+      "sha256": {
+        "axioms.txt": "c72c6166de0c49809f64e1ec2c5dc13640b5c1ab8be6c97cdd63ff8021bf31b0",
+        "build.txt": "8c00c90094c7a000815b975f24f9880dd7d83c5d488a14344ad06fed9cb1e2d6",
+        "examples.txt": "06e28c4b62ccd504843ba4eb7a1c82f645ba775fdfdb466896f9f46cd0f48313",
+        "result.json": "49c9b54f6e82711d19c2d80b3d156a7e5573a53d378d862b93e066b2d213ba59",
+        "statements.txt": "aa58d46dc53a7b4822f3a0cd01049b86f15cf53af8e2600fb8f242e6fd6c727f"
+      }
+    }
+  ],
+  "sha256": {
+    "AI.md": "9476b928bd68d7ae84489047e6a9f1fca23692843a2f8729f1d793a3372bfa98",
+    "LICENSE.md": "8ca256139fe8d1ef816a0d56151cd65dd09bafb046bdc420b73987fd504a5c97",
+    "README.md": "aa4d455688895743ec9aaddb37e2eef57b34755ee75a1578d07541a37377910d",
+    "licenses/Apache-2.0.txt": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+    "model.md": "4abda59f2e0e4d43ab75d32d353ac419a31eea5f29cbefd89440dbb8e3f8ca65",
+    "paper.pdf": "64c17e4e1dcfd0029c509987c834c3faabd1c3283c72a52e2caeb37f9cc7fbc2",
+    "paper.tex": "8e8eeaefe09d1e60063ff175ce63db19d180fa2f450b8a91bf010530bc28d6fc",
+    "research/route.md": "be88f06d30cd936408ceac5954d71ce59d7ec964625ebd1dd759f5d28fac83dc",
+    "verification.md": "ef8e3abd1f5d24da6bfd6bcbbf729602bfa782dcb6eb5359791a968ecc4e0971",
+    "verification/claims.json": "88090954b7cb85e89026b03247204542bc3cd71535b254d60936f8956bd929ca",
+    "verification/declarations.md": "a4d4890f345bdeadbead7d73ae3d0a5b35fb1e84cc02db09211a2b408ae318ed",
+    "verification/inputs.json": "dbf1e77c31cb0527c4bd81729f73616057500a52bd19af28a09f447d9436e64a",
+    "verification/replay.py": "3a850b7c4b37215fc33263a9d32e39ea89bf72f8b37c21a32481365f21f8bde5",
+    "verification/result.json": "49c9b54f6e82711d19c2d80b3d156a7e5573a53d378d862b93e066b2d213ba59"
+  },
+  "status": "AI research candidate",
+  "tag": "online-tsp/unknown-locations/v1",
+  "title": "A 5/2-Competitive Algorithm for Closed Online TSP with Unknown Locations"
+}
