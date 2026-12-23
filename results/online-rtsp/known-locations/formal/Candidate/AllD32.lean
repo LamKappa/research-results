@@ -1,0 +1,85 @@
+import Candidate.RealD32x000
+import Candidate.RealD32x001
+import Candidate.RealD32x002
+import Candidate.RealD32x003
+import Candidate.RealD32x004
+import Candidate.RealD32x005
+import Candidate.RealD32x006
+import Candidate.RealD32x007
+import Candidate.RealD32x008
+import Candidate.RealD32x009
+import Candidate.RealD32x010
+import Candidate.RealD32x011
+import Candidate.RealD32x012
+import Candidate.RealD32x013
+import Candidate.RealD32x014
+import Candidate.RealD32x015
+import Candidate.RealD32x016
+import Candidate.RealD32x017
+import Candidate.RealD32x018
+import Candidate.RealD32x019
+import Candidate.RealD32x020
+import Candidate.RealD32x021
+import Candidate.RealD32x022
+import Candidate.RealD32x023
+import Candidate.RealD32x024
+import Candidate.RealD32x025
+import Candidate.RealD32x026
+import Candidate.RealD32x027
+import Candidate.RealD32x028
+import Candidate.RealD32x029
+import Candidate.RealD32x030
+import Candidate.RealD32x031
+import Candidate.RealD32x032
+import Candidate.RealD32x033
+import Candidate.RealD32x034
+import Candidate.RealD32x035
+import Candidate.RealD32x036
+import Candidate.RealD32x037
+import Candidate.RealD32x038
+import Candidate.RealD32x039
+import Candidate.RealD32x040
+import Candidate.RealD32x041
+import Candidate.RealD32x042
+import Candidate.RealD32x043
+import Candidate.RealD32x044
+import Candidate.RealD32x045
+import Candidate.RealD32x046
+import Candidate.RealD32x047
+import Candidate.RealD32x048
+import Candidate.RealD32x049
+import Candidate.RealD32x050
+import Candidate.RealD32x051
+import Candidate.RealD32x052
+import Candidate.RealD32x053
+import Candidate.RealD32x054
+import Candidate.RealD32x055
+import Candidate.RealD32x056
+import Candidate.RealD32x057
+import Candidate.RealD32x058
+import Candidate.RealD32x059
+import Candidate.RealD32x060
+import Candidate.RealD32x061
+import Candidate.RealD32x062
+import Candidate.RealD32x063
+import Candidate.RealD32x064
+import Candidate.RealD32x065
+import Candidate.RealD32x066
+import Candidate.RealD32x067
+import Candidate.RealD32x068
+import Candidate.RealD32x069
+import Candidate.RealD32x070
+import Candidate.RealD32x071
+import Candidate.RealD32x072
+import Candidate.RealD32x073
+import Candidate.RealD32x074
+import Candidate.RealD32x075
+
+namespace OnlineRTSP.Deterministic.Columns.Booklet
+set_option maxRecDepth 26000
+set_option maxHeartbeats 4000000
+
+theorem band_OK_32 : bandTest 3 band32=true :=
+  band_known (z:=band32) (i:=3) (add_cells check32x0 (add_cells check32x1 (add_cells check32x2 (add_cells check32x3 (add_cells check32x4 (add_cells check32x5 (add_cells check32x6 (add_cells check32x7 (add_cells check32x8 (add_cells check32x9 (add_cells check32x10 (add_cells check32x11 (add_cells check32x12 (add_cells check32x13 (add_cells check32x14 (add_cells check32x15 (add_cells check32x16 (add_cells check32x17 (add_cells check32x18 (add_cells check32x19 (add_cells check32x20 (add_cells check32x21 (add_cells check32x22 (add_cells check32x23 (add_cells check32x24 (add_cells check32x25 (add_cells check32x26 (add_cells check32x27 (add_cells check32x28 (add_cells check32x29 (add_cells check32x30 (add_cells check32x31 (add_cells check32x32 (add_cells check32x33 (add_cells check32x34 (add_cells check32x35 (add_cells check32x36 (add_cells check32x37 (add_cells check32x38 (add_cells check32x39 (add_cells check32x40 (add_cells check32x41 (add_cells check32x42 (add_cells check32x43 (add_cells check32x44 (add_cells check32x45 (add_cells check32x46 (add_cells check32x47 (add_cells check32x48 (add_cells check32x49 (add_cells check32x50 (add_cells check32x51 (add_cells check32x52 (add_cells check32x53 (add_cells check32x54 (add_cells check32x55 (add_cells check32x56 (add_cells check32x57 (add_cells check32x58 (add_cells check32x59 (add_cells check32x60 (add_cells check32x61 (add_cells check32x62 (add_cells check32x63 (add_cells check32x64 (add_cells check32x65 (add_cells check32x66 (add_cells check32x67 (add_cells check32x68 (add_cells check32x69 (add_cells check32x70 (add_cells check32x71 (add_cells check32x72 (add_cells check32x73 (add_cells check32x74 check32x75))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) (by rfl)
+
+end OnlineRTSP.Deterministic.Columns.Booklet

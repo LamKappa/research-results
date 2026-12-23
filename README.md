@@ -2,7 +2,7 @@
 
 **Algorithms and combinatorial optimization** · [Research paths](RESEARCH.md) · [Verification and credit](#verification-and-credit)
 
-Nine research questions in eight papers. Each result is an AI research candidate with a versioned proof and verification record.
+Ten research questions in nine papers. Each result is an AI research candidate with a versioned proof and verification record.
 
 | Problem | Main result | Paper | Lean 4 |
 | :--- | :--- | :---: | :---: |
@@ -11,6 +11,7 @@ Nine research questions in eight papers. Each result is an AI research candidate
 | **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
 | **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
 | **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
+| **[Online TSP · known locations](#a-219-competitive-algorithm-for-closed-online-tsp-with-known-locations)** | **2.19** competitive with known service times | [PDF](results/online-rtsp/known-locations/paper.pdf) | [Theorem](results/online-rtsp/known-locations/formal/Candidate/SealD.lean#L9) |
 | **[Online bin packing](#optimal-rules-for-online-bin-packing-with-dispatch-deadlines)** | **16/7** · First-Fit with dispatch deadlines | [PDF](results/online-bin-packing/dispatch-deadlines/paper.pdf) | [1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) |
 | **[Integer 3SUM](#all-target-integer-3sum-on-the-word-ram-with-counts-signed-sums-and-witnesses)** | Counts, signed sums and witnesses on the **Word RAM** | [PDF](results/3sum/word-ram/paper.pdf) | [W1](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) |
 | **[Real 3SUM](#real-3sum-on-the-additive-real-ram-via-prescribed-matrix-entries)** | All-target search on the **additive Real RAM** | [PDF](results/3sum/real-ram/paper.pdf) | [R, D, S](results/3sum/real-ram/formal/RealT4/Paper.lean) |
@@ -53,6 +54,14 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 **One tree.** The Steiner problem in graphs asks for a tree connecting all terminals, with other vertices allowed. For undirected graphs with nonnegative rational costs, the deterministic algorithm achieves a ratio strictly below **1.385** at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
 [Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#ai-research-path)
+
+## [A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations](results/online-rtsp/known-locations/README.md)
+
+**Known locations.** The server starts with every customer location and service duration. Customers reveal their release times as they become available. A service cannot be interrupted. The server must return to the depot.
+
+For this closed online release-time TSP (Online RTSP), a deterministic algorithm finishes within **2.19** times the offline optimum on every input, with polynomial total bit complexity. Zero service times give the closed version of OLTSP-L.
+
+[Paper (PDF)](results/online-rtsp/known-locations/paper.pdf) · [LaTeX](results/online-rtsp/known-locations/paper.tex) · [Lean theorem](results/online-rtsp/known-locations/formal/Candidate/SealD.lean#L9) · [Verification](results/online-rtsp/known-locations/verification.md) · [Research path](results/online-rtsp/README.md#ai-research-path) · [Model and prior work](results/online-rtsp/README.md)
 
 ## [Optimal Rules for Online Bin Packing with Dispatch Deadlines](results/online-bin-packing/dispatch-deadlines/README.md)
 

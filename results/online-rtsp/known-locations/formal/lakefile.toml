@@ -1,0 +1,11 @@
+name = "research"
+defaultTargets = ["Research"]
+
+[[lean_lib]]
+name = "Research"
+
+[[lean_lib]]
+name = "Published"
+
+[[lean_lib]]
+name = "Candidate"

@@ -1,0 +1,15 @@
+import Candidate.Offers7
+
+namespace OnlineRTSP.Deterministic
+
+-- d-0-400-450.json, SHA-256 2084cf64e9f62065f2983bb4b6ac9e1c9f6f919690c71e2792a07ddc7251d05b
+def part8z0 : Delivery :=
+  [[0x28802af43b4280000000000e0080318faa3d4000000003800080318fa05240000000e0000080318f85d4a0000000000020703587c5d420000000000a00701d9bc4b9a000000009000070022c903de0000000030000701399d928d000000280000070012845e7e0000001e00000700a746b65d00000000000002020372c71e000000000000010202691257]]
+
+def parcels8 : Delivery := part8z0
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 30000000 in
+theorem parcelCheck8 : booksValid (requests 0 band8.branch) parcels8 = true := by
+  decide +kernel
+
+end OnlineRTSP.Deterministic

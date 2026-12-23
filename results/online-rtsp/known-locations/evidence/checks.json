@@ -1,0 +1,273 @@
+{
+  "category": "AI research candidate",
+  "claim": "T1",
+  "documents": {
+    "URI_count": 12,
+    "bookmarks": 85,
+    "clean_pdflatex_rebuild_identical": true,
+    "figure_count": 4,
+    "object_action_types": [
+      "/GoTo",
+      "/URI"
+    ],
+    "page_images_reviewed": 51,
+    "pages": 51,
+    "pdf_sha256": "c7ac064ee1636ebd26901b0dca9f56238ec8f48f0e3d98fc73a0bfaf038c5dfe",
+    "route_sha256": "86ec369a871d47f2be84b074662358012f9762a56c249743a16906606f424e5c",
+    "selected_map_sha256": "6cf5a945830544119ad478ac5aa6d040795e2ad900279080520d39196700c727",
+    "tex_sha256": "b6063418bc4d1c21c3325cd6079a348e155b4647481770a3086807ea0cfbb683"
+  },
+  "expanded_proof": {
+    "declarations": {
+      "OnlineRTSP.closed219": "OnlineRTSP.closed219 : OnlineRTSP.DeterministicTheorem",
+      "OnlineRTSP.execution219": "OnlineRTSP.execution219 : OnlineRTSP.DeterministicRun fun {n} => OnlineRTSP.selectedD"
+    },
+    "external_packages": [],
+    "historical_declaration_audit": {
+      "compiler_recursion_helpers_outside_root": 141,
+      "disallowed_axioms": [],
+      "distinct_local_declarations": 644710,
+      "identical_repeat_records": 45,
+      "local_axioms": 0,
+      "local_modules_reached": 3365,
+      "local_names_reached": 638396,
+      "missing_proofs": 0,
+      "proof_map_targets_on_trace": 88,
+      "root_flags": [],
+      "skipped_logical_proofs": 0,
+      "stored_occurrences": 644755,
+      "theorem_occurrences": 594021,
+      "total_names_reached": 645068,
+      "trace_root": "OnlineRTSP.closed219"
+    },
+    "historical_independent_cold_build": {
+      "basis_canonical_map_sha256": "2ccc427df3de8a3617055c1725dc29ca81689dc81fdc1d49a90564ecc0bf7640",
+      "compiled_products_compared": 6878,
+      "cut_into_batches": 217,
+      "elapsed_span_seconds": 48750.368,
+      "exact_entry_queries": 16,
+      "finish_utc": "2026-12-22T21:18:05Z",
+      "observation_scope": "Listed files in the checked workspace. Excludes the toolchain and transient space. Only sizes were used for C, setup and trace files in this inventory.",
+      "observed_file_bytes": {
+        ".c": 496792194,
+        ".ilean": 419112628,
+        ".olean": 2004840728,
+        ".setup.json": 187553908,
+        ".trace": 13913257,
+        "input": 1097809340
+      },
+      "reviewer": "independent AI",
+      "start_utc": "2026-12-22T07:45:35Z",
+      "success": true,
+      "sum_of_build_seconds": 42664.208
+    },
+    "historical_supplemental_kernel_replay": {
+      "batch_list_sha256": "67e02a55771def4f9c5c7a570e87f879da5a843d4fc197e9eecb100f9dbd82f9",
+      "batch_seconds": 38986.628,
+      "batches_for_remaining_modules": 187,
+      "fresh_modules": 970,
+      "fresh_root": "Candidate.MeaningD",
+      "fresh_seconds": 446.335,
+      "implementation": "leanchecker, same Lean toolchain",
+      "query_only_entry": "Candidate.lean",
+      "remaining_modules_replayed_with_pinned_imports": 2468,
+      "replayed_local_modules": 3438,
+      "single_fresh_environment_for_whole_project": false,
+      "success": true
+    },
+    "policy": "OnlineRTSP.selectedD",
+    "seed_bits": 0,
+    "target": "+Candidate",
+    "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "transitive_axioms": {
+      "OnlineRTSP.Bit.one_D_machine": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OnlineRTSP.Deterministic.Columns.Booklet.all_real_numbers": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OnlineRTSP.Enclose.Scroll.verifiedBook": [
+        "propext",
+        "Quot.sound"
+      ],
+      "OnlineRTSP.checked_run": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OnlineRTSP.closed219": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OnlineRTSP.execution219": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OnlineRTSP.offline_lower_all": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OnlineRTSP.runs_causal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OnlineRTSP.selectedD": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "finite_checks": {
+    "first_group": {
+      "coefficients": 687425,
+      "exit_checks": 220,
+      "leaf": 201,
+      "linear_steps": 1737,
+      "max_depth": 8,
+      "max_steps": 181,
+      "polynomials": 27497,
+      "rate_steps": 23803,
+      "roots": 20,
+      "split": 181,
+      "steps": 25540,
+      "trials": 220
+    },
+    "ordinary_trees": [
+      {
+        "actions": 28225,
+        "depth": 31,
+        "leaves": 5771,
+        "special_leaves": 2
+      },
+      {
+        "actions": 40289,
+        "depth": 24,
+        "leaves": 7341,
+        "special_leaves": 0
+      },
+      {
+        "actions": 27788,
+        "depth": 22,
+        "leaves": 5132,
+        "special_leaves": 0
+      },
+      {
+        "actions": 56123,
+        "depth": 24,
+        "leaves": 10845,
+        "special_leaves": 0
+      },
+      {
+        "actions": 69321,
+        "depth": 22,
+        "leaves": 12907,
+        "special_leaves": 0
+      },
+      {
+        "actions": 54586,
+        "depth": 18,
+        "leaves": 13032,
+        "special_leaves": 0
+      }
+    ],
+    "outer": {
+      "corners": 862364,
+      "forks": 48,
+      "leaves": 3622,
+      "menus": 6142,
+      "order_combinations_by_level": [
+        17,
+        836,
+        6026,
+        36289
+      ],
+      "rays": 64222,
+      "terms": 313937,
+      "windows": 6094,
+      "words": 43168
+    },
+    "uses_integer_proofs": true
+  },
+  "human_proof_review": false,
+  "interpretation": "Known labels, locations, rational symmetric distances and nonnegative nonpreemptive work known initially. Rational releases revealed online. Deterministic closed run, 100 times completion at most 219 times original optimum. One polynomial bit machine on a timed event channel.",
+  "limits": [
+    "The PDF is a mathematical exposition, not a formal input.",
+    "The proof concerns the stated bit model with a separate physical clock.",
+    "Source identity is checked separately from the earlier cold build and kernel replays."
+  ],
+  "proof_kit": {
+    "bytes": 29296594,
+    "definition_of_kit": "All distributed files in formal/ and certificates/, including instructions there. No other files.",
+    "expanded": {
+      "bytes": 1097809340,
+      "canonical_map_sha256": "2ccc427df3de8a3617055c1725dc29ca81689dc81fdc1d49a90564ecc0bf7640",
+      "direct_imports": 51964,
+      "explicit_external": {
+        "Std": 1
+      },
+      "file_count": 3442,
+      "graph_sha256": "b7ada0e087f6520c3cb6c2fc45d3a5a2ae7053640f172079fbd7e449b1f5f349",
+      "lean_files": 3439,
+      "local_transitive_import_records": 1237316,
+      "manifest_sha256": "9fdef4f33bd70e9f53659d5ab056512c2aa376169c2f2e488a7e6c39121c3f6f",
+      "map_with_formal_prefix_sha256": "89ba682dd09a665a68430cb8d105da13748a27eaab99238172dcadf4b84c9d2e",
+      "root_and_configuration": {
+        "Candidate.lean": "8e4420442c577ec42bf3b318056af8846176f81b80376274e67688bb9cbf4f33",
+        "Candidate/SealD.lean": "621dbc2d79706e60ee4a6fb8571f36fb9b7e87e7037c0aaa324e7fd793f3f1bd",
+        "lake-manifest.json": "0854d27900bd2c0302c2796cd90ffc78c3d3d428c2b871ce0865da541d58f37a",
+        "lakefile.toml": "a71ad19116dc32345516ec110128cae1515426ce1cbf8364f36f9cff976d3403",
+        "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "root_lines_sha256": "a67e74e5116f51621373e2f0323d33b50082ee156b64efb8c5dd5b26a1c1e982"
+    },
+    "file_count": 2073,
+    "generated_counts": {
+      "CatalogD": 268,
+      "FormsD": 57,
+      "RealD": 1055
+    },
+    "lean_inputs_only": {
+      "bytes": 28863717,
+      "map_with_formal_prefix_sha256": "33ecf3546b16f4d5959c94104888de5a105efbc842e6fa9fe20ff01da96cd754",
+      "paths": 2062,
+      "root_lines_sha256": "a37e5defc6ddae079ea7165a5f1274ad6739ea80fa5c833fcce72fa9f85cd43e"
+    },
+    "path_map_sha256": "2ae878232d2464c32f5a72904ebac5804edb7fddbf34961bdad33d85aac186ff"
+  },
+  "review_date_utc": "2026-12-23",
+  "source_restoration": {
+    "all_files_equal_to_cold_sources": true,
+    "independent_AI": {
+      "C_seconds": 73.83,
+      "additional_arithmetic_cases": 193,
+      "additional_rejections": 12,
+      "checked_before_and_after": true,
+      "commands_succeeded": true,
+      "compared_values": 1223,
+      "complete_test_seconds": 82.64,
+      "matched_original_archive": true,
+      "positive_controls": 4,
+      "readback_seconds": 4.45
+    },
+    "new_lean_build_for_restoration": false,
+    "platform": "macOS arm64, Python 3.14.4, Apple clang 17.0.0 for accelerated loop",
+    "source_side": {
+      "C_seconds": 78.072,
+      "exact_native_comparisons": 80,
+      "failure_tests_pass": true,
+      "python_integer_seconds": 2239.659,
+      "rejected_cases": 13
+    }
+  },
+  "title": "A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations",
+  "version": "online-rtsp/known-locations/v1"
+}
