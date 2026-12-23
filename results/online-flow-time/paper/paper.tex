@@ -1,0 +1,1297 @@
+% Layout adapted from Witness Exchanges for Steiner Forests with Component or
+% Facility Budgets, steiner-forests/paper/v1, AI-generated research manuscript.
+% https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
+% Reference layout under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+% Changed title, headers, metadata, macros, text, figures and bibliography.
+% Only the general typesetting conventions are reused. Compile three times with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
+            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm}
+% All figures are native TikZ. No external conversion is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\linespread{1.025}
+\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{153F54}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{rust}{HTML}{A33A27}
+\definecolor{slate}{HTML}{485761}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Online Flow Time with Finite Lists of Processing Times},
+  pdfauthor={AI-generated research manuscript},
+  pdfsubject={AI research candidate. Competitive ratios in terms of list size and span for single-machine preemptive scheduling.},
+  pdfkeywords={online flow time minimization, processing-time lists, list size, multiplicative span, gradually revealed jobs, competitive analysis}}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+\ifdefined\pdftrailerid \pdftrailerid{} \fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Online flow time with finite lists}
+\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=1em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\CR}{\mathrm{CR}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\lists}{\mathcal{S}}
+\newcommand{\rand}{\mathrm{rand}}
+\newcommand{\detm}{\mathrm{det}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Online Flow Time with Finite Lists\\[3pt]
+of Processing Times\par}
+\vspace{10pt}
+{\large AI-generated research manuscript\par}
+\vspace{3pt}
+{\small AI research candidate \enspace$\cdot$\enspace Version 1
+ \enspace$\cdot$\enspace 23 December 2026\par}
+\end{center}
+\begin{abstract}
+In online flow time minimization on one preemptive machine, suppose
+each job announces at most \(m\) possible processing times at release.
+The largest entry of each list is at most \(\mu\) times its smallest.
+We prove that the optimal competitive ratio is
+\(\Theta(\min\{m,\mu\})\) for both deterministic and randomized
+policies. One deterministic rule achieves the upper bound without
+knowing either parameter. The lower bound holds on fixed inputs even
+if one common list and all release times are announced in advance.
+
+The rule reads the successive gaps between candidates, starting at
+zero. With operations revealed one at a time, it is
+\(24(1+m)\)-competitive even without a size estimate or advance
+knowledge of \(m\). This answers the linear-bound question of
+Lindermayr et al.\ (ESA 2026) in their unit-slot model. A certified
+lower estimate within a factor \(\mu\) restores the joint guarantee.
+\end{abstract}
+
+\section{List size and span}\label{sec:intro}
+
+A processing-time estimate may leave a long interval of possible
+sizes. A list can exclude most of that interval. For example, a job
+with list \(\{1,10,100\}\) that survives its first unit must need at
+least nine more units. A scheduler can use this information
+immediately. How much does it save in the worst case?
+
+At its release time \(r_j\ge0\), job \(j\) gives a list
+\(S_j=\{a_{j,1},\ldots,a_{j,m_j}\}\) of strictly increasing positive
+numbers. Its true processing time \(p_j\) is one of them. Let
+\(\mathcal L(m,\mu)\) contain all finite nonempty instances satisfying
+\[
+ m_j\le m
+ \quad\text{and}\quad
+ \frac{a_{j,m_j}}{a_{j,1}}\le\mu
+ \qquad\text{for every job }j.
+\]
+Lists, scales and release times can differ arbitrarily across jobs.
+The machine and its clairvoyant benchmark both have unit speed and
+allow free preemption. The goal is to minimize the sum, over jobs,
+of completion time minus release time.
+
+\begin{theorem}[List size and span]\label{thm:main}
+For every integer \(m\ge1\) and every real \(\mu\ge1\), put
+\(s=\min\{m,\mu\}\). For online total flow time,
+\[
+ \boxed{\quad s\ \le\ \CR_{\rand}(\mathcal L(m,\mu))
+ \ \le\ \CR_{\detm}(\mathcal L(m,\mu))\ \le\ 24(1+s).\quad}
+\]
+One deterministic policy attains this upper bound without being
+given \(m\) or \(\mu\). The lower bound still holds on the subclass in which all jobs
+in each instance share a list disclosed, together with the release
+schedule, before service starts. The bounds hold in continuous time and
+for integer data in unit slots.
+\end{theorem}
+
+The policy tracks the largest gap revealed so far on each job. A long
+list with a short span and a short list with a large span can occur
+together. Section~\ref{sec:argument} explains why one rule handles both.
+The key counting step charges waiting jobs to individual jobs still
+unfinished offline, even when those jobs contain many operations.
+
+\newpage
+\subsection{What the scheduler observes}\label{sec:models}
+\markright{Model and information}
+
+\step{Service and cost}
+Write \(y_j(t)\) for cumulative service to job \(j\) by time \(t\),
+\(C_j\) for the first time it reaches \(p_j\), and
+\(J(t)=\{j:r_j\le t<C_j\}\). Service before release or after completion
+is forbidden. A job that never completes has infinite flow time. We use
+\[
+ F=\sum_j (C_j-r_j)=\int_0^\infty |J(t)|\,dt .
+\]
+For integer releases and sizes, the slotted model assigns one job
+or idles in each unit slot. The integral then equals a sum over slots.
+Our policies serve one job at a time. The lower bounds even allow
+measurable time sharing with nonnegative rates summing to at most
+one, including idling. Thus each \(y_j\) is nondecreasing and
+1-Lipschitz. The optimum knows all releases and true sizes. We use a
+work-conserving optimum with active set \(J^*(t)\). Shortest remaining
+processing time (SRPT) is optimal~\cite{schrage}.
+
+\step{Information and causality}
+A job arrives with a distinct identifier and its list, with no
+probability promise. At a candidate the scheduler observes completion
+or continuation. It can infer a failed candidate from its own service
+and the absence of completion. All service is irrevocable.
+Simultaneous events precede further service.
+
+Fix the random tape. Runs with the same advance information and the
+same external events strictly before \(t\) must give each common
+identifier identical service by \(t\). This applies across different
+total job counts unless that count is announced. External events
+include releases, disclosures and completions. The scheduler may
+remember its actions, which are excluded from this history.
+
+For an input class \(\mathcal I\), take
+\[
+ \CR_\gamma(\mathcal I)=\inf_{A\in\mathcal A_\gamma}
+ \ \sup_{I\in\mathcal I}\frac{\E F_A(I)}{F_{\OPT}(I)},
+ \qquad \gamma\in\{\detm,\rand\},
+\]
+where \(\mathcal A_\gamma\) denotes the indicated policy class.
+The input is fixed independently of the tape. Expectation is over
+the tape alone, with measurable costs in \([0,\infty]\). The bounds
+are absolute. The number of jobs is unrestricted for fixed \(m,\mu\).
+
+\step{Span versus prediction error}
+The parameter \(\mu\) bounds uncertainty within each list.
+Sizes across jobs can differ without bound. Taking \(\hat p_j=a_{j,1}\) gives
+\(\hat p_j\le p_j\le\mu\hat p_j\). Hence the realized distortion of
+these predictions in~\cite{balance} satisfies
+\[
+ \left(\max_j\frac{\hat p_j}{p_j}\right)
+ \left(\max_j\frac{p_j}{\hat p_j}\right)\le\mu .
+\]
+It can be strictly smaller. For instance, if every job stops at its
+first candidate, this product equals one for any list spans.
+
+\step{Gradually revealed jobs}
+With \(a_{j,0}=0\), write \(d_{j,i}=a_{j,i}-a_{j,i-1}\).
+If \(p_j=a_{j,h}\), its realized operations have lengths
+\(d_{j,1},\ldots,d_{j,h}\). In the sequential model the scheduler
+sees just the first length at release, then each next length when
+its predecessor finishes, or observes completion. An operation
+occupies the half-open service interval between its two prefix sums.
+Zero-length padding as in~\cite[Section~2]{esa} is skipped.
+A list scheduler can report the first gap, then reveal the next gap
+after each unsuccessful candidate, without knowing \(h\).
+The upper bound transfers from operations to lists, and the lower
+bound transfers from lists to operations.
+
+\newpage
+\section{Why the smaller parameter governs the ratio}\label{sec:argument}
+\markright{The two regimes}
+
+The proof uses a volume estimate for every realized prefix and a
+family of distributions on a common list. The two estimates are proved
+in Sections~\ref{sec:upper} and~\ref{sec:lower}, independently of
+Theorem~\ref{thm:main}.
+
+For an increasing list \(S=\{a_1,\ldots,a_\ell\}\), put \(a_0=0\) and
+define
+\begin{equation}\label{eq:rho}
+ d_i=a_i-a_{i-1},\qquad
+ \Delta_i=\max_{1\le u\le i}d_u,\qquad
+ \rho(S)=\max_{1\le i\le \ell}\frac{a_i}{\Delta_i}.
+\end{equation}
+The first gap counts. In the operations model apply the same
+definition to the prefix sums of the actual positive operations.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For any prefix of any job in \(\mathcal L(m,\mu)\),
+\[
+ \frac{a_{j,i}}{\Delta_{j,i}}
+ \le \min\left\{ i,\frac{a_{j,i}}{a_{j,1}}\right\}
+ \le \min\{m,\mu\}.
+\]
+Indeed \(a_{j,i}\) is the sum of \(i\) gaps of length at most
+\(\Delta_{j,i}\), and \(\Delta_{j,i}\ge a_{j,1}\).
+Theorem~\ref{thm:upper} with \(\beta=2\) bounds the ratio by
+\(24(1+s)\) using only the successive gaps. This proves the upper
+bound on the entire class.
+
+If \(s=1\), every list is a singleton and SRPT attains one.
+Otherwise Theorem~\ref{thm:family} gives a randomized lower bound
+\(L(S)\ge\rho(S)\) for any one shared list.
+Two choices attain the required lower bound while using all \(m\)
+entries and the full span \(\mu\) in the real model.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Range & Common list & Lower bound\\
+\midrule
+\(1<\mu\le m\) &
+\(a_i=1+(i-1)(\mu-1)/(m-1)\) &
+\(\rho(S)=\mu\)\\
+\(\mu\ge m\ge2\) &
+\(1,2,\ldots,m-1,\mu\) &
+\(L_m=m\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In the first row every gap is at most one. In the second the first
+\(m-1\) gaps equal one and the last is at least one. Equation~\eqref{eq:L}
+credits one unit for the final gap even when it is arbitrarily large,
+so \(L_m=(m-1)+\min\{1,\mu-(m-1)\}=m\).
+For slots take a large integer \(k\), first gap \((m-1)k\), and
+each of the other \(m-1\) gaps equal to
+\(d=\lfloor k(s-1)\rfloor\). Then \(0<d\le(m-1)k\), so the final
+prefix ratio and the span are both \(1+d/k\le s\). These values
+approach \(s\) from below or attain it. This handles every real
+\(\mu\), allowing the integer list to vary with \(k\).
+The middle inequality follows by including deterministic policies
+in the randomized class.
+\end{proof}
+
+\step{The distinction between a class and a list}
+Fix \(m\ge3\) and \(\mu=2^{m-1}\). The second row forces ratio at
+least \(m\). The list \(1,2,4,\ldots,2^{m-1}\) has the same number
+of entries and the same endpoints, yet its prefix parameter is two.
+Theorem~\ref{thm:upper} gives a constant bound for this list.
+Thus the worst-case dependence on \(m,\mu\) allows substantially
+easier individual lists.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=.62cm,y=1cm,font=\small]
+\draw[thin,slate] (0,0) -- (16,0) (0,-.83) -- (16,-.83);
+\foreach \x in {1,2,3,4,16}{
+  \fill[ink] (\x,0) circle (2.6pt);
+  \node[above,text=ink] at (\x,.04) {\(\x\)};
+}
+\foreach \x in {1,2,4,8,16}{
+  \draw[sea,line width=1pt,fill=white] (\x,-.83) circle (2.6pt);
+  \node[below,text=sea] at (\x,-.87) {\(\x\)};
+}
+\node[left,text=ink] at (-.15,0) {Unit prefix};
+\node[left,text=sea] at (-.15,-.83) {Doubling};
+\node[right] at (16.45,0) {\(\rho=4\)};
+\node[right] at (16.45,-.83) {\(\rho=2\)};
+\end{tikzpicture}
+\captionof{figure}{Two common lists with \(m=5\) and \(\mu=16\).
+The first four unit gaps give the upper row a prefix ratio of four.
+Every prefix in the lower row has ratio at most two.}
+\label{fig:gaps}
+\end{minipage}
+\end{center}
+
+\newpage
+\subsection{What the two parameters capture}\label{sec:prior}
+\markright{Prior work and scope}
+
+\step{Comparing with an interval}
+Suppose a job reports only the interval from its smallest to its
+largest possible size. Using the lower endpoint as a prediction already
+gives an \(O(\mu)\) guarantee in the integer model
+\cite[Theorem~1.1]{balance}. This dependence can be necessary.
+Take \(m\ge\mu\) in the first row of the proof of
+Theorem~\ref{thm:main} and reveal just the common interval to obtain
+the same lower bound \(\mu\). With a
+finite list, the guarantee stops growing once the span exceeds the
+number of candidates. No choice between different algorithms is needed.
+
+If a numerical estimate \(\hat p_j\) obeys
+\(p_j/\mu_2\le\hat p_j\le\mu_1p_j\) with a known upper error
+factor \(\mu_1\), then \(\hat p_j/\mu_1\) is a certified lower estimate.
+With sequential operations, Theorem~\ref{thm:estimate} applies at
+\(\mu=\mu_1\mu_2\). It does not assume an arbitrary two-sided
+estimate can be calibrated without such information.
+
+\step{Estimates and delayed information}
+Azar, Leonardi and Touitou~\cite{alt} give a randomized lower bound
+for multiplicative distortion. Balance~\cite[Theorem~1.1 and Section~4.1]{balance}
+uses a priority queue and a stack to obtain a linear dependence on
+distortion without knowing it in advance. In the online-estimate
+model, Gupta et al.~\cite[Definition~3.4 and Section~4]{late}
+introduce effective classes and use two kinds of excess inequalities.
+We adapt those classes to sequentially revealed operations. The
+additional step is to choose the class intervals from the offline
+unfinished jobs themselves. Revelation of the true size at a fixed
+fraction of service~\cite{little} provides different information.
+In the list model a short first candidate may be followed by an
+arbitrarily large gap.
+
+\step{The operations model}
+Lindermayr, Sch\"afer, Schl\"oter and Stougie~\cite{esa} study
+online flow time minimization with gradually revealed jobs. Their
+Theorems~1 and~3 give deterministic bounds \(O(m^2)\) and
+\(O(m_1m_2)\), where \(m_1\) counts chunks per job and \(m_2\)
+counts operations per chunk, both maximized over the input.
+Their Section~6 asks whether \(O(m)\) is possible.
+In their unit-slot model, the next operation is revealed only when
+the current one ends. The scheduler is told neither \(m\) nor a size
+estimate. Theorem~\ref{thm:upper} gives a linear bound in exactly this
+setting. The original quarter threshold of their Section~5.1 works,
+as does a one-third threshold.
+Counting chunks of offline unfinished jobs in~\cite[Section~5.4,
+Eq.~(3)]{esa} introduces a factor \(m_1\). We charge each original
+job a geometric sum. Together with the randomized \(\Omega(m)\)
+lower bound of Lindermayr et al.~\cite[Theorem~27]{esa}, this gives
+order \(m\) for either policy class. Our finite distribution also works
+when all lists and releases are public.
+
+\step{Tests}
+In the two-operation case the first operation acts as an obligatory test.
+The test itself uses service. For a pair \(S_j=\{a_j,b_j\}\), \(a_j<b_j\), its
+length is \(a_j\) and the only possible positive continuation
+\(b_j-a_j\) is known at release. In the integer model, the uniform-test
+guarantee of~\cite[Theorem~4]{esa} applies when first lengths agree. Their
+Theorem~5 concerns one specific policy, Operations-SRPT.
+Our Theorem~\ref{thm:pairs} concerns all deterministic policies
+and uses different first lengths.
+
+\step{Where the extra factor went}
+If a job with list \(\{1,3,7,15\}\) takes size 15, its four gaps
+\(1,2,4,8\) start four different chunks under the classification below.
+Counting all chunks of an unfinished offline job costs four units
+even when the first three have been processed. Yet through each
+successive gap the cumulative service stays below twice the size of
+that gap. We exploit this volume estimate at thresholds chosen from
+the offline jobs. A given job contributes progressively less as the
+threshold increases.
+
+\newpage
+\section{Charging the backlog to jobs}\label{sec:upper}
+\markright{The scheduling rule}
+
+Write \(c_j=\lfloor\log_2\Delta_{j,i}\rfloor\) while job \(j\) is
+in positive operation \(i\). Its class depends only on lengths already
+revealed. A \emph{chunk} is a maximal run of operations of the same
+running class, as in~\cite[Definitions~10--14]{esa}. The operation
+which starts a chunk of class \(c\) has length at least \(2^c\).
+Subsequent operations in that chunk may be arbitrarily short.
+
+\subsection{One policy with two thresholds}
+
+Maintain a waiting set \(Q\) and a stack \(P\). Here waiting means
+that the current chunk has not received service yet. A job may have
+completed earlier chunks. Take \(\beta=2\) or \(3\). At a release or
+operation boundary perform the following steps.
+\begin{enumerate}[label=\arabic*.]
+\item If the top job finishes, remove it. If an operation ends but its
+job continues, update its class. A strict increase moves the job from
+the stack to \(Q\). Otherwise it remains on top. Insert all new
+arrivals into \(Q\).
+\item If \(Q\ne\varnothing\), \(|P|\le\beta|Q|\), and the smallest
+waiting class is strictly below the top class, push one job of that
+smallest class from \(Q\) onto \(P\). The empty stack has top class
+\(+\infty\).
+\item If the stack is nonempty, run its top job until the next event.
+Otherwise both sets are empty, so wait for the next release.
+\end{enumerate}
+
+A push puts a minimum class on top, so one push suffices.
+Any online tie choice among the minima works. For example, use
+a fixed order on the visible identifiers. With priority for the
+shortest active operation, \(\beta=3\) recovers the quarter threshold
+of~\cite[Section~5.1]{esa}, since \(|P|\le3|Q|\) means
+\(|Q|\ge |J(t)|/4\). For \(\beta=2\) the threshold is one third.
+Repeating the decision between events changes nothing. The machine
+is work-conserving. Every full step passes a release or completes an
+operation, so a finite input has only finitely many steps.
+
+\begin{theorem}[A single policy for all prefixes]\label{thm:upper}
+Let \(\rho_I\) be the maximum of~\eqref{eq:rho} over realized
+positive-operation sequences, and let \(m_2\) be the largest number
+of positive operations in one chunk. Put
+\(\Lambda=\min\{\rho_I,2m_2\}\).
+The policy for gradually revealed jobs satisfies
+\begin{equation}\label{eq:mainupper}
+ |J(t)|\le 8(\beta+1)(1+\Lambda)|J^*(t)|
+\end{equation}
+at every non-event time, and the same factor bounds total flow time.
+In particular the two thresholds give \(24(1+m)\) and \(32(1+m)\),
+respectively, without advance knowledge of \(m\).
+\end{theorem}
+
+The proof will use just two size estimates. A waiting job of class
+\(c\) still needs at least \(2^c\), since the entire first operation
+of its current chunk remains. If all service a job has received
+was in classes at most \(k\), then
+\[
+ y_j(t)\le\Lambda 2^{k+1}.
+\] Indeed its last serviced operation has prefix
+sum at most \(\rho_I\) times the maximum length through that operation.
+This maximum is below \(2^{k+1}\). Also, there is at most one chunk
+per class, giving the alternative bound
+\[
+ y_j(t)\le m_2\sum_{v\le k}2^{v+1}=2m_2\,2^{k+1}.
+\]
+A newly exposed but unstarted operation does not enter this estimate.
+
+\newpage
+\subsection{Two facts about the stack}
+\markright{Waiting jobs and time cuts}
+
+At a push the stack size increases by one and the waiting set loses
+one job. The other events preserve the resulting inequality
+\begin{equation}\label{eq:balance}
+ |P|\le\beta|Q|+\beta+1,\qquad
+ |J(t)|\le(\beta+1)(|Q|+1).
+\end{equation}
+Classes decrease strictly from the bottom to the top. Whenever
+the machine runs a job \(y\) in the presence of a lower-class job,
+the latter must be waiting and \(|P|>\beta|Q|\). Otherwise the rule
+would have pushed a job of smaller class.
+
+\begin{lemma}\label{lem:stack}
+Suppose a lower-class job is present while \(y\) runs. There is a job
+\(z\) immediately below \(y\) on the stack. If \(Q_0\) was the waiting
+set just after the current push of \(z\), then \(Q_0\subseteq Q\) and
+\(|Q\setminus Q_0|\le1\). In particular, at most one active job has
+class below that of \(y\).
+\end{lemma}
+\begin{proof}
+The inequality \(|P|>\beta|Q|\) with \(|Q|\ge1\) ensures a second
+stack element. Every job of \(Q_0\) has class at least \(c_z\).
+While \(z\) stays on the stack, no such job can be pushed, because
+the top class is at most \(c_z\). Let \(P_0\) be the stack just
+after that push. Currently only \(y\) is above \(z\). By
+\eqref{eq:balance},
+\[
+ \beta|Q|<|P|=|P_0|+1
+ \le\beta |Q_0|+\beta+2\le\beta(|Q_0|+2).
+\]
+The final inequality uses \(\beta\ge2\). All jobs below the class
+of \(y\) lie outside \(Q_0\).
+\end{proof}
+
+Fix an observation time \(\tau\) in a busy period, away from events.
+Both schedules have the same total workload at every time, so their
+busy periods coincide. Restrict all time cuts to this busy period.
+Split the online trajectory at releases, operation boundaries and
+\(\tau\), using positive-length, half-open segments. Let \(c(t)\)
+denote the class in service. For \(j\in Q(\tau)\) let \(u_j\) be
+the start of this stay in \(Q\). Following the effective-class idea
+of~\cite[Definition~3.4]{late}, set
+\begin{equation}\label{eq:h}
+ h_j=\min\{c_j(\tau),\max_{u_j\le t<\tau} c(t)\}.
+\end{equation}
+Thus \(p_j-y_j(\tau)\ge2^{h_j}\). For every integer \(k\), let \(s_k\) be the right endpoint
+of the last segment of class at least \(k\) before \(\tau\), or the
+start of the busy period if there is none. Our next two lemmas adapt
+the cut and endpoint arguments of~\cite[Definition~4.1, Lemmas~4.6,
+4.8 and 4.13, and Claim~4.12]{late} to a changing sequence of operations.
+
+\begin{lemma}\label{lem:witness}
+If some waiting job \(j\) has \(h_j=k\), the segment defining
+\(s_k\) exists, and every active job on that segment has class at
+least \(k\).
+\end{lemma}
+\begin{proof}
+The segment occurs during the current wait of \(j\), whose class
+is at least \(k\). Suppose a job \(i\) of class below \(k\) is present.
+Apply Lemma~\ref{lem:stack} to the running job \(y\).
+Certainly \(i\notin Q_0\). If \(j\in Q_0\), it has waited continuously
+since the push of \(z\), including the positive segment on which \(z\)
+ran immediately after its push. Both terms in~\eqref{eq:h} are at
+least \(c_z>c_y\ge k\). Hence \(j\notin Q_0\) as well, contradicting
+\(|Q\setminus Q_0|\le1\).
+\end{proof}
+
+\newpage
+\subsection{Capacity after a cut}
+\markright{Capacity after a cut}
+
+Let \(O=J^*(\tau)\), \(o=|O|\ge1\) and \(U=Q(\tau)\setminus O\).
+Only jobs in \(U\) need a separate count. Write \(e_i=y_i(\tau)\)
+for service in the online schedule. For each \(i\in O\), including
+jobs already finished online, let
+\[
+ \ell_i=\max_{r_i\le t<\tau}c(t).
+\]
+This maximum is over the entire online machine since the release of
+\(i\), including its work on other jobs. Two consequences are
+\begin{equation}\label{eq:labels}
+ e_i\le\Lambda 2^{\ell_i+1},\qquad
+ r_i\ge s_k\ \Longleftrightarrow\ \ell_i<k .
+\end{equation}
+Indeed, a release strictly before \(s_k\) sees a positive part of the
+last high segment. A release exactly at its right endpoint misses it.
+
+For a cut \(s\) let \(I_s=\{j:s\le r_j<\tau\}\). Let \(W(s)\)
+be service in \([s,\tau)\) given online to jobs released before \(s\).
+Offline capacity gives \(\sum_{j\in I_s\setminus O}p_j\le\tau-s\),
+while \(\sum_{j\in I_s}e_j=\tau-s-W(s)\) by work conservation. Thus
+\begin{equation}\label{eq:capacity}
+ \sum_{j\in U\cap I_s}2^{h_j}
+ \le \sum_{j\in I_s\setminus O}(p_j-e_j)
+ \le W(s)+\sum_{i\in O\cap I_s}e_i .
+\end{equation}
+The use of original release times is essential. The offline schedule
+could have served a job before the online policy exposed its current
+chunk.
+
+\begin{lemma}\label{lem:cuts}
+At \(s_k\) we have \(W(s_k)\le\Lambda 2^k\), and at most two
+jobs of \(U\) with \(h_j<k\) lie outside \(I_{s_k}\).
+If \(h_j=k\) for some \(j\in Q(\tau)\), then \(W(s_k)=0\) and
+there is at most one such exception.
+\end{lemma}
+\begin{proof}
+If the cut is the start of the busy period, there are no old jobs
+with work left. Otherwise consider the last segment of class at
+least \(k\). At most one job on that segment has class below \(k\),
+by Lemma~\ref{lem:stack}. It is the only old job that can receive
+service after the cut, because classes never decrease. Its entire
+service up to \(\tau\) was in classes at most \(k-1\), so it contributes
+at most \(\Lambda 2^k\).
+
+The running job on the last high segment may be promoted precisely
+at \(s_k\). Its new waiting interval then misses the segment. Count
+it as a second possible exception. Any other old job of class at least
+\(k\) cannot move from the stack into \(Q\) without further high-class
+service. If it was waiting and still waits, the segment gives
+\(h_j\ge k\). These cases cover every old job that can be in \(U\).
+Under the additional hypothesis, Lemma~\ref{lem:witness} excludes the
+low-class exception, leaving only the possible promotion.
+\end{proof}
+
+\step{Why the endpoint exception matters}
+At time zero release jobs with lists \(\{2,6\}\) and \(\{3,103\}\),
+both taking their larger value. Break the initial tie in favor of the
+first job. At time 2 release six jobs with list \(\{1,101\}\), all
+of size 101. The first job moves from class 1 to class 2 at time 2.
+In each of the next six slots a newly tested unit operation gives
+way to a larger class. At \(6<\tau<7\) the second original job
+witnesses \(s_1=2\), while the first has effective class zero and
+has already finished under SRPT. Its original release precedes
+\(s_1\), exactly the exception in Lemma~\ref{lem:cuts}.
+
+The two bounds play different roles. The zero term \(W(s_k)\) lets
+us count many lower classes at once. The cut \(s_{k+1}\) can incur
+old work, but its cost is small when measured in units of \(2^k\).
+
+\newpage
+\subsection{Grouping by the offline labels}
+\markright{Paying once per offline job}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Sort the distinct labels of \(O\) as \(g_1<\cdots<g_q\) and set
+\(g_{q+1}=+\infty\). Group \(U\) by effective class into
+\[
+ (-\infty,g_1),\quad [g_1,g_2),\quad\ldots,\quad [g_q,+\infty).
+\]
+There are at most \(o+1\) groups. Consider a nonempty group
+\([g,g')\) with finite left endpoint and largest occupied class \(k\).
+Let \(L\) of its jobs have \(h_j<k\) and \(H\) have \(h_j=k\). Put
+\[
+ V_g=\Lambda\sum_{i\in O:\,\ell_i\le g}2^{\ell_i+1}.
+\]
+There is no offline label in \((g,k]\). By~\eqref{eq:labels} the
+last sum in~\eqref{eq:capacity} is at most \(V_g\) for both cuts
+\(s_k,s_{k+1}\). Apply Lemma~\ref{lem:cuts} at those cuts to get
+\begin{align}
+ L &\le 1+V_g/2^g, \label{eq:cutone}\\
+ 2^gL+2^kH &\le V_g+(2+2\Lambda)2^k. \label{eq:cuttwo}
+\end{align}
+In~\eqref{eq:cutone} the witness is a waiting job with effective class \(h_j=k\).
+In~\eqref{eq:cuttwo} all group members have class below \(k+1\)
+in the effective classification. Each of the two exceptions can
+remove at most \(2^k\) from the left side. The old work costs at most
+\(\Lambda 2^{k+1}\). The exceptional jobs at the two cuts need not agree.
+
+Write \(\alpha=2^{g-k}\). Add \(1-\alpha\) times~\eqref{eq:cutone}
+to~\eqref{eq:cuttwo} divided by \(2^k\). Both parts of the group
+now use a single copy of the volume term, giving
+\begin{equation}\label{eq:group}
+ L+H\le 3+2\Lambda-\alpha+V_g/2^g .
+\end{equation}
+In the leftmost group both offline sums vanish. The first cut gives
+\(L\le1\), the second \(H\le2+2\Lambda\). Empty groups cost nothing.
+
+Each offline job enters at its own label and contributes to a
+geometric series over distinct integers. Consequently
+\[
+ \sum_{g\in\{g_1,\ldots,g_q\}}V_g/2^g
+ \le 2\Lambda\sum_{i\in O}\sum_{v=0}^{\infty}2^{-v}
+ =4\Lambda o .
+\]
+We obtain \(|U|\le(3+2\Lambda)(o+1)+4\Lambda o\le(6+8\Lambda)o\).
+Now \(|Q|\le |U|+o\), so~\eqref{eq:balance} gives
+\(|J(\tau)|\le(\beta+1)(8+8\Lambda)o\).
+Integrating proves the flow bound. There are finitely many events,
+and \(\rho_I\le m\) by~\eqref{eq:rho}.
+\end{proof}
+
+\step{What the chunk bound implies}
+For the quarter threshold the factor is at most
+\(32(1+2m_2)\le96m_2\), even when \(m_1\) is unbounded.
+This differs from the tightness discussion for \(m_2=1\)
+in~\cite[Sections~1.1 and 6]{esa}. After dropping zero-length padding,
+consecutive unit operations in each construction belong to a single
+chunk. All positive operations in the example for Theorem~26 have
+class zero. In the example for Theorem~27 each job can have at most
+one further class at its last operation. Both lower bounds are stated
+in terms of \(m\). Neither construction gives a growing lower bound
+in \(m_1\) when \(m_2=1\).
+
+\newpage
+\section{Lower bounds with the whole list visible}\label{sec:lower}
+\markright{A lower bound for one list}
+
+The previous policy ignores every gap beyond the current operation.
+To test the power of advance information we now let the scheduler
+see all lists and all release times before it starts. Even the
+distribution used to choose the lengths may be public.
+
+For a list \(S\) with the notation of~\eqref{eq:rho}, put
+\begin{equation}\label{eq:L}
+ L_1=1,\qquad
+ L_h=\frac{a_{h-1}+\min\{d_h,\Delta_{h-1}\}}{\Delta_{h-1}}
+ \quad(2\le h\le \ell),\qquad L(S)=\max_{h\le \ell}L_h .
+\end{equation}
+If \(d_h\le\Delta_{h-1}\) then \(L_h=a_h/\Delta_h\).
+Otherwise \(L_h=1+a_{h-1}/\Delta_{h-1}>a_h/\Delta_h\). Thus
+\(\rho(S)\le L(S)\le\min\{\ell,1+\rho(S)\}\).
+
+\begin{theorem}[List families]\label{thm:family}
+Let \(\lists\) be any nonempty family of lists. Each list may be
+used arbitrarily often and any entry may be the true size. Write
+\(R=\sup_{S\in\lists}\rho(S)\). Then
+\[
+ \sup_{S\in\lists}L(S)\le\CR_{\rand}(\lists)
+ \le\CR_{\detm}(\lists)\le 24(1+R).
+\]
+The lower bound for a particular \(S\) holds using only that list,
+even with the advance information above. For any fixed \(S\) and
+\(\varepsilon>0\), the bound \(L(S)\) also holds for the class of
+pairwise disjoint lists \(\lambda_j S\) with real scales
+\(1\le\lambda_j\le1+\varepsilon\).
+\end{theorem}
+
+\begin{proof}
+For the upper bound, each realized prefix has parameter at most
+that of its full list. Apply Theorem~\ref{thm:upper} with \(\beta=2\).
+For the lower bound, fix a list and a prefix ending at \(a_h\),
+\(h\ge2\). The case \(h=1\) is immediate. Write
+\[
+ a=a_1,\quad B=a_h,\quad D=\Delta_{h-1},\quad \xi=(d_h-D)_+ .
+\]
+In particular, \((B-\xi)/D=L_h\). Release \(n\) initial jobs at zero.
+For \(0<\theta<1\), choose their sizes independently with law
+\[
+ \Pr(X=a_i)=(1-\theta)\theta^{i-1}\quad(1\le i<h),\qquad
+ \Pr(X=B)=\pi=\theta^{h-1}.
+\]
+The list is unchanged even if \(h<\ell\). Geometric and memoryless input laws occur in related lower
+bounds~\cite{mpt,late,esa}. In the construction of~\cite[Theorem~27]{esa}
+the final operation can carry an unbounded remainder. We need
+finite support and must handle a possibly large last gap. The excess \(\xi\) occurs only on jobs of size \(B\),
+of which there are \(n\pi\) in expectation.
+
+\step{Bounding the work hidden in a live job}
+For analysis only set \(X'=X-\xi\1_{\{X=B\}}\).
+The final gap of \(X'\) is positive and at most \(D\).
+For fixed \(x\ge0\), conditional on \(X'>x\), the distance to the
+next support point is at most \(D\). Each additional gap is reached
+with conditional probability \(\theta\) times that for the preceding
+one. Hence \(\E (X'-x)_+\le D\Pr(X'>x)/(1-\theta)\), also valid
+when the conditioning event has probability zero. It follows that
+\begin{equation}\label{eq:residual}
+ \E (X-x)_+\le \frac{D}{1-\theta}\Pr(X>x)+\pi\xi .
+\end{equation}
+
+\newpage
+\markright{From work to expected flow}
+\step{Adaptive service}
+Fix \(t\ge0\), the random tape and every input size except that
+of one initial job \(j\). In the run in which \(j\) has size \(B\),
+let \(x\) be its service by \(t\). This choice of \(x\) is independent
+of the actual draw \(X_j\). In the actual run the job's remaining
+work equals \((X_j-x)_+\), and it is active exactly when \(X_j>x\).
+Indeed, the services agree until the first differing completion.
+If \(x<X_j\), neither run has reached \(X_j\). Conversely, if the
+actual job is still alive at \(t\), its service is below \(X_j\),
+so the other run has the same service. Thus equality at a candidate
+counts as completion. The argument never runs the policy on \(X'\).
+
+Let \(W_A(t)\) be total remaining work online. All later jobs will
+have size \(a\le D\) and the same list \(S\). They need no excess term
+in~\eqref{eq:residual}. Summing and removing the conditioning gives
+\begin{equation}\label{eq:work}
+ \E W_A(t)\le \frac{D}{1-\theta}\E |J(t)|+n\pi\xi .
+\end{equation}
+
+\step{A fixed sequence of releases}
+Let \(Y=X\1_{\{X<B\}}\) and \(T=n\E Y\).
+Release one size-\(a\) job at each time \(T+ia\), \(0\le i<M\).
+The start time uses the distribution alone. Throughout \([T,T+Ma)\)
+the new work released by \(t\) is at least \(t-T\), so
+\[
+ \E W_A(t)\ge n\E X+(t-T)-t=nB\pi .
+\]
+Subtracting the last term of~\eqref{eq:work} leaves
+\(n\pi(B-\xi)\). In particular,
+\begin{equation}\label{eq:meanqueue}
+ \E|J(t)|\ge (1-\theta)n\pi L_h .
+\end{equation}
+
+Offline, run the initial jobs of size below \(B\) one at a time
+until they are exhausted or \(T\) is reached. Their total work \(Z\)
+has mean \(T\) and variance at most \(nB^2\). At most one short job
+is partially processed, so at most \(1+(Z-T)_+/a\) short jobs remain.
+Serve each subsequent arrival immediately. The expected number
+of active jobs throughout the new sequence is at most
+\(n\pi+2+B\sqrt n/a\), since \(\E(Z-T)_+\le B\sqrt n\).
+Before and after this interval the total cost is at most \(n(T+nB)\).
+
+Suppose a finite factor \(C\) holds on every fixed input.
+Then every input in this finite support has finite expected cost,
+so almost every tape completes all of them. The pointwise argument
+above applies on these tapes. We can interchange the finite input
+average and the expectation over tapes. Averaging the guarantee
+over the input gives \(\E F_{\ALG}\le C\E F_{\OPT}\). Thus
+\[
+ C\ge\frac{Ma(1-\theta)n\pi L_h}
+ {Ma(n\pi+2+B\sqrt n/a)+n(T+nB)} .
+\]
+The cost comparison averages both sources of randomness.
+First take \(M\to\infty\), then \(n\to\infty\) with \(\pi>0\) fixed,
+and only then take \(\theta\downarrow0\). This gives \(C\ge L_h\).
+For integer data one may round \(T\) up, losing less than one unit
+in the lower bound on expected work. The offline bound holds with
+the rounded time since the positive part of the short-work excess
+can only decrease. The same limits apply.
+Maximizing over the prefix and taking the supremum over lists gives
+the claimed lower bound. There is no uniform bound on the required
+sample size as \(\theta\) decreases.
+
+\step{A two-point example}
+With \(S=\{1,100\}\), directly using the largest gap would replace
+\(D\) by \(99\) and yield only \(100/99\). Here \(D=1\) and
+\(\xi=98\). The amount of work used in~\eqref{eq:meanqueue}
+is \(100n\pi-98n\pi=2n\pi\). The proof gives a lower bound of
+two even though a job that survives its first unit is immediately
+known to be long.
+
+\newpage
+\markright{Disjoint lists and sharp cases}
+\step{Disjoint lists}
+Choose \(0<\eta\le\varepsilon\) and pick scales in
+\([1,1+\eta]\) before sampling. Each new scale need only avoid the
+finitely many values \(\lambda_i a_u/a_v\) that would create a shared
+entry with an earlier list. Put \(B_n=\sum_{j=1}^n\lambda_j\).
+Use sizes \(\lambda_jX_j\) and \(T=B_n\E Y\). Release the later jobs
+back to back, each with its own first size \(\lambda_j a\).
+The interval has length \(A_M\ge Ma\). On it the scaled form of
+\eqref{eq:work} gives
+\[
+ B_n B\pi\le \E W_A(t)\le
+ \frac{(1+\eta)D}{1-\theta}\E|J(t)|+B_n\pi\xi .
+\]
+The online queue bound~\eqref{eq:meanqueue} loses at most a factor
+\(1+\eta\). The standard deviation of the initial short work is at most
+\((1+\eta)B\sqrt n\), and any unstarted short job still needs at least
+\(a\). In the flow comparison, the actual length \(A_M\) appears
+on both sides. More precisely,
+\[
+ C\ge\frac{A_M(1-\theta)n\pi L_h/(1+\eta)}
+ {A_M\big(n\pi+2+(1+\eta)B\sqrt n/a\big)+n(T+n(1+\eta)B)}.
+\]
+The same limits, followed by \(\eta\downarrow0\), prove the claim.
+For rational base lists choose rational scales and round \(T\) up
+as above. A common denominator fixed before sampling gives integer
+examples by rescaling the entire instance, including the base list.
+With a fixed integer base list and a fixed time unit, the bounded
+scale range can preclude arbitrarily many disjoint lists.
+\end{proof}
+
+\section{Further consequences}\label{sec:exact}
+\markright{Estimates and operations}
+\subsection{A lower estimate and hidden operations}\label{sec:estimate}
+
+Consider a different input class. At release give the
+scheduler a certified lower estimate \(p_j^->0\) of total
+size and the first operation. The other operations, at most \(m-1\)
+in number, are revealed sequentially. Assume
+\(p_j^-\le p_j\le\mu p_j^-\). The estimate need
+not be an operation boundary.
+
+\begin{theorem}[Lower estimates]\label{thm:estimate}
+For this class the bounds of Theorem~\ref{thm:main} hold in both
+time models. Neither parameter is needed by the policy. Even a common
+first length and a common estimate suffice for the lower bound.
+Without any estimate the sequential class has both ratios in
+\([m,24(1+m)]\).
+\end{theorem}
+\begin{proof}
+For the upper bound set \(B_j=\max\{p_j^-,d_{j,1}\}\),
+using the first positive operation. In slots round the lower estimate
+up first, preserving \(B_j\le p_j\) for integer sizes.
+Report a first operation of length \(B_j\) to the policy of
+Theorem~\ref{thm:upper}. While serving those units, keep track of the
+actual operation boundaries but withhold them from the policy.
+There is no possible completion before \(B_j\). At that point report
+completion, the rest of the current operation if inside one, or the
+next positive operation if on a boundary. Then resume normal feedback.
+
+The new endpoints are \(B_j\) and all original endpoints strictly
+above it. Since \(B_j\ge d_{j,1}\), their count is at most \(m\).
+Each prefix has largest gap at least \(B_j\), so its ratio is at most
+\(p_j/B_j\le\mu\). The simulation preserves the actual service
+trajectory, releases and total sizes. Thus Theorem~\ref{thm:upper} gives \(24(1+s)\)
+with \(s=\min\{m,\mu\}\). Without the estimate use the original
+operations and the bound \(24(1+m)\).
+
+Conversely a list scheduler can simulate any such policy by setting
+\(p_j^-=a_{j,1}\) and revealing successive gaps up to
+completion. The common-list instances of Theorem~\ref{thm:main}
+give the lower bound, keeping the number of realized positive
+operations hidden. For the unrestricted sequential class use \(\{1,\ldots,m\}\) and
+omit the estimate. The simulated policy sees unit operations until
+completion, with zero padding allowed.
+\end{proof}
+
+\newpage
+\subsection{Exact ratios for common lists}
+\markright{When constants matter}
+
+\begin{theorem}[Exact common lists]\label{thm:exact}
+For a common list with no gap larger than its first entry, both ratios
+equal its span. For \(m\ge2\), a common list
+\(\{a,2a,\ldots,(m-1)a,H\}\) with \(H>(m-1)a\) has both ratios
+equal to \(\min\{m,H/a\}\). If \(H\ge ma\), the class of pairwise
+disjoint lists with real scales in Theorem~\ref{thm:family} has both ratios
+equal to \(m\).
+\end{theorem}
+
+\begin{proof}
+We reprove the run-to-completion bound of~\cite[Theorem~5.5]{mpt}.
+Let all sizes lie in \([a,b]\). For nonidling FIFO and SRPT, write
+\(R_j(t)\) for remaining work, \(w_j\) for waiting time and
+\(W(t)\) for total workload. Then
+\begin{equation}\label{eq:fifo}
+ \int_0^\infty W(t)\,dt-\frac12\sum_j p_j^2
+ =\sum_j\int_{\text{times when }j\text{ waits}} R_j(t)\,dt .
+\end{equation}
+When job \(j\) runs, its remaining work decreases at unit rate.
+Its service intervals therefore contribute
+\(\int_0^{p_j} x\,dx=p_j^2/2\), even with preemptions.
+The two schedules have identical workload curves.
+Every waiting FIFO job is unstarted, whereas a waiting job in the
+optimum has at most \(b\) units left. Consequently
+\(a\sum_jw_j^{\rm FIFO}\le b\sum_jw_j^*\).
+Adding the common service cost gives \(F_{\rm FIFO}\le(b/a)F_{\OPT}\).
+Interpolate linearly within integer slots.
+
+If all gaps are at most \(a=a_1\), the final prefix gives
+\(\rho(S)=b/a\) with \(b=\max S\), proving equality. For the second
+family in the theorem, \eqref{eq:L} gives
+\(L_m=\min\{m,H/a\}\). FIFO suffices for \(H\le ma\).
+
+For \(H\ge ma\) release the realized gaps as independent virtual jobs
+at the original release time, as in~\cite[Theorem~2]{esa}. Gaps are
+nondecreasing. The residual length of the first unfinished gap is at most
+the length of any successor, so choosing the job closest to its next candidate
+implements virtual SRPT, breaking ties in chain order. Online job flow
+is at most its virtual flow. The original optimum gives a feasible
+virtual schedule of flow at most \(mF_{\OPT}\), since each job has at
+most \(m\) operations and each ends by the job's completion. SRPT
+optimality proves the bound. Scaling each chain preserves the order.
+\end{proof}
+
+The lists \(\{2,3,4\}\) and \(\{1,2,4\}\) both have \(\rho=2\).
+Their exact competitive ratios are 2 and 3, respectively. In particular,
+\(\rho\) determines the order but does not determine the exact ratio.
+
+\subsection{Why the order bound need not be exact}\label{sec:pairs}
+
+By Theorem~\ref{thm:exact}, both common lists in the proof of
+Theorem~\ref{thm:main} have ratio exactly \(s\). Job-specific lists
+can force a larger deterministic ratio.
+
+\begin{theorem}[Different pairs]\label{thm:pairs}
+For every deterministic policy \(A\) and every \(\delta>0\), there
+is a finite input \(I\) with exactly two candidates per job such that
+\(F_A(I)>(3-\delta)F_{\OPT}(I)\). This holds with integer releases and candidates of
+span at most \(47/19\), even if the policy knows the job count and
+the span bound and may split service continuously. The list of
+each job is given at its release. Future jobs are unannounced.
+\end{theorem}
+
+By simulation this also applies to at most two positive operations.
+Appendix~\ref{sec:appendix} uses unannounced releases and a deterministic
+trajectory. No randomized lower bound of three follows.
+
+\newpage
+\appendix
+\section{The deterministic obstruction for pairs}\label{sec:appendix}
+\subsection{A choice between three unfinished jobs}\label{sec:choice}
+\markright{Three unfinished jobs}
+
+Use time zero for the release of a third job \(Z\). There are two
+earlier jobs \(X,Y\) in this round. The schedule may also spend time
+on jobs from other rounds. The size of \(X\) has been fixed, and it
+has at least \(x\) work left online. For \(Y\) both choices are still
+possible. It needs \(r\) more service if short and \(r+d\) if long.
+Write \(W=x+r\). Assume the following offline schedules exist for
+the jobs of this round.
+\begin{itemize}
+\item If \(Y\) is short, one old job can be finished by time zero,
+and both can be finished by time \(W\).
+\item If \(Y\) is long, one old job can be finished by time \(c\ge0\).
+\end{itemize}
+These promises can use different schedules. Give \(Z\) the list
+\(\{z,2z\}\). We require
+\begin{equation}\label{eq:margin}
+ r-c\ge1,\qquad x-z\ge1,\qquad r+d-z-c\ge1,\qquad
+ 2z-x-r\ge1 .
+\end{equation}
+Here \(r,z,x,d\) are positive. In particular \(z-r\ge2\)
+and \(z<W<2z\).
+
+\begin{lemma}\label{lem:three}
+For some choices of \(Y,Z\) and a cutoff at most \(2z+c\), the
+offline schedule can leave at most one job from this round. Each
+of the three still needs at least \(1/2\) unit online.
+\end{lemma}
+\begin{proof}
+Simulate the policy with \(Y,Z\) both long and no further releases
+in the interval of interest. Let \(u(s),v(s)\) be their respective
+amounts of service during \([0,s]\). A change to a short size preserves all
+observations until that job reaches its first candidate.
+Figure~\ref{fig:tree} records the tests in their order of use.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+test/.style={draw=ink,rounded corners=2pt,fill=ink!4,inner xsep=5pt,inner ysep=5pt},
+leaf/.style={draw=sea,rounded corners=2pt,fill=sea!4,inner xsep=6pt,inner ysep=4pt,align=center},
+edge/.style={-{Stealth[length=2mm]},draw=slate,line width=.7pt},
+tag/.style={font=\footnotesize,text=slate,fill=white,inner sep=1.5pt}]
+\node[test] (a) at (0,0) {\(u(z)\ge r-1/2\)};
+\node[test] (b) at (5.0,0) {\(v(z)<z-1/2\)};
+\node[test] (c) at (10,0) {\(u(W)<r-1/2\)};
+\node[leaf] (d) at (0,-1.58) {1.\ Long, short\\\(z+c\)};
+\node[leaf] (e) at (5.0,-1.58) {2.\ Short, short\\\(z\)};
+\node[leaf] (f) at (9,-1.58) {3.\ Short, long\\\(W\)};
+\node[leaf] (g) at (12.2,-1.58) {4.\ Long, long\\\(2z+c\)};
+\draw[edge] (a) -- node[tag]{no} (b);
+\draw[edge] (b) -- node[tag]{no} (c);
+\draw[edge] (a) -- node[tag]{yes} (d);
+\draw[edge] (b) -- node[tag]{yes} (e);
+\draw[edge] (c) -- node[tag]{yes} (f);
+\draw[edge] (c.east) -| node[tag,pos=.59]{no} (g.north);
+\end{tikzpicture}
+\captionof{figure}{Each leaf gives the true types of \(Y,Z\), in that order,
+and the relative cutoff. The policy sees only ordinary completion
+feedback. The construction uses a separate all-long simulation.}
+\label{fig:tree}
+\end{minipage}
+\end{center}
+
+\step{Case 1}
+Suppose \(u(z)\ge r-1/2\). Make \(Y\) long and \(Z\) short.
+Since \(v(z)\le z-r+1/2<z\), the history through relative time \(z\)
+is unchanged. Stop at \(z+c\). Job \(Y\) still needs at least
+\(r+d-z-c\ge1\). The other two together received at most
+\(z+c-r+1/2\), leaving at least \(r-c-1/2\ge1/2\) on \(Z\)
+and more on \(X\). Offline one can finish an old job by \(c\)
+and then run \(Z\).
+
+\step{Case 2}
+If \(u(z)<r-1/2\) and \(v(z)<z-1/2\), make both short and stop
+at \(z\). Neither observation point has been reached and \(X\)
+still needs at least \(x-z\ge1\). Offline one can finish an old
+job by zero and then process \(Z\).
+
+\step{Case 3}
+In the remaining cases \(v(z)\ge z-1/2\). Keep \(Z\) long.
+If \(u(W)<r-1/2\), make \(Y\) short and stop at \(W\).
+The observation for \(Y\) still has not occurred. Job \(Z\) needs
+at least \(2z-W\ge1\), and \(X\) needs at least
+\(x-W+z-1/2=z-r-1/2\ge3/2\). Offline both old jobs can finish.
+
+\newpage
+\markright{Choosing the third release}
+\step{Case 4}
+Otherwise \(u(W)\ge r-1/2\). Keep both long and stop at \(2z+c\).
+The two lower bounds on service apply together in this run.
+The remaining amounts on \(X,Y,Z\), respectively, are at least
+\[
+ x-z+r-c-1,\qquad r+d-z-c-1/2,\qquad r-c-1/2 .
+\]
+By~\eqref{eq:margin} these are at least \(1,1/2,1/2\). Offline
+an old job can finish by \(c\), followed by \(Z\).
+\end{proof}
+
+\subsection{Forcing the four margins}\label{sec:force}
+
+Now measure time from the start of the round. Release \(A,B\) at
+zero with the two lists
+\[
+ S_A=\{95,235\},\qquad S_B=\{100,180\}.
+\]
+Simulate both long. Write \(v_B(t)\) for online service to \(B\)
+and \(U(t)=t-v_B(t)\). This upper bound on service to \(A\)
+includes idling and service to earlier rounds. At each integer time
+through 178 apply the first applicable rule in Table~\ref{tab:release}.
+If none applies, continue. At the stopping time \(t\) release \(Z\)
+with list \(\{z,2z\}\) and use Lemma~\ref{lem:three} relative to \(t\).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{The first applicable rule determines the time and
+list of \(Z\). Rule I takes precedence at both 131 and 178.}
+\label{tab:release}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrl@{}}
+\toprule
+Rule & Condition & \(p_A\) & \(c\) & \(z\)\\
+\midrule
+I & \(v_B(t)\ge96\) & 95 & 0 & \(\lceil(195-t)/2\rceil+1\)\\
+II & \(t=131\) and \(U(131)\ge104\) & 235 & 49 & 103\\
+III & \(t=178\) & 235 & 2 & 80\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+Set \(X=A\), \(Y=B\), \(r=100-v_B(t)\), \(d=80\) and
+\(x=p_A-U(t)\). The identity \(W=x+r=p_A+100-t\) holds even
+when \(X\) has more than \(x\) left. We check that both choices
+for \(B\) remain possible and that~\eqref{eq:margin} holds.
+
+\step{Rule I}
+Since this is the first integer crossing, \(96\le v_B(t)<97\)
+and \(t\ge96\). Thus \(U(t)\le82\) and neither first candidate
+has been reached. Fix \(p_A=95\). Then \(3<r\le4\), \(x\ge13\)
+and \(W\le99\). In particular,
+\[
+ x-z\ge (x-r)/2-3/2\ge3,\qquad
+ r+d-z-c>32,\qquad 2z-W\ge2 .
+\]
+Here \(z\le51\). Offline \(A\) can finish by \(t\), and if \(B\)
+is short both old jobs can finish by \(t+W=195\).
+
+\step{Rule II}
+We have \(104\le U(131)\le131\), so \(x\ge104\), \(r\ge73\)
+and \(W=204\). In particular the service to \(B\) is small enough
+that even after reserving \(c=49\) for offline work there is still
+slack in its first test. The four margins in~\eqref{eq:margin}
+are at least
+\[
+ 73-49=24,\quad 104-103=1,\quad
+ 73+80-103-49=1,\quad 206-204=2 .
+\]
+
+\step{Rule III}
+Here \(v_B(178)<96\) and \(U(131)<104\). Consequently
+\(82<U(178)\le U(131)+47<151\). Hence \(x>84\), \(r>4\)
+and \(W=157\). The first three margins exceed \(2,4,2\)
+respectively and the fourth is 3.
+
+In II and III, \(A\) keeps its simulated size and \(B\) has not
+reached 100. If \(B\) is short, offline can finish it at 100 and
+both old jobs by \(t+W=335\). If \(B\) is long, it can finish at
+\(180=t+c\). This proves the required offline promises.
+
+\newpage
+\markright{Amplifying the backlog}
+Each round takes less than 400 time units. Indeed \(t+2z+c\)
+is at most 280, 386 and 340 under the respective rules.
+The total work released in a round is at most \(235+180+206=621\).
+All cutoffs and releases are integral, even if the online service
+is fractional. The greatest list span is \(235/95=47/19\).
+
+\subsection{Preserving the gap in total flow time}\label{sec:amplify}
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
+Fix \(q,M\ge1\) and tell the policy the number of jobs \(3q+M\) if
+it requests this information. Use \(q\) consecutive rounds. Start the
+first at zero and each subsequent round at the preceding cutoff.
+Multiply the sizes and relative times of round \(i\) by
+\(s_i=4\cdot2048^{q-i}\). The calculations apply in normalized time
+because service to earlier work only consumes capacity. In particular
+the policy need not behave identically at different scales. Each
+normalized trajectory separately meets the hypotheses of
+Lemma~\ref{lem:three}.
+Offline, use the promised schedule in each round and defer its
+remaining job to the end. This use of decreasing scales and a final
+stream of jobs is related to~\cite[Proposition~6.1 and Theorem~6.2]{little}.
+
+For a fixed deterministic policy, the construction specifies a single
+finite input by induction. Simulate only up to the required decision
+times. If the total count is known, place all still unspecified releases
+temporarily beyond the simulated interval. Each change of type is
+made on a prefix indistinguishable up to the point used by the proof.
+The next release at a cutoff cannot affect earlier service. Thus the
+final fixed input reproduces the required decisions. The same argument
+would not fix one input independently of a hidden random tape.
+
+At the last cutoff \(T\), each job of round \(i\) still needs more than
+one unit. Its residual at its own cutoff was at least \(s_i/2\), and
+the entire subsequent time before \(T\) is bounded by
+\[
+ 400\sum_{j>i}s_j < (400/2047)s_i < s_i/4 .
+\]
+Release \(M\) jobs of true size 1 and list \(\{1,2\}\), one per unit
+starting at \(T\). At time \(T+u\), \(0\le u<M\), completing \(k\)
+old jobs has used at least \(k\) units. At least \(k\) new jobs
+therefore remain. The online queue has size at least \(3q\) throughout.
+Offline, immediate service to each new job keeps the queue at most
+\(q+1\). Writing \(S_0=\sum_i s_i\), we obtain
+\[
+ F_{\ALG}\ge 3qM,\qquad
+ F_{\OPT}\le(q+1)M+3q(400+621)S_0 .
+\]
+The last term charges at most \(3q\) old jobs for at most \(400S_0\)
+time before the stream and \(621S_0\) time after it. These bounds are
+uniform over the branches taken by the algorithm. In particular,
+\[
+ \frac{F_{\ALG}}{F_{\OPT}}\ \ge\
+ \frac{3q}{q+1+3063q S_0/M}.
+\]
+For \(0\le C<3\), choose \(q\) first so that \(3q>C(q+1)\).
+Now \(S_0\) is fixed. Take an integer \(M\) large enough that
+\(3063CqS_0/M<3q-C(q+1)\). Both choices precede the simulations,
+and the resulting ratio exceeds \(C\). In particular, for a strict
+violation of two, \(q=3\) and \(M>18\cdot1021S_0\) suffice.
+\end{proof}
+
+\newpage
+\section*{Scope and evidence}\label{sec:scope}
+\phantomsection
+\addcontentsline{toc}{section}{Scope and evidence}
+\markright{Scope and references}
+
+\step{What remains open here}
+The joint bound leaves the leading constant open for general
+lists. Even for pairs, we do not know whether randomization attains
+two or determinism attains three. Our proof of the lower bound of three
+uses unannounced future releases and leaves the case of a fully
+announced plan open. The exact ratio for an arbitrary fixed list
+also remains open.
+
+\step{Proof dependencies}
+The upper bound builds on the queue and stack of~\cite{balance,esa}
+and the effective class of~\cite{late}. The sharp upper bounds use
+SRPT optimality~\cite{schrage}. The lower bounds use finite input
+distributions or a deterministic construction. No claim relies on
+numerical search.
+
+\step{Lean proofs}
+The companion Lean 4 project starts at \texttt{OFT.lean}.
+The main entries are \texttt{OFT.T1} through \texttt{OFT.T4},
+\texttt{OFT.T5\_small}, \texttt{OFT.T5\_equal},
+\texttt{OFT.T5\_disjoint} and \texttt{OFT.T6}. The file
+\texttt{Verify.lean} lists additional clauses. The development
+includes the service model, causality across different job counts,
+expectation on a fixed input, and a proof of SRPT optimality.
+The accompanying verification record identifies the checked
+sources, proof variants and trust assumptions.
+
+\step{Disclosure}
+A human contributor proposed the finite-list question, comparison
+with sequential revelation, the two-entry case and the joint
+parameter focus. OpenAI models working through Codex developed
+the proofs, manuscript and formalization. Additional AI readers
+checked the arguments and replayed the proofs. AI reviews can share
+blind spots. No human proof review, peer review or priority is claimed.
+
+\step{Reuse}
+Chang Xu (LamKappa) maintains this release. The original paper,
+figures, \LaTeX{} source and data are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The original Lean proofs and code use the
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
+The layout adapts the
+\href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{Steiner forests manuscript template, version 1}
+under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The source records the attribution and changes.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{alt}
+Y.~Azar, S.~Leonardi and N.~Touitou.
+Distortion-oblivious algorithms for minimizing flow time.
+\arxiv{2109.08424v1} (2021), Theorem~4.1 and Appendix~B.2.
+
+\bibitem{little}
+A.~Gupta, H.~Kaplan, A.~Lindermayr, J.~Schl\"oter and
+S.~Yingchareonthawornchai.
+A little clairvoyance is all you need.
+\arxiv{2508.17759v1} (2025), Sections~1 and 6.
+
+\bibitem{late}
+A.~Gupta, H.~Kaplan, A.~Lindermayr, J.~Schl\"oter and
+S.~Yingchareonthawornchai.
+Better late than never: Online flow time scheduling with online estimates.
+\arxiv{2609.07402v1} (2026), Definition~3.4 and Sections~4 and 6.
+
+\bibitem{balance}
+A.~Gupta, A.~Kumar, D.~Panigrahi and Z.~Wang.
+An optimal online algorithm for robust flow time scheduling.
+\emph{SODA 2026}, 1214--1238. \doi{10.1137/1.9781611978971.47}.
+
+\bibitem{esa}
+A.~Lindermayr, G.~Sch\"afer, J.~Schl\"oter and L.~Stougie.
+Online flow time minimization with gradually revealed jobs.
+\emph{ESA 2026}, LIPIcs 388, 128:1--128:22.
+\doi{10.4230/LIPIcs.ESA.2026.128}. All numbering refers to the conference version.
+
+\bibitem{mpt}
+R.~Motwani, S.~Phillips and E.~Torng.
+Nonclairvoyant scheduling. \emph{Theoretical Computer Science}
+130, 17--47 (1994), Section~5. \doi{10.1016/0304-3975(94)90151-1}.
+
+\bibitem{schrage}
+L.~Schrage. A proof of the optimality of the shortest remaining
+processing time discipline. \emph{Operations Research} 16(3),
+687--690 (1968). \doi{10.1287/opre.16.3.687}.
+\end{thebibliography}
+\endgroup
+\end{document}

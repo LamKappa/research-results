@@ -1,0 +1,202 @@
+{
+  "binary_sha256": {
+    "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
+    "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+    "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+    "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+    "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
+    "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e"
+  },
+  "date": "2026-12-23 UTC",
+  "dependency_commits": {
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+  },
+  "edition": "Online Flow Time with Finite Lists of Processing Times, version 1",
+  "explicit_list_sha256": "73795aaa3a7d41a26623a7188707fe6c8e2d80c286e4adaa6a434e3e663bc9b0",
+  "lean_project_sha256": "9c11c22b83e7be8b3fe3e619e8f8c55abab67b5f75446373d24f0a4980543007",
+  "lean_root_lines_sha256": {
+    "config": "e57d4595ac6f79c98a8468e85d204b97a2d132583d0bf50889ce86c2542ab3fb",
+    "project": "9300a34c9359c92a1963ec11d53b7b54f0ea07bbfb6b64caa0b5a96efc38890f",
+    "root": "formal",
+    "sources": "056a2093ecb616e04e3ba9ef360d2611a3dc546ba6a76ab008febbe11571a143"
+  },
+  "limits": [
+    "Common host and dependency objects, without rebuilding the third-party libraries.",
+    "Supplementary checks share one exporter and the same serialized statements.",
+    "No human proof review, priority assessment or publication authorization."
+  ],
+  "paper": {
+    "paper.pdf": "8eecee91b28f4ddbc323689d7835cc3506e7243784641cd7fdc0171d76b9417a",
+    "paper.tex": "8b3a527e825db08720fd53e551bacc92e49eb671439fc09c3c07f06d3c436cd4"
+  },
+  "reader_summary_sha256": "195e1faf7a9b21d24635848b92c9f7b40e8f46974910a756eaf76db6a48bf543",
+  "source_build": {
+    "all_explicit": 1248,
+    "axiom_sets": [
+      {
+        "axioms": [],
+        "count": 10
+      },
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "count": 1235
+      },
+      {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "count": 3
+      }
+    ],
+    "commands": [
+      "lake --no-cache build",
+      "lake env lean -j1 Verify.lean",
+      "lake env leanchecker -v OFT"
+    ],
+    "configurations": 3,
+    "empty_project_outputs": true,
+    "extra_axioms": [],
+    "from_utc": "2026-12-23T08:29:26Z",
+    "inherited_lean_path": false,
+    "module_replays": 116,
+    "modules": 116,
+    "shared_pinned_dependency_objects": true,
+    "sources": 117,
+    "theorems_and_lemmas": 871,
+    "until_utc": "2026-12-23T08:32:30Z",
+    "verify_axiom_queries": 31,
+    "verify_statements": 17
+  },
+  "supplementary": {
+    "checks": [
+      {
+        "checker": "lean4lean",
+        "elapsed_seconds": 0.02,
+        "flag": "--import",
+        "output_sha256": "8039b097a5c27287059374aed84a68b4c621ba52e7aa78aec98a21ce4e10c5f7",
+        "rc": 0,
+        "which": "control"
+      },
+      {
+        "checker": "lean4lean",
+        "elapsed_seconds": 0.03,
+        "flag": "--import",
+        "output_sha256": "ea5d25aa1962f8edef37e6df28881dc89ce0394867298fe9b990bcaafa229956",
+        "rc": 1,
+        "which": "wrong"
+      },
+      {
+        "checker": "lean4lean",
+        "elapsed_seconds": 19.31,
+        "flag": "--import",
+        "output_sha256": "878094666961a6f66682e3c49fcf6effdb4e025b09e676b0990f2a368be13acb",
+        "rc": 0,
+        "which": "all"
+      },
+      {
+        "checker": "leanchecker",
+        "elapsed_seconds": 0.04,
+        "flag": "--from-export",
+        "output_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+        "rc": 0,
+        "which": "control"
+      },
+      {
+        "checker": "leanchecker",
+        "elapsed_seconds": 0.04,
+        "flag": "--from-export",
+        "output_sha256": "d63bc2d37b512129a272ccb89c7dec3fcb18995e968e90ac953258fe15ef96b9",
+        "rc": 1,
+        "which": "wrong"
+      },
+      {
+        "checker": "leanchecker",
+        "elapsed_seconds": 15.9,
+        "flag": "--from-export",
+        "output_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+        "rc": 0,
+        "which": "all"
+      },
+      {
+        "checker": "leanchecker-paranoid",
+        "elapsed_seconds": 0.03,
+        "flag": "--from-export",
+        "output_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+        "rc": 0,
+        "which": "control"
+      },
+      {
+        "checker": "leanchecker-paranoid",
+        "elapsed_seconds": 0.01,
+        "flag": "--from-export",
+        "output_sha256": "b41e16acafb4c0e0abd0e84f903d394ba6a7a9267d108c102526d9998ba0d686",
+        "rc": 1,
+        "which": "wrong"
+      },
+      {
+        "checker": "leanchecker-paranoid",
+        "elapsed_seconds": 18.68,
+        "flag": "--from-export",
+        "output_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+        "rc": 0,
+        "which": "all"
+      }
+    ],
+    "direct_object_compatibility": "The bundled lean4lean binary rejected the .olean header before reading any proof. The same binary accepted the dependency-closed text export through --import. The intentionally invalid control was rejected with a type mismatch and an additional diagnostic.",
+    "export": {
+      "assumptions": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "declaration_records": {
+        "axiom": 3,
+        "def": 8209,
+        "inductive": 911,
+        "meta": 1,
+        "opaque": 29,
+        "quot": 4,
+        "thm": 28092
+      },
+      "explicit": 1248,
+      "kinds": {
+        "def": 317,
+        "inductive": 60,
+        "thm": 871
+      },
+      "metadata": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+          "version": "4.35.0"
+        }
+      },
+      "missing": [],
+      "sha256": "26e26af10f51bba5acb4db0c5503a3202fe2ec9ab02ccd2249bbd4c6220a7e38"
+    },
+    "negative_control": "Copy of the separate OFT.Pair.label_id export. Replace the last proof expression ID with sort expression 0."
+  },
+  "toolchain": [
+    "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)"
+  ]
+}
