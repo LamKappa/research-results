@@ -1,0 +1,77 @@
+{
+  "agreement": "The 54 per-profile scalar key sets exactly equal the sets visited by the independent grid pass. Mesh is included when recomputing curves.",
+  "by_family": [
+    {
+      "Family": 2,
+      "chords": 4395124,
+      "curves": 53091,
+      "endpoints": 8790248,
+      "interior_vertices": 0,
+      "intervals": 0
+    },
+    {
+      "Family": 3,
+      "chords": 10067107,
+      "curves": 113674,
+      "endpoints": 20134214,
+      "interior_vertices": 0,
+      "intervals": 0
+    },
+    {
+      "Family": 4,
+      "chords": 11526237,
+      "curves": 135064,
+      "endpoints": 23052474,
+      "interior_vertices": 0,
+      "intervals": 0
+    },
+    {
+      "Family": 13,
+      "chords": 11451931,
+      "curves": 206411,
+      "endpoints": 22903862,
+      "interior_vertices": 20072309,
+      "intervals": 359856640
+    },
+    {
+      "Family": 17,
+      "chords": 30597663,
+      "curves": 322098,
+      "endpoints": 61195326,
+      "interior_vertices": 29777107,
+      "intervals": 570098880
+    },
+    {
+      "Family": 19,
+      "chords": 15235806,
+      "curves": 128235,
+      "endpoints": 30471612,
+      "interior_vertices": 21577384,
+      "intervals": 288489632
+    }
+  ],
+  "claim": "T1",
+  "damage_test_count": 26,
+  "distinct_before_mesh": 685555,
+  "edition": "online-rtsp/known-locations-expected/v1",
+  "example_output_sha256": "e50b8c5ed2a9d66de5563e832269e1a6af7a93fb79ed435e64976dece7306c2f",
+  "grid_report_sha256": "fccf79a2160aae5cc2f7289c97b99b3ea5d0f08c93374b2582480f6012bb0575",
+  "intervals_sha256": "a1cf28cd8771625d615936774f6d7b1ae34ba1b4dd7502df9becc8b57d99abba",
+  "kit_bytes": 12252370,
+  "kit_files": 118,
+  "kit_sha256": "2bf767839d9b9c9903781670893f21344e83a1dea84eda8b71f3b8cf35ac2d29",
+  "manifest_rule": "Sorted relative paths under certificates/ with prefix. Each line has the lowercase file SHA-256, two spaces, the path and LF.",
+  "sources": {
+    "credits.cpp": "9df7057d237ced6126a788076de20872a68b11f02d0075180d0ba67bd4c6bfda",
+    "curve_check.cpp": "ea4c32a2c37fbce70e9e8bbbd8ecb4274f74a9ed199bd5c24aa601c4daf91552",
+    "grid_check.cpp": "a703f21daf36f6da385d87b7cd9c672ba2313a51b36e462f3d78f6cc851eaf2c",
+    "prices.hpp": "af9f0c45eb144d9823e4a1cc3a8b1b9b647aedd6138c01b845daf181da1afa65"
+  },
+  "total": {
+    "chords": 83273868,
+    "curves": 958573,
+    "endpoints": 166547736,
+    "interior_vertices": 71426800,
+    "intervals": 1218445152
+  }
+}

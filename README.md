@@ -2,22 +2,23 @@
 
 **Algorithms and combinatorial optimization** · [Research paths](RESEARCH.md) · [Verification and credit](#verification-and-credit)
 
-Twelve entries in eleven papers. Each result is an AI research candidate with a versioned proof and verification record.
+Thirteen entries in twelve papers. Each result is an AI research candidate with a versioned proof and verification record.
 
-| Problem | Main result | Paper | Lean 4 |
+| Problem | Main result | Paper | Evidence |
 | :--- | :--- | :---: | :---: |
-| **[Steiner Forest](#a-167835-approximation-for-steiner-forest)** | **1.67835** for prescribed demand pairs | [PDF](results/steiner-forests/approximation/paper.pdf) | [A–C](results/steiner-forests/approximation/verification/theorems.md) |
-| **[Steiner Forest exchanges](#a-linear-lower-bound-on-improving-exchanges-in-steiner-forest)** | A cheaper solution can require **linearly many changes** | [PDF](results/steiner-forests/linear-exchanges/paper.pdf) | [A–D](results/steiner-forests/linear-exchanges/verification/theorems.md) |
-| **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
-| **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
-| **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
+| **[Steiner Forest](#a-167835-approximation-for-steiner-forest)** | **1.67835** for prescribed demand pairs | [PDF](results/steiner-forests/approximation/paper.pdf) | [Lean · A–C](results/steiner-forests/approximation/verification/theorems.md) |
+| **[Steiner Forest exchanges](#a-linear-lower-bound-on-improving-exchanges-in-steiner-forest)** | A cheaper solution can require **linearly many changes** | [PDF](results/steiner-forests/linear-exchanges/paper.pdf) | [Lean · A–D](results/steiner-forests/linear-exchanges/verification/theorems.md) |
+| **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [Lean · K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
+| **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [Lean · F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
+| **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Lean · Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
 | **[Online TSP · unknown locations](#a-52-competitive-algorithm-for-closed-online-tsp-with-unknown-locations)** | **5/2** deterministic on every finite input | [PDF](results/online-tsp/unknown-locations/paper.pdf) | [Lean · Theorem 1](results/online-tsp/unknown-locations/formal/Result.lean#L75) |
-| **[Online TSP · known locations](#a-219-competitive-algorithm-for-closed-online-tsp-with-known-locations)** | **2.19** competitive with known service times | [PDF](results/online-rtsp/known-locations/paper.pdf) | [Theorem](results/online-rtsp/known-locations/formal/Candidate/SealD.lean#L9) |
+| **[Online TSP · known locations, deterministic](#a-219-competitive-algorithm-for-closed-online-tsp-with-known-locations)** | **2.19** on every input | [PDF](results/online-rtsp/known-locations/paper.pdf) | [Lean · Theorem](results/online-rtsp/known-locations/formal/Candidate/SealD.lean#L9) |
+| **[Online TSP · known locations, randomized](#a-randomized-213-competitive-algorithm-for-closed-online-tsp-with-known-locations)** | **2.13 in expectation** for each fixed release schedule | [PDF](results/online-rtsp/known-locations-expected/paper.pdf) | [Checks · Lean incomplete](results/online-rtsp/known-locations-expected/verification.md) |
 | **[Online flow time](#online-flow-time-with-finite-lists-of-processing-times)** | **Θ(min(m, μ))** for finite lists of possible job sizes | [PDF](results/online-flow-time/paper/paper.pdf) | [Lean · T1](results/online-flow-time/paper/formal/OFT/Main.lean#L45) |
-| **[Online bin packing](#optimal-rules-for-online-bin-packing-with-dispatch-deadlines)** | **16/7** · First-Fit with dispatch deadlines | [PDF](results/online-bin-packing/dispatch-deadlines/paper.pdf) | [1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) |
-| **[Integer 3SUM](#all-target-integer-3sum-on-the-word-ram-with-counts-signed-sums-and-witnesses)** | Counts, signed sums and witnesses on the **Word RAM** | [PDF](results/3sum/word-ram/paper.pdf) | [W1](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) |
-| **[Real 3SUM](#real-3sum-on-the-additive-real-ram-via-prescribed-matrix-entries)** | All-target search on the **additive Real RAM** | [PDF](results/3sum/real-ram/paper.pdf) | [R, D, S](results/3sum/real-ram/formal/RealT4/Paper.lean) |
-| **[Integer MinConv](#integer-min-plus-convolution-with-unbounded-integer-registers)** | Minima and tie counts on **unbounded integer registers** | [PDF](results/min-plus-convolution/integer-registers/paper.pdf) | [A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) |
+| **[Online bin packing](#optimal-rules-for-online-bin-packing-with-dispatch-deadlines)** | **16/7** · First-Fit with dispatch deadlines | [PDF](results/online-bin-packing/dispatch-deadlines/paper.pdf) | [Lean · 1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) |
+| **[Integer 3SUM](#all-target-integer-3sum-on-the-word-ram-with-counts-signed-sums-and-witnesses)** | Counts, signed sums and witnesses on the **Word RAM** | [PDF](results/3sum/word-ram/paper.pdf) | [Lean · W1](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) |
+| **[Real 3SUM](#real-3sum-on-the-additive-real-ram-via-prescribed-matrix-entries)** | All-target search on the **additive Real RAM** | [PDF](results/3sum/real-ram/paper.pdf) | [Lean · R, D, S](results/3sum/real-ram/formal/RealT4/Paper.lean) |
+| **[Integer MinConv](#integer-min-plus-convolution-with-unbounded-integer-registers)** | Minima and tie counts on **unbounded integer registers** | [PDF](results/min-plus-convolution/integer-registers/paper.pdf) | [Lean · A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) |
 
 *The two budget problems share one paper. Each linked title below opens the full result and its version history.*
 
@@ -71,7 +72,15 @@ For this closed online traveling salesman problem (OLTSP), the return requiremen
 
 For this closed online release-time TSP (Online RTSP), a deterministic algorithm finishes within **2.19** times the offline optimum on every input, with polynomial total bit complexity. Zero service times give the closed version of OLTSP-L.
 
-[Paper (PDF)](results/online-rtsp/known-locations/paper.pdf) · [LaTeX](results/online-rtsp/known-locations/paper.tex) · [Lean theorem](results/online-rtsp/known-locations/formal/Candidate/SealD.lean#L9) · [Verification](results/online-rtsp/known-locations/verification.md) · [Research path](results/online-rtsp/README.md#ai-research-path) · [Model and prior work](results/online-rtsp/README.md)
+[Paper (PDF)](results/online-rtsp/known-locations/paper.pdf) · [LaTeX](results/online-rtsp/known-locations/paper.tex) · [Lean theorem](results/online-rtsp/known-locations/formal/Candidate/SealD.lean#L9) · [Verification](results/online-rtsp/known-locations/verification.md) · [Research path](results/online-rtsp/README.md#path-known-locations) · [Model and prior work](results/online-rtsp/README.md)
+
+## [A Randomized 2.13-Competitive Algorithm for Closed Online TSP with Known Locations](results/online-rtsp/known-locations-expected/README.md)
+
+**Known locations, randomized policy.** The vehicle knows every location and nonpreemptive service duration. Release times are disclosed online. For every release schedule fixed before the private random bits are drawn, the expected completion time including the final return is at most **2.13** times the offline optimum.
+
+The algorithm uses at most **256 private fair bits**. Each tape gives a feasible closed trip in polynomial total bit time. The 2.13 bound is an expectation, so the deterministic **2.19** guarantee remains a separate result. Lean formalization is incomplete.
+
+[Paper (PDF)](results/online-rtsp/known-locations-expected/paper.pdf) · [LaTeX](results/online-rtsp/known-locations-expected/paper.tex) · [Proof and checks](results/online-rtsp/known-locations-expected/verification.md) · [Certificates](results/online-rtsp/known-locations-expected/certificate-guide.md) · [Research path](results/online-rtsp/README.md#path-known-locations-expected) · [Model and prior work](results/online-rtsp/README.md)
 
 ## [Online Flow Time with Finite Lists of Processing Times](results/online-flow-time/paper/README.md)
 

@@ -1,0 +1,3864 @@
+% A Randomized 2.13-Competitive Algorithm for Closed Online TSP with Known Locations
+% AI research candidate. online-rtsp/known-locations-expected/v1. CC BY 4.0.
+% Layout adapted from the AI-generated manuscript Witness Exchanges for
+% Steiner Forests with Component or Facility Budgets, maintained by Chang Xu
+% (LamKappa), steiner-forests/paper/v1, under https://creativecommons.org/licenses/by/4.0/
+% https://github.com/LamKappa/research-results/blob/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper/paper.tex
+% New text, notation, figures, metadata and headings. Run pdfLaTeX three times.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
+            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm}
+% All figures are native TikZ. No external conversion is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\linespread{1.025}
+\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{153F54}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{rust}{HTML}{A33A27}
+\definecolor{slate}{HTML}{485761}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={A Randomized 2.13-Competitive Algorithm for Closed Online TSP with Known Locations},
+  pdfauthor={AI-generated research manuscript},
+  pdfsubject={AI research candidate. Per-calendar expectation. Lean formalization is incomplete.},
+  pdfkeywords={closed Online Release-Time TSP (RTSP), Online TSP with Known Locations, OLTSP-L, release times revealed online, known nonpreemptive service times including zero, randomized competitive analysis, fixed calendar, private random bits}}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+\ifdefined\pdftrailerid \pdftrailerid{} \fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\input{glyphtounicode}
+% Give stretchy delimiters and large operators searchable Unicode values.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{braceleftbig}{007B}
+  \pdfglyphtounicode{bracerightbig}{007D}
+  \pdfglyphtounicode{floorleftbig}{230A}
+  \pdfglyphtounicode{floorrightbig}{230B}
+  \pdfglyphtounicode{ceilingleftbig}{2308}
+  \pdfglyphtounicode{ceilingrightbig}{2309}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{braceleftBig}{007B}
+  \pdfglyphtounicode{bracerightBig}{007D}
+  \pdfglyphtounicode{floorleftBig}{230A}
+  \pdfglyphtounicode{floorrightBig}{230B}
+  \pdfglyphtounicode{ceilingleftBig}{2308}
+  \pdfglyphtounicode{ceilingrightBig}{2309}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{braceleftbigg}{007B}
+  \pdfglyphtounicode{bracerightbigg}{007D}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{ceilingleftbigg}{2308}
+  \pdfglyphtounicode{ceilingrightbigg}{2309}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{bracerightBigg}{007D}
+  \pdfglyphtounicode{floorleftBigg}{230A}
+  \pdfglyphtounicode{floorrightBigg}{230B}
+  \pdfglyphtounicode{ceilingleftBigg}{2308}
+  \pdfglyphtounicode{ceilingrightBigg}{2309}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationtext.1}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{summationdisplay.1}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{producttext.1}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{productdisplay.1}{220F}
+  \pdfglyphtounicode{uniontext}{22C3}
+  \pdfglyphtounicode{uniontext.1}{22C3}
+  \pdfglyphtounicode{uniondisplay}{22C3}
+  \pdfglyphtounicode{uniondisplay.1}{22C3}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{intersectiontext.1}{22C2}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \pdfglyphtounicode{intersectiondisplay.1}{22C2}
+  \pdfglyphtounicode{hatwide}{0302}
+  \pdfglyphtounicode{hatwider}{0302}
+  \pdfglyphtounicode{hatwidest}{0302}
+  \pdfglyphtounicode{hat4}{0302}
+  \pdfglyphtounicode{hat5}{0302}
+  \pdfglyphtounicode{hat6}{0302}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenlefttpA}{239B}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenleftexA}{239C}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenleftbtA}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrighttpA}{239E}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenrightexA}{239F}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{parenrightbtA}{23A0}
+  \pdfglyphtounicode{bracketlefttp}{23A1}
+  \pdfglyphtounicode{bracketleftex}{23A2}
+  \pdfglyphtounicode{bracketleftbt}{23A3}
+  \pdfglyphtounicode{bracketrighttp}{23A4}
+  \pdfglyphtounicode{bracketrightex}{23A5}
+  \pdfglyphtounicode{bracketrightbt}{23A6}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{bracerighttp}{23AB}
+  \pdfglyphtounicode{bracerightmid}{23AC}
+  \pdfglyphtounicode{bracerightbt}{23AD}
+\fi
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Randomized closed Online TSP}
+\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
+  justification=justified,singlelinecheck=false,skip=6pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.2pt plus .2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=1em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem*{mainresult}{Theorem T1}
+\newtheorem{lemma}{Lemma}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\MST}{\mathrm{MST}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\HH}{\widehat C}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sref}{\mathcal S}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\pre}{\mathrm{pre}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\Arc}{\mathcal A}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\ins}{\mathrm{in}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cost}{\mathrm{cost}}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\size}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\companion}[1]{\href{https://github.com/LamKappa/research-results/blob/ce029784e2efebfb5118b05ed28d7cecb7ed66de/results/online-rtsp/known-locations/paper.pdf}{#1}}
+\newcommand{\thefile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\shortsec}[2]{\section{#2}\markright{#1}}
+\allowdisplaybreaks[1]
+\tikzset{
+  tree/.style={line width=.75pt,draw=slate,line cap=round,line join=round},
+  term/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.8pt,line width=.85pt},
+  fork/.style={circle,fill=slate,inner sep=0pt,minimum size=3.8pt},
+  chosen/.style={circle,fill=ink,draw=ink,inner sep=0pt,minimum size=5.8pt},
+  guide/.style={draw=slate,densely dashed,line width=.6pt},
+  rededge/.style={draw=rust,line width=1.35pt},
+  emphline/.style={draw=sea,line width=1.35pt}
+}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A Randomized 2.13-Competitive Algorithm\\[3pt]
+for Closed Online TSP with Known Locations\par}
+\vspace{10pt}
+{\large AI-generated research manuscript\par}
+\vspace{3pt}
+{\small AI research candidate \enspace$\cdot$\enspace Version 1
+ \enspace$\cdot$\enspace 23 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We study closed Online Release-Time TSP (RTSP) with known locations,
+release times revealed online and known nonpreemptive service times,
+which may be zero. All labels and distances are known initially.
+For each calendar fixed before sampling, we give a randomized polynomial-time
+algorithm with expected completion time at most \(2.13\) times the offline
+optimum. It uses at most 256 private fair bits in total. After visiting part
+of a group, the vehicle measures both the extra time spent and the length
+still owed. This sum determines how much of the new route to scan.
+We control its fluctuations by choosing whole continuations of possible
+service histories. A second saving comes from optimizing the return
+after that same early trip. The evidence for this AI research candidate
+is a written proof and reproducible exact certificates. Lean formalization is incomplete.
+There has been no human proof review or peer review.
+\end{abstract}
+
+\shortsec{Model and result}{What can be done before the last release?}
+\label{sec:model}
+
+At time zero we know a depot \(o\), a finite list of customer labels,
+their sites, the symmetric metric \(d\) on all sites, and a service time
+\(p_i\ge0\) for each label. Distinct labels may share a site, including
+the depot. A calendar fixes a release date \(r_i\ge0\) for each label.
+The vehicle learns the date precisely at release. A visit before release
+is allowed. Service must start at the site at or after release and last
+for \(p_i\) uninterrupted time units. Starting at the depot at time zero,
+the vehicle can wait, travel from \(u\) to \(v\) in time \(d(u,v)\), or
+serve a label. It must serve every label once and return to the depot.
+All numbers are rational, given by binary numerators and positive binary
+denominators.
+
+Write \(\OPT(I,r)\) for the minimum completion time on the original
+instance \(I\) with advance knowledge of \(r\). For a fixed service
+order, taking each direct leg and starting service as soon as possible
+minimizes completion by induction. Shortcutting any other movements
+between consecutive services cannot increase arrival times. Thus the
+minimum exists, even if arbitrary real waits are admitted.
+
+\begin{mainresult}\label{thm:T1}
+There is one online algorithm and a polynomial \(P_{\rm bit}\) with
+the following properties. For every \(I\) and every finite calendar
+\(r\) fixed independently of the private tape, the algorithm uses at most
+\(256\) independent fair bits and
+\[
+                  \E_{\rm tape}\, A_{\alg}(I,r)\le
+                       \frac{213}{100}\,\OPT(I,r).
+\]
+For every tape it produces a feasible closed run and takes at most
+\(P_{\rm bit}(N)\) bit operations, where \(N\) is the total binary input
+length including the dates.
+\end{mainresult}
+
+Computation is charged separately from physical time. The program is
+never given \(N\), the last date or an optimum route. All notices at a time
+are available before a decision at that time. A notice during a leg or
+during service can affect subsequent decisions. A leg already started
+commits its destination. For a fixed tape and the same initial data,
+two calendars agreeing through time \(t\) must induce the same physical
+prefix and all the same actions begun through \(t\). This is the online
+requirement we prove. The ratio is an expectation for each fixed input.
+Individual tapes need only give feasibility and the stated time bound.
+We make no guarantee against an adversary changing future releases after
+observing the vehicle.
+
+\subsection{Why a second scan needs the first bill}
+
+Waiting at the depot for the last release can cost an entire optimal
+completion time. The static \(3/2\) algorithm then costs up to another
+\(3/2\) times that optimum. We try to do useful work during the wait.
+The challenge is that serving some sites can leave a scattered set to
+which the vehicle must return. A cheap plan for those sites is valuable
+only if it fits the journey actually taken.
+
+For example, suppose the next scan has a budget of \(1/10\) in local
+units. On two equally likely histories the time saved so far is \(1/10\)
+and \(3/10\). A term in the next price is twice the scan budget divided
+by the remaining provision. Its mean is
+\[
+                 \frac12\left(\frac{2}{9}+\frac{2}{7}\right)
+                 =\frac{16}{63}>\frac14
+                 =\frac{2/10}{1-2/10}.
+\]
+Substituting the mean saving before computing the price would undercharge
+the scan. This simple calculation explains why we preserve the first
+journey separately on every possible history. We bound a positive
+deviation on the first pass. On the last pass a mean charge suffices.
+
+\step{The three decisions}
+First reserve an early trip on a circle through the group centers.
+Its direction and endpoint correlate all the groups' opportunities.
+Within each group, decide which sites to serve now and preserve one
+route for every remaining obligation. A root in a forest represents
+a place that this route can actually reach. If a past piece is needed
+as a root, put its future travel into the bill. Finally, after this
+same early trip, choose which part of the circle to omit and how to
+reconnect the sites still owed. The return decision can exploit the
+common random endpoint even though no group knows another group's
+future choices.
+
+\step{Organization}
+We first reduce service to travel and separate the work inside groups
+from movement between them. Sections~\ref{sec:circle}--\ref{sec:cuts}
+explain the common trip and the return. Sections~\ref{sec:profile}--\ref{sec:restart}
+specify how a group uses its allotted time. Section~\ref{sec:bits}
+shows how to use a fixed number of random bits. Sections~\ref{sec:sum} and~\ref{sec:run}
+combine the costs and give the implementation in execution order.
+The appendices supply the static algorithms, the forest comparison
+and the reduction of the continuum of inputs to the companion integer
+checks. All motion and service choices admit finite rational comparisons.
+The constants in the construction are very large.
+
+\subsection{Relation to other information models}
+\label{sec:literature}
+
+On the common rational inputs with zero service times, this is the closed
+variant of \emph{Online TSP with Known Locations} (OLTSP-L) of Bampis,
+Escoffier, Hahn and Xefteris~\cite{known}. Their Section~3 specifies
+when a site and its release become known. Their general-metric
+\(3/2\) bound in Algorithm~1 and Theorem~3 uses enumeration of orders.
+It gives a stronger numerical guarantee with exponential running time
+in general. Their Section~8 gives the polynomial \(5/2\) baseline just
+described. Our comparison with that baseline is confined to this shared
+input domain. The same elementary baseline extends to known service
+durations by Lemma~\ref{lem:shadow} below. In the prediction setting
+of~\cite{predict}, the running time of the tree procedure in Theorem~5
+depends exponentially on the number of leaves. We use neither predictions
+nor a restriction on the metric. A request whose location is first
+disclosed at release has a different information structure.
+
+The companion manuscript~\cite{det} gives a deterministic \(2.19\)
+guarantee on each instance. The two methods share geometric ingredients
+and a comparison using early and late roots. Here a random phase couples
+all visits, and a paid branch or a revised remaining tour affects the
+next random choice. The argument below does not require the deterministic
+competitive bound. The use of auxiliary histories also draws on the
+separation of transition mass and realizable states in
+Abdi et al.~\cite[Sections~4 and~6.3]{rank}. In our application the input
+order is arbitrary. Only the private seed is random. We construct the
+histories directly and do not invoke their distributional conclusions.
+
+\shortsec{Service and geometry}{Removing service times and separating costs}
+\label{sec:pre}
+\subsection{A projection back to actual services}
+
+\begin{lemma}\label{lem:shadow}
+An online zero-service policy on the transformed metric below can be
+executed online on the original instance, for every tape, with no later
+return. The two offline optima agree.
+\end{lemma}
+
+\begin{proof}
+Put \(q_i=p_i/2\). Attach to site \(i\) a leaf at distance \(q_i\) and
+give that leaf release \(r_i+q_i\). For distinct labels the transformed
+distance is \(q_i+d(i,j)+q_j\), with \(q_o=0\) for the separate depot.
+The original notice schedules the later notice. For any fixed order,
+the earliest visits to the leaves are exactly the midpoints of the
+earliest services in that order. The return times agree.
+
+Run the leaf policy on its own clock. For a maximal stay \([a,b]\) at
+leaf \(i\), the corresponding planned visit at its site is
+\([a-q_i,b+q_i]\). Let \(A\) be the actual arrival at the site. If the
+job is still owed and \(r_i\le b\), start service at
+\(\max(A,r_i)\). Leave at the later of \(b+q_i\) and the completion of
+any service, and never before \(A\). This can be done without predicting
+\(b\). The incoming leg is committed by the time the vehicle starts.
+Until the simulated departure the vehicle can act on any original
+notice. On a late arrival it can look up a departure already recorded.
+A notice strictly after the simulated departure cannot start service in
+this visit. At \(b\) the notice has priority. By the next actual departure
+the next destination has been committed in the simulation.
+
+The lag relative to the planned departure is bounded by the sum of
+\(q_j\) over labels already served physically but still due in the
+simulation. Initially it is zero. If the real vehicle serves a new label
+alone, the lag becomes at most the maximum of the old lag and \(q_i\),
+since \(r_i\le b\) and \(A\le a-q_i+\text{old lag}\). If both serve
+it, \(b\ge r_i+q_i\) prevents any increase. If only the simulation serves
+an already completed label, a lag \(h\) drops to at most
+\(\pos{h-(b-a+2q_i)}\). This pays for removing \(q_i\) from the sum.
+Other visits never increase the lag. At the end the sum vanishes and
+all real jobs have been served. Consecutive zero-time events use a fixed
+order, after the simultaneous notices.
+\end{proof}
+
+For coincident zero-service labels, wait for the last notice at the site
+before serving the combined label. The set of labels there is known.
+Moving their formal visits to their last service preserves the optimum.
+At the depot, reserve any zero-time labels for the final return. If the
+remaining optimum is \(C>0\), a run of length \(A\ge C\) extends to at
+most \((A/C)\max(C,r_o)\) for last depot notice \(r_o\). The new optimum
+is precisely \(\max(C,r_o)\). When only depot labels remain, wait for
+them. An empty input finishes at zero. Thus it suffices to analyze the
+reduced metric of distinct sites with zero service times.
+
+\subsection{Static prices}
+
+Use the complete graph. For a site set \(V\), let \(\mu(V)\) be the
+least cost of a nonnegative edge vector giving every nontrivial cut
+capacity at least two. Put \(\mu(V)=0\) for a singleton. A polynomial
+rational formulation assigns both directions the corresponding edge
+capacity and requires a separate flow of two units from one fixed root
+to each other vertex. Each flow gets its own copy of the capacities.
+Max-flow min-cut proves equivalence. One may cap each edge at two.
+
+A closed walk through \(V\), even with extra sites, has cost at least
+\(\mu(V)\) by shortcutting. We use two further facts. At a distance
+threshold with \(k>1\) short-edge components, summing their cut
+constraints gives at least \(k\) units on intercomponent edges. Integration
+over thresholds bounds the minimum spanning tree cost by \(\mu(V)\),
+since the Kruskal integral has integrand \(k-1\). Also, half a feasible
+vector covers every odd cut of any even set \(T\subseteq V\).
+The \(T\)-join theorem~\cite{ej} and metric shortcutting give a minimum
+pairing of \(T\) costing at most \(\mu(V)/2\). Thus the usual
+tree, matching and Euler traversal of Christofides~\cite{christofides}
+costs at most \(3\mu(V)/2\). The pairing bound still applies if the
+odd vertices belong to a smaller tree that we have constructed
+while serving customers. We will use this observation several times.
+
+\subsection{A short route through the centers}
+
+Let \(C\) be the offline completion time in the reduced problem and
+\(C_0\le C\) the shortest closed length ignoring dates. Put
+\[
+ \tau=10^{-20},\qquad \delta_D=10^{-110},\qquad
+ \theta_{\rm p}=\frac{2}{2^{75}-1},\qquad S_0=1+6\tau .
+\]
+Appendix~\ref{app:geometry} constructs disjoint groups \(G_i\), each
+of at least two sites, with center \(p_i\in G_i\). The skeleton sites
+\(S\) consist of the centers and all ungrouped sites. The depot belongs
+to \(S\) and is its group's center if grouped. In each group a set of
+\emph{contacts}, including the center, is connected by a tree. Write
+\(D_i^0\) for the diameter and \(K_i^0\) for that tree's cost.
+A projection \(q\) sends a group site to a contact in its own group
+and fixes all contacts and ungrouped sites. It satisfies
+\begin{equation}\label{eq:contacts}
+ \sum_i D_i^0\le\delta_D C_0,\quad
+ \sum_i K_i^0\le\tau C_0,\quad
+ d(u,q(u))\le\theta_{\rm p}d(u,v)\quad(u\in G_i,\ v\notin G_i).
+\end{equation}
+The last estimate pays for repeated crossings one occurrence at a time.
+The algorithm also gives a tour of \(S\) of length \(s\) at most
+\(1+\tau\) times that set's own static optimum. Give each site one
+occurrence on this tour. If \(S=\{o\}\), take the stationary tour.
+
+\step{Combining the two prices}
+For any closed service order, call a leg internal if both endpoints are
+in the same group. All other legs are external. Let \(F\) be the
+external length and \(B\) the sum of the two projection distances on
+each external leg, so \(B\le2\theta_{\rm p}F\). Each group run in the
+order can be extended to contacts at both ends. These extensions cost
+at most \(B\) in total. A run beginning or ending at the depot needs
+no extension at that end. Make each family of paths connected and even
+by adding each contact-tree edge once if it separates an odd number
+of odd vertices on one side, twice otherwise. The resulting closed
+walks pay for \(U=\sum_i\mu(G_i)\).
+
+Separately, project the endpoints of every external leg and contract
+each contact set. The projected sequence is closed. On expansion, the
+number of odd vertices in each contact set is even. The same tree
+repair gives a closed walk visiting \(S\) of cost at most
+\(F+B+2\sum_i K_i^0\). If there is no external leg the skeleton is
+stationary. Applying both arguments to a static optimum and using
+that the optimum on \(S\) is at most \(C_0\), we obtain
+\begin{equation}\label{eq:split}
+       s+U \le (1+4\theta_{\rm p}+5\tau)C_0 \le S_0 C_0 .
+\end{equation}
+This comparison charges the two copies of every extension explicitly.
+
+If \(U=0\), wait for all releases and take the skeleton tour. This
+costs at most \((1+S_0)C\). Otherwise measure time and length in units
+of \(U\) from now on, except for \(C,C_0,s,U\) themselves. Define
+\begin{equation}\label{eq:units}
+\begin{aligned}
+ x&=s/U, & \Lambda&=1+x, & c_*&=C/U, &
+ \HH&=\max(\Lambda,c_*), & \Delta&=\HH-\Lambda,\\
+ \mu_i&=\mu(G_i)/U, & l_i&=3\mu_i/2, &
+ D_i&=D_i^0/U, & K_i&=K_i^0/U .
+\end{aligned}
+\end{equation}
+In particular \(\sum l_i=3/2\) and \(\HH\le S_0c_*\).
+For \(x\ge3\), wait for all notices and take the skeleton with
+one static group tour at each center. Its ratio is at most
+\[
+     1+S_0\frac{x+3/2}{1+x}\le 1+\frac98 S_0<2.13 .
+\]
+The rest of the algorithm deals with \(0\le x<3\).
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}p{.20\linewidth}p{.45\linewidth}p{.27\linewidth}@{}}
+\toprule
+Symbols & Meaning & Information used\\
+\midrule
+\(s,U,x,\Lambda\) & Skeleton length, sum of cut prices, their ratio and \(1+x\) & Known before sampling\\
+\(l_i,D_i,K_i\) & Group budget, diameter and contact tree cost in units of \(U\) & Known before sampling\\
+\(P,\rho\) & Circumference and fraction of budget reserved per group on the circle & From \(x\) and the profile\\
+\(a,b,t\) & Two stages and their sum as fractions of \(l_i\) & Length, phase and ticket\\
+\(E,R,H\) & Delay, residual length and the first sweep's service-list reading & Local execution prefix\\
+\(\Omega_i,\Xi,\Delta\) & Internal times, external times and the extension past \(\Lambda\) & Offline comparison only\\
+\bottomrule
+\end{tabular}
+\caption{Reading the units. A ticket with first-stage fraction \(a\)
+reserves time \(a l_i U\) on the physical clock. The later choice of
+how many pieces cover a tour need not be fixed when \(a\) is chosen.}
+\label{tab:units}
+\end{table}
+
+\subsection{One clock for the offline comparison}
+
+Write \(d_o(u)=d(o,u)\) in the new units. Let \(J\) be the union
+of the intervals from minimum to maximum depot distance in each group.
+Put
+\[
+     \phi(u)=(1-\tau)\,\size{[0,d_o(u)]\setminus J}.
+\]
+This potential is constant, say \(\phi_i\), within a group and is
+\((1-\tau)\)-Lipschitz. The \emph{effective clock} adds \(\phi\) at
+the current location to physical time. A leg \(u v\) advances this
+clock by \(d(u,v)+\phi(v)-\phi(u)>0\) for distinct sites.
+A closed tour has its ordinary length. Interpolate the endpoint
+potentials and radii linearly on a leg when assigning coordinates.
+The radius and potential at a skeleton site are at most \(x/2\).
+Every site has radius at most \(C_0/(2U)\). Consequently
+\[
+             0\le d_o(u)-\phi(u)\le 2\tau c_* .
+\]
+
+Fix the entire calendar and one earliest optimal service order before
+drawing the tape. Record its legs on the effective clock and use the
+countdown coordinate \(v=\Lambda-\text{effective time}\), which
+decreases as time advances. Write \(\Omega_i\) for the intervals
+occupied by internal legs of \(G_i\) and \(\Xi\) for those of external
+legs. Fill any unused time up to \(\HH\) with gaps.
+These sets and gaps partition \([-\Delta,\Lambda]\) up to endpoints.
+Each internal leg occupies its physical length. So do the external
+legs in total since the changes of potential telescope.
+
+Let \(B_i\) collect the extensions at group \(i\) on the external
+legs of this optimum, \(e_i=B_i+2K_i+2D_i\) and \(L_i=|\Omega_i|\).
+Thus \(\sum_i e_i\le(2\theta_{\rm p}+2\tau+2\delta_D)c_*\le3\tau c_*\).
+Let \(W_i(v)\) be the normalized cut price of the center and the group
+sites still unreleased at physical time \(\Lambda-v-\phi_i\).
+
+\begin{lemma}[A common time budget]\label{lem:common}
+With \([u]_+=\max(0,u)\), we have
+\begin{equation}\label{eq:common}
+ \begin{aligned}
+ W_i(v)&\le |\Omega_i\cap[-\Delta,v]|+e_i,\qquad
+ \mu_i\le L_i+e_i,\\
+ \sum_i\pos{L_i-\mu_i}&\le\Delta+8\tau c_* .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first bound, take the suffix starting at the first service
+after the observation, including all later visits. Its internal legs
+are counted on the right. If its first group run has lost an entering
+leg, connect the new start to the center with a diameter allowance.
+All other ends use contacts, with the depot as its own contact. Apply
+the tree repair above and shortcut. Every unreleased site occurs in
+this suffix. The whole sequence gives the second claim.
+The external comparison gives
+\(x\le|\Xi|+\sum_i(B_i+2K_i)+\tau c_*\).
+Subtract this from \(\sum_i L_i+|\Xi|\le\HH\), then add back
+\(\sum_i\pos{\mu_i-L_i}\le\sum_i e_i\).
+The error coefficient is at most
+\(4\theta_{\rm p}+5\tau+2\delta_D\le8\tau\).
+\end{proof}
+The algorithm can evaluate \(W_i\) at an observed time. The other
+quantities involving the optimal calendar are used only in the proof.
+
+\shortsec{A common early trip}{One early trip and a choice of returns}
+\label{sec:circle}
+
+\subsection{Opportunities on a circle}
+
+For \(x\) the ordered tables of Section~\ref{sec:profile} give a common
+fraction \(\rho\in(0,1]\). Insert an interval of width \(m_i=\rho l_i\)
+at the occurrence of center \(p_i\) on the skeleton. The vehicle is
+based at the center during this interval. Measure the intervening legs
+by their effective lengths, in the direction of traversal. The resulting
+circle has circumference
+\begin{equation}\label{eq:period}
+                         P=x+3\rho/2\ge1/2 .
+\end{equation}
+Fix a seam at the depot outside the interiors of all group intervals.
+If the depot has an interval, the seam adjoins one of its ends.
+Reverse the entire order, including the intervals, for the opposite
+direction, keeping the same seam.
+
+For the analysis first choose a fair direction and a uniform endpoint
+\(z\in[0,P)\) in that direction. Section~\ref{sec:bits} replaces the
+continuous choice and the group lotteries by one finite index. Travel
+forward for exactly one coordinate unit, starting at \(z-1\) modulo \(P\)
+at effective time \(x\) and ending at \(z\) at nominal effective time
+\(\Lambda\). A short circle may be traversed more than once.
+If the start of group \(i\)'s interval in this direction is \(z_i\),
+write \(s_i=(z-z_i)\bmod P\). Its opportunities in countdown time are
+\begin{equation}\label{eq:opp}
+  \Arc_i=[0,1]\cap\bigcup_{k\ge0}
+                   [s_i+kP-m_i,s_i+kP] .
+\end{equation}
+Use them in decreasing order of countdown. Only the marginal uniformity
+of \(s_i\) is needed for local work. At most three occurrences have
+positive width since \(P\ge1/2\) and \(m_i\le P\). We will allow six
+pieces in the error estimates.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[tree,-{Stealth}] (0,0)--(12.5,0) node[right] {\(v\)};
+ \draw[fill=sea!12,draw=sea] (0,.25) rectangle (1.8,.92);
+ \draw[fill=sea!12,draw=sea] (8.76,.25) rectangle (11.4,.92);
+ \draw[guide] (1.8,.58)--(8.76,.58);
+ \node[fill=white,text=slate,inner sep=2pt] at (5.3,.58) {other groups and travel};
+ \node at (.9,.58) {first};
+ \node at (10.08,.58) {second};
+ \foreach \x/\v in {0/1,1.8/0.85,8.76/0.27,11.4/0.05,12/0}{
+   \draw[tree] (\x,0)--++(0,-.1) node[below] {\(\v\)};
+ }
+ \draw[emphline,-{Stealth}] (.1,1.45)--(11.95,1.45)
+ node[midway,above,text=ink] {physical time increases};
+ \draw[rededge] (0,.25)--(0,.92);
+ \draw[guide] (1.8,1.05)--(1.8,1.26) (11.4,1.05)--(11.4,1.26);
+ \draw[tree,{Stealth}-{Stealth}] (1.8,1.15)--(11.4,1.15)
+ node[midway,fill=white,inner sep=1pt] {\(P=0.80\)};
+\end{tikzpicture}
+\caption{Two opportunities at the same center when \(m_i=0.22\) and
+\(s_i=0.27\). The early unit clips the first visit. A group program can
+resume during the second visit. No local work accrues in the gap.}
+\label{fig:slots}
+\end{figure}
+
+\step{Scheduling and observations}
+Each group uses a specified part of its opportunities, possibly empty.
+It starts with a concrete static tour costing at most \(l_i\).
+The table selects a local program, called a \emph{ticket}, and a list
+of reservations. Each local trip leaves its center and returns to it.
+A reservation starting at countdown \(v\) at the center starts
+physically no earlier than \(\Lambda-v-\phi_i\).
+For each decision we specify an observation cutoff no later than its
+licensed start. Use exactly the notices through that cutoff, retaining
+the dates even when the vehicle is late. Keep earned savings and
+unserved markers between visits. Work scheduled across a gap is dealt
+with by the rule in Section~\ref{sec:bill}. An unused time interval
+advances the nominal clock. The real vehicle waits only until the
+relevant nominal time if it is early. It never adds a second copy of
+the unused interval when late. Apply the same rule at the nominal end
+of a group, before each skeleton departure, and at the endpoint
+decision. In particular an empty ticket never brings a later observation
+or an independent-site visit forward. A skeleton leg already in
+progress continues through an interior endpoint.
+
+\step{Starting on a leg}
+At a skeleton site \(s_0\), the allowance \(x-\phi(s_0)\) suffices to
+get there from \(o\). If the start lies inside a leg, let \(y\) be the
+next vertex, \(d_+\) the remaining physical length and \(r_0,\phi_0\)
+the interpolated radius and potential at the start. Then
+\[
+             d(o,y)\le r_0+d_+\le x-\phi_0+d_+ .
+\]
+Commit to \(y\), wait at \(o\) for the difference, and travel directly
+to \(y\). This also covers a whole early unit lying inside one leg.
+The endpoint decision in that case changes only the route after \(y\).
+An interpolated coordinate never licenses a turn.
+
+\step{Making a visit final}
+Serve an ungrouped customer whenever its designated occurrence is
+reached on the early trip and it is released and still owed. At a group
+we may defer formal service of its center. The local program returns
+a concrete tour from the center through the remaining noncenter sites.
+Check the group's last occurrence if it is complete, lies within the
+last \(0.89\) coordinate units and has no later partial visit on the
+early trip. Use the notices through the nominal end of that interval,
+including ties. Do this even for an empty ticket. If all have arrived,
+execute the remaining tour there and serve the center. Otherwise
+retain the obligation to return. Moving a tour to the end of its last
+visit adds at most its length to the delay and subtracts that same
+length from the remaining work.
+
+\subsection{The return is chosen after the common prefix}
+\label{sec:choice}
+
+Each profile specifies finitely many positive comparison widths
+\(\beta\le0.89\), all strictly less than \(3\rho/2\). Set the maximum
+allowed width to their maximum, or to zero if there are none.
+Consider backing up from \(z\) to \(w\) by at most that amount.
+Omit the arc from \(w\) to \(z\), and retain the forward arc from
+\(z\) to the next \(w\). Width zero retains the whole circle.
+Let \(g_w\) be the effective length of the skeleton legs or leg parts
+omitted, excluding all group widths. The retained group intervals
+supply visits, with no new reserved time on the return.
+
+The roots consist of the depot and all sites with a retained skeleton
+occurrence. If the retained arc meets any part of a group interval,
+include its center as a root. This includes a single boundary point
+or a retained arc lying wholly inside that interval. Interior
+points of edges supply no roots. A node means
+one whole group or one ungrouped skeleton site. Among the nodes
+losing all occurrences, let \(U_w\) be the ones still owing service.
+Every such group had its entire interval inside the omitted arc,
+so the last-visit rule applied to it. A later partial visit before the
+endpoint would leave a retained occurrence or require omitting a
+whole circumference.
+
+Join nodes at the cheapest distance between contacts, using the
+site itself for an ungrouped node. In this graph take the shortest
+path metric \(\bar d\), allowing every node as an intermediate.
+On the roots and \(U_w\), contract the roots, take a minimum spanning
+tree, then restore the root endpoints. Let \(J_w\) be its cost.
+Choose a cut maximizing
+\begin{equation}\label{eq:profit}
+                 G_{\rm ret}=\max_w\{g_w-2J_w\}.
+\end{equation}
+This value is nonnegative. Test zero, the maximum width and every
+encountered skeleton vertex and group boundary. Between boundaries
+the roots and obligations are fixed and \(g_w\) cannot decrease
+with width. At the next boundary an additional retained root can
+only help. These tests suffice and require no information after the
+common prefix. Always break ties by fixed indices.
+
+Expand each chosen shortest path with its actual contact endpoints.
+Add one contact tree per used group to connect all its ports. Starting
+at all the real roots, keep first-discovery edges, giving a rooted
+forest. Insert double traversals at the corresponding root occurrences,
+at cost at most \(2J_w+2\sum K_i\). When the depot is an added root
+with no occurrence on the arc, its final arrival is available for
+these excursions before termination. At each node still owed, reserve
+one designated visit to insert its local tour and serve its center or
+single label. Repeated transits do not repeat service. Wait at a service
+site if necessary.
+
+If \(z\) is inside a leg, continue to the already committed vertex.
+All retained arcs contain it because the omitted width is strictly
+smaller than the sum of the group widths. The decision can be
+computed on the leg, or at the vertex using the saved state from the end of the early trip. At a final cut inside a leg, travel directly from the preceding
+vertex to the depot. Its cost is at most that of the virtual leg part
+and the interpolated radius there.
+
+\begin{lemma}[The last wait]\label{lem:wait}
+Let \(E\) bound early delay and \(R\) the sum of residual group tours,
+with any last-visit transfers accounted for just once. Then
+\begin{equation}\label{eq:last}
+      A_{\alg}/U\le \HH+x+E+R-G_{\rm ret}+5\tau c_* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At \(z\) the nominal physical time is \(\Lambda-\phi(z)\).
+The planned return, excluding waits, costs at most
+\[
+       x-g_w+\phi(z)-\phi(w)+d_o(w)+2J_w+2\sum_i K_i+R .
+\]
+This proves the claim if there is no wait on the return. Otherwise
+let the last wait end at site \(u\) at time \(r_u\) and let \(p\)
+be the movement from \(z\) up to \(u\), with the virtual prefix used
+for a partially traversed leg. We have \(p+d_o(u)\ge d_o(z)\) by
+the triangle inequality and linear interpolation. The offline return
+gives \(r_u+d_o(u)\le c_*\). Thus
+\(r_u-p\le\HH-d_o(z)\le\HH-\phi(z)\).
+Adding the remaining movement proves the same bound. The radius
+error at \(w\) and the doubled trees cost at most \(4\tau c_*\),
+within the displayed allowance.
+\end{proof}
+
+\shortsec{Return savings}{Paying for several missing roots together}
+\label{sec:cuts}
+
+The return decision compares actual costs on one realized prefix.
+For a lower bound on its saving we may exhibit a different feasible
+cut for each direction and endpoint. We may also average such bounds.
+The client of the following calculation is the final accounting in
+Section~\ref{sec:sum}.
+
+\subsection{A marked interval for each group}
+
+Fix a comparison width \(\beta\) and allocate lengths \(d_i\) with
+\(0\le d_i\le m_i\) and \(\sum_i d_i=\beta\), independently of
+the direction and endpoint. Mark that much of each group interval.
+For the moment use the forward \emph{physical} coordinate \(s\)
+along the tour with the group widths inserted. Let \(f(s)\) be the
+remaining marked length from \(s\) to \(P\).
+The effective positions and the test positions in the two directions are
+\[
+ \begin{array}{ll}
+ X_+(s)=s+\phi(s),     &Y_+(s)=X_+(s)+f(s),\\
+ X_-(s)=P-s+\phi(s),   &Y_-(s)=X_-(s)+\beta-f(s).
+ \end{array}
+\]
+In its own direction \(X\) increases strictly from zero to \(P\).
+The function \(Y\) increases weakly from \(\beta\) to \(P\) because
+the marks can cancel growth only inside group intervals.
+Starting at the seam, take the first point with \(Y\ge z\), using
+the seam itself if \(z\le\beta\). Its effective position is between
+\(z-\beta\) and \(z\). Except at endpoints a fixed point is omitted
+precisely when \(X(s)<z<Y(s)\). The two lengths of this event are
+\(f(s)\) and \(\beta-f(s)\). In particular each node loses root status
+with probability at most \(\beta/(2P)\). Keeping any one of its
+occurrences suffices.
+
+Integrate over skeleton legs. The two physical-to-effective factors
+are \(1+\phi'\) and \(1-\phi'\). Since \(\phi\) vanishes at the seam
+and \(f\) drops only inside groups, integration by parts gives
+\begin{equation}\label{eq:meanarc}
+ 2P\,\E g_w
+   =\int_{\rm legs}\big[f(1+\phi')+(\beta-f)(1-\phi')\big]\dd s
+   =\beta x+2\sum_i d_i\phi_i .
+\end{equation}
+If \(x=0\), both sides vanish. The contribution of the group potentials
+will pay for a radial displacement in the offline comparison.
+
+\subsection{The price of losing a node}
+
+Every node requiring reconnection has a witness whose release in
+effective time is later than \(\Lambda-\beta\).
+For a group use its last-visit check. For an ungrouped node use its
+actual early occurrence in the omitted arc. This arc lies in the
+early unit, and an ungrouped marker still owed there was unreleased.
+Actual delay can only strengthen the witness.
+
+Split the optimal order at occurrences of retained roots, treating
+each group as a node. Between two such occurrences take the suffix
+starting at the earliest selected witness in that part, when one
+exists. Follow it up to the next retained root. Shortcut in \(\bar d\)
+to the witnesses and roots. This gives a feasible comparison for
+\(J_w\), since cycles can be removed after contracting the roots.
+Each used external leg occurs at most once, has a tail without root
+status and starts at effective time at least \(\Lambda-\beta\).
+Projection adds at most the two endpoint displacements.
+
+In the fixed optimum let \(t_*\) be the departure time of the first
+external leg starting at or after that threshold, in effective time.
+Write \(D_*\) for its starting potential and \(\Xi_*\) for the
+countdown intervals of this and all later external legs. With no
+such leg put \(D_*=0,\ \Xi_*=\varnothing\). Their physical total
+is \(|\Xi_*|+D_*\). Loss of root status at their tails therefore gives
+\begin{equation}\label{eq:meanforest}
+              2P\,\E J_w\le
+              \beta\left(|\Xi_*|+D_*+\sum_i B_i\right).
+\end{equation}
+For \(t\ge\beta\) in \(\Omega_i\), following the optimum from this
+coordinate up to \(t_*\) shows that
+\begin{equation}\label{eq:lift}
+ D_*-\phi_i\le \tfrac12
+          |(\Xi\setminus\Xi_*)\cap[-\Delta,t]|.
+\end{equation}
+A potential increase is at most half the effective length of a leg.
+All increases here are external. A leg departing before the threshold
+and arriving after it belongs on the right of~\eqref{eq:lift} and
+is excluded from~\eqref{eq:meanforest}. If there is no \(t_*\) the
+left side is nonpositive.
+
+\subsection{Allocating a comparison band}
+
+A table row for this comparison specifies
+\(0<\beta\le A<B\le1\). Write \(I=[A,B]\), \(d=B-A\),
+\(a=\beta/d\), \(\xi_i=|I\cap\Omega_i|\).
+Start with marks \(\min(m_i,a\xi_i)\), then distribute the remaining
+mass up to \(\beta\) anywhere within unused capacity. This is possible
+because \(\sum_i a\xi_i\le\beta<\sum_i m_i\). Marks added in this last
+step have nonnegative potential. Apply~\eqref{eq:lift} to the first
+marks, using the corresponding fraction of the time in \(I\cap\Omega_i\).
+Use \(D_*\le x/2\) for the missing part. Denote the union of
+external legs and gaps by \(\Xi_0\). Interchanging the order of
+integration bounds \(\beta D_*-\sum_i d_i\phi_i\) by
+\begin{equation}\label{eq:caploss}
+ \frac12\int_{\Xi\setminus\Xi_*}a\,|I\cap[v,1]|\dd v
+ +\frac{x}{2}\left(a\,|I\cap\Xi_0|
+                +\sum_i\pos{a\xi_i-m_i}\right).
+\end{equation}
+In the first term the integral over the retained part of \(I\) was
+enlarged to the whole band.
+
+It matters that we cap each allocation on the given calendar.
+A one-bin band uses only \(\xi_i\le d\), which yields
+\[
+     \pos{a\xi_i-m_i}\le
+              \frac{\pos{\beta-\rho l_i}}{d}\xi_i .
+\]
+For a wider band use the sharper alternative
+\begin{equation}\label{eq:capped}
+ \pos{a\xi_i-m_i}\le
+  \frac{\pos{\beta-\rho\max(l_i,3d/2)}}{d}\xi_i
+       +\min(a,3\rho/2)\pos{L_i-\mu_i}.
+\end{equation}
+If \(\mu_i\ge d\) the first bound suffices.
+Otherwise \(m_i=3\rho\mu_i/2\). For \(a\le3\rho/2\) use
+\(a\pos{\xi_i-\mu_i}\). For larger \(a\), first allow
+\((a-3\rho/2)\xi_i\), then \(3\rho\pos{\xi_i-\mu_i}/2\).
+
+Denote the coefficient of \(\xi_i\), multiplied by \(x/2\), by
+\(\sigma(l_i)\) and the similarly scaled coefficient of the excess
+by \(\eta\), zero for one bin. The corresponding external price is
+\begin{equation}\label{eq:ext}
+ B_{\ext}(v)=
+ \begin{cases}
+  \beta & v<\beta,\\
+  \beta/2 & \beta\le v<A,\\
+  a(x+B-v)/2 & A\le v<B,\\
+  0 & v\ge B .
+ \end{cases}
+\end{equation}
+The first piece pays for \(\Xi_*\) in~\eqref{eq:meanforest} and
+also suffices on the earlier-departing crossing leg in~\eqref{eq:lift}.
+These uses are disjoint. The third piece includes \(xa/2\) on gaps
+as well as external travel within the band.
+
+Mix rows with the nonnegative weights in the table, assigning any
+unused mass to width zero. Write \(\bar\beta,\bar\eta,B_e\) for
+the resulting averages of \(\beta,\eta,B_{\ext}\), and
+\(B_{\ins}(v,l)\) for that of \(\sigma(l)\ind_{\{v\in I\}}\).
+The prices are assigned by physical obligation, with the band used
+only for comparison.
+
+\begin{lemma}[A shared return]\label{lem:return}
+For the continuous endpoint choice,
+\begin{equation}\label{eq:ret}
+\begin{aligned}
+ P\,\E G_{\rm ret}\ \ge\ &
+  x\bar\beta/2-\int_{\Xi_0}B_e(v)\dd v
+   -\sum_i\int_{\Omega_i}B_{\ins}(v,l_i)\dd v\\
+ &-\bar\eta(\Delta+8\tau c_*)-\sum_i B_i .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each width subtract twice~\eqref{eq:meanforest} from
+\eqref{eq:meanarc}, divide by two, and use~\eqref{eq:caploss}.
+Apply the prescribed cap estimate and Lemma~\ref{lem:common} to its
+excess. Average the comparisons and use \(\bar\beta\le1\) on the
+projection error. The maximum in~\eqref{eq:profit} dominates every
+comparison on the realized state. The vehicle never computes the
+marks from the optimum.
+\end{proof}
+
+If \(x\ge x_0>0\), we can multiply each comparison weight by
+\(x_0/x\). The positive term and every debit proportional to \(x\)
+then use \(x_0\). All other debits are nonnegative, so their old
+bounds still suffice. This permits freezing the right side at \(x_0\)
+while keeping \(P\) on the left. We use this only in the last table.
+
+\shortsec{From a table to a trip}{From a table to a legal appointment}
+\label{sec:profile}
+
+This section is the interface between a finite file and a continuous
+route. It is important to know both the duration of a reservation on
+the vehicle and the time at which the policy is allowed to read
+notices. The vehicle can be late. An observation is never moved
+forward with it.
+
+\subsection{The profile and its length representatives}
+
+Use the first closed interval containing \(x\) in
+\thefile{certificates/index.tsv}. Its row names a text file in
+\thefile{profiles/}. The final row, C2, uses its left endpoint \(0.48\)
+through \(x=3\), with a nominal file endpoint of 1. Its return prices
+use the freezing rule following Lemma~\ref{lem:return}.
+The first line of each file reads 16401. In order, the eleven integers
+on its second line are
+\[
+   10^6x_0,\ 10^6x_1,\ 1000\rho,\ D_0,\ 10^8\eps_0,\
+   n_1,\ n_2,\ n_a,\ n_v,\ n_f,\ n_c .
+\]
+Here \(n_1,n_2\) count phase rows, \(n_a\) sets the phase step,
+\(n_v\) counts countdown bins, \(n_f\) sets the interpolation mesh,
+and \(n_c\) counts band bins. Throughout \(n_1=18,n_2=32,n_c=80\).
+Define
+\begin{equation}\label{eq:dilation}
+ \lambda_0=\frac{D_0}{D_0+1},\quad P_0=x_0+3\rho/2,\quad
+ P_1=\left\lceil (x_1+3\rho/2)/\lambda_0\right\rceil_7 ,
+\end{equation}
+where the ceiling is to seven decimal places. We have \(P_0\ge1/2\).
+Starting at \(j=10^8\eps_0\), replace \(j\) by
+\(\min(150000000,j+\lfloor j/D_0\rfloor)\) until the upper limit.
+Use \(j/10^8\) as representatives, including the first and last.
+Take the first representative \(r\ge l_i\). This is well defined since
+\(l_i\le3/2\). Below we suppress the group index, writing \(l=l_i\).
+
+If \(l>\eps_0\), the ratio \(\lambda=l/r\) lies in
+\([\lambda_0,1]\). Use only \(s_i<\lambda P_0\). Rescale the phase
+to \(s'=s_i/\lambda\) and activate the group with probability
+\(\lambda_0/\lambda\). Otherwise leave its original static tour intact.
+If \(0<l\le\eps_0\), set \(r=\eps_0,\lambda=l/r\) and use only
+\(s_i\ge\rho l\). Set \(s'=s_i-\rho l+\rho r\) and activate with
+probability \(\lambda_0\) if \(s'<P_0\). This is a translation of
+the outer phase range, which fits since \(P\ge P_0\).
+In both cases the activated representative phase has density
+\(\lambda_0/P\) on its allowed range, prior to discretizing the
+private tape. Inactive groups also receive the specified last-visit check.
+
+\subsection{Reference windows}
+
+Put \(m=\rho r\) and \(S_t=3\,200\,000\,000\,000\). Divide \([0,m)\)
+into \(n_1\) inner rows at
+\(\lfloor S_t m j/n_1\rfloor/S_t\). Follow these by \(n_2\) outer
+rows at \(m+\lfloor S_t j/n_2\rfloor/S_t\), clipping the outer
+ends to \(P_0\). The first length representative skips all inner rows.
+Subdivide each row from its own left end in steps \(1/n_a\), truncating
+the last cell. Use left-closed, right-open intervals. Uncovered phases
+receive no ticket. An unused physical opportunity may still exist if the
+group is shorter than its representative.
+
+Suppose \(s'\) lies in cell \([u_0,u_1)\). For \(k=0,1,\ldots\) set
+\(e_k=u_1+kP_1\), except for \(e_0=u_0\) on inner rows. Take
+\begin{equation}\label{eq:win}
+        [L_k,H_k]=[\max(0,e_k-m),\min(1,e_k)] .
+\end{equation}
+Keep positive widths only, stopping once the left end is at least one.
+These intervals do not overlap in their interiors, since
+\(m\le P_0\le P_1\). In C2, \(P_1\ge1+3\rho/2\), so only the
+zeroth window can occur. Define
+\begin{equation}\label{eq:work}
+ \begin{aligned}
+ t&=\frac1{8192}\left\lfloor8192\min\left(1,\frac1r
+                         \sum_k(H_k-L_k)\right)\right\rfloor,\\
+ \zeta(v)&=\min\left(t,\frac1r
+          \sum_k\size{[0,v]\cap[L_k,H_k]}\right) \quad (v\ge0).
+ \end{aligned}
+\end{equation}
+For negative \(v\) take \(\zeta=0\). Keep only the \(rt\) units
+\emph{latest in forward time}. Then \(z'=\zeta(v)\) is remaining
+work as a fraction of group length. We write \(z\) for this local
+variable when the circle endpoint is out of scope. The execution
+runs from \(z=t\) to zero, pausing across gaps.
+
+\begin{lemma}[Availability]\label{lem:available}
+The vehicle can reserve \(lt\) physical time in~\eqref{eq:opp} for
+these windows. At a mapped reference coordinate \(v\) its actual
+clock permits it to read the notices through \(\Lambda-v-\phi_i\).
+\end{lemma}
+\begin{proof}
+For the inner zeroth window the available countdown begins at zero
+and extends at least to \(\lambda H_0\). Place \(v\) at \(\lambda v\).
+On other windows put \(w=s_i+kP-\rho l\). This is a nonnegative
+end of the physical opportunity and \(w\le\lambda L_k\) by
+\(P\le\lambda P_1\) in the ordinary case. C2 uses only \(k=0\).
+In the short case \(w=s'-m+kP\le L_k\). In either case map \(v\)
+to \(w+\lambda(v-L_k)\). This lies in the actual opportunity
+since the width is at most \(\lambda m\) and the upper end at most
+\(v\le1\). Smaller countdown means later physical time.
+At a visit boundary only the indicated part of a reservation is mapped.
+Different groups cannot overlap because their physical opportunities
+are disjoint in the common coordinate. This proves both assertions.
+\end{proof}
+
+\subsection{Reading the remaining records}
+
+The third line lists the numbers of actions, bands and knots. An action
+is an integer quadruple \((j,c,v_1,u_1)\). Set \(b=tc/1000\),
+\(a=t-b\). All actions use the constants
+\begin{equation}\label{eq:mass}
+      Q=819200,\qquad M=2^{89}Q=25\cdot 2^{104},
+          \qquad J_{\rm pack}=10^{55}.
+\end{equation}
+Since \(c\) is a multiple of 50, \(Qa,Qb\) are integers. The following
+table is a guide to the operations. Their full rules are given below.
+A zero duration omits that part of the program.
+
+\begin{center}
+\small
+\begin{tabular}{@{}c p{.355\linewidth} p{.48\linewidth}@{}}
+\toprule
+Code & First \(a\) units & Remaining \(b\) units\\
+\midrule
+2 & Fixed tree deletions & One reconstruction at \(f\), with \(h=f\)\\
+3 & Fixed tree deletions & Single pieces followed by a last batch\\
+4 & Adaptive tree deletions & Adaptive arcs on the actual residual tour\\
+13 & One arc and early roots & Scan sized from a two-part route cost\\
+17 & Adaptive tree deletions & Scan sized from the tree saving\\
+19 & Scan with purchased roots & Scan sized from the first service list\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each band line \((j,i,k,w)\) specifies
+\((\beta,A,B)=(j,i,k)/n_c\) with mass \(w/10^9\). Use the one-bin
+rule if \(k-i=1\). The vehicle uses only the largest supported
+\(\beta\) in the return search. Each length knot then gives a length
+in units \(10^{-8}\) and \(n_1+n_2\) rows. A row gives the number
+of positive entries and pairs of zero-based action index and ticket
+count. For each index linearly interpolate its count between the two
+adjacent knots at \(r\), using zero for absence. Round down separately
+and divide by \(10^7\). Use the knot itself on equality.
+The probabilities sum to at most one. Any remaining mass gives the
+empty ticket. If \(t=0\) use the empty ticket in every case.
+
+\step{An actual line of A0}
+At the first length knot \(r=0.005\), \(\rho=0.386\) and \(m=0.00193\).
+Take the first outer cell, from \(0.00193\) to \(0.00213\).
+Here \(P_1=0.5831666\). The two positive windows are
+\([0.0002,0.00213]\) and \([0.5833666,0.5852966]\).
+Their total width divided by \(r\) is \(0.772\), hence \(t=6324/8192\).
+Row 18 (counting from zero) gives all \(10^7\) tickets to index 22,
+the tuple \((13,500,30,0)\). Its two program stages have equal
+work fractions \(a=b=t/2\). The \emph{visits} differ. Keeping the
+last \(rt=1581/409600\) units trims \(7/51200000\) from the earlier
+window before scaling by \(\lambda\). The later window retains its
+full \(0.00193\). Thus a stage boundary need not coincide with a visit
+boundary. Activation is separate from the conditional row lottery.
+
+\shortsec{Local costs}{A common inequality for six local programs}
+\label{sec:tree}
+
+\subsection{Units and the target}
+
+Fix a group and a positive ticket. Its reserved time in the units of
+Section~\ref{sec:pre} is \(lt\), split into \(la\) and \(lb\).
+In formulas for local progress we divide work by \(l\). The countdown
+\(v\) keeps its old units. Write
+\[
+ D=D_i,\quad K=K_i,\quad e=e_i,\quad \mu=\mu_i,\quad
+ \Omega=\Omega_i,\qquad
+ \dd\nu(v)=\ind_{\Omega}(v)\dd v/l,\quad
+ D^+=\pos{|\Omega|-\mu}/l .
+\]
+Hence \(\int\dd\nu\le 2/3+D^+\). For each ticket we will give a
+gross saving \(g\), a decreasing (in the weak sense) nonnegative
+price \(F(z)\) in remaining work and an excess coefficient \(e^+\).
+Let \(E\) be the group's delay budget on departure from its last
+appointment and \(R\) the actual length of its residual tour, both in
+units of \(U\). Compute these before any last-visit transfer. We prove
+\begin{equation}\label{eq:ticket}
+ \E(E+R)\le l(1-g)+\int_{\Omega} F(\zeta(v))\dd v
+              +e^+\pos{|\Omega|-\mu}+\Err_i .
+\end{equation}
+The error will include the finite choices on the tape. The empty ticket
+has \(g=F=e^+=0\) and leaves the static tour. Observations are at the
+reference cutoffs in Lemma~\ref{lem:available}. Unreleased means
+unreleased at that cutoff. A marker records where a pending site
+can be visited. The center always remains available for routing.
+It can owe a service of its own.
+
+\subsection{Opening part of a tree}
+
+Let \(T\) be the current minimum tree length on the pending sites and
+the center, initially at most \(\mu\). Let \(W=W_i(v)\) at the start
+of the step. It pays for a minimum tree on the unreleased sites
+and the center. A customer already served by a group program was
+eligible at an earlier cutoff. The center itself stays in the tree
+but has no entry on a piece list. Its possible service is handled by
+the last-visit or return rule. Define
+\[
+                  \omega=1000(l/J_{\rm pack}+J_{\rm pack}D).
+\]
+
+\begin{lemma}[A tree step]\label{lem:packet}
+For any chosen rational \(0\le\delta\le1\) a service list of cost at
+most \(2\delta T+\omega\), including return to the center, can leave
+a minimum tree of length
+\begin{equation}\label{eq:packet}
+          T'\le\min\{T,(1-\delta)T+\delta W+\omega\}.
+\end{equation}
+The list and the new tree can be computed using the current observation.
+\end{lemma}
+\begin{proof}
+Include the empty action. It suffices if \(\delta T=0\) or \(W\ge T\).
+Root the current tree at the center. Working upwards, collect child
+remainders one at a time together with their parent edges. As soon as
+the length in hand reaches \(T/J_{\rm pack}\), output this connected
+packet and start afresh at that vertex. Output the final root remainder
+if needed. Each packet has length at most \(2T/J_{\rm pack}+D\).
+There are at most \(J_{\rm pack}+1\) packets, and each edge belongs
+to one.
+
+Order the packets by output time. Try every cyclic starting index and
+take the first prefix with length \(P'\ge\delta T\). Keep distinct
+indices even at equal cumulative lengths. Serve exactly the released
+noncenter sites incident only to selected packets. On the selected
+endpoints and center, double a minimum tree and shortcut to this list.
+One center connection per selected packet proves the travel bound
+since \(P'\le\delta T+2T/J_{\rm pack}+D\). Recompute the minimum
+tree on the remaining sites for each candidate. Execute the one leaving
+the cheapest tree.
+
+To see why one prefix works, direct a comparison tree of length at
+most \(W\) away from the center on the unreleased sites. Charge its
+parent edge into \(u\) to the packet containing the \emph{original}
+parent edge into \(u\). For packet \(j\) let \(p_j\) be its length
+and \(q_j\) its comparison charge. The numbers \(Wp_j-Tq_j\)
+have nonnegative sum. Start after a minimum partial sum. Every cyclic
+prefix of that start has nonnegative sum, even across the seam.
+The selected comparison charges therefore total at most \(WP'/T\).
+Reconnect each unselected packet to the center. Every other pending
+vertex is unreleased and has its comparison parent edge charged to
+a selected packet. Follow these parents until reaching the connected
+part. All intermediate vertices are still pending or are the center.
+The new tree costs at most
+\(T-P'+WP'/T+(J_{\rm pack}+1)D\), proving~\eqref{eq:packet}.
+\end{proof}
+
+\subsection{Fixed tree steps in tickets 2 and 3}
+
+Subdivide the first reservation into work fractions of size \(1/M\),
+also splitting at every window boundary. A split keeps both new
+cutoffs even when two windows meet. For a step of width \(d\) set
+\(\delta=3d/4\). As \(T\le\mu\), the step costs at most \(dl+\omega\).
+Write \(Z=(\mu-T)/l\) for the recorded saving. Then
+\[
+            Z'\ge (1-\delta)Z+\delta(2/3-W/l)-\omega/l .
+\]
+At the change of mode, pair the odd vertices of the remaining
+tree for at most \(\mu/2\) and shortcut its Euler walk. This leaves an
+actual tour of length at most \(l(1-Z)\).
+With
+\[
+ Z_{\rm tree}=\frac23(1-e^{-3a/4}),\qquad
+ F_{\rm tree}(z)=\exp\big(-\tfrac34\min\{a,\pos{z-b}\}\big)-e^{-3a/4},
+\]
+we have
+\begin{equation}\label{eq:treegain}
+\begin{aligned}
+ lZ\ge{}& l Z_{\rm tree}-\int_\Omega F_{\rm tree}(\zeta(v))\dd v\\
+        &-2e-10(l+|\Omega|)/M-(M+6)\omega .
+\end{aligned}
+\end{equation}
+Indeed the constant part is at least \(\frac23(1-\prod(1-\delta))\)
+in local units. The coefficient on observation \(j\) is
+\(\delta_j\prod_{k>j}(1-\delta_k)\), with total at most one.
+Using~\eqref{eq:common}, a given internal time is charged only by
+observations through that time. Their coefficients telescope to the
+trailing product minus the whole product. The unstarted tree work
+differs from \(\min(a,\pos{\zeta-b})\) by at most one step.
+Since \(-u-u^2\le\log(1-u)\le-u\) for \(0\le u\le1/2\),
+each product is within \(2/M\) of its exponential.
+The stated error includes the possible split steps and the observation
+discrepancy. The end of the reservation can be empty.
+
+\subsection{An alternative with adaptive fractions}
+\label{sec:adaptive}
+
+Ticket 4 uses the tree for \(a\) and trials on the resulting tour for
+\(b\). Here the fractions of the current object change after each
+observation. Maintain two local variables starting at zero. The
+variable \(s\) is the total potential saving if no repairs were needed,
+and \(y\) is the saving recorded. Use \(w=W/l\). Both modes are
+subdivided into work lengths at most \(1/M\) as above. At a step
+let \(A,\kappa,d\) have the meanings in the table.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mode & Reserved length & \(A\) & \(\kappa\) & Increment of \(s\)\\
+\midrule
+Tree & \(2dl\) & \(2/3\) & \(1\) & \(d\)\\
+Tour & \(dl\) & \(1\) & \(2\) & \(d\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+When \(\kappa w\ge A-y\) do no work in this step. Otherwise use
+\(\delta=d/(A-y)\) and update, in either case, by
+\begin{equation}\label{eq:update}
+              y'=y+d\pos{1-\kappa w/(A-y)} .
+\end{equation}
+Always \(y\le s\). During the tree mode \(A-y\ge1/6\).
+During the tour mode \(s\le a/2+b\le0.95\), so \(A-y\ge1/20\).
+Thus the divisions give valid fractions.
+
+Use Lemma~\ref{lem:packet} for a tree step and pay for a matching at
+the switch as before. For a tour step try a contiguous arc of fraction
+\(\delta\) of the \emph{current} tour of length \(R_c\).
+Run it from the center through its markers in order and back, serving
+eligible ones. Keep the complementary arc as a centered tour.
+Reconnect missed markers to the center or markers of the complement by
+a minimum rooted forest, double it and shortcut to one marker per
+pending site. The complementary tour includes the center even if
+the arc contains its old occurrence. Travel costs at most
+\(\delta R_c+2D\). One choice leaves
+\begin{equation}\label{eq:adaptive-arc}
+                   R'_c\le(1-\delta)R_c+2\delta W+2D .
+\end{equation}
+For the comparison, rotate the arc uniformly and direct a tree of cost
+at most \(W\) on unreleased sites away from the center. Keep the parent
+edge of each missed marker. The parent paths reach the center or
+the complement. Each such edge has probability \(\delta\) of being
+needed. Try all positions where either endpoint meets a marker and
+one midpoint of every intervening interval. Use a half-open arc
+and take the shortest resulting tour. For zero length keep the
+empty tour. This enumeration is deterministic.
+
+Let \(X\) be the positive excess of the current object over \(l(A-y)\).
+On a working step the new excess is at most
+\((1-\delta)X+\omega\) by~\eqref{eq:packet} or~\eqref{eq:adaptive-arc}.
+The overrun is at most \(2\delta X+\omega\). A skipped step increases
+neither. The increase in \(A\) pays for the matching. Summing actual
+overruns plus twice the excess yields
+\begin{equation}\label{eq:adaptive-bill}
+                  E+R\le l(1-y_{\rm end})+3(M+12)\omega .
+\end{equation}
+
+\step{Pricing an adaptive step}
+Write \(L=s-y\) and interpolate each step linearly in \(s\), holding
+its observation \(w\) fixed. Then \(0\le L\le s\) and \(L\) is
+nondecreasing. Equation~\eqref{eq:update} and monotonicity of \(y\) give
+\(L'\le\kappa w/(A-y)\) within the step. The identity
+\[
+      (A-y)(1-L/A)=A-s+L(s-L)/A\ge A-s
+\]
+implies
+\[
+           \frac{\dd}{\dd s}\big[-A\log(1-L/A)\big]
+                      \le \frac{\kappa w}{A-s}.
+\]
+Let \(I_T,I_A\) be the integrals on the right in tree and tour mode.
+Carry the same loss across the switch at \(s=a/2\). Integration gives
+\begin{equation}\label{eq:logs}
+   L_T\le\tfrac23(1-e^{-3I_T/2}),\qquad
+   L_{\rm end}\le1-\tfrac13 e^{-I_A}-\tfrac23 e^{-I_A-3I_T/2}.
+\end{equation}
+
+Set \(v_0=b(b+1/10)v_1/100,\ u_0=3au_1/400\),
+\(\theta=e^{-u_0-v_0}\), and
+\(\sigma=(e^{-v_0}+2\theta)/3\). Write \(\LL(s)=-\log(1-s)\).
+Lower tangents for the exponentials at \(v_0\) and \(u_0+v_0\)
+give \(e^+=0\) and the formulas
+\begin{equation}\label{eq:type4}
+ \begin{aligned}
+  g&=a/2+b-1+(1+v_0)e^{-v_0}/3+2(1+u_0+v_0)\theta/3,\\
+  F(z)&=\theta\,\LL\!\left(\tfrac34\min\{a,\pos{t-z}\}\right)
+          +2\sigma\,\LL\!\left(\frac{\pos{b-z}}{1-a/2}\right).
+ \end{aligned}
+\end{equation}
+Indeed the coefficients of \(I_T,I_A\) are \(\theta,\sigma\).
+For an internal time, charge all steps whose observations already
+occurred, using~\eqref{eq:common} for \(W\). Integrating
+\(1/(2/3-s)\) up to \(\min(a,\pos{t-z})/2\) gives the first logarithm.
+Integrating \(2/(1-s)\) from \(a/2\) for \(\pos{b-z}\) gives the
+second. A started step adds at most \(40/M\) per mode to the price,
+and the total coefficient of \(e\) is at most 40 since the two
+integrals cover at most one unit of \(s\). Endpoint observations and
+the extra splits are thus covered without using future releases.
+
+\shortsec{Scanning a tour}{Scanning a tour and reconnecting missed sites}
+\label{sec:sweep}
+
+Consider one pass over a centered tour of length \(R_{\rm in}\).
+There is one marker per pending noncenter site. Use distinct extra
+copies of the contacts, including the center, as permanent roots \(I\)
+without service requirements. Even a pending site can share its
+location with a root. Markers and roots have distinct identities.
+
+\subsection{What is committed before an opening}
+
+Split the tour into \(m\) pieces of equal arc length. Assign each
+marker to exactly one piece, using half-open intervals. Retain empty
+piece indices. A tour with no markers has all pieces empty.
+A selected piece can be traversed from the center via its markers and
+back at cost at most
+\begin{equation}\label{eq:piecetime}
+                      \sigma=R_{\rm in}/m+2D .
+\end{equation}
+The edges used to define pieces need not be split physically.
+
+In this section use \(b,f,h\) for fractions of the \emph{piece count}.
+The numbers \(mb,mf,mh\) are integers. They satisfy
+\(0\le h\le f\le b\le1\), with \(f>0\) if \(b>0\).
+For \(h=f\) assume \(f\le2/3\), and for \(h<f\) assume
+\(b\le7/10,\ f\le1/2\). A zero scan stops immediately.
+For types 2 and 3 take \(m=M\) and \(b\) from the ticket. Use
+\begin{equation}\label{eq:fh}
+ \begin{array}{ll}
+  2:\quad f=\lfloor Q\,2b/(2+b)\rfloor/Q,& h=f,\\
+  3:\quad f=\min(b,1/2),&
+       h=\min(f,\lfloor(5Q/2)\pos{b-1/2}\rfloor/Q).
+ \end{array}
+\end{equation}
+These obey the restrictions, since \(Qb\ge5\) if positive and
+\(h=f\) in the second row for \(b\ge0.7\).
+The same pass will be called with rescaled arguments for other tickets.
+
+\begin{enumerate}
+\item In the first \(mh\) slots, open one unused piece at a time.
+At the first instant of its slot, read the authorized snapshot.
+Serve its eligible markers and leave all others as misses. There are
+no branch trips here.
+\item From \(mh\) to \(mf\), rebuild a forest before each single
+opening. From \(mf\) to \(mb\), rebuild just once for the entire last
+batch. Omit empty batches. When \(f=b\) there is no final block after
+the singletons. Its absence does not change the rule for any preceding
+singleton. Before choosing any batch's piece indices, fix the
+observation and the auxiliary tree described below.
+\item After the indices have been chosen, perform the two searches
+below. The resulting early list must be served on this pass.
+For the last batch its list is fixed by its first observation even if
+the list will be executed across visits. Section~\ref{sec:bill} gives
+the physical split. Preserve the residual tour for the next stage.
+\end{enumerate}
+
+An opening is a choice of a piece identifier. An opening commits to a list of eligible services using the
+current reference snapshot. A \emph{uniform opening} below is a comparison that chooses the next available index uniformly,
+or a subset of the specified size uniformly for the last batch.
+Section~\ref{sec:bits} gives the actual choices with a bounded tape.
+The preparation of a forest is the same for all possible next indices
+in a given history.
+
+Write \(p_j\) for the fraction opened before reconstruction batch \(j\),
+so \(p_0=h\) and \(p_s=b\) at the end. Define
+\begin{equation}\label{eq:progress}
+     d_j=\frac{p_{j+1}-p_j}{1-p_j},\qquad
+     c_j=\frac{1-p_j}{1-b}\quad (b<1).
+\end{equation}
+In particular \(c_s=1\) and \(c_{j+1}=(1-d_j)c_j\).
+For \(b=1\) there is a single reconstruction batch and we use
+\(d_0=c_1=1\), without defining \(c_0\). In the case \(h=f=b<1\)
+use the initial rooted forest as the last forest.
+
+Let \(U_j\) be the markers of all unread pieces, \(B\) the misses on
+read pieces still pending and \(N\) the unreleased markers among
+\(B\cup U_j\). Let \(J_j\) be the minimum forest cost to connect
+\(B\) to \(I\cup U_j\), with only these vertices available. Let
+\(P_j\) be the cumulative single cost of early branches, initially zero.
+We can reoptimize \(J_j\) at each opening. Travel on an executed branch
+is always charged. In Section~\ref{sec:protect} we will also pay for
+extra root copies through \(P_j\).
+
+\subsection{A directed price subtraction}
+\label{sec:subtract}
+
+Give both orientations of each edge their distance. Start from the
+sources \(I\cup U_j\). In the directed graph of zero-cost arcs,
+contract strongly connected components. If some vertex is unreachable
+by zero arcs, take an unreachable component \(A\) with no entering
+zero arc. Such a component exists by acyclicity of the quotient.
+Subtract the minimum entering cost \(\pi_A>0\) on all arcs entering
+\(A\). No zero arc is lost and at least one is created.
+Continue until all vertices are reachable. The positive sets lie
+in \(B\), are nested or disjoint, and are strongly connected by
+internal zero arcs. The residual costs are
+\[
+            d'(u,v)=d(u,v)-\sum_{A:\,u\notin A,\ v\in A}\pi_A\ge0 .
+\]
+Any feasible rooted forest must enter each positive set at least once.
+Conversely contract the maximal positive sets and take a first-discovery
+forest of zero arcs. Expand each block starting from its unique entry,
+applying the same procedure inside the block to its maximal proper
+positive subsets. Internal strong connectivity makes this possible.
+Thus a zero-residual forest recovers each subtraction exactly once and
+\begin{equation}\label{eq:forestdual}
+                            J_j=\sum_A\pi_A .
+\end{equation}
+Let \(r(v)\) be the source of the path to \(v\) in this forest.
+For a source \(r(v)=v\). Within a positive block the paths start
+at the same source. Choose a representative \(v_A\) of each block.
+In the symmetric graphs used for the piece passes, fix the
+threshold version of these subtractions in Section~\ref{sec:protect}.
+The same contraction and expansion rule works for other nonnegative
+directed costs with all vertices reachable from the sources.
+
+\subsection{Buying the next tree}
+
+Delete \(U_j\setminus N\). An eligible unread marker could disappear
+on this opening, so it cannot be counted on for a later connection.
+Use the graph on \(I\cup B\cup N\) with all permanent roots contracted
+into a source. Save the original endpoints of arcs incident to it.
+Use the already computed \(d'\) on the retained arcs.
+Choose balanced nonnegative arc capacities \(X\) and demands
+\(0\le y_v\le1\), with \(y_v=1\) on \(N\).
+Balance means that total incoming and outgoing capacities agree at
+each vertex. For each nonsource set \(A'\) and \(v\in A'\), require
+\(X(\delta^-(A'))\ge y_v\). Minimize
+\begin{equation}\label{eq:prizeLP}
+     \sum_e d'(e)X_e+(c_{j+1}-1)\sum_A\pi_A(1-y_{v_A}).
+\end{equation}
+The constraints have a polynomial formulation with one independent
+flow per target. A rooted closed walk through the required markers
+is feasible. Parallel arcs can be retained or replaced in each direction
+by the cheapest realization. Use a rational optimal basic solution.
+By Appendix~\ref{app:packing} obtain a directed out-tree \(F\)
+containing \(N\) and possibly other markers with
+\begin{equation}\label{eq:priceF}
+   L(F)=\sum_{e\in F}d'(e)+(c_{j+1}-1)
+             \sum_{A:\ v_A\notin V(F)}\pi_A
+       \ \le\ \text{optimum of \eqref{eq:prizeLP}} .
+\end{equation}
+This tree is known before the batch opens. Restoring the source
+endpoints may give a forest. Its trees start at actual permanent roots.
+
+\subsection{Two searches after the opening}
+\label{sec:searches}
+
+Let \(T\subseteq U_j\) be the markers of the chosen pieces.
+First remove \(T\setminus N\) and search from \(I\cup(U_j\setminus T)\)
+using all zero-residual arcs and those arcs \(u\to v\) of \(F\)
+with \(r(v)\in T\).
+All vertices of \(F\) are reached. If \(r(v)\notin T\), its original
+zero path survives because every interior marker is in \(B\).
+Otherwise use the arc from its parent in \(F\), inducting away from
+the permanent roots. In particular \(T\cap N\) is reached.
+Keep this entire region for later service.
+
+Now start at \(T\setminus N\) and search the remaining vertices
+along zero arcs only. A missing vertex had a zero path from a removed
+source. If that path had entered the first region, its surviving
+suffix in \(B\) would already have reached the vertex. Thus the two
+searches cover all vertices. Each positive block lies wholly in one
+region by internal zero connectivity. In each region use the
+contraction and expansion rule of Section~\ref{sec:subtract}, so every
+positive block has just one entering edge. The second forest contains
+only eligible markers. Follow the chosen pieces in a fixed order
+and double each early branch at its root. Shortcut to the resulting
+service list, serving all eligible markers on the pieces as well.
+The first forest connects the new misses to the remaining roots.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+ \draw[rounded corners,draw=sea,fill=sea!5] (0,0) rectangle (6.7,2.9);
+ \draw[rounded corners,draw=rust,dashed,fill=rust!4] (7.2,0) rectangle (13.1,2.9);
+ \node[anchor=west,text=sea] at (.2,2.54) {1. Keep for the return};
+ \node[anchor=west,text=rust] at (7.4,2.54) {2. Serve now};
+ \draw[tree,->] (.86,.72)--(2.51,1.75);
+ \draw[tree,->] (2.58,1.76)--(3.98,.73);
+ \draw[emphline,->] (5.85,.72)--(4.83,1.77);
+ \draw[tree,->] (4.7,1.74)--(4.13,.8);
+ \foreach \x/\y in {.82/.67,5.88/.67,8.15/.67}{
+    \draw[draw=ink,fill=white,thick] (\x-.09,\y-.09) rectangle (\x+.09,\y+.09);
+ }
+ \foreach \x/\y in {2.55/1.8,4.06/.69,4.79/1.84,9.7/1.75,11.34/.7,12.2/1.75}
+   \node[term] at (\x,\y) {};
+ \draw[tree,->] (8.26,.75)--(9.58,1.68);
+ \draw[tree,->] (9.79,1.7)--(11.24,.78);
+ \draw[tree,->] (11.42,.78)--(12.12,1.66);
+ \node at (.83,.24) {\(I\)};
+ \node at (5.84,.24) {unread};
+ \node at (8.22,.24) {opened};
+ \node[anchor=south] at (2.55,1.94) {\(T\cap N\)};
+ \node at (10.18,.34) {\(B\setminus N\)};
+ \node[anchor=south] at (5.6,1.69) {\(F\)};
+\end{tikzpicture}
+\caption{The searches on an illustrative residual graph. Squares are
+sources. The first region can use approved arcs of \(F\) with positive
+residual cost. The second search can use only zero arcs. A first
+discovery keeps just one parent if two paths reach the same marker.}
+\label{fig:search}
+\end{figure}
+
+Let \(e'\) be the single cost of the second forest and set
+\(P_{j+1}=P_j+e'\). A block entered by that forest has \(v_A\notin V(F)\)
+and \(r(v_A)\in T\). The first forest bounds the new minimum \(J_{j+1}\).
+Recovering the subtractions once gives
+\begin{equation}\label{eq:opening}
+ \begin{aligned}
+ J_{j+1}+c_{j+1}e' &\le J_j+X_j(T),\\
+ X_j(T)&=\sum_{(u,v)\in F}d'(u,v)\ind_{\{r(v)\in T\}}\\
+ &\quad +(c_{j+1}-1)\sum_{A:\,v_A\notin V(F)}
+                       \pi_A\ind_{\{r(v_A)\in T\}} .
+ \end{aligned}
+\end{equation}
+For a hypothetical uniform opening, each unread source is selected
+with probability \(d_j\), each permanent source with probability zero.
+All coefficients are nonnegative, so
+\(\E_j X_j(T)\le d_j L(F)\). This averaging is conditional only
+on the group's prefix and the fixed observation data. No independence
+between markers in the same piece is used. At the final batch we can
+enumerate the subsets and take the cheapest actual value
+\(J_{j+1}+c_{j+1}P_{j+1}\). The terminal residual uses the unread
+pieces, the final forest doubled, and a doubled contact tree. Shortcut
+it to one occurrence per owed marker.
+
+\shortsec{Pricing a sweep}{Charging a sweep to the fixed optimum}
+\label{sec:kernel}
+
+\subsection{A comparison flow at each observation}
+
+Condition for now on the fixed calendar and initial tour of the pass.
+For batch \(j\) let \(\tau_j\) be the authorized effective observation
+time. Let \(S_j\) denote sites whose service in the fixed optimum is
+at effective time at least \(\tau_j\). Let \(Y_j\) be the sum of
+the lengths of the group's original internal legs departing from
+these sites. Write
+\[
+                 J_{j,<}=\sum_{A:\ A\cap S_j=\varnothing}\pi_A .
+\]
+All unreleased markers are in \(S_j\). These symbols are comparison
+data only.
+
+Take the suffix in \(S_j\) of each maximal group run in the optimum.
+Attach both ends to contacts and traverse in reverse, shortcutting
+to \(B\cap S_j\), \(N\) and contacts. If the time cut creates a new
+end, connect it to the center. This happens at most once. The cost
+of the resulting walks from and to the contracted source is at most
+\(Y_j+e\). In particular we charge for the connection from the original
+end of a run even if several markers there were deleted.
+
+Every positive block meeting \(S_j\) contains a retained miss, so its
+price was subtracted on entry at least once. Add within it a directed
+zero-residual round trip from a retained miss to the representative.
+All those intermediate vertices are in \(B\), hence available. The
+walks give balanced capacities, with unit demand at every visited
+vertex. Only blocks disjoint from \(S_j\) can still pay a penalty.
+Thus the computed tree satisfies
+\begin{equation}\label{eq:compareF}
+                 L(F)\le Y_j+e-J_j+c_{j+1}J_{j,<}.
+\end{equation}
+In particular the comparison uses the very tree prepared on the current
+history. The optimum is never used to choose a tree or a piece.
+The comparison charges a whole leg to \(Y_j\) exactly when its tail
+meets the threshold, including equality. A leg straddling the
+threshold with an earlier tail cannot also contribute its last part
+to \(Y_j\). The diameter allowance pays for the new end instead.
+
+For \(b<1\) combine~\eqref{eq:opening} and~\eqref{eq:compareF} to get
+\begin{equation}\label{eq:charge}
+ \begin{aligned}
+ \E_j(J_{j+1}+c_{j+1}P_{j+1})
+ \le (1-d_j)(J_j+c_j P_j)
+       +d_j(Y_j+e+c_{j+1}J_{j,<}) .
+ \end{aligned}
+\end{equation}
+This retains the entire single cost of branches already taken,
+at its new multiplier. When \(b=1\), \(P_0=0\) and the two inequalities
+directly give \(Y_0+e+J_{0,<}\) as a bound. No infinite multiplier
+is used.
+
+\subsection{Which original legs can pay?}
+\label{sec:encounters}
+
+There is one fixed list of markers per piece at the start of a pass.
+For each internal leg \(v\) let \(d_v\) be its original length and
+\(\tau_v^*\) the effective service time at its tail. At the initial
+depot occurrence use time zero. Treat each of the first \(mh\) slots
+and each later batch as a unit, priced at the first observation of
+the unit. Let \(u_v\) be the fraction of pieces in units whose
+observation is no later than \(\tau_v^*\). This number is defined
+by the fixed appointment schedule before the pass. It is independent
+of which piece fills which slot. The large last batch counts as a
+whole at its first snapshot.
+
+\begin{lemma}[Encounter test]\label{lem:encounter}
+For a uniform order of the pieces,
+\begin{equation}\label{eq:test}
+ \begin{aligned}
+ \E J_0&\le e+\sum_v
+            \frac{\min(h,u_v)}{1-h+\min(h,u_v)}\,d_v,\\
+ \E J_{j,<}&\le e+\sum_{v:\,\tau_v^*<\tau_j}
+                     \frac{u_v}{1-p_j+u_v}\,d_v .
+ \end{aligned}
+\end{equation}
+There is also a pathwise version. Replace each fraction by an
+indicator of the event below on that order.
+\end{lemma}
+
+\begin{proof}
+View the second price as a forest cost with the additional roots
+\(B\cap S_j\). To justify equality, use the threshold construction
+of Section~\ref{sec:protect} for the symmetric group forests.
+At any threshold the surviving positive contributions are exactly
+those of rootless components disjoint from the added roots.
+
+For the initial forest take only the permanent and unread roots.
+For the second forest add the late misses. To connect all the
+remaining nonroots, traverse the original group runs in reverse,
+starting at their final contact. Stop the part of the comparison
+being charged at roots and restart from them. For the second forest
+only the portion strictly before \(\tau_j\) is needed. Its new right
+end, if any, can be reached directly from the center at cost at most
+\(D\). At a normal group exit pay the projection distance to the
+contact. A run ending at the depot already has the contact there.
+
+Here are details of the leg assignment. In forward order, connect
+each nonroot miss to the next retained marker, root or end contact.
+Shortcut any intervening deleted sites, using the original length as
+an upper bound. These intervals of original legs have disjoint
+interiors. At the time cut the final such interval can end at the
+last site before the cut with the extra connection just described.
+Multiple identities at one site are joined at zero cost with a root
+taking precedence. This constructs paths to actual roots. For a leg
+to pay on such a path, the first retained marker encountered going
+backwards from its tail, starting at the tail itself, must be a
+nonroot miss. That marker was unreleased at its own opening.
+Thus its piece occurred in the early slots up to the tail's service
+time. Every unread piece still has all its markers in the comparison.
+
+Form the list of piece identifiers encountered in this backwards
+scan of the \emph{initial} markers in that run. Discard repetitions
+after the first occurrence. A necessary event is that the first
+identifier lying in either the early slots or the unread slots
+lies in the early slots. Failure to encounter either can count as
+failure. An earlier deleted marker in an early slot can give a
+false positive but cannot invalidate necessity. Unread identifiers
+always stop the scan. Repetitions do not affect the first encounter.
+For the initial forest the two slot counts are
+\(m\min(h,u_v)\) and \(m(1-h)\). For the second they are
+\(mu_v\) and \(m(1-p_j)\), since \(\tau_v^*<\tau_j\).
+Extend a short list arbitrarily to a full list of identifiers to
+bound success. Symmetry of a uniform permutation gives the displayed
+fractions. These tests concern the whole permutation without conditioning
+on the route already taken.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=1cm,font=\small,>=Stealth]
+ \draw[tree,->] (.1,2)--(12.8,2) node[below left] {optimal order};
+ \foreach \x/\v in {1/A,2.9/B,4.8/C,6.7/D,8.6/E,10.5/F}{
+   \node[term] at (\x,2) {};
+   \node[above] at (\x,2.13) {\(\v\)};
+ }
+ \draw[rededge,->] (8.6,2) -- (10.4,2);
+ \node[text=rust,anchor=south] at (9.55,2.14) {\(d_v\)};
+ \draw[emphline,->] (8.6,1.5)--(4.8,1.5) node[midway,below] {scan backwards};
+ \foreach \x/\v in {1/6,2.9/1,4.8/7,6.7/3,8.6/3,10.5/4}{
+   \node[draw=slate,rounded corners=1pt,minimum width=6mm] at (\x,.38) {\(\v\)};
+ }
+ \node[anchor=west,text=slate] at (11,.38) {pieces};
+ \draw[guide] (4.8,.7)--(4.8,1.8) (8.6,.7)--(8.6,1.45);
+\end{tikzpicture}
+\caption{For the highlighted leg, the initial list starts \(3,7,1,6\).
+Piece 3 occurs twice. If its position is read but outside the early
+slots, skip it. An unread 7 would block the charge. An early 7 permits
+the charge in the test even if the actual forest can do better.}
+\label{fig:encounter}
+\end{figure}
+
+\subsection{Summing the charges}
+
+Unroll~\eqref{eq:charge}. For \(b<1\) the initial coefficient is
+\((1-b)/(1-h)\) and the weight on \(Y_j+e\) is
+\[
+       \lambda_j=d_j\prod_{k>j}(1-d_k)
+         =\frac{(1-b)(p_{j+1}-p_j)}{(1-p_j)(1-p_{j+1})}.
+\]
+These weights, including the initial one, sum to one.
+The coefficient on \(J_{j,<}\) is \(\lambda_j c_{j+1}=d_j\).
+For \(b=1\) take zero initial weight and \(\lambda_0=d_0=1\).
+The singleton reconstructions have total \(d_j\) at most one since
+they end by \(1/2\). Including the last batch we use \(\sum d_j\le3\).
+
+For \(0<b\le1\) define \(\KK_{b,f,h}(u)=b\) for \(u\ge f\).
+Below \(f\), with \(k=\max(h,u)\), define
+\begin{equation}\label{eq:kernel}
+\begin{aligned}
+ \KK_{b,f,h}(u)={}&
+ \frac{(1-b)u}{(1-k)(1-k+u)}
+ +\log\frac{(1-k)(1-f+u)}{(1-f)(1-k+u)}
+ +\frac{(b-f)u}{(1-f)(1-f+u)} .
+\end{aligned}
+\end{equation}
+For \(b=0\) use zero. When \(h=f\) the smooth piece reduces to
+\(u/(1-f+u)\).
+
+For \(u_v<h\), the first fraction is the initial charge from
+Lemma~\ref{lem:encounter}. When \(h\le u_v\le f\), combine the initial
+charge with the telescoping weights \(\lambda_j\) of the observations
+already reached, \(p_j<u_v\). The result is the same first fraction.
+For \(k\le p_j<f\), the remaining terms from the second line of
+\eqref{eq:test} are bounded by
+\[
+ \sum_{k\le p_j<f} (p_{j+1}-p_j)
+        \frac{u_v}{(1-p_j)(1-p_j+u_v)}
+ \le\int_k^f\frac{u_v\dd y}{(1-y)(1-y+u_v)} .
+\]
+The integrand is increasing and its integral equals the logarithm.
+The last batch gives the last fraction. At \(u_v=f\) before the last
+observation the smooth limit is \(f\). Once the last batch is observed
+the total is \(b\). For \(b=1\) use the direct one-batch estimate
+after~\eqref{eq:charge}, which gives the same smooth fraction and
+the plateau one.
+
+\step{From legs to intervals}
+The kernel is nondecreasing. For \(u\le h\) this follows termwise
+from the integral and the fractions. For \(h<u<f\) the derivative is
+\[
+     \frac{u-b}{(1-u)^2}+\frac1{1-f+u}+\frac{b-f}{(1-f+u)^2}.
+\]
+Here \(b-u\le(1-u)^2\) since \(b\le0.7\), and the middle term
+is at least one. For \(h=f\) use the reduced fraction. The absolute
+derivative on each smooth piece is at most 32. For example, below
+\(h<f\) each denominator factor is at least \(1/2\) and differentiating
+the integral gives at most \(4(f-h)\). In the single-fraction case
+\(1-f\ge1/3\).
+
+For an ordinary scan of \(M\) pieces, at the departure of leg \(v\)
+the continuous progress is \(u=\pos{b-\zeta}\).
+Until the last observation \(u_v\le u+1/M\), without crossing
+the jump if one uses the smooth limit at \(f\). At and after that
+observation the plateau applies. In gaps progress is frozen. The
+departure price can be charged throughout the leg since the price
+increases in forward time. This proves for the uniform comparison
+\begin{equation}\label{eq:unitbound}
+   \E(P_s+J_s)\le
+    \int_\Omega\KK_{b,f,h}(\pos{b-\zeta(v)})\dd v+4e+32|\Omega|/M.
+\end{equation}
+It also proves the corresponding pathwise statement with the
+encounter indicators in place of their means and the centered opening
+increments in place of conditional averages. We make those corrections
+explicit in Section~\ref{sec:bits}.
+
+In types 2 and 3, each scanned piece fits its reservation \(l/M\)
+up to \(2D\) and the actual doubled branches. The unread pieces
+cost at most \((1-b)l(1-Z)+2MD\). Double the last forest and the
+contact tree. Hence~\eqref{eq:treegain} and~\eqref{eq:unitbound} give
+the ticket bound~\eqref{eq:ticket} with
+\begin{equation}\label{eq:type23}
+  g=b+(1-b)Z_{\rm tree},\qquad
+  F(z)=(1-b)F_{\rm tree}(z)+2\KK_{b,f,h}(\pos{b-z}),\qquad e^+=0 .
+\end{equation}
+Each piece of the tour is paid either on the scan or on the residual.
+The branches already traversed stay in \(P_s\), while only the
+last unexecuted forest enters \(J_s\).
+
+\shortsec{Restarting a scan}{A bill that survives an interrupted execution}
+\label{sec:bill}
+
+The last three ticket families decide how much of the residual tour
+to scan \emph{after} measuring the first stage. Two histories can have
+the same remaining distance and different amounts of delay. We keep
+both entries. The following accounting also specifies the physical
+execution of the ordinary sweeps.
+
+\subsection{Delay carried across appointments}
+
+If a group arrives with delay budget \(E\) and an appointment of
+nominal width \(w\) takes actual time \(p\), the new local balance
+can be \(\pos{E+p-w}\). Indeed, if \(S\) includes other balances
+and separately paid errors,
+\[
+                \pos{S+E+p-w}\le S+\pos{E+p-w}.
+\]
+This inequality can be iterated through an arbitrary interleaving of
+groups. Take the maximum of the actual preceding completion and the
+next nominal start before every action. In particular, an already
+late vehicle need not wait an additional nominal width to finish
+an empty action. Local positive overrun can always be reserved without
+spending future slack.
+
+A piece starts in the visit containing its nominal start. At an exact
+seam use the next visit. If a piece straddles a seam, finish it from
+the current center before leaving, and keep the remaining time in
+the following visit on the nominal clock. Within a visit full slots
+start \(w\) apart and only its last occupied slot may lack part
+of that width. Thus charge at most one \(w\) per visit in addition
+to the recurrence. This follows by applying the recurrence for a
+full last slot and moving its nominal end back by at most \(w\).
+The translation inequality above carries this debit through future
+visits. No later operation uses information from an unvisited interval.
+
+\subsection{The service list at a wide last batch}
+
+For a list \(L\) let \(d_p(L)\) be the centered round-trip length
+through exactly its markers in the recorded order, zero for the
+empty list. An opening selects a definite service order from a
+traversal by shortcutting away transits. We execute that order.
+If the last batch has \(c>0\) pieces, join its piece trips and branch
+trips into a single list \(X\) using that batch's first snapshot.
+Recut this list by arc length on its centered tour into \(c\) parts,
+assigning each marker once. Make each part a trip from the center,
+again using only actual vertices. Each part \(X_j\) costs at most
+\(d_p(X)/c+2D\). Consequently
+\begin{equation}\label{eq:recut}
+     \sum_{j=1}^{c}\pos{d_p(X_j)-\sigma}
+          \le \pos{d_p(X)-c\sigma}+2cD .
+\end{equation}
+This is why eligibility for the whole batch is fixed in advance.
+If \(c=0\) use an empty list and omit recutting. A positive part on
+a sum alone could lose delay. With unit appointments and costs zero
+then two, the aggregate excess is zero while the final delay is one.
+
+Let \(n\) be the number of scanned pieces before that last batch,
+\(X_1',\ldots,X_n'\) their individual service lists and \(Y\) the
+residual list. Write \(k=n+c\). With \(\sigma\) from~\eqref{eq:piecetime},
+the computable reading is
+\begin{equation}\label{eq:H}
+     H=\sum_{j=1}^{n}\pos{d_p(X'_j)-\sigma}
+             +\pos{d_p(X)-c\sigma}+d_p(Y).
+\end{equation}
+It uses the list before recutting, with the extra \(2cD\) paid
+separately. For an ordinary pass the construction gives
+\begin{equation}\label{eq:Hforest}
+               H\le(m-k)\sigma+2(P_s+J_s)+2K .
+\end{equation}
+Indeed the main part of each selected piece costs at most \(\sigma\).
+The excess on its service list is bounded by the doubled early
+branches. For the wide batch apply the same argument to its
+concatenated list. Unused pieces, the final doubled forest and the
+contact tree cover the residual list. This reasoning allows additional
+paid root copies as specified below.
+
+\begin{lemma}[Restart]\label{lem:restart}
+If the entering balance and the incoming tour satisfy
+\(E_{\ins}+R_{\rm in}\le mw+\delta\) with \(\delta\ge0\), the new
+balance and residual tour, apart from seam charges, satisfy
+\begin{equation}\label{eq:restart}
+      E_{\out}+d_p(Y)
+        \le (m-k)w+\delta+2mD+2cD+2(P_s+J_s)+2K .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each trip take out the positive excess over \(\sigma\), adding
+it to a separate reserve. The remaining increments of delay are at most
+the same number \(\sigma-w\). By~\eqref{eq:recut} and~\eqref{eq:H},
+\[
+ E_{\out}+d_p(Y)\le \pos{E_{\ins}+k(\sigma-w)}+H+2cD .
+\]
+Add \((m-k)\sigma\) to the positive part. When its argument is
+positive the sum equals \(E_{\ins}+R_{\rm in}-kw+2mD\).
+Otherwise use \(R_{\rm in}\le mw+\delta\).
+Together with~\eqref{eq:Hforest} this proves the result.
+\end{proof}
+
+For example, suppose \(E=1/5,\ R=3/5\) in local units. A new
+reservation of \(2/5\) against \(E+R=4/5\) scans half the tour.
+The main travel takes \(3/10\), leaving \(1/10\) of delay and
+\(3/10\) of tour. The total is \(2/5\). A previous delay can absorb
+slack in this group's next appointments. It cannot simply disappear.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[anchor=east] at (2.7,2.35) {before};
+  \node[anchor=east] at (2.7,1.25) {reservation};
+  \node[anchor=east] at (2.7,.15) {after};
+  \draw[draw=rust,fill=rust!10] (3,2.02) rectangle (5,2.68);
+  \draw[draw=sea,fill=sea!10] (5,2.02) rectangle (11,2.68);
+  \node at (4,2.35) {delay \(0.2\)};
+  \node at (8,2.35) {remaining tour \(0.6\)};
+  \draw[draw=ink,fill=ink!8] (3,.92) rectangle (6,1.58);
+  \draw[draw=slate,dashed] (6,.92) rectangle (7,1.58);
+  \node at (4.5,1.25) {travel \(0.3\)};
+  \node at (6.5,1.25) {\(0.1\)};
+  \draw[guide] (7,.88)--(7,.5);
+  \draw[draw=rust,fill=rust!10] (3,-.18) rectangle (4,.48);
+  \draw[draw=sea,fill=sea!10] (4,-.18) rectangle (7,.48);
+  \node at (3.5,.15) {\(0.1\)};
+  \node at (5.5,.15) {tour \(0.3\)};
+  \node[anchor=west,text=slate] at (7.3,1.25) {slack offsets delay};
+  \node[anchor=west,text=ink] at (7.3,.15) {sum \(0.4\)};
+\end{tikzpicture}
+\caption{The same main tour and delay before and after a restart.
+New branches, contact edges and rounding are charged separately.}
+\label{fig:restart}
+\end{figure}
+
+\subsection{Paid copies on the first pass of type 19}
+\label{sec:protect}
+
+Start with the actual group tour. Apply Section~\ref{sec:sweep} with
+\(M\) pieces, scan fraction \(a\) in place of \(b\), and
+\[
+    f_1=\min(a,1/2),\qquad
+    h_1=\min(f_1,\lfloor(5Q/2)\pos{a-1/2}\rfloor/Q).
+\]
+Here \(a\le0.9\). Put \(\eps_{\rm r}=1/10\), so that
+\(1\le c_j\le1/\eps_{\rm r}\). The first rotation uses the actual
+marker order on the static group tour. The extra actions are as follows.
+
+\step{Buying previously read pieces}
+Before preparing each batch, we may buy copies of any already read
+pieces not bought before. Pay \(\sigma\) per piece into \(P_j\).
+All its marker sites become permanent late roots by separate copies.
+These roots remain even after service. Enumerate the purchase subsets
+including the empty set, and minimize \(J_j+c_jP_j\). The purchased
+set only grows. This minimization also precedes the wide last batch,
+even when it is the only reconstruction. If no reconstruction batch
+remains after the initial
+\(Mh_1\) slots, make the purchase comparison then. Initially
+\(P_0\) may thus include purchases. An unread piece already supplies
+all its roots.
+
+\step{A second option at an opening}
+Compare the ordinary choice with following the selected pieces,
+serving all their eligible markers without branches, and reserving
+copies of all these pieces for the return. Misses can attach at their
+own sites, and the old forest is still available. Choose the smaller
+actual \(J_{j+1}+c_{j+1}P_{j+1}\). For a singleton the second
+option adds at most \(c_{j+1}\sigma\) at the new multiplier.
+For the last batch compare all subsets of the prescribed size and
+both options. In the residual traverse the purchased copies as
+needed, the unread pieces and the two doubled trees in~\eqref{eq:Hforest}.
+A copy costs at most \(\sigma\) including both connections, within its
+doubled charge. Shortcut to the pending list. Only the original contacts
+are automatically permanent on the next sweep.
+
+\step{Why purchases control arbitrary added roots}
+For all symmetric group forests use the following particular
+implementation of the subtractions in Section~\ref{sec:subtract}. At threshold \(s\)
+form the components of edges of length at most \(s\). Accumulate
+one unit of price per unit of threshold for each component containing
+no root. These are the positive blocks with prices \(\pi_A\).
+Every arc pays at most its cost, since at its length the endpoints
+are in the same component. When two rootless blocks first meet, a
+joining edge is tight in both directions. When a rootless block
+meets a rooted one, the direction entering the former is tight.
+Resolving equal thresholds simultaneously gives the same
+zero-residual reachability and internal connectivity. Integration,
+or the first-discovery construction, gives~\eqref{eq:forestdual}.
+
+Declaring more vertices to be roots removes precisely the charges of
+blocks meeting them. Adding a new root at a previously absent site
+also removes blocks with a threshold edge to that site. It cannot
+otherwise merge two surviving rootless components. In particular
+\(J_{j,<}\) is the cost after declaring \(B\cap S_j\) to be roots.
+At every threshold the saving from adding another fixed set of roots
+can only decrease when more roots are already present. By optimality
+of the preceding purchase, granting the positions of any \(k\) pieces
+temporary root status reduces \(J_{j,<}\) by at most \(kc_j\sigma\).
+At the initial purchase the value of \(J_0+c_0P_0\) is at most
+the cost of choosing those read pieces and their forest. These
+comparisons hold simultaneously, with no need to know \(S_j\) in
+the algorithm.
+
+\step{A pathwise recursion}
+In a singleton batch let \(Z'_j\) be the difference between
+\(\min(X_j(T),c_{j+1}\sigma)\) and its mean over the possible next
+indices of that very history. It is computable. Put \(Z'_j=0\)
+for the last batch chosen by enumeration. With
+\(\mathcal D_j=J_j+c_jP_j\), we have on each row
+\begin{equation}\label{eq:protect}
+ \mathcal D_{j+1}\le (1-d_j)\mathcal D_j+
+               d_j(Y_j+e+c_{j+1}J_{j,<})+Z'_j .
+\end{equation}
+Indeed the chosen increment is at most the stated minimum by
+\eqref{eq:opening} and the second option. Its hypothetical mean
+is bounded by \(d_j L(F)\), so~\eqref{eq:compareF} applies.
+The next purchase can only lower the left side. For the last batch
+the minimum is at most the ordinary average. The comparison walks
+can continue to use only the original contacts even when more roots
+are available.
+
+\step{Absolute size for every tape}
+At the first purchase one can retain all already read pieces.
+There are no earlier branch costs. At later openings comparison
+to the second option adds at most the number opened times
+\(\sigma/\eps_{\rm r}\) and the multipliers only decrease.
+Thus \(P_s+J_s\le2M\sigma/\eps_{\rm r}\), including the case of
+no further openings. Equation~\eqref{eq:Hforest} implies
+\begin{equation}\label{eq:absolutebill}
+            d_p(Y)\le H\le41(R_{\rm in}+2MD)+2K .
+\end{equation}
+Also \(2D\le\mu\) by integrating separating cuts between diameter
+endpoints, and \(K\le2\mu\) by doubling the group tree and shortcutting
+to the contacts. This will bound the number of pieces in the restart.
+
+\shortsec{The measured restart}{Choosing the second sweep from the first journey}
+\label{sec:restart}
+
+The reservation \(b\) is fixed. Its fraction of the next tour will
+depend on the first-stage record. Let \(Z\) be an upper cap on the saving
+credited to the first stage and \(y\le Z\) the actual credited saving,
+in local units. In each of the following three programs, delay plus
+the actual residual length is bounded by \(l(1-y)\), up to separately
+charged errors. We need a lower bound of the form
+\begin{equation}\label{eq:read}
+           y\ge Z-\int A(\zeta(v))\dd\nu(v)-c_+D^+-\xi .
+\end{equation}
+Here \(\xi\ge0\) may vary with the first sweep. We bound its mean
+after using the inequality on each history. Throughout this section
+\(a,b\) are the two work fractions of the original ticket and
+\(u=\min(a,\pos{t-z})\).
+
+\subsection{Type 13. An arc with early and late roots}
+
+Read the first positive appointment's snapshot, with countdown \(v_0\).
+Rotate an arc of fraction \(a\) on the initial tour. Markers on the
+arc give early roots, including those where the vehicle could pass
+without yet serving. All contacts, including the center, give late
+roots. Keep a distinct service marker even at a root. Unreleased markers
+require a path from a late root. Other markers may use either kind.
+
+\step{A two-level forest}
+For a fixed arc we construct a feasible forest costing at most the
+sum of lengths of any family of directed paths assigning each marker
+a path from a permissible root. One path can serve as a witness for
+several markers along it, at the cost of its traversed arcs once.
+Two separate traversals of the same arc are charged twice. The two levels have the following implementation.
+\begin{enumerate}
+\item Apply the directed subtractions of Section~\ref{sec:subtract}
+with both kinds of roots as sources on the whole group. Every
+positive block avoids the sources and must be entered by some
+comparison path. Thus the sum of subtractions and the residual
+cost of the entire comparison is at most its original cost.
+\item In the directed residual metric, compute shortest paths between
+late roots and required late markers, retaining actual expansions.
+Use the complete directed closure on these terminals. The late
+comparison paths shortcut to a feasible connection. Apply directed
+subtraction and expansion again on this closure from late roots only,
+paying at most that residual cost.
+\item Expand the second connection and allow all first-level zero
+arcs. Search from the late roots first, then from the early roots to
+any vertices still unreached. All required late markers are in the
+first region. First-level zero paths suffice for the remaining ones.
+Every first-level block lies in one region, since its internal zero
+arcs reach the entire block. Use the same single-entry contraction
+and expansion within each region. All positive residual arcs used
+come from the expanded second connection. Together with one payment
+per first-level block this proves the path comparison.
+\end{enumerate}
+A contraction used here is only for the search. Realize each selected
+interblock arc at its stored endpoints. Inside a block, reach children
+at zero residual cost from the entry before using their outgoing arcs.
+Ties, including at coincident root copies, use the fixed order.
+
+Forget orientation and pair all odd vertices at cost at most
+\(\mu/2\), cancelling pairs at the same site first. Add two copies
+of the contact tree. The main component contains all late roots.
+Every other component is even, has an early root on the arc and
+owes only eligible services. Insert its Euler tour at one such root
+during the early trip. Charge \emph{all} these components to the
+early balance. The main component pays for a residual tour. Assign each nonmain service to its inserted Euler
+tour exactly once. An eligible marker assigned to the main component
+and lying on the arc is served on that arc and removed when the
+residual is shortcut. For every remaining service keep one designated
+occurrence. Root copies never create extra services.
+
+Score an arc by the weight of the nonmain components plus the
+residual length. Test arc endpoints at markers and the midpoints
+between changes, exactly as for~\eqref{eq:adaptive-arc}, using the
+same half-open convention. Also compare doing nothing with the
+static tour and, if already fully released, serving the whole tour
+with charge at most \((1-a)l\). In this option append the unused
+fraction to the last active part of the reservation before returning to
+the center. The part of the main arc
+traversed in each window is proportional to that window's share
+of the reservation. Reconnect the marker list of each such part
+to the center, paying at most \(2D\) per part. Branches committed
+at its roots are completed during that visit, with their full lengths
+charged in the score. All choices use only the first snapshot.
+Let \(H_{13}\) be the least score and use \(y=\min(Z,1-H_{13}/l)\).
+In particular \(y\ge0\).
+
+\step{A saving for every early root}
+Let \(Y\) be the sum of original internal legs whose tail is served
+\emph{after} this snapshot in the optimum. Then
+\(Y\le|\Omega\cap[-\Delta,v_0]|\). In each group run of the optimum
+reverse the late suffix from its exit contact. Split the earlier
+prefix at every early root and contact. From such a root walk
+backwards to cover the preceding markers, stopping before the
+previous root. Any final early stretch can be reached from the exit
+contact, or, at the single time cut, by a diameter link from the
+center. All late demands have a late path. Each original internal
+leg is used at most once. A leg leaving an early marker can be
+omitted when that marker is an arc root. A center is already a root.
+By uniform rotation each other early marker is an arc root with
+probability \(a\). This comparison of the forests costs at most
+\((1-a)|\Omega|+aY+e+D\) on average. Thus
+\[
+     l-H_{13}\ge a\mu-aY-(1-a)\pos{|\Omega|-\mu}-e-D-2K .
+\]
+The inequality uses one matching and the doubled tree. It is also
+valid with the extra all-released option, since the minimization
+includes the forest option. This gives~\eqref{eq:read} with
+\[
+             Z=\lfloor Q\,2a/3\rfloor/Q,\qquad
+             A(z)=a\ind_{\{u>0\}},\qquad c_+=1-a .
+\]
+The boundary at the first observation has measure zero.
+
+\subsection{Type 17. Measure a tree saving}
+
+Use the adaptive tree mode of Section~\ref{sec:adaptive}.
+At the switch pair the odd vertices. Let \(y\) be the smaller of
+the tree mode's recorded saving and \(Z\).
+For \(p=3au_1/400\) take
+\begin{equation}\label{eq:seventeen}
+ Z\ \le\ a/2-\tfrac23\big[1-(1+p)e^{-p}\big],\qquad
+ A(z)=e^{-p}\LL(3u/4),\qquad c_+=0 .
+\end{equation}
+For definiteness \(Z\) is the lower endpoint of the directed
+evaluation in Appendix~\ref{app:numerical}, then rounded down
+to a multiple of \(1/Q\). This is an algorithmic parameter.
+The checks enforce nonnegativity. Subtracting a nonnegative
+term and rounding down imply \(Z\le a/2\).
+The tangent to the first inequality of~\eqref{eq:logs} at
+\(3I_T/2=p\) proves~\eqref{eq:read} by the same charging of
+observations. The charge for the difference between the actual
+and recorded route lengths, including the first-stage delay,
+is bounded by~\eqref{eq:adaptive-bill}. The stored saving is
+nonnegative.
+
+\subsection{Type 19. Measure both overrun and residual}
+
+Take the paid-copy sweep of Section~\ref{sec:protect}. Read \(H\)
+from~\eqref{eq:H} and set
+\[
+ Z=a,\qquad y=\min(Z,1-H/l),\qquad
+ A(z)=2\KK_{a,f_1,h_1}(u),\qquad c_+=0 .
+\]
+In the first pass \(\sigma=R_{\rm in}/M+2D\) and
+\(R_{\rm in}\le l\). The proof of Lemma~\ref{lem:restart}
+bounds the actual balance plus residual by \(H+2MaD+2cD\)
+and the seam reserve. The algorithm uses \(H\) even if recutting
+costs extra. This is the same reading that selects the second
+sweep.
+
+Expand~\eqref{eq:protect}. By~\eqref{eq:Hforest} and the calculation
+leading to~\eqref{eq:unitbound}, the reference charge \(H/l\) is
+at most \(1-a+\int A(\zeta(v))\dd\nu(v)+\xi\).
+Here \(\xi\) includes the positive excess of the encountered charges
+and centered increments on that row. Its expectation is bounded in
+Section~\ref{sec:bits}. The cyclic position of each marker and
+the snapshot for every batch are fixed before opening its index.
+Thus~\eqref{eq:read} holds on the particular row before any averaging.
+Moreover \(A\le2a\), giving the second estimate
+\begin{equation}\label{eq:negative}
+                         y\ge-a/3-2aD^+-\xi .
+\end{equation}
+This is the only family for which the credited saving can be negative.
+
+\subsection{Fixed observations with a changing denominator}
+
+All three families have \(100\le c\le900\). With \(t>0\),
+\(Qb\ge10\). Write
+\[
+        T_0=1-Z,\quad T=1-y,\quad T'=\lceil MT\rceil/M .
+\]
+The number of pieces of the next actual residual tour is \(m=MT'\).
+Scan exactly \(Mb\) pieces in slots of width \(w=l/M\).
+Thus the scanned fraction is \(b/T'\), which depends on the bill.
+Before reading the bill, set
+\begin{equation}\label{eq:restartknots}
+ \begin{aligned}
+ F_*&=\min\{b,\lfloor QT_0/2\rfloor/Q\},\\
+ H_*&=
+ \begin{cases}
+ F_* & 10b\ge7T_0,\\
+ \min\{F_*,\lfloor(5Q/2)\pos{b-T_0/2}\rfloor/Q\} & 10b<7T_0 .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Apply the ordinary sweep with parameters
+\((b/T',F_*/T',H_*/T')\), with no purchased copies carried over
+as free roots. The split counts are \(MF_*,MH_*\). They are integers
+regardless of the measured bill. We have
+\(T'\ge T\ge T_0\ge\max(b,1/10)\), \(0<F_*\le T_0/2\), and
+\(b/T'<0.7\) when \(H_*<F_*\). Using~\eqref{eq:absolutebill} and
+\(2D\le\mu,\ K\le2\mu\) gives
+\begin{equation}\label{eq:piecebound}
+              M/10\le m\le64M^2<2^{224}.
+\end{equation}
+Indeed \(41(1+2M/3)+8/3+1/M<64M\).
+
+For the next calculation let \(r=\pos{b-z}\). The rescaled price is
+\[
+                    K_y(z)=2\KK_{b/T,F_*/T,H_*/T}(r/T).
+\]
+It is zero at \(r=0\) and \(2b/T\) at \(r\ge F_*\).
+For \(0<r<F_*\) and \(k=\max(H_*,r)\),
+\begin{equation}\label{eq:convex}
+ \frac{K_y(z)}2=\frac r{T-k+r}
+       +\int_k^{F_*}(b-s)\frac{\partial}{\partial s}
+                    \left(\frac r{(T-s)(T-s+r)}\right)\dd s .
+\end{equation}
+Integration by parts recovers~\eqref{eq:kernel} with the scaled
+arguments. In detail the initial fraction becomes
+\((T-b)r/[(T-k)(T-k+r)]\), the terminal fraction is
+\((b-F_*)r/[(T-F_*)(T-F_*+r)]\), and the integral left over is
+\(\LL((F_*-k)r/[(T-k)(T-F_*+r)])\).
+The differentiated factor in~\eqref{eq:convex} is
+\((T-s)^{-2}-(T-s+r)^{-2}\). It and its first two derivatives
+in \(y=1-T\) are nonnegative. Thus \(K_y(z)\) is nondecreasing
+and convex in \(y\), also on the plateau. The jump is at a
+\emph{fixed work coordinate}. Fixing the corresponding fraction
+of a changing tour instead would move the jump.
+
+Rounding \(T\) up to \(T'\) can only decrease this price.
+Lemma~\ref{lem:restart} pays for the rounded provision with an
+additional \(l/M\). Applying the last-pass estimate of
+Section~\ref{sec:bits} to the rescaled~\eqref{eq:unitbound} gives
+\begin{equation}\label{eq:after}
+        \E_{\rm last}(E+R)/l
+             \le 1-y-b+\int K_y(\zeta(v))\dd\nu(v)+\xi' .
+\end{equation}
+The term \(\xi'\) covers last-pass errors and any excess of the actual
+entering bill above \(l(1-y)\), in local units. Crucially the next
+comparison is made at this first-stage outcome.
+
+\subsection{Eliminating the observed number}
+
+Let \(\lambda_{\rm g}=\max(0,1-bv_1/100)\).
+Put \(k_0=0\) for types 13 and 17, and \(k_0=-1/3\) for type 19.
+Write
+\[
+       B(k)=1-\frac{1-\lambda_{\rm g}}{1-k},
+       \qquad\gamma_0=B(k_0),
+\]
+taking \(B=1\) when \(\lambda_{\rm g}=1\).
+The three entries for~\eqref{eq:ticket} are
+\begin{equation}\label{eq:roof}
+ \begin{aligned}
+  g&=b+\lambda_{\rm g}Z,\\
+  F(z)&=\max\left\{K_Z(z),\
+      \sup_{k_0\le k\le\lambda_{\rm g}}
+                 \big(K_{kZ}(z)+B(k)A(z)\big)\right\},\\
+  e^+&=\gamma_0 c_+ +\ind_{\{19\}}\,2a(1-\gamma_0).
+ \end{aligned}
+\end{equation}
+
+If \(y\ge\lambda_{\rm g} Z\), use \(K_Z\).
+If \(k_0 Z\le y<\lambda_{\rm g}Z\), put \(k=y/Z\).
+Then \(\lambda_{\rm g}Z-y=B(k)(Z-y)\) and \(0\le B(k)\le\gamma_0\),
+so~\eqref{eq:read} applies. If \(y<k_0Z\), we are in type 19. Use
+\[
+  \lambda_{\rm g} Z-y
+           =\gamma_0(Z-y)+(1-\gamma_0)(k_0 Z-y)
+\]
+with~\eqref{eq:read}, \eqref{eq:negative} and \(K_y\le K_{k_0Z}\).
+A zero cap with zero reading falls in the first case. Thus in every
+case~\eqref{eq:after} is at most
+\[
+       1-g+\int F(\zeta(v))\dd\nu(v)+e^+D^++\xi+\xi' .
+\]
+We can now average over the first pass. The price is nonnegative
+and nonincreasing in \(z\). Use the higher side of an internal jump.
+At \(z=t\) the ticket has not started, so the required value is zero.
+The distinct role of \(e^+\) will be visible when different group
+lengths compete for a portion of the same time axis.
+
+\shortsec{Private random bits}{How 256 bits select an executable history}
+\label{sec:bits}
+
+Draw four independent strings of lengths \(1,55,130,70\).
+The first chooses a direction. The second determines a phase and
+every group's ticket. The third selects a row of the paid-copy
+first pass of type 19. The fourth selects a row of the ordinary or
+final pass. A group ignores unused strings. All groups reuse the
+same four strings. No assignment of extra bits per group is needed.
+
+\subsection{A finite phase and its marginal lotteries}
+
+Set \(B_0=2^{55}\). Index \(i\) selects endpoint
+\(P(i+1/2)/B_0\), \(0\le i<B_0\). For a fixed direction the inverse
+image of any representative phase cell of a group consists of at most
+two intervals of endpoint coordinates. Determine exactly the \(N_c\)
+indices falling in them. In increasing order of indices assign, for
+each nonempty action in table order,
+\(\lfloor N_c p_{\rm act}p_{\rm ticket}\rfloor\) still free indices.
+Here \(p_{\rm act}\) is the activation probability in
+Section~\ref{sec:profile} and \(p_{\rm ticket}\) the interpolated ticket
+probability in that row. Use the empty ticket on the rest. For each \emph{nonempty}
+action the mass in a given cell differs from its continuous target by
+at most \(5/B_0\), allowing four endpoints and a floor. We compare
+each of these actions to the empty ticket. Its residual probability
+needs no separate bound, since the rounding losses of several actions
+can accumulate there. These are marginal statements only. For~\eqref{eq:meanarc}--\eqref{eq:meanforest}
+we count the endpoint indices on the circle itself, separately.
+
+\step{Why the qualification matters}
+In the first full cell of row 33 of T50, at \(l=r=0.04625215\),
+the six positive counts are
+\(760392,223875,1773946,117397,7106070,18316\).
+For an illustration of the rounding operation, take
+\(N_c=8079716027477\) and set
+\(x=2^{55}/(2500N_c)-3\rho/2\). This lies inside T50 and the
+phase cell has exactly \(N_c\) indices. With activation \(1750/1751\)
+the sum of fractional parts of the six unrounded allocations is
+\(5246333/1030000>5\). Even without any endpoint discrepancy,
+a separate five-index estimate for the empty action would fail.
+
+\subsection{A row is a prefix that can be extended}
+
+Fix a direction and endpoint index. Within the group fix the pass to
+be run, its incoming tour, the split parameters and the observation
+schedule. For the last pass this can include the outcome of the first.
+We describe a table of \(n\) rows, each holding the group's history
+on a possible realization. An identifier selects the same row from
+start to finish. In every slot, advance \emph{all} rows once using the
+same group observation. Each row chooses among its own unread pieces.
+It retains its used identifiers, service decisions, misses, purchases,
+branch costs and residual plans. It cannot change a previous opening.
+The only vehicle follows the indicated row. More explicitly, if
+\(a\) rows share a state and \(a_j\) extend it to state \(j\),
+the transition masses are \(a_j/n\) and sum to \(a/n\).
+Every successor receives exactly the mass of its new rows. Keeping
+the row index in the state realizes each transition on an actual
+prefix. There is no resampling conditional on a complete history.
+
+Each group program reads only its own sites at the designated
+reference cutoff, even on a delayed visit. It may not condition local choices on the extra
+notices received during delays caused by other groups. The eligibility
+lists are thus common to the rows at a given reference time, with
+previous service removed separately in each row. Induction on the slots
+shows that recomputing the rows only up to the next decision agrees
+with the corresponding prefix of any future continuation. After the
+last batch is fixed its whole list is already known. During a pause
+other groups can act without changing these records.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+ \foreach \x/\labeltext in {1.25/first opening,5.0/next opening,8.75/bill,12.15/restart}{
+   \node[anchor=south,text=ink] at (\x,3.05) {\labeltext};
+ }
+ \foreach \y/\a/\b/\c in {2.55/2/5/0.86,1.55/4/1/0.71,.55/2/3/1.04}{
+    \draw[tree,->] (1.8,\y)--(4.35,\y);
+    \draw[tree,->] (5.7,\y)--(8.05,\y);
+    \node[draw=slate,fill=white,rounded corners=2pt,minimum width=1.1cm] at (1.25,\y) {\(\a\)};
+    \node[draw=slate,fill=white,rounded corners=2pt,minimum width=1.25cm] at (5.0,\y) {\(\a,\b\)};
+    \node[draw=slate,minimum width=1.2cm] at (8.75,\y) {\(\c\)};
+ }
+ \draw[emphline,->] (1.8,1.55)--(4.35,1.55);
+ \draw[emphline,->] (5.7,1.55)--(8.05,1.55);
+ \draw[emphline,->] (9.37,1.55)--(11.07,1.55);
+ \draw[draw=sea,thick,rounded corners=2pt] (.5,1.13) rectangle (9.55,1.97);
+ \node[draw=sea,fill=sea!6,rounded corners=2pt,align=center] at (12.15,1.55) {fresh row\\on this tour};
+ \draw[guide] (3.2,.3)--(3.2,2.9);
+ \node[anchor=north,text=slate] at (3.2,.24) {common cutoff};
+ \node[anchor=north,text=sea] at (8.35,.24) {selected row boxed};
+\end{tikzpicture}
+\caption{Schematic prefixes and three illustrative bills. The 130-bit index
+selects the boxed history, including the actual service orders. The
+independent 70-bit index applies to a new table on its residual tour.
+The numbers illustrate the rule.}
+\label{fig:rows}
+\end{figure}
+
+For the proof fix the calendar before any draw. Given the first two
+strings, each type-19 first-pass table is deterministic. Given those
+strings and the first-pass index, the local first-pass record, even
+with its realized service-list bill, is fixed. The last 70 bits are
+still uniform under that conditioning. Including the absolute arrival
+time in this conditioning would be unsafe. Other groups may already
+have used these bits and revealed information through the vehicle's
+lateness. This is the reason to store the local bill separately.
+The last-visit rule acts only after the group's program is complete.
+
+\subsection{The tests and the update rule}
+
+Let \(m\) be the number of pieces, and \(h,f\) the fractions of this
+pass from Section~\ref{sec:sweep}. Only the first \(fm\) slots need
+randomized choices. Given an ordered list of at most 64 distinct
+piece identifiers and integers \(0\le e\le p\le fm\), inspect the list
+for its first identifier in slots \(1,\ldots,e\) or \(p+1,\ldots,m\).
+Return one in the first case and zero in the second. If none occurs
+use a specified default bit. This test is decided by the first \(p\)
+slots. Include every such test for both defaults, independent of
+the unknown order in the optimum. On the first pass include pairwise
+products as well. Include complements of all tests used, for two-sided
+control. An upper bound on the number of basic tests is
+\(H_m=130(m+1)^2m^{64}\).
+Use
+\[
+ \begin{array}{lccc}
+    & n & \text{allowed discrepancy }\delta & \text{test count bound}\\
+ \text{paid first pass} &2^{130}&2^{-56}&2(H_M+H_M^2)+1\\
+ \text{ordinary or last pass}&2^{70}&2^{-26}&2H_m+1 .
+ \end{array}
+\]
+Both bounds are less than \(\mathcal T=2^{15000}\) by
+\eqref{eq:piecebound}. We can enumerate these lists by their
+identifiers even without knowing where any important optimal leg is.
+
+For test \(D\) let \(q_{iD}\) be its conditional probability if row
+\(i\)'s unassigned slots were completed by a uniform permutation.
+Let \(q_D^0\) be its probability on the original uniform order.
+These rational numbers can be computed by enumerating completions.
+They do not depend on future notices. With \(\alpha_0=\delta/2\)
+use the potential
+\begin{equation}\label{eq:potential}
+               \mathcal P=\sum_D\prod_{i=1}^n
+                \frac{1+\alpha_0q_{iD}}{1+\alpha_0q_D^0}.
+\end{equation}
+Another nonnegative potential \(\mathcal Q\), specified separately
+for each pass below, accounts for the actual costs.
+
+At each of the \(fm\) slots enumerate the vectors of possible next
+identifiers, one identifier unused so far on each row. Different
+rows may select the same identifier. Before evaluating a vector,
+prepare each row's tree if required. Minimize the updated
+\(\mathcal P+\mathcal Q\), breaking ties by fixed order, and append
+the choices to the histories. In a hypothetical average with independent
+uniform next choices across rows, the mean of \(\mathcal P\) is its
+old value, by conditioning the completions of each row separately.
+The mean of \(\mathcal Q\) will be at most its previous value. The
+actual minimizing update therefore never increases the sum.
+No uniform-completion experiment is run on the vehicle.
+
+Suppose the sum starts at most \((1+2^{100})\mathcal T\).
+At the end a test's row mean cannot exceed \(q_D^0+\delta\).
+Otherwise the logarithm of its product, using
+\(z-z^2/2\le\log(1+z)\le z\) for \(z\ge0\), would exceed
+\[
+ n(\alpha_0\delta-\alpha_0^2/2)\ge n\delta^2/8
+                 =32768>15101\log 2 .
+\]
+Complements supply the other direction. Complete only the last batch
+by deterministic minimization, which has no effect on these tests.
+
+\subsection{First pass. Bounding unusually expensive rows}
+\label{sec:firstbits}
+
+Use \(m=M\), \(\delta=2^{-56}\) and put \(\vartheta=2^{-64}\).
+Fix one of the comparisons for \(J_{j,<}\), or the initial comparison
+for \(J_0+c_0P_0\). The total weight of its eligible legs is at most
+\(L=|\Omega|\). If \(L=0\) there is no weighted test to bound.
+For each leg in Lemma~\ref{lem:encounter} keep the first 64 distinct
+identifiers in its fixed list, padding with unused distinct identifiers
+when necessary. Assign this list weight \(d_v\). Call an identifier
+heavy if the total weight of lists containing it exceeds
+\(\vartheta L\). There are at most \(64/\vartheta\) heavy identifiers.
+
+Temporarily grant root status to the positions of every heavy piece.
+This is an analysis operation. By the purchase comparison in
+Section~\ref{sec:protect}, removing that advantage costs at most
+\(64\sigma/(\eps_{\rm r}\vartheta)\). For the initial comparison use
+the candidate buying exactly the read heavy pieces. An unread
+piece is already a root. In each list stop before the first heavy
+identifier, using default zero if stopped there. In the absence of
+such a truncation use default one at 64. A heavy position now
+blocks a backwards charge even if its original marker was served.
+Thus on each row the forest cost in question is at most
+\begin{equation}\label{eq:heavy}
+           e+\frac{64\sigma}{\eps_{\rm r}\vartheta}
+                       +\sum_v d_v I_v ,
+\end{equation}
+where \(I_v\) is this short encounter test. Padding a list that had
+already ended naturally can only allow extra success. In the uniform
+comparison, its expectation is at most the corresponding fraction
+in~\eqref{eq:test} plus \(2^{-64}\). The latter covers the event
+that all 64 identifiers lie among the read, nonearly positions,
+since \(f_1\le1/2\).
+
+Denote a single uniform permutation's mean by \(\E_0\) and the
+actual row mean by \(\E_*\). Two disjoint lists have covariance
+in absolute value at most \(64^2/M\) under \(\E_0\). To prove this,
+inject each list independently into the slots. Conditional on disjoint
+images these have the joint law of one permutation, and the collision
+probability is at most \(64^2/M\). Use one as a bound for intersecting
+lists. Each retained list intersects lists of total weight at most
+\(64\vartheta L\) because none of its remaining identifiers is heavy.
+Expanding a square, the product tests cost at most \(\delta L^2\)
+and the two linear terms at most \(2\delta L^2\). Consequently
+\begin{equation}\label{eq:variance}
+       \E_*\left[\left(\sum_v d_v(I_v-\E_0 I_v)\right)^2\right]
+        \le L^2(64\vartheta+4096/M+3\delta).
+\end{equation}
+This bounds the mean of the positive deviation by the square root
+of the right side. First moments alone would not give this conclusion.
+
+We also need to bound the centered opening increments of
+\eqref{eq:protect}. Put \(\xi_j=\prod_{k>j}(1-d_k)\) and, in row
+\(i\), accumulate \(U_i=\sum_j\xi_j Z'_{ij}\) over the processed
+singleton reconstruction batches. These multipliers are fixed by
+the schedule. Put \(C_\sigma=\sigma/\eps_{\rm r}\).
+The additional potential is
+\[
+         \mathcal Q=\frac{\mathcal T}{M C_\sigma^2}
+         \left(\frac1n\sum_i U_i^2+
+                               N_{\rm rem} C_\sigma^2\right),
+\]
+where \(N_{\rm rem}\) is the number of such singletons remaining.
+For \(\sigma=0\) use zero throughout. Initially this is at most
+\(\mathcal T\). Under the hypothetical next choices, the cross term
+has mean zero and the new square adds at most \(C_\sigma^2\)
+per row. One unit of reserve pays for it. Before the first
+reconstruction there is no update of \(U_i\). At the end the total
+potential is at most \(2\mathcal T\), so
+\(\E_*\pos{U_i}\le\sqrt{2M}\,\sigma/\eps_{\rm r}\).
+
+Unrolling~\eqref{eq:protect}, the coefficients of the initial and
+pre-threshold forests sum to at most four. Take positive deviations
+separately at those terms, use~\eqref{eq:heavy}--\eqref{eq:variance},
+and double the single costs for actual travel. In units of \(U\)
+the extra mean error allowed in \(l\xi\) of~\eqref{eq:read} is
+\begin{equation}\label{eq:bitD}
+ 8\left\{\frac{64\sigma}{\eps_{\rm r}\vartheta}
+        + L\left(2^{-64}+\sqrt{64\vartheta+4096/M+3\cdot2^{-56}}\right)\right\}
+   +2\sqrt{2M}\,\sigma/\eps_{\rm r}.
+\end{equation}
+A different nonnegative error on each row is essential when
+applying~\eqref{eq:negative} and the ensuing restart.
+
+\subsection{Last pass. A signed charge is enough}
+
+Condition on the incoming tour of length \(R_{\rm in}\) as explained
+above. Use \(\delta=2^{-26}\). The ordinary sweep has prefix fraction
+\(f\le2/3\), and a singleton reconstruction part only if \(f\le1/2\).
+Use lists of length at most 64, with no heavy truncation. Default to
+one if all 64 identifiers were examined without a decision.
+For a shorter original list use default zero. The extra mean cost
+per unit of original-leg weight in an encounter comparison is at most
+\(\delta+(2/3)^{64}\).
+
+For every possible opening \(0\le X_j(T)\le L(F)\le R_{\rm in}\).
+For the last inequality shortcut the incoming tour to the center and
+the markers in \(B\cup N\). This feasible balanced comparison visits
+all the representatives. Its residual cost cannot exceed its actual
+cost. If \(R_{\rm in}=0\), take the extra potential zero.
+Otherwise, over singleton reconstructions processed so far, use
+\[
+ V_i=\frac1{R_{\rm in}}\sum_j \xi_j
+            \big[X_{ij}(T)-d_j L(F_{ij})\big],\qquad
+ \mathcal Q=2^{100}\mathcal T\left(1+\frac1n\sum_i V_i\right).
+\]
+Each \(V_i\ge-1\), since the singleton \(d_j\)'s sum to at most one.
+The hypothetical mean of this potential cannot increase by
+\eqref{eq:opening}. Its offset makes it nonnegative. At the end
+\(\E_* V_i\le2^{-100}\). The large last batch obtains the mean bound
+by direct minimization. The resulting extra mean charge, after
+doubling the branches and restoring the original group units, is
+\begin{equation}\label{eq:bitE}
+                  8\big(2^{-26}+(2/3)^{64}\big)L+2^{-99}R_{\rm in}.
+\end{equation}
+There is no subsequent use of its realized cost to choose a scan
+fraction. Thus a signed average suffices at exactly this step.
+
+\shortsec{The final budget}{Sharing the one optimal time axis}
+\label{sec:sum}
+
+\subsection{Error ledger for a single ticket}
+
+We collect the ordinary errors in~\eqref{eq:ticket} first. The
+extra charges for the tape will be added separately. With a group
+subscript restored, write \(\omega_i=1000(l_i/J_{\rm pack}+J_{\rm pack}D_i)\).
+In units of \(U\), take the deliberately loose allowance
+\begin{equation}\label{eq:errors}
+ \Err_i^{\,0} =
+  1000e_i+\frac{10^5(l_i+|\Omega_i|)}{M}
+  +100(M+12)\omega_i+10^4 M^2D_i+20K_i .
+\end{equation}
+
+Here is a breakdown. A tree phase and an adaptive arc phase use at
+most \(M+12\) steps together. Their splits are made before mapping
+the windows. In~\eqref{eq:treegain} the loss and the overruns together
+cost at most \(2e_i+10(l_i+|\Omega_i|)/M+2(M+12)\omega_i\).
+In~\eqref{eq:logs} the step cutoff costs at most \(80|\Omega_i|/M\)
+and \(40e_i\), with \(3(M+12)\omega_i\) for~\eqref{eq:adaptive-bill}.
+The same estimate suffices for just its tree phase in type 17.
+The main arc in type 13 uses at most twelve center links in addition
+to the charge \(e_i+D_i+2K_i\).
+
+On each of at most two passes, doubling~\eqref{eq:unitbound} costs
+\(8e_i+64|\Omega_i|/m\) in ordinary error. This also applies with
+a new \(m\) because the kernel is taken in piece fractions and
+a slot advances the fraction by \(1/m\). The jump still occurs at
+the prescribed batch boundary. Use \(m\ge M/10\).
+The connectors and the wide recut cost at most \(4mD_i\) per pass,
+with \(m\le64M^2\), and the contact tree costs \(2K_i\).
+There are at most six extra slot widths \(l_i/M\) per pass.
+Rounding the restart provision costs at most another \(l_i/M\).
+The reading in type 19 uses a bound on the bill and a separate
+bound on physical excess over the bill. Even granting two copies
+of the listed first-stage errors suffices in~\eqref{eq:errors},
+because the comparison in~\eqref{eq:roof} multiplies the error
+in~\eqref{eq:read} by at most one. This proves the common allowance.
+Using~\eqref{eq:contacts} and Lemma~\ref{lem:common}, it sums to
+less than \(10^{-10}c_*\).
+
+\subsection{From ticket prices to a global column}
+
+For a representative \(r\) average the entries \(g,F(\zeta(v)),e^+\)
+over its cells and tickets. For each entry multiply by cell width,
+the interpolated ticket probability, and \(\lambda_0\). Sum without
+dividing by \(P\), and denote the result by
+\(\bar g_r,\bar F_r(v),\bar e_r^+\). The first representative only
+uses outer rows. With the continuous phase measure, the expected
+saving of group \(i\) from its budget \(l_i\), before errors, is at least
+\begin{equation}\label{eq:marginal}
+       \frac{1}{P}\left(
+          l_i\bar g_r-\int_{\Omega_i}\bar F_r(v)\dd v
+                     -\bar e_r^+\pos{L_i-\mu_i}\right).
+\end{equation}
+The choice of reference cutoff in Lemma~\ref{lem:available} makes the
+same price valid everywhere in a cell, with the actual arrival
+controlled separately. We have averaged on this group's appointments
+only. No product of different groups' probabilities occurs.
+
+The computation produces \(G_r\le\bar g_r\), \(E_r\ge\bar e_r^+\)
+and \(F_{r,j}\ge\bar F_r(v)\) in bin \(j\) of the uniform
+\(n_v\)-bin countdown grid on \([0,1)\). Set
+\begin{equation}\label{eq:joint}
+       G=\min_r G_r,\qquad \gamma_r=\tfrac32(G_r-G),
+                \qquad \gamma=\max_r(\gamma_r+E_r).
+\end{equation}
+The extra saving is \(\gamma_r\mu_i\). Summing over groups with their
+own representatives gives
+\begin{equation}\label{eq:combine}
+ \sum_i (l_iG_{r(i)}-E_{r(i)}\pos{L_i-\mu_i})
+ \ge \tfrac32G+\sum_i\gamma_{r(i)}L_i-\gamma(\Delta+8\tau c_*) .
+\end{equation}
+Indeed replace \(\gamma_r\mu_i\) by
+\(\gamma_r L_i-\gamma_r(L_i-\mu_i)\). Only a positive difference
+needs payment, now at rate \(\gamma_r+E_r\).
+Use Lemma~\ref{lem:common} once. This step explains why the joint
+maximum in~\eqref{eq:joint} is taken on a single representative.
+
+Let \(l_r^-=\lambda_0r\), replaced by zero for the shortest
+representative. For each bin \(j\) require, throughout its interior,
+\begin{equation}\label{eq:pricecolumn}
+ H_j\ge\max\left(0,\ B_e(v),\
+       \max_r\{ F_{r,j}+B_{\ins}(v,l_r^-)-\gamma_r\}\right).
+\end{equation}
+The internal cap price is nonincreasing in length. For negative
+countdown the zeroth price suffices, since \(\zeta=0\), the internal
+band term is zero and the external price is on its first plateau.
+Above one the required prices vanish. The symbol \(H_j\) here
+denotes a global bin price, distinct from a first-stage reading \(H\).
+
+Each optimal instant belongs to at most one group internally, or
+to external travel or a gap. Combining Lemmas~\ref{lem:wait}
+and~\ref{lem:return} with~\eqref{eq:marginal}--\eqref{eq:pricecolumn}
+therefore yields
+\begin{equation}\label{eq:total}
+ \begin{aligned}
+ V(x)&=\tfrac32G+x\bar\beta/2-\frac1{n_v}\sum_j H_j,\\
+ \E A_{\alg}/U
+ &\le 2(1+x)+\tfrac12-\frac{V(x)}P
+       +\left(1+\frac{H_0+\gamma+\bar\eta}P\right)\Delta
+       +\Err_{\rm ord}+\Err_{\rm tape}.
+ \end{aligned}
+\end{equation}
+In C2 the positive band income and the band charges use \(x_0\)
+as explained after Lemma~\ref{lem:return}. Elsewhere they use \(x\).
+For clarity, the constant \(2(1+x)+1/2\) comes from
+\(\Lambda+x+\sum_i l_i\). The outside part of the clock of length
+\(\Delta\) uses \(H_0\). The two excess debits in~\eqref{eq:combine}
+and~\eqref{eq:ret} pay for the same length at rates \(\gamma,\bar\eta\).
+The inner maximum in~\eqref{eq:pricecolumn} includes the saving of
+the very group charged at that instant.
+
+\subsection{The two checks on each interval}
+\label{sec:both}
+
+Put \(\alpha=13/100-1/2000000\). The certificate described in
+Appendix~\ref{app:numerical} verifies, for
+every \(0\le x\le3\),
+\begin{equation}\label{eq:interval}
+    V(x)\ \ge\ P\big[\tfrac12-\alpha(1+x)\big],\qquad
+    H_0+\gamma+\bar\eta\ \le\ (1+\alpha)P .
+\end{equation}
+Use the rounded-down endpoint income when evaluating \(V\).
+Throughout the interval the same profile, representative grid,
+phase windows and comparison bands apply. For fixed \(r,v\) the
+individual terms of~\eqref{eq:pricecolumn} are affine in \(x\) or
+bounded by the indicated affine charges. The linear interpolation
+of valid endpoint upper bounds therefore dominates their maximum.
+Interpolate lower bounds on the income in the same way.
+Writing the resulting lower line for \(V\) as \(V_0+s(x-x_0)\),
+the difference in the first check is a convex quadratic with
+critical point
+\[
+         x_{\rm c}=\frac{1/2-\alpha(1+3\rho/2)-s}{2\alpha}.
+\]
+Clip it to the interval and check the exact value there. The second
+check is affine after clearing the positive period. In C2 keep the
+left values and take slope zero through 3, still using the true period.
+The touching endpoints are included in both checks.
+For example, C2 has an interior minimum at \(x=700005/1039996\).
+Its income margin there is \(22847084365711587/1331194880000000000\).
+In the other 53 intervals the minimum occurs at an endpoint.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Smallest certified difference & Table & Exact lower bound\\
+\midrule
+\(V-P[1/2-\alpha(1+x)]\) & A0 & \(2402375921/4000000000000\)\\
+\(1+\alpha-(H_0+\gamma+\bar\eta)/P\) & T02 & \(34885140643/1292714000000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular \((\gamma+\bar\eta)/P\le1+\alpha\). The remaining
+ordinary terms in~\eqref{eq:total} are paid by
+\[
+ \Err_{\rm ord}\le
+      \sum_i\Err_i^{\,0}+5\tau c_*+2\sum_i e_i+8\tau(1+\alpha)c_*
+           <10^{-9}c_* .
+\]
+Here we used \(P\ge1/2\) on the projection debit in~\eqref{eq:ret}.
+Thus the constant allowance is independent of the size of \(\Delta\).
+
+\subsection{Tape errors and the final factor}
+
+First sum the estimates for the two sets of permutation rows.
+The sum of the first-pass piece bounds divided by \(c_*\) is at most
+\(\Sigma=3S_0/(2M)+2\delta_D\). The total internal time is at most
+\(S_0c_*\). The sum of the lengths entering the last passes, divided
+by \(c_*\), is at most \(41(3S_0/2+2M\delta_D)+2\tau\).
+For type 19 this follows from~\eqref{eq:absolutebill}. The initial
+trees never increase in the other tree cases and type 13 always has
+the original tour as a candidate. These bounds hold on every
+eligible incoming history. Consequently~\eqref{eq:bitD} sums to less
+than \(5.5\cdot10^{-8}c_*\) and~\eqref{eq:bitE} to less than
+\(1.2\cdot10^{-7}c_*\). These are per-group upper bounds averaged
+with the actual ticket masses.
+
+For the phase grid, every action has \(|g|\le2,\ 0\le F\le9\),
+\(0\le e^+\le2\). For~\eqref{eq:type4} use
+\(\LL(3a/4)\le\log4\) and \(1-a/2-b\ge1/20\).
+In~\eqref{eq:roof} the two price terms are at most two each.
+Relative to an empty ticket the absolute price difference before
+errors is therefore at most \(2l_i+11L_i\).
+For each representative in a profile the number of cells is at most
+\(n_1+n_2+n_a P_0<16000\). Each profile specifies at most 300 actions.
+Use the marginal error \(5/B_0\) of Section~\ref{sec:bits}.
+For each skeleton coordinate and each possible charged external leg
+tail in~\eqref{eq:meanarc}--\eqref{eq:meanforest}, use the direct
+interval count with endpoint error at most \(4/B_0\).
+One chosen occurrence suffices to upper-bound loss of a node.
+Integrating the effective skeleton lengths and allowing twice the
+external length with both projections gives a total phase error
+divided by \(c_*\) of at most
+\[
+        \frac{14S_0\cdot16000\cdot300\cdot5
+                  +4(3S_0+2+6\tau)}{2^{55}} <10^{-8}.
+\]
+This proves \(\Err_{\rm tape}<2\cdot10^{-7}c_*\). All square-root
+comparisons and the integer bounds on the test counts are checked
+by \thefile{budget.py}.
+
+By~\eqref{eq:interval} the first line of costs on the right of
+\eqref{eq:total}, excluding the errors and the \(\Delta\) term,
+is at most \((2+\alpha)\Lambda\). The coefficient of \(\Delta\)
+is at most \(2+\alpha\). Since \(\HH\le S_0c_*\), we conclude
+\begin{equation}\label{eq:ratio}
+        \E A_{\alg}\le
+        \big[(2+\alpha)S_0+10^{-9}+2\cdot10^{-7}\big] C
+        \le \frac{213}{100} C .
+\end{equation}
+The coefficient has positive slack even before multiplying by \(C\).
+The empty and depot cases include equality at zero. Lemma~\ref{lem:shadow}
+transfers this price to the original instance.
+
+\shortsec{Execution and resources}{The algorithm in execution order}
+\label{sec:run}
+
+For clarity we give one policy that fixes all selections. Store sites,
+labels, edges, copies and indices in a fixed order. Enumerations use
+the first minimizing candidate. For linear programs use a fixed
+polynomial-time rational algorithm and break ties on a bounded optimal
+face by successive coordinate minimization. All marker sequences
+inherit the chosen traversal order with a fixed tie rule.
+
+\begin{enumerate}
+\item \textbf{Prepare the instance.}
+Keep a real clock and the simulation of Lemma~\ref{lem:shadow}.
+Group coincident zero-time labels. Reserve only the zero-service
+depot jobs after transformation for the end. A positive-duration
+job at the depot has its own leaf.
+Compute the balls, both expansion levels, contacts, cut prices
+and skeleton tour of Appendix~\ref{app:geometry}. Handle \(U=0\)
+and \(x\ge3\) by the stated waiting policies. Otherwise initialize
+a static tour at every group.
+\item \textbf{Commit the schedule.}
+Read the profile containing \(x\) and use the first 56 bits for the
+direction, endpoint and all tickets. For each group determine its
+representative, phase cell, program and mapped work intervals.
+Compute the nominal center times and the authorized observation
+cutoffs. Travel to the start as in Section~\ref{sec:circle}.
+Record release messages even in transit and during physical service.
+\item \textbf{Execute one early unit.}
+At each station, check and skeleton departure, wait up to the
+applicable nominal time if early. Use
+the saved cutoffs. For types 2 and 3, delete tree packets, match
+once, then scan using~\eqref{eq:fh}. For type 4, use
+\eqref{eq:update} in both modes. Type 13 buys the two-level
+forest on the best arc, type 17 measures the tree saving, and
+type 19 runs a first sweep with paid copies. In each of these
+last three cases set the new piece count from the recorded \(y\)
+and apply~\eqref{eq:restartknots}.
+\item \textbf{Implement every scan on rows.}
+Take the first-pass index for the protected pass only. Use the last
+index for each ordinary or restarted pass. In each singleton slot,
+keep every candidate row on its own prefix. When rebuilding,
+perform the purchase minimization if applicable, the subtractions
+and~\eqref{eq:prizeLP} before the new choice. Compute the row-vector
+minimum of Section~\ref{sec:bits}, including that pass's charge
+potential. Use both searches with the selected pieces and compare
+the protection option if applicable. Execute the service list of
+the physical row. Minimize the wide last batch under one observation
+and recut its committed service list. Preserve the residual route and
+the bill for the same row. On a pause keep the partial program.
+\item \textbf{Close the tour.}
+Serve eligible independent sites on the early trip. At applicable
+group ends perform the full-release check, including for empty
+tickets. After the common prefix compare~\eqref{eq:profit}, expand
+the selected forest and complete every remaining job on the retained
+route and its excursions, waiting when required. Return to the depot
+and complete any depot obligations. Execute the original services by
+projection throughout.
+\end{enumerate}
+
+\step{Feasibility and dependence on observations}
+At the start of each local step the pending markers plus the center
+account for the outstanding group jobs. A tree step removes only
+eligible markers. During a scan every new miss has a path to an
+unread marker or a permanent root, and every early service lies in
+the authorized snapshot. The same holds after the protection option.
+The stored residual physically reconnects all of these paths.
+Inductively a discharged group owes no service, and every other
+group still has a valid service order from its center. At the return
+each owed node is either retained or connected to a real retained
+root. Every wait ends because dates are finite. A final arrival
+at the depot after completing its excursions is required.
+
+If two calendars agree through time \(t\), the two projected
+simulations on the same tape have the same notices through \(t\).
+The next command depends only on static data, the tape, the saved
+prefix and cutoffs already reached. The candidate vectors extend
+that prefix simultaneously, and the next commanded destination
+remains binding. The wait for a particular release is implemented as
+a wait for a message, with no proposed end date. Induction on the
+ordered events, with ties processed before commands, gives the same
+launched commands through \(t\). The projection rule uses only
+observed original notices and the simulated leg commitments.
+No service is interrupted.
+
+\step{Uniform bit cost}
+Use an event channel that delivers the released label and its rational
+date, and store a dated log indexed by label. The program can set a
+rational alarm and issue a leg, service, or wait-until-notice command.
+Incoming messages append to the log and do not interrupt a commitment.
+Issue a command at its actual start or schedule it for a future
+clock value. A later update can never insert an action in the past.
+If its start coincides with a notice, read all tied notices first.
+A snapshot can still deliberately use its earlier cutoff.
+When the next action needs a snapshot, filter the log at its prescribed
+cutoff. Draining simultaneous messages and looking up any of these
+snapshots costs a polynomial number of bit operations in \(N\), even
+by a full scan. The proof never assumes that the channel supplies a
+minimum unrevealed date. There are at most as many actual notices
+as labels, plus one simulated notice per label.
+
+The static constructions and the tree recovery below have polynomial
+bit cost. In particular minimum weight perfect matchings, flows and
+rational linear programs use the usual polynomial algorithms
+\cite{matching,lp}. The number of groups, sites, partition boundaries
+of a metric arc and choices of a return cut is polynomial. A primitive
+growth calculation or cut test works with explicit rational data.
+With a common distance denominator the initial bit size is bounded by
+a polynomial in \(N\), since the length of a product of denominators
+is at most the sum of their bit lengths. One can perform elimination
+on an optimal basic solution using polynomially many bits by the
+determinant bound. For~\eqref{eq:prizeLP}, a nonnegative balanced
+solution decomposes into simple directed cycles. With demands at most
+one, reduce any weight above one to one. This preserves feasibility
+and cannot increase the objective. One can use at most as many cycles
+as arcs by successively zeroing an arc. Thus a polynomial capacity
+box suffices for tie breaking.
+
+All profile integers and all bounds in~\eqref{eq:mass}
+and~\eqref{eq:piecebound} are constants independent of the instance.
+The choices of a retained subset, a subset for the last batch, even
+the enumeration of every possible continuation of every row or
+every vector of next indices, have fixed upper bounds. Their objects
+still have polynomial size in the input. The tests depend on pieces,
+not on permutations of arbitrary numbers of customers. The products
+and averages for the row choices are rational. Only the specified
+integer enclosure for type 17 is needed for an exponential in the
+actual decisions. The continuous certificate verifies those decisions
+offline. We do not run a real-valued optimizer or a table search at
+a release.
+
+Inside a group the number of nested updates of rational fractions is
+bounded by a constant. A fixed composition of polynomial bit-length
+bounds remains polynomial. One group's computed quotients never become
+the next group's divisors. Between groups the physical and nominal
+clocks use sums, comparisons and maxima of polynomially many such
+values and the dates actually received. Such sums still have
+polynomial bit length by the same product-denominator estimate.
+Computing the schedule, reading and writing the input and all
+commands, updating every row and producing the original service log
+therefore take polynomial time and space on each tape. This also
+charges work on simulated lists never executed by the vehicle.
+The very large constants preclude a practical implementation by
+these enumerations. The online program uses no ticket generator,
+optimal comparator or table of future observations.
+
+Together with the constructions and checks in the appendices, the
+execution argument and~\eqref{eq:ratio} prove Theorem~T1.
+
+\appendix
+\shortsec{Static decomposition}{Constructing the groups and the skeleton}
+\label{app:geometry}
+
+We give the static part in original distance units. The grouping and the
+early-root comparison are shared with the deterministic line of work
+\cite{det}. We give the complete construction used here. The only tour
+required to be nearly optimal is on a specially selected set.
+An ordinary metric tour throughout the argument uses the \(3/2\)
+baseline.
+
+\subsection{Where to group}
+
+Let \(H\) double a minimum spanning tree on the sites including
+the depot. Its length \(h\) is at most \(2C_0\). Use the constants
+\[
+                  J=10^{24},\qquad L=10^{116}2^J .
+\]
+Enumerate closed balls with centers at sites and radii equal to positive
+pairwise distances. Keep as candidates those balls \(B(u,r)\) with
+\(\MST(B(u,r))>Lr\). In nonincreasing order of radius, select a ball
+only if \(d(u,v)>2(r+R)\) for every previously selected \(B(v,R)\).
+
+Let \(u_i,r_i\) denote the selected centers and radii in this appendix.
+They have no connection to release dates. Choose one occurrence on
+\(H\) of each member of a selected ball. Between consecutive chosen
+occurrences in cyclic order, with length \(a\) along \(H\), mark
+the first \(\min(a,r_i)\) units. Their endpoint distance is at most
+\(\min(a,2r_i)\le2\min(a,r_i)\). Connecting them in order pays for
+a tree in the ball at most twice the marked amount. Two marks in
+different balls cannot overlap in their interiors. Otherwise going
+to a common coordinate from both starts would imply a center distance
+at most \(2(r_i+r_j)\). Hence
+\begin{equation}\label{eq:seeds}
+                       L\sum_i r_i\le2h\le4C_0 .
+\end{equation}
+If nothing was selected, the skeleton set consists of all the sites
+and we skip the expansion.
+
+\subsection{Two levels of one expansion}
+
+At parameter \(\lambda=1\) each seed forms its own class and has
+radius \(b_i=0\). For a class \(A\) put \(w_A=\sum_{i\in A}r_i\).
+All its radii increase at rate \(w_A\). Merge different classes
+immediately if some two of their seeds satisfy
+\(d(u_i,u_j)\le b_i+b_j\). Merge the components of the simultaneous
+contact graph, keep the radii and update the rates. Continue to
+\(2^J\). The sets
+\(V_A(\lambda)=\bigcup_{i\in A} B(u_i,b_i)\)
+are disjoint after merging. Their diameters are bounded by
+\[
+        D_A^+=\max_{i,j\in A}(b_i+d(u_i,u_j)+b_j)
+                         \le(2\lambda-1)w_A .
+\]
+Indeed this maximum starts at zero and grows at rate \(2w_A\).
+At a merger the triangle inequality along a contact bounds the
+new maximum by the sum of the two old maxima. A contact spanning
+tree gives the same argument for ties. By~\eqref{eq:seeds} the sum
+of all current diameters is at most \(8\cdot10^{-116}C_0\).
+
+Write \(L_\lambda\) for the total length of steps of \(H\) internal
+to current classes. For every other step charge each covered endpoint
+one diameter of its current class. Denote the sum by \(Q_\lambda\).
+The first quantity is nondecreasing. With a bar for the uniform mean
+on \([2^j,2^{j+1})\), we claim
+\begin{equation}\label{eq:growth}
+                  \sum_{j=0}^{J-1}\overline Q_j\le8h .
+\end{equation}
+To see this, choose the index uniformly and then the parameter
+uniformly in its doubling interval. The density at \(\lambda\) is
+at most \(2/(J\lambda)\). For an endpoint \(v\) of a step \(vz\)
+choose a seed \(i\) first covering it. Its subsequent charge is at
+most \(2\lambda b_i'\). Once \(b_i\) has grown a further \(d(v,z)\)
+the step is internal forever. Thus the integral of \(b_i'\) while
+charging this endpoint is at most \(d(v,z)\). Its expected charge
+is at most \(4d(v,z)/J\), proving~\eqref{eq:growth} for both ends.
+
+Try parameters \(a,b\) in intervals \(j,j+76\), respectively, for
+\(0\le j<J-76\). Use rational midpoints between successive distinct
+events, including interval ends, seed contacts and site entries into
+balls. These suffice since memberships and the sum being minimized
+are constant in each open cell. Minimize
+\[
+                        L_b-L_a+Q_a+Q_b .
+\]
+Averaging over \(j\) and both parameters cancels all but 76 terms
+at each end of the length sums. Together with~\eqref{eq:growth},
+the minimum is at most \(92h/(J-76)\le\tau C_0\).
+Also \(b/a\ge2^{75}\). Call the classes at \(a\) fine and those at
+\(b\) coarse.
+
+Use the lowest indexed original seed of each class as center, except
+that a class containing the depot always uses the depot. Compare the
+actual seed indices at every merge. Project every covered fine site
+to its fine center and leave other sites fixed. Coarse classes are
+the groups, with singleton groups treated as independent sites.
+Their centers are fixed by the projection. The image of each coarse
+class supplies its contacts. In particular a site covered only at the
+coarse level is its own contact. Compute a minimum tree on the contacts
+of each group.
+
+\step{Tree cost}
+Replace every appearance on \(H\) by its projection. Steps within a
+fine class disappear. The remaining projected steps internal to
+coarse groups have total length at most \(L_b-L_a+Q_a\).
+Every contact appears. A component of these internal steps not
+containing its center has an incident external step, since the
+projected walk is connected. Use that occurrence to charge one
+coarse diameter and connect to the center. No endpoint occurrence
+pays for two components. Thus all contact trees together cost at most
+the minimized expression.
+
+\step{Projection per crossing}
+If \(v\) is moved by \(q\), choose a seed \(i\) in its class \(A\)
+at \(a\) that covers \(v\). For \(z\) outside the resulting coarse group,
+\[
+     (b-a)w_A\le b_i(b)-b_i(a)<d(v,z),\qquad
+     d(v,q(v))\le(2a-1)w_A .
+\]
+This proves~\eqref{eq:contacts}.
+
+\subsection{A hereditary length bound}
+
+Take as \(S\) all coarse centers and the sites outside coarse groups.
+We need
+\begin{equation}\label{eq:light}
+                 \MST(T)\le 2L\,\diam T\qquad(T\subseteq S).
+\end{equation}
+The empty and singleton cases are immediate. Otherwise, if this
+failed, any ball centered in \(T\) of radius \(r=\diam T\) would be a
+candidate. Doubling its minimum tree and shortcutting to \(T\) proves
+this. Some selected ball of radius \(R\ge r\) then has center within
+\(2(r+R)\) of the candidate center, whether the candidate was accepted
+or rejected. Its fivefold ball covers \(T\). Its expanded radius at
+\(b\) is at least \((b-1)R\ge5R\). This puts all of \(T\) in one
+coarse group and contradicts the choice of \(S\).
+
+The remainder of the appendix proves the tour guarantee on this
+domain. We specialize the bounded interfaces and the laminar cut
+method of Traub, Vygen and Zenklusen~\cite[Theorem~17 and Section~5]{tvz}.
+The restriction~\eqref{eq:light} is used on every subset occurring in
+a recursion. It lets us connect an entire small-diameter block by a
+doubled tree.
+
+\subsection{Interfaces and an initial algorithm}
+
+On a nonempty \(V\subseteq S\), an interface specifies a nonempty
+set of at most \(k\) ports, an even-size subset of odd ports and a
+partition of all ports. A solution is an undirected multigraph on
+all the vertices. Its odd vertices must be exactly the prescribed ones.
+Each component must contain a port, and ports of each prescribed class
+must be connected. Different classes may merge. Isolated ports are
+allowed. We need an algorithm only for feasible inputs. A failed
+subcall may return no candidate, and every candidate is tested against
+its specified interface. Compare with any feasible graph \(F\) of
+cost \(f\). By deleting pairs of excess copies we can assume at most
+two copies per edge. When \(f=0\) the empty edge set suffices on a
+metric of distinct sites.
+
+For a factor five, enumerate all partitions coarsening the required
+one, retaining only those with an even number of odd ports per part.
+Try the actual parts induced by the components of \(F\).
+Within each part match the odd ports and compute a shortest tour
+of its ports by constant-size enumeration. The matchings cost at
+most \(f\) in total by decomposing \(F\) into odd-endpoint trails
+and cycles. After adding these matchings, Euler walks shortcut to
+port tours of total cost at most \(2f\). Add to the matchings and
+port tours a doubled minimum forest rooted at all ports. This costs
+at most another \(2f\), since contracting the ports connects \(F\).
+Use the cheapest valid candidate.
+
+\subsection{A dynamic program on a laminar family}
+
+Let the preceding round have factor \(\beta\) at all required port
+bounds. Given a laminar family of nonempty proper subsets of \(V\)
+with at most \(k\) pairwise disjoint members, consider any subfamily
+whose cuts cross at most \(q_0\) edge copies of \(F\) each.
+The chosen sets and \(V\) form an inclusion tree. Subtracting
+the immediate children at each node partitions \(V\) into remainder
+blocks. Let \(W\) be the cost of the copies of \(F\) between different
+blocks. We can achieve
+\begin{equation}\label{eq:laminar}
+                         \beta(f-W)+W .
+\end{equation}
+The subfamily and \(F\) are used for comparison only.
+
+Give every possible edge two distinct copy labels. A state for a
+set lists up to \(q_0\) crossing labels, their inside ends, and a
+required connectivity partition on these ends and its original
+ports. Treat repeated ends as marks on the same vertex. Enforce
+on each vertex the prescribed parity after counting its incident
+crossing labels as stubs. Require each internal component to contain
+a mark. The cost in the state includes internal edges only.
+
+In increasing order of sets, enumerate at most \(k\) disjoint proper
+descendant sets as children, with their states, allowing skipped
+levels and the empty choice. Include \(V\) as the final parent
+with no external labels. Check that restricting the union of boundary
+labels to the crossing edges of each listed boundary gives exactly
+its list. For the remaining vertices the ports are their original
+ports and endpoints of incident boundary edges. Their number is at
+most \(k+(k+1)q_0\). Toggle the prescribed odd set at precisely
+the endpoints with odd boundary multiplicity. Try every connectivity
+partition on the resulting ports. Call the preceding round on this
+remainder, taking the empty solution for an empty remainder. Discard
+a nonempty remainder without a port or an odd-sized target odd set.
+All port marks are on actual vertices. No stub becomes a new metric
+point.
+
+Combine child graphs, the remainder graph and each boundary edge
+whose ends now first meet in the same subtree. Buy this edge once
+even when it crosses several cuts. Outward stubs remain unpaid.
+Test the resulting parent state and store its cheapest realization,
+retaining choices for recovery. At the root test the full interface.
+
+For the comparison take the actual lists and induced connectivity
+partitions of \(F\) on every block and subtree. Any local component
+must touch a marked vertex since it must be able to reach a port
+of \(F\). Replacing a solution with one satisfying its state preserves
+every old connection between marks. A new component contains a mark
+that can follow those old connections to a mark of its parent.
+Consequently a cheaper representative remains usable, even if some
+marked classes merge. The internal costs of the blocks sum to \(f-W\).
+This proves~\eqref{eq:laminar}. All state lists, ports per call and
+numbers of children are bounded in terms of \(k,q_0\).
+
+\subsection{Finding useful families without knowing the comparison}
+
+Fix \(\delta=\tau/(8L+4)\), \(\theta=\delta/4\) and
+\(q_0=\lceil4/\delta\rceil\). For the comparison let \(b=\delta f/k\).
+Try zero and all edge lengths as thresholds, which includes the same
+light-edge set as the test \(d\le b\). Guess at most
+\(\lceil k/\delta\rceil\) copies as heavy edges, and a coarsening of
+the port partition. In the correct guesses these are the remaining
+edges of \(F\) and its component partition on the ports. Form groups
+\(G\) using all light edges and the guessed heavy copies. Require
+each group to contain a port, each class to lie in one group and each
+class to have an even number of odd ports.
+
+There is no edge of \(F\) between groups of the correct guess.
+Each group can be connected by adding light edges to \(F\), with
+total added cost over the groups at most \(kb=\delta f\), since
+\(F\) has at most \(k\) components. These additions are only a
+comparison. Run both family constructions below and the direct
+candidate. Neither the case test involving \(f\) nor the number
+of crossings in \(F\) needs to be known.
+
+\step{Expensive port connections}
+Within each group connect all ports of each guessed class by the
+usual constrained-forest growth rule~\cite{gw}. Start with singletons.
+A component containing part but not all of a class is active.
+Increase the cut prices of active components at unit rate until an
+edge between components incident to an active one becomes tight.
+Buy it and merge. Resolve tight ties one merge at a time, including
+zero-time merges. Stop when no component is active. Retain only the
+forest paths needed to connect the classes, also retaining isolated
+ports. Let \(B\) be their total cost and \(\lambda_A\) the positive
+cut prices. The positive shores are laminar, each contains a port,
+and the family across groups has width at most \(k\).
+
+All retained edges stay tight. In any growth interval contract the
+then-current components in the final purchased forest and count
+retained intercomponent edges. These form a forest. A nonisolated
+inactive component has degree at least two, because no required
+path can end across its boundary with just one of the required
+pair inside. Thus the total active degree is at most twice the
+number active. Summing the growth intervals gives
+\(B\le2\sum_A\lambda_A\). Since each positive cut must be crossed by
+the comparison and the edge budgets hold inside each group,
+\(\sum_A\lambda_A|F\cap\partial A|\le f\).
+If \(B>\delta f\), discarding cuts crossed more than \(q_0\) times
+loses at most \(f/q_0\) in cut price. The other cuts have
+\(W\ge B/2-f/q_0\ge\theta f\), by charging all their prices to the
+distinct interblock copies.
+
+\step{Large total diameter}
+Let \(D_*=\sum_G\diam G\). From a diameter endpoint in each group
+take all distance cuts between consecutive distinct distances.
+Their chains again have combined width at most \(k\). A comparison
+edge spans levels of total width at most its cost. The light additions
+show that levels with no comparison edge have total width at most
+\(\delta f\). Levels with more than \(q_0\) crossings have total
+width at most \(f/q_0\). If \(D_*>2\delta f\), the other levels
+give \(W\ge D_*-\delta f-f/q_0\ge\theta f\).
+
+\step{Both quantities small}
+On each retained port tree use one copy of every edge separating
+an odd number of prescribed odd ports on a side, and two of the
+others. Each tree has even total prescribed parity. Add two copies
+of a minimum tree in each group. These are permissible mergers of
+port classes. By~\eqref{eq:light} the whole solution costs at most
+\[
+              2B+4L D_*\le(2+8L)\delta f\le\tau f .
+\]
+This direct rule uses the hereditary length bound on the very groups
+created by the guess.
+
+\step{Rounds and complexity}
+By~\eqref{eq:laminar}, in either expensive case the next factor is at
+most \(1+(1-\theta)(\beta-1)\). Starting at five, take enough rounds
+that \(4(1-\theta)^j\le\tau\). This is a fixed constant independent
+of the number of ports. The port bound grows by at most the map
+\(k\mapsto k+(k+1)q_0\) per level. The dynamic program is polynomial
+per round, by the constant bounds and the polynomial family sizes.
+Recursive calls on remainders use one fewer round. With the depot
+as the only port and no odd vertices the final graph is connected
+and even. Euler traversal and shortcutting give the required tour.
+
+The ball enumeration uses polynomially many tree computations.
+There are at most the number of seeds minus one proper mergers,
+and each seed covers each site for the first time at most once.
+Rates are sums of initial radii. After distance denominators are
+cleared, each new event adds at most a factor equal to a rate or a
+sum of two rates to the common denominator. The bit length thus
+remains polynomial. The factors \(2^J\) and the number of doubling
+intervals are constants. The growth computation for the port forest
+uses divisions by one or two. The remaining program combines
+polynomially many integer edge prices with bounded recursion depth.
+This establishes the promised static construction.
+
+\shortsec{Recovering an out-tree}{Recovering one priced tree from balanced capacities}
+\label{app:packing}
+
+The underlying fact is a rooted arborescence packing theorem.
+See Bang-Jensen, Frank and Jackson~\cite{bfj}, the polynomial
+weighted version of Post and Swamy~\cite[Theorem~3.1 and Appendix~B]{post}
+and the rational preflow statement of Friggstad and
+Swamy~\cite[Theorem~2.3]{fs}. A balanced vector is a preflow.
+Taking total tree mass one gives the coverage needed in
+\eqref{eq:priceF}. We detail a construction for the balanced case,
+including how rational data and dispensable markers are handled.
+
+Use the single contracted source \(o'\). Parallel arcs preserve their
+original realization. The task is to obtain a rational list of
+out-trees rooted at \(o'\) of total mass one, using any arc to mass
+at most \(X_e\) and including vertex \(v\) to mass at least \(y_v\).
+Give \(o'\) coverage one. Root contraction is part of the comparison
+graph. Upon selecting a tree, restore each outgoing arc at its
+recorded contact. We need no balance identity at the separate contacts
+of a selected tree.
+
+\subsection{Splitting off a vertex}
+
+Eliminate nonsource vertices in order of nondecreasing demand.
+When eliminating \(v\), cancel its own demand. Split equal capacity
+on \(a\to v\) and \(v\to b\) into \(a\to b\), dropping loops.
+Preserve all remaining connectivity requirements. The only cuts
+that lose capacity are those separating \(v\) from both neighbors
+on their common side. For a shore \(S\) let \(d(S)\) be the outward
+capacity, equal to its inward capacity by balance. Let \(r(S)\) be
+the largest remaining demand on the side away from \(o'\), zero for
+an empty side. The constraints are \(d(S)\ge r(S)\).
+
+To see that splitting can continue, scale capacities and demands
+to integers for this argument only. Fix a positive incoming unit
+\(a\to v\). An outgoing unit \(v\to b\) is blocked precisely if some
+tight shore contains \(a,b\) and excludes \(v\).
+The tight shores containing \(a\) and excluding \(v\) are closed
+under union. Indeed for any two of them,
+\[
+ d(A)+d(B)>d(A\setminus B)+d(B\setminus A)
+\]
+since balance makes \(d\) a symmetric half-sum cut function and
+\(a\to v\) joins the intersection to the complement of the union.
+Also
+\[
+ r(A)+r(B)\le
+ \max\{r(A\cap B)+r(A\cup B),\
+                 r(A\setminus B)+r(B\setminus A)\}.
+\]
+If the source is outside both sets, use intersection and union
+when either maximum occurs in the intersection, and the differences
+otherwise. When it belongs to both, take complements. If it belongs
+to \(A\setminus B\), the relevant sides are \(A^c\) and \(B\).
+Use the differences if a maximum occurs in \(B\setminus A\), and
+intersection and union otherwise. The other case is symmetric.
+Thus for tight \(A,B\) only the intersection and union alternative
+can supply the sum. Submodularity of \(d\) forces both to be tight.
+
+If all outgoing units were blocked, the union \(Z\) of the blocking
+shores would contain \(a\) and every outgoing neighbor of \(v\).
+Then \(d(Z\cup\{v\})<d(Z)=r(Z)=r(Z\cup\{v\})\), impossible.
+This also treats splitting into a loop that is immediately discarded.
+
+\step{Rational implementation}
+For each proposed neighbor pair take the minimum of its two arc
+capacities and the least slack of a cut separating the pair from
+\(v\). To compute the latter, force the pair to one side, \(v\)
+to the other, and a demand vertex and the source to opposite sides.
+Try each demand vertex and both orientations, discarding incompatible
+requirements. Use minimum cuts after identifying forced vertices,
+subtracting the demand of the separated vertex. Include zero as
+a demand when necessary. This minimizes \(d(S)-r(S)\) because
+the largest separated demand gives the smallest difference at that cut.
+Use any positive split at its maximum permitted amount.
+Each split exhausts an incident arc or creates a tight cut blocking
+the pair permanently, since no cut value increases. No new neighbor
+of \(v\) is created. Capacities between a pair of sites can be
+aggregated with a list of their origins. There are polynomially many
+splits and all quantities stay on the original common denominator.
+
+\subsection{Reversing the splits}
+
+Begin with just the source, of mass one. When restoring a vertex,
+allocate the use of each shortcut arc among its preexisting capacity
+and the recorded split amounts. Partition the rows using that arc
+in a fixed order, cutting a row at a capacity boundary if needed.
+Expand every assigned shortcut back to its two arcs. Each old
+reachable vertex remains reachable. On each row keep a first-discovery
+out-tree, so arc usage respects the capacities and each visited
+nonsource vertex uses exactly one entering arc.
+
+If \(v\) is now present to mass \(\pi<y_v\), unused capacity entering
+it totals at least \(y_v-\pi\) by the singleton constraint before
+elimination. For an available arc \(a\to v\), the already restored
+tail \(a\) has coverage at least \(y_a\ge y_v\), or is the source.
+The mass of rows containing \(a\) and missing \(v\) is at least
+\(y_v-\pi\). Add \(v\) as a leaf on these rows, up to the unused
+capacity or the deficit, updating \(\pi\) each time. This restores
+the coverage. Each capacity batch splits at most its last row, so
+support grows additively, and all masses have polynomial bit length.
+Every mandatory vertex is in each positive-mass row.
+Nonnegative residual prices and nonnegative omission penalties then
+bound the weighted mean of~\eqref{eq:priceF} by~\eqref{eq:prizeLP}.
+Take the cheapest actual row before opening the batch.
+No extra random choice is required.
+
+\shortsec{Exact computation}{Finite certificates for continuous prices}
+\label{app:numerical}
+
+This appendix describes the computer-assisted part of the proof.
+The text profiles, their ordering and the arithmetic rules specify
+the algorithm. The price columns certify the analysis. A vehicle never
+looks up an optimal route, a future arrival or a critical point of a
+price curve. The companion provides replay instructions for the data
+and source in \thefile{certificates/}. Every optimization that
+may have been used to find tickets is outside the verification.
+
+\subsection{What the finite enumeration covers}
+
+The driver validates the profile format of Section~\ref{sec:profile}.
+It checks increasing knots from the shortest representative to \(1.5\),
+distinct sorted action identifiers per row, admissible parameters,
+mass bounds, period constraints, grid divisibility, cut support and
+the end of every file. For a band record \((j,i,k,w)\), in particular,
+\[
+    0<j\le i<k\le n_c,\quad
+    100j\le89 n_c,\quad 2000j<3(1000\rho)n_c .
+\]
+The total band mass is at most one. The input syntactic checks
+precede the native calculations. All 54 intervals are adjacent in
+the stated order. The clipped final length step still has ratio
+at most \((D_0+1)/D_0\). The first representative has its own rule.
+Thus every actual group maps to a tested schedule.
+
+Use the common clock \(S_t\) of Section~\ref{sec:profile}. Each
+length is an integer multiple of \(1/10^8\), so \(S_t r\) and
+\(S_t\rho r\) are integers. The row boundaries, cell endpoints,
+\(P_0,P_1\) and countdown grid points are clock ticks.
+For each representative enumerate the cells with positive interpolated
+ticket counts. In each cell compute the intervals~\eqref{eq:win}
+and \(q=8192t\) from~\eqref{eq:work}. A zero \(q\) produces no
+work. For each positive action we need only the 4-tuple,
+\(q\) and \(n_f\) to construct a local curve. The position of this
+curve on the countdown axis must still be computed for that cell.
+
+\subsection{The arithmetic of the local prices}
+
+Use intervals on the lattice of spacing \(2^{-43}\). A fraction is
+enclosed by floor and ceiling. Add endpoints for addition and
+subtract the opposite endpoints for subtraction. Multiply
+nonnegative intervals with outward rounding. For division by a
+positive interval reverse the two divisor endpoints. Clamp a lower
+endpoint to zero only when the true expression is nonnegative.
+The logarithm and exponential tables have argument step \(2^{-15}\).
+Each short step and final remainder uses
+\[
+ \begin{aligned}
+    u+u^2/2&\le\LL(u)\le u+u^2/(2(1-u)),\\
+    1-u+u^2/2-u^3/6&\le e^{-u}\le1-u+u^2/2 .
+ \end{aligned}
+\]
+The first enclosure follows from the power series for \(0\le u<1\),
+the second from alternating terms on a step. Use
+\(\LL(t+d)-\LL(t)=\LL(d/(1-t))\) and multiply the exponential
+factors. Monotonicity supplies the correct order at interval
+arguments. In particular, \(\exp(-u)\) takes its upper bound at the
+\emph{lower} argument. The implementation checks its argument
+ranges for all table lookups.
+
+\step{An exact choice in type 17}
+Here are the directed operations that fix the policy, independent
+of the transcendental functions used in the proof. Write \([a]\)
+for the two lattice endpoints enclosing a rational, use outward
+interval operations in the indicated order, and let \({\rm Exp}\)
+denote the two-sided table lookup just described. Compute
+\[
+ \begin{aligned}
+       p_{\rm int}&=[3u_1/400]\,[a],\qquad
+       \theta_{\rm int}={\rm Exp}(p_{\rm int}),\\
+       W&=[a]\,[1/2]-[2/3]\,
+        \max\{0,1-\theta_{\rm int}(1+p_{\rm int})\},\qquad
+       Z=\lfloor Q\,\inf W\rfloor/Q .
+ \end{aligned}
+\]
+For the lower exponential at a lattice step \(u\), round
+\(u^2/2\) down for the positive term and up for its use in the
+subtracted \(u^3/6\), rounding that last term up. Multiply lower
+factors rounding down, including the remainder. These are the
+operations of \thefile{prices.hpp}. The lower endpoint is taken
+before rounding to work units. No test of equality to an irrational
+threshold is required. Type 13 uses the integer floor of \(2Qa/3\)
+and type 19 uses \(Qa\) itself.
+
+\subsection{The continuum of possible first bills}
+
+For types 13, 17 and 19 let \(d=1-\lambda_{\rm g}\),
+\(w=1-k\) and \(A_0\) be the constant value of \(A(z)\) on \(z<b\).
+For \(z\ge b\) the second term of~\eqref{eq:roof} needs only
+\(\gamma_0 A(z)\). For \(z<b\) keep the separate term \(K_Z(z)\)
+and bound
+\begin{equation}\label{eq:cont}
+       A_0+\sup_{d\le w\le 1-k_0}
+                      \{K_{(1-w)Z}(z)-dA_0/w\}.
+\end{equation}
+At \(d=0\) use \(K_Z+A_0\), and at \(d=1-k_0\) use \(K_Z\).
+For all other cases divide the closed interval into 16 equal parts.
+All endpoints are multiples of \(1/V_d\) with
+\(V_d=3\cdot100Q\cdot16\).
+For each interval \([l,r]\) in this paragraph take upper bounds
+\(p,q\) on the values of \(K\) at both ends. By~\eqref{eq:convex}
+the chord majorizes \(K\) everywhere on this interval.
+
+If \(p\le q\), use \(q\) and the largest offset at \(r\).
+Otherwise take a downward-rounded slope magnitude
+\(m\le(p-q)/(r-l)\), an upper bound \(\bar A\ge A_0\) and
+a lower bound \(0\le D_0'\le d A_0\). Maximize
+\[
+                  p+\bar A+ml-mw-D_0'/w .
+\]
+If \(ml^2\ge D_0'\) take the left end, if \(mr^2\le D_0'\)
+take the right end. Otherwise the last two terms have maximum
+\(-2\sqrt{mD_0'}\). Use integer square root rounded down for the
+subtraction and check both adjacent squares. The final comparison
+also includes \(K_Z\). These operations majorize a continuum of
+possible bills, including negative savings.
+
+The second evaluator, \thefile{curve_check.cpp}, tests the proposed
+bound without the square-root maximization. To verify that \(C\)
+dominates the exact chord with upper endpoint estimates \(p,q\),
+put \(s=V_d w,\ L=V_dl,\ R=V_dr\). In common price units check
+\begin{equation}\label{eq:quad}
+ (p-q)s^2+\big[(C-\bar A-p)(R-L)-(p-q)L\big]s
+                          +D_0' V_d(R-L)\ge0 .
+\end{equation}
+It tests both ends, and for a convex quadratic with interior minimum
+compares four times the product of its extreme coefficients to the
+square of the middle coefficient. The two products use pairs of
+unsigned 128-bit limbs. This test is applied to each required
+readout interval at each enclosing work endpoint.
+
+\subsection{Why the work mesh covers the intervals between knots}
+
+For tickets 2 and 3 split at \(0,b-f,b-h,b,t\), dropping empty
+pieces. The exponential part of the tree price is convex on its
+piece. The two logarithm pieces in~\eqref{eq:type4}, split at \(b\),
+are separately convex. For~\eqref{eq:kernel} the plateau is constant.
+On the smooth piece with \(h=f\), twice the kernel has second
+derivative \(-4(1-f)/(1-f+u)^3\ge-36\).
+For \(h<f\), \(f\le1/2\). On \(h<u<f\),
+\[
+  \KK''(u)=\frac{2(1-b)}{(1-u)^3}-\frac1{(1-u)^2}
+       -\frac1{(1-f+u)^2}-\frac{2(b-f)}{(1-f+u)^3}\ge-24.
+\]
+For \(u<h\) the first rational term is
+\((1-b)u/[(1-h)(1-h+u)]\). Its second derivative is at least
+\(-8\). For the logarithm and last fraction use \(-4\) and
+\(-8\), respectively. Thus twice the kernel has second derivative
+at least \(-48\) on each smooth piece. Adding \(24u^2\) gives
+a convex function. A chord for the original price raised by
+\(6s^2\) suffices on an interval of length \(s\).
+
+For the last-pass price set \(T_0=1-Z\) and use the splits
+\(0,b-F_*,b-H_*,b\). The scaled arguments for any \(k\) have
+denominator at least \(T_0\). Adding \(24z^2/T_0^2\) makes each
+term convex in the work coordinate on a common smooth piece.
+The supremum and maximum preserve this property. Thus raise these
+chords by \(6s^2/T_0^2\). This argument uses endpoint estimates
+from~\eqref{eq:cont} only to bound the \emph{true} endpoint prices.
+It needs no convexity of the rounded numerical output itself.
+For type 19 split the first part at \(t-f_1,t-h_1\) and use
+\(6s^2\). The corresponding type-13 part is constant on its
+open range and the type-17 part is convex.
+
+On each nonflat piece of length \(s\), take
+\(\lceil s n_f\rceil\) subdivisions, or \(\lceil s n_f/T_0\rceil\)
+for the scaled nonflat kernel. Place interior nodes by division in
+integer \(1/Q\) ticks, rounding down. The compensation uses the
+actual length after this rounding. Use the two one-sided formulas
+separately at a jump. A plateau at \(u=f\) uses its high value.
+Round upper endpoint prices and curvature allowances up in units
+of \(2^{-27}\), and raise the left endpoint to the right one if
+necessary, making each stored chord nonincreasing. Round gross
+income down and the excess coefficient up on that same lattice.
+
+\subsection{Complete grid calculation}
+
+The required \(F\) is nonincreasing in remaining work and
+\(\zeta(v)\) nondecreasing in countdown \(v\). The value at the left
+end of a countdown bin therefore covers its interior. Evaluate its
+upper bound at all \(n_v\) left endpoints. For clarity, at \(z=t\)
+the required charge is zero. An affine run is never started at
+\(z\ge t\). A run already started can include its right endpoint at
+\(z=t\), overcharging conservatively. At a common chord endpoint
+use the side with smaller remaining work. A pause keeps work constant.
+
+\step{First calculation}
+On an active window the work in~\eqref{eq:work} increases linearly
+up to the quota. Jump from the start of a run to the last grid
+point in this window and on this chord. A run can continue to the
+closed end of its window, but a new run must start strictly before
+that end. The analogous gap can include the next window's start.
+Round the first value up and the per-bin fall down. Add the resulting
+intercept and fall to two difference arrays at entry, subtract them
+at the first excluded index and take prefix sums. Multiplying both the
+intercept and the fall by the cell width and interpolated ticket count
+before addition preserves the directed bound. Each plateau and truncated cell is
+included in this calculation.
+
+\step{Second calculation}
+The independent aggregation in \thefile{grid_check.cpp} solves the
+endpoint inequalities in the opposite direction. In clock ticks
+write \([a,b]\) for an active window, \(C\) for preceding window
+length, \(L=S_t r\), \(D=S_t/n_v\), and \(e\) for a chord end in
+work ticks. At grid index \(j\) the untruncated work is
+\(Q(jD-a+C)/L\). The last index of a run is therefore at most
+\[
+       \min\left(n_v-1,\lfloor b/D\rfloor,
+                  \left\lfloor\frac{Q(a-C)+eL}{QD}\right\rfloor\right).
+\]
+The checker uses this endpoint and accumulates second differences.
+At a change from projected value \(y\) and fall \(d\) to \(u\) and
+fall \(f\), add \(u-y\) at that index and \(y-u+d-f\) at the next.
+Two prefix sums recover the cost. It can aggregate consecutive full
+outer phase cells of the same quota when their translation is an
+integral number of countdown bins. The available windows translate
+by that stride. Equal quota ensures clipping at the horizon removes
+no work needed before the quota is reached. The initial flat hold
+extends and the final run is truncated at the horizon. A second
+difference translated \(c\) times at stride \(h\) is accumulated
+by a stride prefix sum with cancellation after \(ch\).
+In detail, use residue classes of cell numbers modulo
+\(n_a/\gcd(n_a,n_v)\). Within each class the stride is the integer
+\(h=n_v/\gcd(n_a,n_v)\). Account for the constant initial plateau
+separately. Truncated phase cells are treated separately.
+
+\step{Scaling and common price}
+Normalize the sums by the clock and ticket units and by the
+\(2^{27}\) price scale. First round to \(10^{-10}\), then apply
+\(\lambda_0\) and round to \(10^{-9}\), downwards for income and
+upwards for other costs. In units of \(10^{-9}\), maximize
+\[
+               2(F_{r,j}+B_{\ins}(v,l_r^-))-3G_r
+\]
+over representatives for each endpoint and bin. Add \(3G\)
+afterwards and compare with \(2B_e(v)\), which is nonnegative.
+Round the individual band costs upwards. The bin and band boundaries
+align because \(n_c\mid n_v\). The decreasing affine external
+piece uses the left endpoint of the bin. The resulting integer
+column is \(H_j\) in units of \(1/(2\cdot10^9)\).
+Let \(p_{\max}=\max_r(3G_r+2E_r)\) in the first integer scale.
+Then \(\gamma\) in the column scale is \(p_{\max}-3G\).
+Round \(x\bar\beta/2\) down. These are exactly the quantities
+needed in~\eqref{eq:total} and~\eqref{eq:interval}.
+
+\subsection{Identities, arithmetic range and independent checks}
+
+Each output in \thefile{outputs/} has a \thefile{PROFILE} header,
+a \thefile{CASH} line for minimum and maximum income, first minimizing
+representative and \(p_{\max}\), and a \thefile{SAMPLES} line
+with five counts. Each of two \thefile{END} lines has its endpoint,
+income from cuts, band surcharge, initial price and column sum,
+followed by a \thefile{PRICES} line with the complete vector.
+A table is accepted only after the assigned checks for the chosen
+replay mode. A summary of the full domain follows.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Length representatives, counted within each table & 914,765\\
+Active phase cells with positive ticket mass & 3,669,306,978\\
+Positive cell--ticket terms & 5,778,864,933\\
+Affine runs in the first calculation & 458,798,148,692\\
+Action and quota pairs, counted within each table & 5,582,806\\
+Distinct curves after including the mesh & 958,573\\
+Representative--countdown-bin pairs & 3,176,163,200\\
+Endpoint column entries, including the initial bins & 360,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular, 359,892 of the column entries are at positive
+countdown indices. The two grid passes use the same local price generator. To check that
+dependency separately, \thefile{credits.cpp} recomputes the scalar
+quantities and an analytic initial-bin upper bound without that
+header. On full phase cells the inner zeroth length grows at rate
+one until clipped. At most one later window is partially clipped,
+since \(m\le P_1\) in the notation of~\eqref{eq:win}. The later
+widths have all vanished by the time the zeroth width saturates.
+Thus the inner quota is nondecreasing, the outer quota nonincreasing.
+Full cells of equal quota at both ends of a range can be counted
+together. Short cells are processed separately. For the initial
+plateau with \(v=1-Z\) and \(C=dA_0\), check the derivative sign
+at the endpoints of \(2b/(v+Zw)-C/w\). An interior upper bound is
+\((2b+CZ-2\sqrt{2bCZ})/v\) by completing a square. The log bound
+in this separate check uses
+\(\LL(u)=2\sum_{j\ge0}(u/(2-u))^{2j+1}/(2j+1)\) with a geometric
+tail bound.
+
+The grid and scalar passes expose their distinct \((\text{action index},
+q)\) sets for each table. The \thefile{audit} and \thefile{full} modes require equality of
+these sets. For \thefile{curve_check.cpp}, deduplicate the scalar
+keys by actual action tuple, quota and mesh.
+The header supplies the object to be tested. Separate directed
+arithmetic checks the assigned gain, excess, work knots, all chord
+heights, their curvature corrections and~\eqref{eq:quad}.
+The exact interval calculation in \thefile{budget.py} uses integer
+fractions. For square roots in the final tape bound it squares the
+adjacent multiples of \(2^{-160}\) and uses the upper one.
+
+\step{Integer range}
+The following bounds apply to the validated profiles. We have
+\(1.5QS_t<2^{62}\). A row interpolation numerator is at most
+\(150000000\cdot10^7\). Products of directed dyadic endpoints
+are widened before multiplication. Interval endpoints are bounded
+by \(2^{57}\) in absolute value. Stored local price endpoints are
+less than \(12\cdot2^{27}\). The fixed readout denominator satisfies
+\(V_d<2^{32}\), \(4V_d/3<2^{33}\). The decreasing slope is checked
+below \(2^{58}\), so multiplying by the square of a knot numerator
+stays below \(2^{124}\). The integer root is checked against both
+adjacent squares. For the difference arrays a per-run intercept
+is at most \((n_v+1)12\cdot2^{27}\) in absolute value.
+Even allowing additions and cancellations, a bound is
+\[
+            2\cdot20001\cdot12\cdot2^{27}\cdot3S_t\cdot10^7
+                         <2^{114}.
+\]
+In the second calculation allow \(10(n_v+1)\) in place of
+\(2\cdot20001\) for transitions and their translations.
+Here \(n_v\le4000\), and this bound too is less than \(2^{114}\).
+Cancel the common price conversion factor before multiplying
+by the dilation numerator. These ranges fit signed 128-bit
+accumulators. Final interval comparisons use unbounded integers.
+The proof of coverage is the analytic reduction above. File digests
+bind its data to an edition. No floating-point search result enters
+an acceptance decision.
+
+\section*{Evidence and attribution}
+\phantomsection
+\addcontentsline{toc}{section}{Evidence and attribution}
+\markright{Evidence and references}
+
+\step{Scope}
+The sole result claimed here is Theorem~T1.
+Sections~\ref{sec:pre}--\ref{sec:run} and the appendices give the
+written argument. The finite input profiles and reproducible exact
+certificates are part of the proof. From the companion directory
+containing \thefile{certificates/}, run
+\begin{center}
+\small\verb|python3 -IB certificates/replay.py full --jobs 2|
+\end{center}
+The shorter \thefile{quick} mode reads the saved prices and checks
+the interval tests and final bounds. Only the full mode performs
+both grid passes together with the scalar and local checks.
+The trust assumptions include the stated reduction, the source
+programs, integer arithmetic, the compiler and the host.
+The certificate does not execute the theoretical route enumerations
+on arbitrary inputs. Lean formalization is incomplete. This edition
+claims no machine-checked proof of T1.
+
+\step{Technical credit}
+The static grouping, contacts and two levels of root eligibility
+also occur in the deterministic manuscript~\cite{det}. In particular,
+the first stage of type 13 adapts that early-root comparison.
+This work uses it inside a separate randomized construction with
+a measured restart. The historical relation concerns the methods
+under development, independent of the order of publication.
+The bounded-interface, forest-growth and tree-packing antecedents
+are identified where they are used.
+
+\step{Disclosure}
+This is an AI research candidate. OpenAI models in Codex developed
+the mathematics, programs, exact computations, text and figures.
+Separate AI readers checked the argument and computational materials.
+Model checks can share errors. No human proof review is claimed.
+The manuscript has not been peer reviewed. Chang Xu (LamKappa)
+set the research direction and maintains the release. No human
+mathematical authorship, institutional endorsement or priority
+is asserted.
+
+\step{Reuse}
+The original text, figures, \LaTeX{} and data are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+to the extent applicable rights are held. Original companion code is
+under the \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache
+License 2.0}. The release's license file identifies the adapted
+layout and third-party material.
+
+\clearpage
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{13}
+\raggedright
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{rank} H.~Abdi, K.~Banihashem, M.~Hajiaghayi, Z.~Huang,
+D.~Mittal and S.~Singla. As Easy as Rank One\textup{:} Optimal
+Algorithms for Matroid Secretary and Single-Sample Matroid Prophet.
+\arxiv{2611.08869v1} (2026).
+
+\bibitem{det} AI-generated research manuscript.
+\companion{A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations}.
+\thefile{online-rtsp/known-locations/v1} (2026),
+maintained by Chang Xu (LamKappa).
+
+\bibitem{known} E.~Bampis, B.~Escoffier, N.~Hahn and M.~Xefteris.
+Online TSP with Known Locations. \emph{WADS 2023}, LNCS 14079,
+65--78 (2023). \doi{10.1007/978-3-031-38906-1_5}.
+Section and theorem numbers refer to \arxiv{2210.14722v3}.
+
+\bibitem{predict} E.~Bampis, B.~Escoffier, T.~Gouleakis, N.~Hahn,
+K.~Lakis, G.~Shahkarami and M.~Xefteris.
+Learning-Augmented Online TSP on Rings, Trees, Flowers and (Almost)
+Everywhere Else. \emph{ESA 2023}, LIPIcs 274, article 12 (2023).
+\doi{10.4230/LIPIcs.ESA.2023.12}.
+
+\bibitem{bfj} J.~Bang-Jensen, A.~Frank and B.~Jackson.
+Preserving and increasing local edge-connectivity in mixed graphs.
+\emph{SIAM Journal on Discrete Mathematics} 8 (1995).
+\doi{10.1137/S0036142993226983}.
+
+\bibitem{christofides} N.~Christofides.
+Worst-case analysis of a new heuristic for the travelling salesman problem.
+1976 technical report, reprinted in \emph{Operations Research Forum}
+3, article 20 (2022). \doi{10.1007/s43069-021-00101-z}.
+
+\bibitem{matching} J.~Edmonds.
+Maximum matching and a polyhedron with 0,1-vertices.
+\emph{Journal of Research of the National Bureau of Standards B}
+69B, 125--130 (1965). \doi{10.6028/jres.069B.013}.
+
+\bibitem{ej} J.~Edmonds and E.~L.~Johnson.
+Matching, Euler tours and the Chinese postman.
+\emph{Mathematical Programming} 5, 88--124 (1973).
+\doi{10.1007/BF01580113}.
+
+\bibitem{fs} Z.~Friggstad and C.~Swamy.
+Compact, provably-good LPs for orienteering and regret-bounded
+vehicle routing. \arxiv{1708.01335v1} (2017).
+
+\bibitem{gw} M.~X.~Goemans and D.~P.~Williamson.
+A general approximation technique for constrained forest problems.
+\emph{SIAM Journal on Computing} 24, 296--317 (1995).
+\doi{10.1137/S0097539793242618}.
+
+\bibitem{lp} M.~Gr\"otschel, L.~Lov\'asz and A.~Schrijver.
+The ellipsoid method and its consequences in combinatorial optimization.
+\emph{Combinatorica} 1, 169--197 (1981).
+\doi{10.1007/BF02579273}.
+
+\bibitem{post} I.~Post and C.~Swamy.
+Linear-programming based approximation algorithms for multi-vehicle
+minimum latency problems. \arxiv{1411.4573v1} (2014).
+
+\bibitem{tvz} V.~Traub, J.~Vygen and R.~Zenklusen.
+Reducing Path TSP to TSP. \emph{SIAM Journal on Computing}
+51 (2022). \doi{10.1137/20M135594X}. Theorem and section numbers
+refer to \arxiv{1907.10376v1}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

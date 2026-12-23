@@ -1,0 +1,110 @@
+{
+  "auxiliary": {
+    "checker_versions": {
+      "credits.cpp": "9df7057d237ced6126a788076de20872a68b11f02d0075180d0ba67bd4c6bfda",
+      "curve_check.cpp": "ea4c32a2c37fbce70e9e8bbbd8ecb4274f74a9ed199bd5c24aa601c4daf91552",
+      "grid_check.cpp": "a703f21daf36f6da385d87b7cd9c672ba2313a51b36e462f3d78f6cc851eaf2c",
+      "prices.hpp": "af9f0c45eb144d9823e4a1cc3a8b1b9b647aedd6138c01b845daf181da1afa65"
+    },
+    "driver": "python3 -IB certificates/replay.py local --sanitize",
+    "qualification": "The local diagnostic preceded a change to one geometry allowance in the Python budget. The resulting exact interval report is byte-identical. The independent full replay uses the final files.",
+    "seconds": 958.7,
+    "supported_curves": 958573,
+    "test_damage_count": 26
+  },
+  "checked_kit": {
+    "bytes": 12252370,
+    "files": 118,
+    "format": "Relative paths with certificates/ prefix, sorted. Each line is SHA-256, two spaces, path and LF.",
+    "sha256": "2bf767839d9b9c9903781670893f21344e83a1dea84eda8b71f3b8cf35ac2d29"
+  },
+  "checked_outputs": "d89154c25e6c9aa53e37d29c125ebafa9e25180899679cdc9ac866e004dfef37",
+  "checked_outputs_format": "Map from edition-relative paths under certificates/outputs to lowercase file digests. Sorted UTF-8 JSON with two-space indentation and one terminal LF.",
+  "claim": "T1",
+  "edition": "online-rtsp/known-locations-expected/v1",
+  "evidence_sha256": {
+    "evidence/grid.json": "fccf79a2160aae5cc2f7289c97b99b3ea5d0f08c93374b2582480f6012bb0575",
+    "evidence/intervals.json": "a1cf28cd8771625d615936774f6d7b1ae34ba1b4dd7502df9becc8b57d99abba",
+    "evidence/local.json": "4ae829dfc97943f7d5dc816e5a9fa160b154cb30b663a247d507904c7f5f7a2f"
+  },
+  "final_coefficient": "212999970100000000012779997/100000000000000000000000000",
+  "independent_driver": {
+    "command": "CXX=clang++ nice -n 10 python3 -IB -u certificates/replay.py full --jobs 2",
+    "completed_utc": "2026-12-23T13:31:06Z",
+    "curve_keys_compared": "per-profile equality of scalar and independent grid key sets",
+    "damaged_inputs_rejected": 26,
+    "elapsed_wall_seconds": 6854.0,
+    "exit_code": 0,
+    "kit_sha256": "2bf767839d9b9c9903781670893f21344e83a1dea84eda8b71f3b8cf35ac2d29",
+    "output_map_sha256": "d89154c25e6c9aa53e37d29c125ebafa9e25180899679cdc9ac866e004dfef37",
+    "profile_count": 54,
+    "role": "Additional AI reader who did not write the paper or either grid implementation. Same host, isolated copy with a fresh temporary directory.",
+    "started_utc": "2026-12-23T11:36:52Z",
+    "status": "success",
+    "unchanged_inputs": true,
+    "workers": 2
+  },
+  "independent_grid": "grid.json",
+  "independent_tests": {
+    "diagnostic_cases": [
+      "wrong_version",
+      "overflow_literal",
+      "wrong_time_grid",
+      "oversized_ticket_set",
+      "illegal_fraction",
+      "bad_action",
+      "band_beta_outside",
+      "wrong_first_knot",
+      "duplicate_action_index",
+      "ticket_sum_excess",
+      "trailing_token",
+      "truncated_record",
+      "output_profile_swap",
+      "interior_price_redistribution"
+    ],
+    "modes": "AI review of arguments, independently implemented grid aggregation and exact scalar, curve and budget checks. The aggregators share prices.hpp.",
+    "positive_time_output_entries": 359892
+  },
+  "limits": "The full factorial route enumeration was not run. Only the proof certificate is recomputed. User input is an arbitrary calendar fixed independently of the private tape.",
+  "original_replay": {
+    "compiler": [
+      "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+      "Target: arm64-apple-darwin24.6.0"
+    ],
+    "completed_utc": "2026-12-23T12:52:27+00:00",
+    "elapsed_wall_seconds": 6328.572,
+    "method": "One native run per frozen profile, byte comparison of the seven lines, no signed overflow, integer division or shift diagnostic.",
+    "options": [
+      "-std=c++17",
+      "-O3",
+      "-fsanitize=signed-integer-overflow,integer-divide-by-zero,shift",
+      "-fno-sanitize-recover=all"
+    ],
+    "output_map_sha256": "d89154c25e6c9aa53e37d29c125ebafa9e25180899679cdc9ac866e004dfef37",
+    "platform": "macOS 15.7.4 arm64",
+    "profile_count": 54,
+    "sources_sha256": {
+      "prices.hpp": "af9f0c45eb144d9823e4a1cc3a8b1b9b647aedd6138c01b845daf181da1afa65",
+      "verify.cpp": "f7afe7e32d5bcbb8216185c67a1a21fefea098ad0c8c366b040adc7c117a45b6"
+    },
+    "started_utc": "2026-12-23T11:06:59+00:00",
+    "status": "success",
+    "workers": 2
+  },
+  "paper": {
+    "claim_count": 1,
+    "clean_rebuild": "identical PDF from one TeX file",
+    "compiler": "pdfTeX 1.40.29, TeX Live 2026",
+    "figures": 5,
+    "lemmas": 8,
+    "pages": 48
+  },
+  "slack_to_target": "29899999999987220003/100000000000000000000000000",
+  "sources": {
+    "examples.py": "24040e8241f9b45d10bc205d9d3af6a35a28b8847f71da7d067bb9f575ec9e90",
+    "paper.pdf": "fe9b75d0433cce87a2de6c97706ed6a3bce8b7ce2ec0b61d89573c367a1d2f69",
+    "paper.tex": "d12236d396368dadb3d8528625fa4b1ce4e894566f62c71ed33cea8f40281e59"
+  },
+  "statement": "paper.tex#L255-L267",
+  "status": "Written proof and exact certificate. Lean formalization is incomplete. AI research candidate without human proof review or peer review."
+}
