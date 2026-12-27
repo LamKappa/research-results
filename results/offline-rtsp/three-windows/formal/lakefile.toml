@@ -1,0 +1,5 @@
+name = "research"
+defaultTargets = ["Candidate"]
+
+[[lean_lib]]
+name = "Candidate"

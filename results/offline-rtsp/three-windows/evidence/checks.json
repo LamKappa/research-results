@@ -1,0 +1,140 @@
+{
+  "all_printed_roots_agree": true,
+  "author": {
+    "audit": {
+      "completed_utc": "2026-12-26T14:47:30.164845+00:00",
+      "exit": 0,
+      "seconds_with_queue": 6091.187
+    },
+    "clean_build": {
+      "completed_utc": "2026-12-26T13:50:20.799086+00:00",
+      "exit": 0,
+      "seconds_with_queue": 3065.036
+    },
+    "fresh_kernel_replay": {
+      "completed_utc": "2026-12-26T14:54:15.707034+00:00",
+      "exit": 0,
+      "seconds_with_queue": 3822.438
+    },
+    "incremental": {
+      "completed_utc": "2026-12-26T15:23:34.651317+00:00",
+      "exit": 0,
+      "seconds_with_queue": 475.181
+    },
+    "three_expected_rejections": {
+      "completed_utc": "2026-12-26T15:15:38.965484+00:00",
+      "exit": 1,
+      "seconds_with_queue": 289.796
+    },
+    "types": {
+      "completed_utc": "2026-12-26T15:10:48.379425+00:00",
+      "exit": 0,
+      "seconds_with_queue": 438.645
+    },
+    "version": {
+      "completed_utc": "2026-12-26T15:03:29.314186+00:00",
+      "exit": 0,
+      "seconds_with_queue": 958.803
+    }
+  },
+  "description": "Selected facts from the two builds of the same inputs. Times include local queue waits.",
+  "edition": "offline-rtsp/three-windows/v1",
+  "imports": {
+    "checked_local_names": {
+      "Offline2087.Parametric.both_sides": 818,
+      "Offline2087.Parametric.direct_search": 2576,
+      "Offline2087.Parametric.direct_window": 3000,
+      "Offline2087.Parametric.endRange": 167,
+      "Offline2087.Parametric.solution": 206,
+      "Offline2087.descendant_variant": 12833,
+      "Offline2087.threeWindows": 1289,
+      "Offline2087.three_windows": 12678,
+      "Offline2087.withDescendants": 1310
+    },
+    "commit": "ce029784e2efebfb5118b05ed28d7cecb7ed66de",
+    "identical_modules": 199,
+    "manifest_sha256": "9fdef4f33bd70e9f53659d5ab056512c2aa376169c2f2e488a7e6c39121c3f6f",
+    "modules_reached_in_each_principal_declaration": 178,
+    "reused_from": "online-rtsp/known-locations/v1"
+  },
+  "independent": {
+    "additional_projections": 4,
+    "axiom_sets": [
+      {
+        "axioms": [],
+        "count": 21
+      },
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "count": 393
+      },
+      {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "count": 20
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "count": 1
+      }
+    ],
+    "build_exit": 0,
+    "cache_disabled": true,
+    "declarations": 435,
+    "finished_utc": "2026-12-26T14:41:01.081813+00:00",
+    "inspection_exit": 0,
+    "inspection_seconds_with_queue": 864.0284377500066,
+    "jobs": 599,
+    "local_modules_built": 598,
+    "program_projections": 2,
+    "questions": 36,
+    "same_host_and_toolchain": true,
+    "second_leanchecker": false,
+    "seconds_with_queue": 6038.733689040993,
+    "separate_empty_build": true,
+    "unchanged_after_build": true
+  },
+  "index_sha256": {
+    "inputs.txt": "84ead77a4f6f56ef1325df16fcf55215c9a46da63d0f0c6e169b7e93a5643de2",
+    "roots.tsv": "37e6568d0ebb18d8c4d8a291d3623a900efb0c58f789a34dc2a9804e1c51ba43",
+    "shared.tsv": "b8d4dfc72c3c4ea20925529e291ff0b9c043e9e24d32e725527f4a1f783926fa"
+  },
+  "inputs": {
+    "config": {
+      "count": 3,
+      "path_sensitive": "b7a9eb0a4ab4c9228558f789b1e839f2db8d11ca46ae8a96fcfc46f3c357fe6c",
+      "portable": "003cc7c65e0b9de9c5c1188707b70af1ded447bb1a2ec724806368afdb5fc84a"
+    },
+    "project": {
+      "count": 601,
+      "path_sensitive": "2eab348a1c2b1a9ed7f145dc27f65395df6a26b4721299c34a6b6e5e23df9be2",
+      "portable": "84ead77a4f6f56ef1325df16fcf55215c9a46da63d0f0c6e169b7e93a5643de2"
+    },
+    "sources": {
+      "count": 598,
+      "path_sensitive": "24e01d97e0a7bc2983a15e7a0e7b1c117def6daa0fd9b0c60fc8fbae86284609",
+      "portable": "8949f0c4bf8909d0d10bf021d796a2098e6eab93c2ef105c72c1db88039e52d4"
+    }
+  },
+  "printed_roots": 151,
+  "toolchain": {
+    "Lake": "5.0.0-src+eb6cafb",
+    "Lean": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "external_packages": [],
+    "platform": "arm64, macOS 15.7.4, Darwin 24.6.0"
+  },
+  "transitive_axioms_for_each_printed_root": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
