@@ -95,7 +95,7 @@ The algorithm uses at most **256 private fair bits**. Each tape gives a feasible
 
 If each list has at most **m** entries and the ratio of its largest to smallest entry is at most **μ**, the optimal deterministic and randomized competitive ratios both have order **min(m, μ)**. The algorithm needs neither bound in advance. For **operation flow time scheduling** with **gradually revealed jobs**, only the current operation is visible. The competitive ratio grows at most linearly with the number of operations per job.
 
-[Paper (PDF)](results/online-flow-time/paper/paper.pdf) · [LaTeX](results/online-flow-time/paper/paper.tex) · [Lean theorem](results/online-flow-time/paper/formal/OFT/Main.lean#L45) · [Verification](results/online-flow-time/paper/verification.md) · [Research path](results/online-flow-time/README.md#ai-research-path) · [Model and prior work](results/online-flow-time/README.md)
+[Paper (PDF)](results/online-flow-time/paper/paper.pdf) · [Hexagon 2612.07077v1](https://hexagonmath.org/2612.07077v1) · [LaTeX](results/online-flow-time/paper/paper.tex) · [Lean theorem](results/online-flow-time/paper/formal/OFT/Main.lean#L45) · [Verification](results/online-flow-time/paper/verification.md) · [Research path](results/online-flow-time/README.md#ai-research-path) · [Model and prior work](results/online-flow-time/README.md)
 
 ## [Optimal Rules for Online Bin Packing with Dispatch Deadlines](results/online-bin-packing/dispatch-deadlines/README.md)
 
