@@ -2,7 +2,7 @@
 
 **[A 5/2-Competitive Algorithm for Closed Online TSP with Unknown Locations](unknown-locations/README.md)** · v1 · AI research candidate
 
-[Paper (PDF)](unknown-locations/paper.pdf) · [LaTeX](unknown-locations/paper.tex) · [Lean theorem](unknown-locations/formal/Result.lean#L75) · [Verification](unknown-locations/verification.md) · [Model](unknown-locations/model.md) · [Contributions](unknown-locations/AI.md) · [History](unknown-locations/CHANGELOG.md)
+[Paper (PDF)](unknown-locations/paper.pdf) · [Hexagon 2612.07079v1](https://hexagonmath.org/2612.07079v1) · [LaTeX](unknown-locations/paper.tex) · [Lean theorem](unknown-locations/formal/Result.lean#L75) · [Verification](unknown-locations/verification.md) · [Model](unknown-locations/model.md) · [Contributions](unknown-locations/AI.md) · [History](unknown-locations/CHANGELOG.md)
 
 ## What arrives online?
 

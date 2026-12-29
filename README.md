@@ -71,7 +71,7 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 
 For this closed online traveling salesman problem (OLTSP), the return requirement matches the homing objective (H-OLTSP). A deterministic algorithm achieves **5/2** on arbitrary finite inputs in polynomial total bit time. A static approximation ratio ρ yields 1 + ρ under the paper's assumptions. A separate **29/12** guarantee requires at most two distinct release times.
 
-[Paper (PDF)](results/online-tsp/unknown-locations/paper.pdf) · [LaTeX](results/online-tsp/unknown-locations/paper.tex) · [Lean theorem](results/online-tsp/unknown-locations/formal/Result.lean#L75) · [Verification](results/online-tsp/unknown-locations/verification.md) · [Research path](results/online-tsp/README.md#ai-research-path) · [Model and prior work](results/online-tsp/README.md)
+[Paper (PDF)](results/online-tsp/unknown-locations/paper.pdf) · [Hexagon 2612.07079v1](https://hexagonmath.org/2612.07079v1) · [LaTeX](results/online-tsp/unknown-locations/paper.tex) · [Lean theorem](results/online-tsp/unknown-locations/formal/Result.lean#L75) · [Verification](results/online-tsp/unknown-locations/verification.md) · [Research path](results/online-tsp/README.md#ai-research-path) · [Model and prior work](results/online-tsp/README.md)
 
 ## [A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations](results/online-rtsp/known-locations/README.md)
 
