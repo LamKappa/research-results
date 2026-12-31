@@ -17,7 +17,7 @@ Fourteen entries in thirteen papers. Each result is an AI research candidate wit
 | **[Online TSP · known locations, randomized](#a-randomized-213-competitive-algorithm-for-closed-online-tsp-with-known-locations)** | **2.13 in expectation** for each fixed release schedule | [PDF](results/online-rtsp/known-locations-expected/paper.pdf) | [Checks · Lean incomplete](results/online-rtsp/known-locations-expected/verification.md) |
 | **[Online flow time](#online-flow-time-with-finite-lists-of-processing-times)** | **Θ(min(m, μ))** for finite lists of possible job sizes | [PDF](results/online-flow-time/paper/paper.pdf) | [Lean · T1](results/online-flow-time/paper/formal/OFT/Main.lean#L45) |
 | **[Online bin packing](#optimal-rules-for-online-bin-packing-with-dispatch-deadlines)** | **16/7** · First-Fit with dispatch deadlines | [PDF](results/online-bin-packing/dispatch-deadlines/paper.pdf) | [Lean · 1–7](results/online-bin-packing/dispatch-deadlines/formal/Candidate/Dispatch.lean) |
-| **[Integer 3SUM](#all-target-integer-3sum-on-the-word-ram-with-counts-signed-sums-and-witnesses)** | Counts, signed sums and witnesses on the **Word RAM** | [PDF](results/3sum/word-ram/paper.pdf) | [Lean · W1](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) |
+| **[Integer 3SUM · Word RAM](#deterministic-all-target-integer-3sum-on-the-word-ram-via-rectangular-tensor-rank)** | **O(n<sup>1.8158</sup>)** time with counts, signed sums and witnesses | [PDF](results/3sum/word-ram/paper.pdf) | [Lean · All targets](results/3sum/word-ram/formal/BOne/WordRAM.lean#L20) |
 | **[Real 3SUM](#real-3sum-on-the-additive-real-ram-via-prescribed-matrix-entries)** | All-target search on the **additive Real RAM** | [PDF](results/3sum/real-ram/paper.pdf) | [Lean · R, D, S](results/3sum/real-ram/formal/RealT4/Paper.lean) |
 | **[Integer MinConv](#integer-min-plus-convolution-with-unbounded-integer-registers)** | Minima and tie counts on **unbounded integer registers** | [PDF](results/min-plus-convolution/integer-registers/paper.pdf) | [Lean · A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) |
 
@@ -103,13 +103,13 @@ If each list has at most **m** entries and the ratio of its largest to smallest 
 
 [Paper (PDF)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [Hexagon 2612.03502v1](https://hexagonmath.org/2612.03502v1) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Verification](results/online-bin-packing/dispatch-deadlines/verification.md) · [Research path](results/online-bin-packing/README.md#ai-research-path) · [Prior work](results/online-bin-packing/README.md)
 
-## [All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses](results/3sum/word-ram/README.md)
+## [Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank](results/3sum/word-ram/README.md)
 
-**Short-word Word RAM.** For each original target position, count all matching pairs of source indices, sum their signed weight products and return one matching pair if any exists. Repeated values retain their positions. A signed sum of zero can still have a witness.
+**Short-word Word RAM.** For every target position in three integer lists, one deterministic run returns the number of matching index pairs, the sum of their signed weight products and a witness when a match exists. The keys and weights are polynomially bounded integers. The program uses no Real RAM operations.
 
-For three lists of at most $n$ polynomially bounded integers and polynomially bounded integer weights, the same deterministic run takes $O(n^{1.8357})$ worst-case time and $O(n^{1.663})$ writable words, including the output. The program uses no Real RAM operations.
+The worst-case bounds are $O(n^{1.8158})$ time and $O(n^{1.62883})$ writable words, including output. A separate program handles the single-list version with three distinct indices under the same bounds.
 
-[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [Hexagon 2612.05326v1](https://hexagonmath.org/2612.05326v1) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean proof](results/3sum/word-ram/formal/Word3/Theorem.lean#L13) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Comparison with Liu and related work](results/3sum/word-ram/README.md#comparison-with-prior-work)
+[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean theorem](results/3sum/word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Compare results](results/3sum/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1)
 
 ## [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)
 

@@ -1,82 +1,161 @@
-"""Prepare an isolated replay of the pinned Word RAM proof.
+"""Assemble or verify a fresh, local Lean tree from the B1 source lock.
 
-Only the source text enumerated in the two manifests enters the new
-directory. No package configuration or proof code is run by this tool.
-Use Python 3.10 or later. See README.md for Lake commands.
+Adapted for the public v2 package. The local and external inputs have separate locks.
+
+Usage:
+    python3 -BI prepare.py /new/path --oai /pinned/openai-math/lean
+    python3 -BI prepare.py /new/path --check
+
+The optional --profile F01 selects the two main algorithms only.
+No network reads, dependency resolution, proof commands or file replacements.
+Python 3.10 or newer.
 """
-from __future__ import annotations
-
 import argparse
-import hashlib
+from hashlib import sha256
 import json
-import re
 from pathlib import Path
-from urllib.request import urlopen
+import re
 
-ROOT = Path(__file__).resolve().parent
-PIN = "d8a83e95f2784780115951f4e26343f0de305676"
-RAW = "https://raw.githubusercontent.com/openai/math/" + PIN + "/lean/"
-
-
-def encode(value):
-    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False) + "\n").encode()
+HERE = Path(__file__).resolve().parent
+OWN = "8ca0c18f9fde69e90b3c582e20ef364bbdd4e8ce48b4f0bedc7b0f87e3823efa"
+PUBLIC = "efefff1da0d46864bc433396ce885aff72c5bf18877829ab25a3d783836b360a"
+PATH = re.compile(r"(?:lean-toolchain|lakefile\.toml|lake-manifest\.json|(?:BOne|Word3|OAI)(?:/[A-Za-z0-9_]+)+\.lean)")
 
 
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
+def digest(block):
+    return sha256(block).hexdigest()
 
 
-def check(data, expected, label):
+def fail(message):
+    raise SystemExit(message)
+
+
+def read(base, name, expected):
+    current = base
+    for segment in Path(name).parts:
+        current = current / segment
+        if current.is_symlink():
+            fail("Unexpected symbolic link: " + name)
+    if not current.is_file():
+        fail("Missing regular file: " + name)
+    data = current.read_bytes()
     if digest(data) != expected:
-        raise SystemExit("SHA-256 mismatch for " + label)
+        fail("SHA-256 mismatch: " + name)
     return data
 
 
+PROFILES = {
+    "F01": {
+        "exclude": [
+            "BOne/GridAccess.lean",
+            "BOne/GridAll.lean",
+            "BOne/GridArity.lean",
+            "BOne/GridLengths.lean",
+            "BOne/GridPowers.lean",
+            "BOne/GridQuantifiers.lean",
+            "BOne/GridReplay.lean",
+            "BOne/GridRows.lean",
+            "BOne/GridRunStandalone.lean",
+            "BOne/GridSource.lean",
+            "BOne/GridTape.lean",
+            "BOne/GridTheorem.lean",
+            "BOne/GridTotal.lean",
+            "BOne/ReviewB1.lean",
+            "BOne/RightScore.lean",
+            "BOne/RoleFlip.lean",
+            "BOne/RoleOutput.lean",
+            "BOne/ScoredRows.lean",
+            "BOne/TwoOrders.lean",
+            "BOne/Verification.lean"
+        ],
+        "lean_modules": 1625,
+        "root": "BOne.Replay",
+        "sha256": "8543b8b7356bfaa50b64e11ce28d5500e943dff31df9ce87a400256969ec2143"
+    },
+    "G02": {
+        "exclude": [],
+        "lean_modules": 1645,
+        "root": "BOne.ReviewB1",
+        "sha256": "0145c635c1d741d4266d673753d8d93002888da7e8d8c1e22face88c1739f60d"
+    }
+}
+
+
+def selection(profile):
+    own = json.loads(read(HERE, "inputs.json", OWN))
+    upstream = json.loads(read(HERE, "oai.json", PUBLIC))
+    if len(own) != 1322 or not all(k.startswith("formal/") for k in own):
+        fail("Incorrect project input list")
+    public = upstream["files"]
+    if len(public) != 326 or not all(k.startswith("OAI/") for k in public):
+        fail("Incorrect external input list")
+    spec = PROFILES[profile]
+    entries = {k.removeprefix("formal/"): v for k, v in own.items()}
+    if entries.keys() & public.keys():
+        fail("Ambiguous module")
+    entries.update(public)
+    for k in spec["exclude"]:
+        del entries[k]
+    if any(not PATH.fullmatch(n) for n in entries):
+        fail("Malformed input path")
+    if len(entries) != spec["lean_modules"] + 3:
+        fail("Wrong number of files")
+    serial = "".join(f"{entries[k]}  {k}\n" for k in sorted(entries))
+    if digest(serial.encode()) != spec["sha256"]:
+        fail("Mismatched input-set identity")
+    return entries, spec
+
+
+def validate(root, entries):
+    if not root.is_dir():
+        fail("Destination is not a directory")
+    for k, v in entries.items():
+        read(root, k, v)
+    # A separate audit driver belongs outside the staged project.
+    found = set()
+    for path in root.iterdir():
+        if path.name == ".lake":
+            continue
+        if path.is_symlink():
+            fail("Unexpected link: " + path.name)
+        if path.is_dir() and path.name not in ("OAI", "Word3", "BOne"):
+            fail("Unexpected directory: " + path.name)
+        for item in path.rglob("*") if path.is_dir() else (path,):
+            if item.is_symlink():
+                fail("Unexpected link: " + str(item))
+            if not item.is_dir():
+                found.add(item.relative_to(root).as_posix())
+    if found != set(entries):
+        fail("Extra input: " + ", ".join(sorted(found - set(entries))[:3]))
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("destination", type=Path, help="new, separate working directory")
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--from-source", type=Path, help="the lean/ folder of the pinned checkout")
-    group.add_argument("--fetch", action="store_true", help="read pinned source files over HTTPS")
-    parser.add_argument("--expect-lean", help="expected hash of the Lean and Lake inputs")
-    args = parser.parse_args()
-    dest = args.destination.resolve()
-    if dest.exists() or ROOT in dest.parents:
-        raise SystemExit("Use a fresh path outside the source directory.")
-    own = json.loads((ROOT / "inputs.json").read_text(encoding="utf-8"))
-    oai = json.loads(check((ROOT / "oai.json").read_bytes(),
-                           "8d41683aa0bb01f6434d1a55c7f5e3936240fc79873bfed64a49076dfaac865f",
-                           "oai.json"))
-    fingerprint = digest(encode(own))
-    if args.expect_lean and args.expect_lean != fingerprint:
-        raise SystemExit("Wrong proof input fingerprint.")
-    if oai["revision"] != PIN or oai["url_prefix"] != RAW or len(oai["files"]) != 251:
-        raise SystemExit("Wrong upstream pin or inventory.")
-    files = {}
-    for key, sha in own.items():
-        if not re.fullmatch(r"formal/(?:lean-toolchain|lakefile\.toml|lake-manifest\.json|Word3(?:/[A-Za-z0-9_]+)?\.lean)", key):
-            raise SystemExit("Unexpected input name " + key)
-        name = key.removeprefix("formal/")
-        files[name] = check((ROOT / name).read_bytes(), sha, key)
-    for name, sha in oai["files"].items():
-        if not re.fullmatch(r"OAI/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean", name):
-            raise SystemExit("Unexpected external input name " + name)
-        if args.from_source:
-            data = (args.from_source / name).read_bytes()
-        else:
-            with urlopen(RAW + name, timeout=60) as response:
-                data = response.read()
-        files[name] = check(data, sha, name)
-    dest.mkdir(parents=True, exist_ok=False)
-    for name, data in files.items():
-        path = dest / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("xb") as output:
-            output.write(data)
-        check(path.read_bytes(), digest(data), name)
-    print("Lean and Lake inputs", fingerprint)
-    print("External source", PIN, len(oai["files"]), "modules")
-    print("Prepared", len(files), "files")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("destination", type=Path)
+    cli.add_argument("--profile", choices=["F01", "G02"], default="G02")
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--oai", type=Path, help="the pinned OpenAI Math lean/ directory")
+    mode.add_argument("--check", action="store_true", help="rehash an already prepared tree")
+    args = cli.parse_args()
+    if args.destination.is_symlink():
+        fail("Destination must not be a symbolic link")
+    root = args.destination.resolve()
+    entries, spec = selection(args.profile)
+    if not args.check:
+        source = args.oai.resolve(strict=True)
+        if not source.is_dir() or root.exists() or HERE.parent in root.parents or source in root.parents:
+            fail("Use a valid lean/ source and a fresh destination outside both source trees")
+        # Check every input before creating any output.
+        data = {k: read(source if k.startswith("OAI/") else HERE, k, v)
+                for k, v in entries.items()}
+        root.mkdir(parents=True, exist_ok=False)
+        for name, content in data.items():
+            path = root / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            with path.open("xb") as out:
+                out.write(content)
+    validate(root, entries)
+    print(f'{args.profile}  {spec["sha256"]}  {len(entries)} files  +{spec["root"]}')
 
 
 if __name__ == "__main__":

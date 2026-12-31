@@ -1,3 +1,7 @@
-## v1 · initial · 21 December 2026
+## v2 · improvement · 31 December 2026
 
-First release of [Theorem W1](paper.pdf#page=1). One deterministic short-word Word RAM program returns counts, signed sums and witnesses for all original target positions under simultaneous worst-case time and workspace bounds. The [verification record](verification.md) covers the paper-to-Lean correspondence, the independent AI replay and its limits. The [Real RAM paper](../real-ram/README.md) has its own version history.
+This edition improves the simultaneous time and workspace bounds for all targets and covers three distinct positions in a single list. The additive Real RAM paper has its own entry.
+
+[Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/BOne/WordRAM.lean#L20) · [Verification](verification.md)
+
+[Previous edition](https://github.com/LamKappa/research-results/blob/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1)

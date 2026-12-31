@@ -1,56 +1,68 @@
 # All-target integer 3SUM on the Word RAM
 
-**AI research candidate · 3sum/word-ram/v1.** The program uses signed integers with a fixed logarithmic word bound. The Real RAM work motivated the question about prescribed entries. Its large real registers are outside this model. Solid arrows trace the techniques carried into the proof and its cost analysis. Dashed arrows indicate motivation or revisions. The graph describes research decisions. Execution order is given in the paper.
+**3sum/word-ram/v2 · AI research candidate.** This route uses bounded integer words on the Word RAM. No Real RAM packing is used. Solid arrows track retained techniques and proof dependencies. Dashed arrows mark changes of approach or feedback from checks.
 
 ```mermaid
 flowchart TD
-    subgraph S1["1 · Recast the requested entries"]
-        Real["Prescribed entries<br/>on the Real RAM"]
-        Long["Separated powers<br/>outgrow a short word"]
-        Direct["Liu's site layouts<br/>and corrections"]
-        Merge["Merge by level<br/>Identify extra terms"]
-        Hash["Hash rows and<br/>collision cleanup"]
-        Rank["Count nonzero minors<br/>in projected cells"]
-        Real -.-> Long
-        Direct --> Merge
-        Long -.->|redesign| Merge
-        Hash --> Rank
+    subgraph S1["1 · Limit the corrections"]
+        Liu["Yilin Liu<br/>Shift sites and correct"]
+        He["Tao He<br/>Signed boxes and<br/>seven positions"]
+        Masks["Fix mask frequencies<br/>Bound both moments"]
+        Error["Extra front width<br/>in a trial cost"]
+        Cost["Use reverse views<br/>at coincident sites"]
+        Liu --> He
+        He --> Masks
+        Masks --> Cost
+        Error -.->|repair| Cost
     end
-    subgraph S2["2 · Filters"]
-        Eval["Count returns first<br/>Expand after screening"]
-        Cells["Bound distinct residuals<br/>per retained cell"]
-        Gap["A wrong carry can<br/>preserve the sum"]
-        Blocks["Reuse padded buffers<br/>across tail frequencies"]
-        Score["Test squared errors<br/>with unit weights"]
-        Eval --> Blocks
-        Cells --> Score
-        Gap -.->|avoid repeats| Score
+    subgraph S2["2 · Bound the dense product"]
+        Old["Word RAM v1<br/>Shared header"]
+        Rank["Alman and coauthors<br/>Rectangular rank bound"]
+        Format["Allow high keys to move<br/>Use the three dimensions"]
+        Batch["Batch by rank prefix<br/>Read requested cells"]
+        Fixed["Choose one power<br/>Clear denominators"]
+        Old -.->|replace| Format
+        Rank --> Format
+        Format --> Fixed
+        Fixed --> Batch
     end
-    subgraph S3["3 · Prove the joint Word RAM bounds"]
-        Schedule["Charge the shift scan<br/>and column writes"]
-        Sums["Signed sums, counts<br/>and original indices"]
-        Run["One program in Lean<br/>Time and peak space"]
-        Schedule --> Run
-        Sums --> Run
+    subgraph S3["3 · Recover positions"]
+        Grid["Compute the colored grid<br/>and remove extra terms"]
+        Prev["Word RAM v1<br/>Projection and<br/>residual moments"]
+        Joint["Counts, signed sums<br/>and original witnesses"]
+        Grid --> Joint
+        Prev --> Joint
     end
-    Merge --> Eval
-    Rank --> Cells
-    Blocks --> Schedule
-    Score --> Sums
+    subgraph S4["4 · Check the same run"]
+        Premise["Conditional reduction<br/>Rank still assumed"]
+        Acute["Prove the rational<br/>rank case in Lean"]
+        Single["Correct overlaps<br/>Separate three positions"]
+        Result["Word RAM bounds checked<br/>Three lists and one list"]
+        Premise -.->|discharge| Acute
+        Acute --> Result
+        Single --> Result
+    end
+    Cost --> Grid
+    Batch --> Grid
+    Joint --> Premise
+    Joint --> Single
     classDef reuse fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef candidate fill:#f3e8ff,stroke:#9333ea,color:#581c87
     classDef broken fill:#fee2e2,stroke:#dc2626,color:#991b1b
     classDef turn fill:#fff1cd,stroke:#bf8b24,color:#634300
     classDef verified fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class Real,Direct,Hash reuse
-    class Merge,Rank,Cells candidate
-    class Long,Gap broken
-    class Eval,Score,Blocks,Schedule turn
-    class Run verified
+    class Liu,He,Old,Rank,Prev reuse
+    class Masks,Joint,Premise candidate
+    class Error broken
+    class Cost,Format turn
+    class Result verified
 ```
 
 ## Evidence
 
-- **Starting points.** The [Real RAM paper, Section 3](https://github.com/LamKappa/research-results/blob/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram/paper.pdf#page=3) supplied the prescribed-entry question. The integer work retained the row-selection and cleanup approach discussed by [Wang, Sections 4–5](https://github.com/Wang-jiong-han/3sum-weighted-cache/blob/e1ae71db2231f172c6541820e2ce0a54aa14fc64/paper/weighted-caching-3sum.pdf). [Liu's sites and corrections](https://hexagonmath.org/2612.02029v1), [the variance argument](https://hexagonmath.org/2612.01673v1) and [Zhou's spectral geometry](https://arxiv.org/abs/2611.38525v3) inform the evaluator.
-- **Changes.** We made [the group-length test](../formal/Word3/ProbeStages.lean) part of row selection. It limits expansion even on trials that fail the subsequent rank test. [Digit carries](../formal/Word3/Carry.lean) and [unit-weight recovery](../formal/Word3/Zero.lean) separate genuine matches from false passes, even with signed cancellation. These transitions are a team retrospective. The arrows do not date discoveries.
-- **Verification.** A shift matrix exists at every size. Its entries also have to be computed within the time bound. The [explicit traversal](../formal/Word3/ShiftOrder.lean) and [matrix writer](../formal/Word3/ShiftBuild.lean) compute it before row selection. The [column program](../formal/Word3/MainProduce.lean), [carry sweep](../formal/Word3/MainTour.lean) and [zero-start composition](../formal/Word3/MainBoot.lean) lead to [the joint statement](../formal/Word3/Theorem.lean#L13). See [the paper](../paper.pdf) and [checks and limits](../verification.md).
+- [Liu, Section 6](https://hexagonmath.org/pdf/2612.02029v1#page=9) and [He’s account](https://github.com/HtBest/3sum-bound/blob/1fb7e2da07506d887db997e453af2853ae2c047e/README.md#L23-L84) trace displacement, masks and signed grouping. The [box coefficients](https://github.com/josephbebel/3sum-egret-transfer/blob/dbba2b556222d784632faf652b020c89a65c78e5/Submission/Shell/Boxes.lean#L12-L29) are also in Tao He’s code in Bebel’s repository. We retained the masks and changed their [multiplicities](../formal/BOne/Seven.lean#L20-L25). We already used reverse views when a trial calculation charged the front width twice. The repair corrected the cost estimate. The [paper](../paper.pdf), Sections 5 and 7, gives the corrected count and its cost.
+- In v1 the [left and output legs shared a header](https://github.com/LamKappa/research-results/blob/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram/paper.tex#L781-L786). We removed that restriction by applying the [rectangular bound](https://hexagonmath.org/pdf/2612.05793v1#page=4). Rank-prefix batching was already in an earlier draft of this second article. The [finite rank table](../formal/BOne/Format.lean#L65-L74) and [batched implementation](../formal/BOne/BatchPaid.lean) separate the rank estimate from its memory cost.
+- The grid feeds the [v1 projection and recovery method](https://github.com/LamKappa/research-results/blob/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram/paper.tex#L428-L755). The single-list proof uses [Liu’s two-bit separation](https://hexagonmath.org/pdf/2612.02029v1#page=6) for witnesses and a [separate correction](../formal/BOne/Distinct.lean#L108) for totals.
+- The [conditional reduction](../formal/BOne/RankToRAM.lean#L47-L57) and the [proof supplying its rank input](../formal/BOne/Closed.lean#L25-L34) lead to the [charged statements](../formal/BOne/WordRAM.lean#L20-L24). See the [verification record](../verification.md) for the separate grid and source-order checks.
+
+The diagram is a team retrospective. The earlier trial error and the order of changes are reported from project records. The linked materials support checking the final constructions and proof dependencies.

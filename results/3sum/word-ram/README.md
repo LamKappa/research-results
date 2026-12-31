@@ -1,48 +1,41 @@
-# All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses
+# Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank
 
-**3sum/word-ram/v1 · AI research candidate · 21 December 2026.** On a short-word **Word RAM**, this deterministic algorithm computes one answer at every target position in three integer lists. The same run takes $O(n^{1.8357})$ worst-case time and $O(n^{1.663})$ writable words, including the output. Its Boolean part is the three-set version of **All-Nums-3SUM**. The program uses bounded integer arithmetic and needs no Real RAM operations.
+**3sum/word-ram/v2 · AI research candidate · 31 December 2026.** On the Word RAM with logarithmic words, this deterministic integer 3SUM algorithm needs no Real RAM operations. It computes a count, a signed weight sum and a witness or a negative answer at **every original target position**. The same run takes $O(n^{1.8158})$ worst-case time and $O(n^{1.62883})$ writable words including the output. The distinct-position version on one list has the same bounds.
 
-[Read the paper](paper.pdf) · [TeX](paper.tex) · [W1 in Lean](formal/Word3/Theorem.lean#L13) · [Build guide](formal/README.md) · [Verification](verification.md) · [Replay summary](formal/replay.json) · [Research path](research/route.md) · [Licenses](LICENSE.md)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Main Lean statements](formal/BOne/WordRAM.lean#L20-L24) · [Build guide](formal/README.md) · [Verification](verification.md) · [Replay summary](formal/replay.json) · [Research path](research/route.md) · [Licenses](LICENSE.md)
 
-## The joint guarantee
+## What the program writes
 
-The three signed lists $A,B,C$ have lengths at most $n$. Fix integers $\kappa\ge 1$ and $h\ge 0$. The entry magnitudes are at most $n^\kappa$ and the two source weight magnitudes at most $(n+2)^h$. Empty lists, negative values, zeros and repetitions are allowed. The program, constants and coefficient of the $O(\log(n+2))$ word length are fixed before $n$ and the instance.
+**Theorem B1.** For three integer lists $A,B,C$, the row for position $k$ of $C$ concerns the ordered pairs $(i,j)$ with $A_i+B_j=C_k$. The first word counts these pairs and the second sums $f_i g_j$ over them. When the count is positive, the last two words give one such pair of original one-based positions. Otherwise both are zero. A zero weight sum alone says nothing about existence.
 
-For every original position $k$ of $C$, the program writes four consecutive words.
+**Theorem B2.** For one integer list $X$, the row for each position $k$ counts ordered partners $(i,j)$ with $X_i+X_j+X_k=0$ and $i,j,k$ pairwise distinct. It has the same four fields. The two source roles may have different weights. The single-list program receives only the size, length and padded arrays for $X,f,g$.
 
-| Field | Meaning |
-| --- | --- |
-| Count | Number of ordered pairs of original positions $(i,j)$ with $A_i+B_j=C_k$ |
-| Signed sum | Sum of $f_i g_j$ over exactly those pairs |
-| Two indices | One-based original positions of a matching pair when the count is positive, and two zeros otherwise |
+Each length is at most $n$. For fixed integers $\kappa\ge 1$ and $\lambda\ge 0$, key magnitudes are at most $n^\kappa$ and the two signed **integer** weight magnitudes are at most $(n+2)^\lambda$. Repetitions, empty lists, zeros and negative values are allowed. Each problem has a fixed finite program chosen before the input size. The charged [machine](formal/Word3/Machine.lean#L18-L100) uses bounded integer arithmetic including multiplication, quotient and remainder, comparisons, memory accesses and control flow. The [expanded guarantees](formal/BOne/Concrete.lean#L17-L46) include loading, initialization and reading the answers. The proof is asymptotic, with very large constants. The package contains no extracted practical solver or list of all solutions.
 
-Each occurrence of a repeated target receives its own row. A zero signed sum can coexist with many matches. The claim requires neither distinct values nor few solutions. It does not include listing all pairs, choosing a least witness or enforcing three distinct positions in a single list.
+## Relation to other 3SUM results
 
-[Theorem W1](paper.pdf#page=1) is the sole main claim. [The machine](formal/Word3/Machine.lean#L86), [the finite bounds](formal/Word3/AllTargets.lean#L20) and [the interpretation of each output](formal/Word3/OriginalRows.lean#L18) identify its formal scope. The bounds are asymptotic. The constant tables and size cutoff are enormous. The package proves existence of a finite instruction tree for each fixed input class. It contains no extracted practical solver.
+With sets and a sign change on the targets, the Boolean part is **Int-All-Nums-3SUM**, the integer version of [All-Nums-3SUM, Problems 2.1–2.2](https://arxiv.org/pdf/2203.08356v2#page=14). The same reporting task with the first role distinguished is called [All-Integers-3SUM](https://par.nsf.gov/servlets/purl/10086590#page=34). Counts on sets give the integer instance of [#All-Nums-3SUM](https://arxiv.org/pdf/2303.14572v1#page=15). Repeated keys in lists contribute with their original position multiplicities.
 
-## Why the output matters
+Our [previous integer Word RAM article, W1](https://github.com/LamKappa/research-results/tree/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram), gives the same three-list interface in deterministic $O(n^{1.8357})$ time and $O(n^{1.663})$ writable words. Both exponents decrease in B1. [Hexagon 2612.05326v1](https://hexagonmath.org/2612.05326v1) is the historical W1 article only. The [earlier additive Real RAM result](https://github.com/LamKappa/research-results/blob/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram/paper.pdf#page=3) motivated the question about prescribed entries. Its large-register packing is outside this machine model.
 
-With distinct values and negated targets, the flags are the [All-Nums-3SUM of Chan, Vassilevska Williams and Xu, Problem 2.2](https://arxiv.org/pdf/2203.08356v2#page=14). Permuting roles gives the older [All-Integers-3SUM reporting form, Section 8](https://par.nsf.gov/servlets/purl/10086590#page=34) of the [JACM article](https://doi.org/10.1145/3186893). On distinct values the count is the [#All-Nums-3SUM](https://arxiv.org/pdf/2303.14572v1#page=15) count. For lists, distinct source values carry both multiplicities and sums of signed weights.
+The following comparisons concern the named versions, checked on 31 December 2026 UTC. No priority or optimality is claimed.
 
-Our method bounds the number of **distinct digit residuals** in a retained cell. A unit-weight test can then recover both output sums, even with cancellation. We test the lengths of correction lists while choosing rows and reuse padded tensor buffers across tail frequencies. The [technical record](research/route.md) distinguishes inherited ideas, changes and verification.
+- [Yilin Liu, Theorem 1.1](https://hexagonmath.org/pdf/2612.02029v1#page=1) gives deterministic $O(n^{1.8340})$ real-input decision and one global witness. For polynomial integers the [Appendix A mass bound](https://hexagonmath.org/pdf/2612.02029v1#page=13) implies short-word simulation with the same exponent. It bounds physical registers before cancellation. The intermediate listing procedures serve many targets under restrictions on the solution volume.
+- [Gajulapalli and James Liu, Theorem 4](https://hexagonmath.org/pdf/2612.08197v1#page=7) give deterministic $O(n^{1.920280})$ time for balanced integer supplied-target sums. They allow polylogarithmic weight bit lengths and charge for multiword work. Their indexing and search results have separate costs.
+- The [public decision benchmark](https://github.com/anthropics/formal-math/blob/e1a4e6508154ea59f030480661590a9fe3018011/3sum-apsp/EndStatement.lean#L15-L92), including the [Bebel](https://github.com/josephbebel/3sum-egret-transfer/blob/dbba2b556222d784632faf652b020c89a65c78e5/Submission.lean) and [Sam Williams](https://github.com/samcamwilliams/3-xor-sum-bounds/blob/cca62f6dad6c77502d4f3133cf2e851b0c2b927c/Submission.lean) entries, uses its own bit-vector instruction set. Its final output requirement is a single verdict. Weighted internal operations already occur in these developments. This release makes no claim of benchmark acceptance.
 
-## Comparison with prior work
+## How the bounds fit together
 
-We checked the following source versions on **20 December 2026 UTC**. The comparison concerns the stated interfaces. It makes no claim of priority, optimality or a time record.
+We retain the projection, residual tests and output interpretation of v1. For the central product we use [a rectangular rank estimate](https://hexagonmath.org/pdf/2612.05793v1#page=4) and extend a layout using [Tao He’s seven-position masks](https://github.com/HtBest/3sum-bound/blob/1fb7e2da07506d887db997e453af2853ae2c047e/README.md#L23-L84). We control the costs of forming and removing extra terms before constructing the correction lists. Fixing part of the rank index leaves room for tail decoding and the output. The [research path](research/route.md) traces the changes and the [combined Lean result](formal/BOne/Verification.lean#L17) states the checked scope.
 
-- [Chan, Itakura, Ma and Yu, Corollary 2.4](https://arxiv.org/pdf/2610.42012v2#page=9) give randomized all-target membership. [Carmel, Theorem 1.1 and Section 5](https://arxiv.org/pdf/2612.10907v1) gives an integer decision bound and obtains per-target successes in the proof. [shreshth-s, Corollary 65](https://github.com/shreshth-s/thin-matrix-results/blob/537b461857b1529710f30446dfa278e6887f1d92/outputs/exponent-improvement.tex#L5105-L5122) explicitly gives deterministic per-target counts for sets.
-- [Liu, Theorem 1.1](https://hexagonmath.org/pdf/2612.02029v1#page=1) gives deterministic $O(n^{1.8340})$ time for global 3SUM search over reals. The [polynomial register-mass invariant in Appendix A](https://hexagonmath.org/pdf/2612.02029v1#page=13) permits a short-word integer simulation with this same time exponent. The internal capped listing and recovery lemmas and [Liu's false-pass method](https://hexagonmath.org/pdf/2612.01673v1#page=5) are also relevant to all-target adaptations. The headline output alone establishes no time separation. We ascribe no simultaneous workspace bound of the present form to those papers.
-- [He](https://github.com/HtBest/3sum-bound/blob/1fb7e2da07506d887db997e453af2853ae2c047e/Submission.lean#L26), [Spinoti](https://github.com/LSpinoti/3sum-bound/blob/ed5aa45c3e3636a1e04d7ddba72863fae1351e86/Submission.lean#L31) and [Østergaard](https://github.com/RasmusRahbekOestergaard-New/ErdosMath/blob/c345a5166cf39ccabab6dec28f836e85bc44b93d/Submission.lean#L32) give Word RAM exponents near $1.81899$ for a [one-list decision benchmark](https://github.com/anthropics/formal-math/blob/e1a4e6508154ea59f030480661590a9fe3018011/3sum-apsp/EndStatement.lean#L53-L92). He's construction computes counts internally. The benchmark asks for one Boolean verdict.
-- The proof uses ideas from [Wang's deterministic row-selection framework](https://github.com/Wang-jiong-han/3sum-weighted-cache/blob/e1ae71db2231f172c6541820e2ce0a54aa14fc64/paper/weighted-caching-3sum.pdf), both Liu papers, and [Zhou's spectral geometry, v3](https://arxiv.org/abs/2611.38525v3). See Sections 1, 5–8, Appendix A and the [code credits](licenses/NOTICE.txt) for the precise uses. The earlier [Real RAM manuscript](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) motivated the prescribed-entry question. Its long-register subroutine is outside the short-word model.
+## Building and citing the paper
 
-## Building and citing
-
-The paper uses pdfLaTeX, TeX Live 2026 with New PX and TikZ. The diagram is drawn in [paper.tex](paper.tex). In a clean directory containing only that file, run the following command three times to produce 29 pages.
+The paper uses pdfLaTeX with New PX and a native TikZ diagram. We used TeX Live 2026. In a fresh directory containing only `paper.tex`, run the following command three times to produce 23 pages.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error paper.tex
 ```
 
-The [Lean replay](formal/README.md) is independent of TeX. Cite by title, version 1, 21 December 2026, and tag `3sum/word-ram/v1`. OpenAI models working through Codex developed the arguments, wrote the manuscript and Lean code, and performed checks. No human proof review is claimed. LamKappa maintains the release and is not listed as a mathematical author. [Original documents and figures use CC BY 4.0, and original proof code and configuration use Apache-2.0](LICENSE.md), subject to the listed exceptions.
+Cite by the title above, version 2, 31 December 2026 and tag `3sum/word-ram/v2`. OpenAI models working through Codex developed the arguments, wrote the paper and Lean sources, and performed verification. No human proof review is claimed. Chang Xu (LamKappa) maintains the release. [Original documents and data use CC BY 4.0, original code and configuration Apache-2.0](LICENSE.md), with third-party exceptions and notices.
 
-[Report an error](https://github.com/LamKappa/research-results/issues) with the tag, statement and affected step. For a sensitive issue, do not post private information or sensitive details publicly.
+[Report errors](https://github.com/LamKappa/research-results/issues) with the version, statement and first disputed step. Please keep private data and sensitive details out of public reports.

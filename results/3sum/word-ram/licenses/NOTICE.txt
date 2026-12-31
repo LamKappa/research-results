@@ -1,39 +1,43 @@
+Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank
+3sum/word-ram/v2. AI-generated research manuscript, 31 December 2026.
+Maintained by Chang Xu (LamKappa). No human mathematical authorship is asserted.
+
+The Word3 sources are 580 unmodified modules from
 All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses
-3sum/word-ram/v1
-AI-generated research manuscript. Maintained by LamKappa.
+3sum/word-ram/v1, Apache License 2.0 for the original proof code.
+https://github.com/LamKappa/research-results/tree/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram
+The original NOTICE-W1.txt is preserved. Its inventory of 251 external
+modules describes version 1. The present list contains 326.
 
-This distribution includes adaptations from OpenAI, openai/math,
-revision d8a83e95f2784780115951f4e26343f0de305676, Apache License 2.0.
+The BOne library includes adaptations of the earlier proof. The changes
+cover layout and capacity parameters, signed summation, dictionaries,
+array addresses, caller interfaces and resource proofs. Individual change
+notes are retained. In particular BOne/SevenAverage.lean and
+BOne/SevenChoice.lean specialize fixed-histogram arguments, BOne/Update.lean
+adapts contiguous writing, and BOne/SignedSeries.lean extends the
+suffix calculation in Word3/QuickProduct.lean to signed values.
+lakefile.toml registers the new library. The Python helpers use separate
+manifests and validate either of the two proof targets.
+
+Additional OpenAI Math acknowledgments for version 2
+OpenAI, openai/math revision d8a83e95f2784780115951f4e26343f0de305676.
+Apache License 2.0. Paths below are relative to lean/OAI/.
 https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
-https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/LICENSE
 
-Local files below are under formal/Word3/. Upstream paths are relative
-to lean/OAI/ at the revision above. Source notices are retained.
+formal/BOne/FilmShare.lean
+  LinearAlgebra/MatrixExponent/Rectangle/Profile/Pairing.lean
+  Specializes the Vandermonde argument of polynomial_rank to a unit
+  coordinate and omits that factor in the shared index.
+formal/BOne/WidthShift.lean
+  LinearAlgebra/SpectralBooks/AngularWidth.lean
+  Adapts the linear-integral argument of meanWidth_translate for the
+  translated price and endpoint calculations.
+formal/BOne/PressBase.lean
+  LinearAlgebra/MatrixExponent/Rectangle/Profile/Root.lean
+  Generalizes the continuity argument for positive fees to finite alphabets.
 
-GeomBase.lean
-  Geometry/HyperbolicGroups/Basic.lean, lines 84-98, and
-  Geometry/HyperbolicGroups/CATZero.lean through pairing_translates_opposite.
-  Selected definitions and lemmas, narrowed imports and adapted sections.
-GeomRay.lean
-  Geometry/HyperbolicGroups/TangentRay.lean.
-  Narrowed imports and adapted sections for this proof.
-GeomCone.lean
-  Geometry/HyperbolicGroups/TangentCone.lean.
-  Narrowed imports and adapted sections for this proof.
-AtlasTriangle.lean
-  LinearAlgebra/SpectralBooks/TriangleSemiperimeter.lean.
-  Adapted the diagonal price transfer for repeated marks in the atlas.
-Submodular.lean
-  LinearAlgebra/SpectralBooks/IntersectingSubmodularity.lean.
-  Adapted the price transfer to the translated point on a finite placement.
-Transforms.lean
-  LinearAlgebra/SpectralBooks/Interpolation.lean.
-  The coefficient extraction argument is specialized to fixed rational
-  nodes for the residue convolution. This attribution includes the
-  mathematical source of that specialization.
-
-The 251 upstream modules listed by hash in formal/oai.json are external
-build dependencies. The reader preparation tool copies them unchanged
-into a separate build directory. No upstream package configuration,
-binaries or unneeded source tree are distributed here. See LICENSE.md
-for documentation, layout credit and other dependency terms.
+All source comments, applicable credits and prior notices are retained.
+The 326 unmodified OAI files listed in formal/oai.json are separate build
+dependencies, obtained from the public upstream revision. No third-party
+proof archive, compiled module or private transcript is bundled.
+See LICENSE.md for the material-by-material terms and layout attribution.

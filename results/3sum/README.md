@@ -4,19 +4,25 @@ Choose the model by the input representation. Both papers answer every target po
 
 ## Integer 3SUM on the Word RAM
 
-**[All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses](word-ram/README.md)** · v1 · AI research candidate
+**[Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank](word-ram/README.md)** · v2 · AI research candidate
 
-A short-word **Word RAM** program processes three integer lists. For each original target it gives the number of matching index pairs, the sum of their signed weight products and a pair of original indices or two zeros if there is no match. A positive count survives even when the weights cancel. The separate Real RAM result below uses a different arithmetic model.
+**Short-word Word RAM.** For every target position in three integer lists, one deterministic run returns the number of matching index pairs, the sum of their signed weight products and a witness when a match exists. The keys and weights are polynomially bounded integers. The program uses no Real RAM operations.
 
-For fixed integer exponents $\kappa\ge 1$ and $h\ge 0$, each list has length at most $n$, entries have magnitude at most $n^\kappa$ and source weights have magnitude at most $(n+2)^h$. One deterministic execution takes $O(n^{1.8357})$ worst-case time and $O(n^{1.663})$ writable words, including the output. The word length is $O(\log(n+2))$ bits. The constants are large.
+The worst-case bounds are $O(n^{1.8158})$ time and $O(n^{1.62883})$ writable words, including output. A separate program handles the single-list version with three distinct indices under the same bounds.
 
-[Paper](word-ram/paper.pdf) · [Hexagon 2612.05326v1](https://hexagonmath.org/2612.05326v1) · [LaTeX](word-ram/paper.tex) · [W1 in Lean](word-ram/formal/Word3/Theorem.lean#L13) · [Build](word-ram/formal/README.md) · [Verification](word-ram/verification.md) · [Version history](word-ram/CHANGELOG.md) · [Research path](#path-word-ram)
+[Paper (PDF)](word-ram/paper.pdf) · [LaTeX](word-ram/paper.tex) · [Lean theorem](word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](word-ram/verification.md) · [Build](word-ram/formal/README.md) · [History](word-ram/CHANGELOG.md) · [Diagram](#path-word-ram)
 
-### One witness and all targets
+The word length is $O(\log(n+2))$ with a fixed constant for the input bounds. Repeated values keep their positions. A zero weight sum can accompany a positive count. The second program excludes a target's own index and repeated source indices.
 
-[Liu, Theorem 1.1](https://hexagonmath.org/pdf/2612.02029v1#page=1) decides whether the instance has any solution and returns one witnessing triple if it does. The deterministic $O(n^{1.8340})$ bound also applies to polynomially bounded integers by the register-mass argument in [Appendix A](https://hexagonmath.org/pdf/2612.02029v1#page=13). W1 reports a row for **each target** and bounds the workspace of that same run. The [full comparison](word-ram/README.md#comparison-with-prior-work) covers Liu's listing techniques, other all-target work and faster decision bounds.
+### Comparing the output
+
+[Liu, Theorem 1.1](https://hexagonmath.org/pdf/2612.02029v1#page=1) decides whether any solution exists and returns one witnessing triple in the positive case. [Appendix A](https://hexagonmath.org/pdf/2612.02029v1#page=13) discusses simulation on polynomially bounded integers. [Tao He’s construction](https://github.com/HtBest/3sum-bound/tree/1fb7e2da07506d887db997e453af2853ae2c047e) develops an integer Word RAM algorithm using translations and a seven-position encoding. Here each original target has its own output row.
 
 For sets, after negating targets, the flags give [All-Nums-3SUM](https://arxiv.org/pdf/2203.08356v2#page=14) and the counts give [#All-Nums-3SUM](https://arxiv.org/pdf/2303.14572v1#page=15). Permuting roles gives the [All-Integers-3SUM reporting convention](https://par.nsf.gov/servlets/purl/10086590#page=34). For lists, equal values at different positions contribute separately.
+
+### Earlier paper
+
+[W1 and its proof](https://github.com/LamKappa/research-results/blob/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1). This archive describes the first paper. It does not contain the v2 results.
 
 ## Real 3SUM on the additive Real RAM
 
@@ -58,13 +64,13 @@ Section 2 compares the real operations used by [Alman and Vassilevska Williams, 
 
 ### Path word-ram
 
-**All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses**
+**Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank**
 
 [Research record and sources](word-ram/research/route.md) · [Paper](word-ram/paper.pdf) · [Verification](word-ram/verification.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/3sum/word-ram/1c1856e15d765cdb-dark.png">
-  <img src="../../assets/research/3sum/word-ram/1c1856e15d765cdb-light.png" alt="Research path for All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and Witnesses">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/3sum/word-ram/425da6d81fe634f6-dark.png">
+  <img src="../../assets/research/3sum/word-ram/425da6d81fe634f6-light.png" alt="Research path for Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank">
 </picture>
 
 [All research paths](../../RESEARCH.md)
