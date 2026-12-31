@@ -1,0 +1,26 @@
+name = "steiner_tree_2318"
+defaultTargets = ["Candidate"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Research"
+
+[[lean_lib]]
+name = "Published"
+
+[[lean_lib]]
+name = "KSum"
+
+[[lean_lib]]
+name = "Steiner"
+
+[[lean_lib]]
+name = "DD"
+
+[[lean_lib]]
+name = "Candidate"

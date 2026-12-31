@@ -1,0 +1,128 @@
+lake --no-cache --wfail build +KSum.Network +KSum.Physical +KSum.Trees +KSum.Exchange +KSum.Relaxation +KSum.Routing +KSum.Witness +KSum.Truncation +KSum.Gap +KSum.Coloring
+lake --no-cache --wfail build +KSum.Moves +KSum.LocalSearch +KSum.Tape +KSum.Readback +KSum.Partition +KSum.Output +KSum +Steiner.Scalars +Steiner.Language +Steiner.Lists
+lake --no-cache --wfail build +Steiner.Sizes +Steiner.Balance +Steiner.GroupedSearch +Steiner.ClientTrees +Steiner.GraphTime +Steiner.Sets +DD.Time.Access +DD.Constants +Research.Graph +Research.Replacement
+lake --no-cache --wfail build +DD.Physical +DD.Tree +DD.Change +DD.Balance +DD.Selection +DD.Purchase +DD.Connect +DD.Port +DD.Realize +DD.Survival
+lake --no-cache --wfail build +DD.Integral +DD.Association +DD.Comparison +DD.Bounds +DD.Group +DD.Menu.Build +DD.Menu.Components +DD.Menu.Best +DD.LLP.Repair +DD.LLP.Projection
+lake --no-cache --wfail build +DD.LLP.Minimize +DD.LLP.Rows +DD.Menu.Bodies +DD.Time.Menu +DD.LLP.Solver +DD.Rational +DD.Round +DD.LLP.Merge +DD.Group.Pack +DD.Group.Split
+lake --no-cache --wfail build +DD.Group.Separation +DD.Group.Closing +DD.Subproblem +DD.Scale.Walk +DD.Scale.Engine +DD.Scale.Column +DD.Scale.Augment +DD.Scale.Index +DD.Scale.Classes +DD.Scale.Quotient
+lake --no-cache --wfail build +DD.Time.Lift +DD.Scale.Pairs +DD.Scale.Routed +DD.Scale.Layers +DD.Scale.Powers +DD.Scale.Project +DD.Scale.Stitch +DD.Scale.Restore +DD.Scale.Offsets +DD.Time.Index
+lake --no-cache --wfail build +DD.Time.Stitch +DD.Scale.Prune +DD.Scale.Pick +DD.Time.Prune +DD.Scale.Pool +DD.Scale.Track +DD.Scale.Corridor +DD.Scale.Capital +DD.Scale.Passage +DD.Scale.Grow
+lake --no-cache --wfail build +DD.Scale.Comparison +DD.Scale.Box +DD.Scale.Total +DD.Scale.Row +DD.Scale.Assemble +DD.Scale.Algorithm +DD.Time.Engine +DD.Time.Profile +DD.Time.History +DD.Time.Select
+lake --no-cache --wfail build +DD.Time.Rational +DD.Time.Point +DD.Time.Project +DD.Time.Rows +DD.Time.Local +DD.Time.Policy +DD.Time.Minimize +DD.Time.Solver +DD.Time.Order +DD.Time.Column
+lake --no-cache --wfail build +Steiner.BitStrings +Steiner.Stack +Steiner.Turing +DD.Target +DD.Sparse.Map +DD.Sparse.Length +Steiner.BitArithmetic +Steiner.Control +Steiner.Instructions +Steiner.Postorder
+lake --no-cache --wfail build +Steiner.ColorTables +Steiner.RedMST +Steiner.SiteSolver +Steiner.SiteFormat +Steiner.Serialization +Steiner.ComponentTime +Steiner.FacilityTime +Steiner.Transfer +DD.Time.IO +DD.Sparse.Output
+lake --no-cache --wfail build +DD.Time.Overall +DD.Tile.Pack +DD.Tile.Detect +DD.Tile.Check +DD.Tile.Form +DD.Tile.Page +DD.Tile.Cards +DD.Tile.Data +DD.Tile.Roles +DD.Early
+lake --no-cache --wfail build +DD.Tile.Core +DD.Tile.Signals +DD.Tile.Lines +DD.Tile.Box +DD.Tile.Mix +DD.Tile.FastCuts +DD.Tile.Nodes +DD.Tile.Slice +DD.Tile.Dial +DD.Tile.Atoms
+lake --no-cache --wfail build +DD.Tile.Fork +DD.Tile.Twins +DD.Tile.Place +DD.Tile.Value +DD.Tile.Bus +DD.Tile.Coords +DD.Tile.Begin +DD.Tile.Rise +DD.Tile.Solo +DD.Tile.Arrears
+lake --no-cache --wfail build +DD.Tile.Deviation +DD.Tile.MonoGate +DD.Tile.Stream +DD.Tile.Finite +DD.Tile.Settled +DD.Tile.Activation +DD.Tile.Call +DD.Tile.Branch +DD.Tile.Corner +DD.Tile.Pair
+lake --no-cache --wfail build +DD.Tile.Invoice +DD.Tile.Interpolation +DD.Tile.Height +DD.Tile.Top +DD.Tile.Range +DD.Tile.Bridge
+lake --no-cache --wfail build +DD.Fan.Batch000 +DD.Fan.Batch001
+lake --no-cache --wfail build +DD.Fan.Batch002 +DD.Fan.Batch003
+lake --no-cache --wfail build +DD.Fan.Batch004 +DD.Fan.Batch005
+lake --no-cache --wfail build +DD.Fan.Batch006 +DD.Fan.Batch007
+lake --no-cache --wfail build +DD.Fan.Batch008 +DD.Fan.Batch009
+lake --no-cache --wfail build +DD.Fan.Batch010 +DD.Fan.Batch011
+lake --no-cache --wfail build +DD.Fan.Batch012 +DD.Fan.Batch013
+lake --no-cache --wfail build +DD.Fan.Batch014 +DD.Fan.Batch015
+lake --no-cache --wfail build +DD.Fan.Batch016 +DD.Fan.Batch017
+lake --no-cache --wfail build +DD.Fan.Batch018 +DD.Fan.Batch019
+lake --no-cache --wfail build +DD.Fan.Batch020 +DD.Fan.Batch021
+lake --no-cache --wfail build +DD.Fan.Batch022 +DD.Fan.Batch023
+lake --no-cache --wfail build +DD.Fan.Batch024 +DD.Fan.Batch025
+lake --no-cache --wfail build +DD.Fan.Batch026 +DD.Fan.Batch027
+lake --no-cache --wfail build +DD.Fan.Batch028 +DD.Fan.Batch029
+lake --no-cache --wfail build +DD.Fan.Batch030 +DD.Fan.Batch031
+lake --no-cache --wfail build +DD.Fan.Batch032 +DD.Fan.Batch033
+lake --no-cache --wfail build +DD.Fan.Batch034 +DD.Fan.Batch035
+lake --no-cache --wfail build +DD.Fan.Batch036 +DD.Fan.Batch037
+lake --no-cache --wfail build +DD.Fan.Batch038 +DD.Fan.Batch039
+lake --no-cache --wfail build +DD.Fan.Batch040 +DD.Fan.Batch041
+lake --no-cache --wfail build +DD.Fan.Batch042 +DD.Fan.Batch043
+lake --no-cache --wfail build +DD.Fan.Batch044 +DD.Fan.Batch045
+lake --no-cache --wfail build +DD.Fan.Batch046 +DD.Fan.Batch047
+lake --no-cache --wfail build +DD.Fan.Batch048 +DD.Fan.Batch049
+lake --no-cache --wfail build +DD.Fan.Batch050 +DD.Fan.Batch051
+lake --no-cache --wfail build +DD.Fan.Batch052 +DD.Fan.Batch053
+lake --no-cache --wfail build +DD.Fan.Batch054 +DD.Fan.Batch055
+lake --no-cache --wfail build +DD.Fan.Batch056 +DD.Fan.Batch057
+lake --no-cache --wfail build +DD.Fan.Batch058 +DD.Fan.Batch059
+lake --no-cache --wfail build +DD.Fan.Batch060 +DD.Fan.Batch061
+lake --no-cache --wfail build +DD.Fan.Batch062 +DD.Fan.Batch063
+lake --no-cache --wfail build +DD.Fan.Batch064 +DD.Fan.Batch065
+lake --no-cache --wfail build +DD.Fan.Batch066 +DD.Fan.Batch067
+lake --no-cache --wfail build +DD.Fan.Batch068 +DD.Fan.Batch069
+lake --no-cache --wfail build +DD.Fan.Batch070 +DD.Fan.Batch071
+lake --no-cache --wfail build +DD.Fan.Batch072 +DD.Fan.Batch073
+lake --no-cache --wfail build +DD.Fan.Batch074 +DD.Fan.Batch075
+lake --no-cache --wfail build +DD.Fan.Batch076 +DD.Fan.Batch077
+lake --no-cache --wfail build +DD.Fan.Batch078 +DD.Fan.Batch079
+lake --no-cache --wfail build +DD.Fan.Batch080 +DD.Fan.Batch081
+lake --no-cache --wfail build +DD.Fan.Batch082 +DD.Fan.Batch083
+lake --no-cache --wfail build +DD.Fan.Batch084 +DD.Fan.Batch085
+lake --no-cache --wfail build +DD.Fan.Batch086 +DD.Fan.Batch087
+lake --no-cache --wfail build +DD.Fan.Batch088 +DD.Fan.Batch089
+lake --no-cache --wfail build +DD.Fan.Batch090 +DD.Fan.Batch091
+lake --no-cache --wfail build +DD.Fan.Batch092 +DD.Fan.Batch093
+lake --no-cache --wfail build +DD.Fan.Batch094 +DD.Fan.Batch095
+lake --no-cache --wfail build +DD.Fan.Batch096 +DD.Fan.Batch097
+lake --no-cache --wfail build +DD.Fan.Batch098 +DD.Fan.Batch099
+lake --no-cache --wfail build +DD.Fan.Batch100 +DD.Fan.Batch101
+lake --no-cache --wfail build +DD.Fan.Batch102 +DD.Fan.Batch103
+lake --no-cache --wfail build +DD.Fan.Batch104 +DD.Fan.Batch105
+lake --no-cache --wfail build +DD.Fan.Batch106 +DD.Fan.Batch107
+lake --no-cache --wfail build +DD.Fan.Batch108 +DD.Fan.Batch109
+lake --no-cache --wfail build +DD.Fan.Batch110 +DD.Fan.Batch111
+lake --no-cache --wfail build +DD.Fan.Batch112 +DD.Fan.Batch113
+lake --no-cache --wfail build +DD.Fan.Batch114 +DD.Fan.Batch115
+lake --no-cache --wfail build +DD.Fan.Batch116 +DD.Fan.Batch117
+lake --no-cache --wfail build +DD.Fan.Batch118 +DD.Fan.Batch119
+lake --no-cache --wfail build +DD.Fan.Batch120 +DD.Fan.Batch121
+lake --no-cache --wfail build +DD.Fan.Batch122 +DD.Fan.Batch123
+lake --no-cache --wfail build +DD.Fan.Batch124 +DD.Fan.Batch125
+lake --no-cache --wfail build +DD.Fan.Batch126 +DD.Fan.Batch127
+lake --no-cache --wfail build +DD.Fan.Batch128 +DD.Fan.Batch129
+lake --no-cache --wfail build +DD.Fan.Batch130 +DD.Fan.Batch131
+lake --no-cache --wfail build +DD.Fan.Batch132 +DD.Fan.Batch133
+lake --no-cache --wfail build +DD.Fan.Batch134 +DD.Fan.Batch135
+lake --no-cache --wfail build +DD.Fan.Batch136 +DD.Fan.Batch137
+lake --no-cache --wfail build +DD.Fan.Batch138 +DD.Fan.Batch139
+lake --no-cache --wfail build +DD.Fan.Batch140 +DD.Fan.Batch141
+lake --no-cache --wfail build +DD.Fan.Batch142 +DD.Fan.Batch143
+lake --no-cache --wfail build +DD.Fan.Batch144 +DD.Fan.Batch145
+lake --no-cache --wfail build +DD.Fan.Batch146 +DD.Fan.Batch147
+lake --no-cache --wfail build +DD.Fan.Batch148 +DD.Fan.Batch149
+lake --no-cache --wfail build +DD.Fan.Batch150 +DD.Fan.Batch151
+lake --no-cache --wfail build +DD.Fan.Batch152 +DD.Fan.Batch153
+lake --no-cache --wfail build +DD.Fan.Batch154 +DD.Fan.Batch155
+lake --no-cache --wfail build +DD.Fan.Batch156 +DD.Fan.Batch157
+lake --no-cache --wfail build +DD.Fan.Batch158 +DD.Fan.Batch159
+lake --no-cache --wfail build +DD.Fan.Batch160 +DD.Fan.Batch161
+lake --no-cache --wfail build +DD.Fan.Batch162 +DD.Fan.Batch163
+lake --no-cache --wfail build +DD.Fan.Batch164 +DD.Fan.Batch165
+lake --no-cache --wfail build +DD.Fan.Batch166 +DD.Fan.Batch167
+lake --no-cache --wfail build +DD.Fan.Batch168 +DD.Fan.Batch169
+lake --no-cache --wfail build +DD.Fan.Batch170 +DD.Fan.Batch171
+lake --no-cache --wfail build +DD.Fan.Batch172 +DD.Fan.Batch173
+lake --no-cache --wfail build +DD.Fan.Batch174 +DD.Fan.Batch175
+lake --no-cache --wfail build +DD.Fan.End +DD.Nominal +DD.Budget.Extend +DD.Moments +DD.Budget.Time +DD.Budget.Average +DD.Budget.Clock +DD.Reduce.Cap +DD.Shorten +DD.Orient
+lake --no-cache --wfail build +DD.Reduce.Trim +DD.Enclosures +DD.Scalars +DD.Curvature +DD.Layers +DD.Budget.Region +DD.Budget.Quotient +DD.Path +DD.AccessBound +DD.Settlement
+lake --no-cache --wfail build +DD.Late.Debit +DD.Late.Fork +DD.Late.Tree +DD.Late.Assign +DD.Late.Real +DD.Budget.Width +DD.Budget.Reserve +DD.Late.Bill +DD.Late.Close +DD.EarlyTree
+lake --no-cache --wfail build +DD.Early.Site +DD.Correlation +DD.Budget.Powers +DD.Early.Cash +DD.Budget.Super +DD.Early.Prices +DD.Early.Identity +DD.Weave.Phase +DD.Early.Trigger +DD.Early.Lift
+lake --no-cache --wfail build +DD.Budget.Dawn +DD.Early.Loan +DD.Early.Mix +DD.Early.FourWay +DD.Weave.Book +DD.Quad.Table +DD.Quad.Match +DD.Weave.Exit +DD.Triad +DD.Linear
+lake --no-cache --wfail build +DD.Reduce.Leaf +DD.Reduce.Induction +DD.Weave.Closure +DD.Budget.Commute +DD.Quad.Count +DD.Common +DD.Quad.Common +DD.Quad.Small +DD.Quad.Price +DD.Quad.Bill
+lake --no-cache --wfail build +DD.Quad.Sparse +DD.Quad.Typical +DD.Quad.End +DD.ThreeScalar +DD.Triple +DD.Early.Goods +DD.Early.Opening +DD.Early.Bands +DD.Budget.Exchange +DD.Budget.PairCash
+lake --no-cache --wfail build +DD.Early.AllClear +DD.Early.Coin +DD.Early.Adjacent +DD.Budget.Shift +DD.Budget.Box +DD.Early.Partition +DD.Block.Branch +DD.Late.Profile +DD.Late.Events +DD.Late.Rates
+lake --no-cache --wfail build +DD.Late.Caps +DD.Late.Tangent +DD.Late.Insert +DD.Late.Pairs +DD.Late.Product +DD.Late.TwoFees +DD.Late.Contact +DD.Late.Reach +DD.Late.Sender +DD.Late.Access
+lake --no-cache --wfail build +DD.Late.Arm +DD.Late.Simultaneous +DD.Late.Exchange +DD.Early.Single +DD.Early.Joint +DD.Early.Covariance +DD.Weave.Balance +DD.Late.Rent +DD.Late.Work +DD.Late.CashScalar
+lake --no-cache --wfail build +DD.Late.Triple +DD.Late.Cherry +DD.Late.Projection +DD.Early.Sole +DD.Weave.Send +DD.Weave.Stripe +DD.Early.Gap +DD.Early.Residual +DD.Early.Read +DD.Weave.One
+lake --no-cache --wfail build +DD.Weave.Split +DD.Late.Back +DD.Weave.Double +DD.Weave.Path +DD.Weave.Relay +DD.Weave.Funding +DD.Weave.Distance +DD.Weave.Note +DD.Weave.Wallet +DD.Weave.Signed
+lake --no-cache --wfail build +DD.Weave.Unary +DD.Weave.Base +DD.Block.Buffer +DD.Block.Exit +DD.Block.Rung +DD.Weave.Gear +DD.Weave.Slot +DD.Weave.Delay +DD.Weave.Measured +DD.Weave.Next
+lake --no-cache --wfail build +DD.Weave.Level +DD.Weave.Entry +DD.Weave.Guide +DD.Weave.Clip +DD.Weave.Length +DD.Weave.Leaves +DD.Weave.Yield +DD.Weave.Trio +DD.Weave.Deferred +DD.Weave.Twice
+lake --no-cache --wfail build +DD.Weave.Cash +DD.Weave.Owns +DD.Weave.Advance +DD.Weave.Corrections +DD.Weave.Reverse +DD.Weave.Plus +DD.Weave.Start +DD.Weave.Binary +DD.Weave.Choose +DD.Weave.Tilt
+lake --no-cache --wfail build +DD.Weave.Interval +DD.Weave.Arrears +DD.Weave.Orient +DD.Weave.Swerve +DD.Weave.Paid +DD.Block.Color +DD.Block.Regular +DD.Block.Inherit +DD.Block.Interval +DD.Block.Move
+lake --no-cache --wfail build +DD.Block.Event +DD.Block.Sieve +DD.Block.Fee +DD.Weave.Rights +DD.Late.More +DD.Weave.Shared +DD.Weave.Prong +DD.Weave.Report +DD.Weave.Fresh +DD.Weave.Crop
+lake --no-cache --wfail build +DD.Weave.Plan +DD.Weave.Route +DD.Weave.CarryMode +DD.Weave.Port +DD.Weave.States +DD.Weave.Statement +DD.Weave.Follow +DD.Weave.Clearing +DD.Weave.Seat +DD.Weave.Setting
+lake --no-cache --wfail build +DD.Weave.BasicSide +DD.Weave.Fifty +DD.Weave.Pledge +DD.Weave.ReachPlus +DD.Weave.Duo +DD.Weave.Subsidy +DD.Weave.Neighbor +DD.Weave.Partial +DD.Weave.Lateral +DD.Weave.Adjacent
+lake --no-cache --wfail build +DD.Weave.Dual +DD.Weave.Blanket +DD.Block.Grow +DD.Block.Repair +DD.Block.Chain +DD.Block.Ten +DD.Block.Pay +DD.Block.Settle +DD.Block.Proof +DD.Window
+lake --no-cache --wfail build +DD.Finish +DD.Core +DD.Minimum +DD.FixedVector +DD.Named +DD.Universality
+lake --no-cache --wfail build

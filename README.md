@@ -2,7 +2,7 @@
 
 **Algorithms and combinatorial optimization** · [Research paths](RESEARCH.md) · [Verification and credit](#verification-and-credit)
 
-Fourteen entries in thirteen papers. Each result is an AI research candidate with a versioned proof and verification record.
+Fifteen entries in fourteen papers. Each result is an AI research candidate with a versioned proof and verification record.
 
 | Problem | Main result | Paper | Evidence |
 | :--- | :--- | :---: | :---: |
@@ -10,7 +10,8 @@ Fourteen entries in thirteen papers. Each result is an AI research candidate wit
 | **[Steiner Forest exchanges](#a-linear-lower-bound-on-improving-exchanges-in-steiner-forest)** | A cheaper solution can require **linearly many changes** | [PDF](results/steiner-forests/linear-exchanges/paper.pdf) | [Lean · A–D](results/steiner-forests/linear-exchanges/verification/theorems.md) |
 | **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [Lean · K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
 | **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [Lean · F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
-| **[Steiner Tree](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Lean · Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
+| **[Steiner Tree · integer optimum](#a-2318-approximation-for-steiner-tree)** | **23/18** with strict inequality for positive OPT | [PDF](results/steiner-tree/group-rounding/paper.pdf) | [Lean · Main](results/steiner-tree/group-rounding/formal/DD/Finish.lean#L49) |
+| **[Steiner Tree · partition LP](#a-1385-approximation-for-steiner-tree)** | **1.385** against the partition LP | [PDF](results/steiner-tree/approximation/paper.pdf) | [Lean · Theorem](results/steiner-tree/approximation/formal/ST/Addendum/Readback.lean#L48) |
 | **[Offline release-time TSP](#a-2087-approximation-for-closed-offline-tsp-with-release-times-and-service-durations)** | **2.087** approximation with known release times and service durations | [PDF](results/offline-rtsp/three-windows/paper.pdf) | [Lean · T1](results/offline-rtsp/three-windows/formal/Candidate/Offline2087/Final.lean#L74) |
 | **[Online TSP · unknown locations](#a-52-competitive-algorithm-for-closed-online-tsp-with-unknown-locations)** | **5/2** deterministic on every finite input | [PDF](results/online-tsp/unknown-locations/paper.pdf) | [Lean · Theorem 1](results/online-tsp/unknown-locations/formal/Result.lean#L75) |
 | **[Online TSP · known locations, deterministic](#a-219-competitive-algorithm-for-closed-online-tsp-with-known-locations)** | **2.19** on every input | [PDF](results/online-rtsp/known-locations/paper.pdf) | [Lean · Theorem](results/online-rtsp/known-locations/formal/Candidate/SealD.lean#L9) |
@@ -53,11 +54,17 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 
 **At most k open facilities.** Connect each client to an open site. For a fixed precision, suppose one optimum pays $C^\ast$ for edges and $F^\ast$ for opening sites. The total cost is at most $(\ln 4+\varepsilon)C^\ast+F^\ast$. This extends the setting without opening costs in [Lai and Xu, *Improved algorithms for joint optimization of facility locations and network connections*](https://doi.org/10.1016/j.ejor.2015.10.003).
 
+## [A 23/18-Approximation for Steiner Tree](results/steiner-tree/group-rounding/README.md)
+
+**Minimum-cost tree spanning the terminals.** On an undirected graph with nonnegative rational edge costs, a deterministic algorithm detects infeasibility or returns a tree of original edges in polynomial bit time. When the optimal tree has positive cost, the returned tree costs strictly less than **23/18** times as much. A zero optimum gives a zero-cost tree.
+
+[Paper (PDF)](results/steiner-tree/group-rounding/paper.pdf) · [LaTeX](results/steiner-tree/group-rounding/paper.tex) · [Lean theorem](results/steiner-tree/group-rounding/formal/DD/Finish.lean#L49) · [Verification](results/steiner-tree/group-rounding/verification.md) · [Research path](results/steiner-tree/README.md#path-group-rounding) · [Compare results](results/steiner-tree/README.md)
+
 ## [A 1.385-Approximation for Steiner Tree](results/steiner-tree/approximation/README.md)
 
 **One tree.** The Steiner problem in graphs asks for a tree connecting all terminals, with other vertices allowed. For undirected graphs with nonnegative rational costs, the deterministic algorithm achieves a ratio strictly below **1.385** at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
-[Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#ai-research-path)
+[Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#path-approximation)
 
 ## [A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations](results/offline-rtsp/three-windows/README.md)
 
