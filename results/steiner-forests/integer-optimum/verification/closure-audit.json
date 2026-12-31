@@ -1,0 +1,603 @@
+{
+  "axiom_nodes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "differences": {
+    "R65.Clock.Numeric": {
+      "additional": {
+        "Classical.choice": [
+          "R65.Clock.Numeric",
+          "R65.Clock.Numeric.mk",
+          "Rat.instAdd",
+          "Rat.add",
+          "Rat.normalize.reduced",
+          "Int.natAbs_ediv_of_dvd",
+          "Int.natAbs_ediv",
+          "_private.Init.Data.Int.DivMod.Lemmas.0.Int.natAbs_ediv._proof_1_4",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ],
+        "Quot.sound": [
+          "R65.Clock.Numeric",
+          "R65.Clock.Numeric.mk",
+          "Rat.instAdd",
+          "Rat.add",
+          "Rat.normalize.reduced",
+          "Int.natAbs_ediv_of_dvd",
+          "Int.natAbs_ediv",
+          "_private.Init.Data.Int.DivMod.Lemmas.0.Int.natAbs_ediv._proof_1_4",
+          "Classical.propDecidable",
+          "Classical.propDecidable._proof_1",
+          "Classical.em",
+          "funext",
+          "Quot.sound"
+        ],
+        "propext": [
+          "R65.Clock.Numeric",
+          "R65.Clock.Numeric.mk",
+          "Rat.instAdd",
+          "Rat.add",
+          "Rat.normalize.dvd_num",
+          "propext"
+        ]
+      },
+      "cached": [],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "inductive",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "R67.Convey.Capacity": {
+      "additional": {
+        "Classical.choice": [
+          "R67.Convey.Capacity",
+          "R67.Convey.Capacity.mk",
+          "Finset.instSetLike",
+          "Finset.instSetLike._proof_1",
+          "Multiset.Nodup.ext",
+          "List.perm_ext_iff_of_nodup",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "inductive",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "R67.ForestDP.Order.nil": {
+      "additional": {
+        "Classical.choice": [
+          "R67.ForestDP.Order.nil",
+          "R67.ForestDP.Order",
+          "R67.ForestDP.Order.step",
+          "R67.ForestDP.CanPeel",
+          "R67.ForestDP.CanPeel.mk",
+          "Finset.instSetLike",
+          "Finset.instSetLike._proof_1",
+          "Multiset.Nodup.ext",
+          "List.perm_ext_iff_of_nodup",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "R67.Lottery.leaf": {
+      "additional": {
+        "propext": [
+          "R67.Lottery.leaf",
+          "R67.Lottery",
+          "R67.Lottery.roll",
+          "Nat.instMonoid",
+          "Nat.instCommMonoid",
+          "Nat.mul_assoc",
+          "Nat.mul_assoc._f",
+          "eq_self",
+          "eq_true",
+          "propext"
+        ]
+      },
+      "cached": [],
+      "cached_only": [],
+      "graph": [
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": false
+    },
+    "R67.Net.Band.Stacked.empty": {
+      "additional": {
+        "Classical.choice": [
+          "R67.Net.Band.Stacked.empty",
+          "R67.Net.Band.Stacked",
+          "R67.Net.Band.Stacked.append",
+          "Finset.Nonempty",
+          "Finset.instSetLike",
+          "Finset.instSetLike._proof_1",
+          "Multiset.Nodup.ext",
+          "List.perm_ext_iff_of_nodup",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": false
+    },
+    "R67.Parcel.Guard.empty": {
+      "additional": {
+        "Classical.choice": [
+          "R67.Parcel.Guard.empty",
+          "R67.Parcel.Guard",
+          "R67.Parcel.Guard.cons",
+          "R67.Parcel.shift",
+          "Finset.Nonempty",
+          "Finset.instSetLike",
+          "Finset.instSetLike._proof_1",
+          "Multiset.Nodup.ext",
+          "List.perm_ext_iff_of_nodup",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tempo.Bin.Paid": {
+      "additional": {
+        "Classical.choice": [
+          "Tempo.Bin.Paid",
+          "Tempo.Bin.Paid.mk",
+          "Tempo.Program.run",
+          "Tempo.Program.run._f",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_2",
+          "instIsStrictTotalOrderLt",
+          "instTrichotomousLt",
+          "_private.Mathlib.Order.RelClasses.0.instTrichotomousLt._proof_1",
+          "Classical.byContradiction",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ],
+        "Quot.sound": [
+          "Tempo.Bin.Paid",
+          "Tempo.Bin.Paid.mk",
+          "Tempo.Program.run",
+          "Tempo.Program.run._f",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_1",
+          "isStrictOrderConnected_of_isStrictTotalOrder",
+          "trichotomous",
+          "Std.Trichotomous.rel_or_eq_or_rel_swap",
+          "Classical.em",
+          "funext",
+          "Quot.sound"
+        ],
+        "propext": [
+          "Tempo.Bin.Paid",
+          "Tempo.Bin.Paid.mk",
+          "Tempo.Program.run",
+          "Tempo.Program.run._f",
+          "Tempo.Op.effect",
+          "Rat.linearOrder",
+          "Rat.le_antisymm",
+          "propext"
+        ]
+      },
+      "cached": [],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "inductive",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tempo.Joint.Paged": {
+      "additional": {
+        "Classical.choice": [
+          "Tempo.Joint.Paged",
+          "Tempo.Joint.Paged.mk",
+          "Tempo.Joint.Offers",
+          "Finset.codeFinset",
+          "Finset.codeFinset._proof_1",
+          "Finset.instSetLike",
+          "Finset.instSetLike._proof_1",
+          "Multiset.Nodup.ext",
+          "List.perm_ext_iff_of_nodup",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "inductive",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tempo.Joint.Trace.fork": {
+      "additional": {
+        "Classical.choice": [
+          "Tempo.Joint.Trace.fork",
+          "Tempo.Joint.Trace",
+          "Tempo.Joint.Trace.op",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_2",
+          "instIsStrictTotalOrderLt",
+          "instTrichotomousLt",
+          "_private.Mathlib.Order.RelClasses.0.instTrichotomousLt._proof_1",
+          "Classical.byContradiction",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tempo.Joint.Trace.more": {
+      "additional": {
+        "Classical.choice": [
+          "Tempo.Joint.Trace.more",
+          "Tempo.Joint.Trace",
+          "Tempo.Joint.Trace.op",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_2",
+          "instIsStrictTotalOrderLt",
+          "instTrichotomousLt",
+          "_private.Mathlib.Order.RelClasses.0.instTrichotomousLt._proof_1",
+          "Classical.byContradiction",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tempo.Joint.Trace.nil": {
+      "additional": {
+        "Classical.choice": [
+          "Tempo.Joint.Trace.nil",
+          "Tempo.Joint.Trace",
+          "Tempo.Joint.Trace.op",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_2",
+          "instIsStrictTotalOrderLt",
+          "instTrichotomousLt",
+          "_private.Mathlib.Order.RelClasses.0.instTrichotomousLt._proof_1",
+          "Classical.byContradiction",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tempo.Joint.Trace.no": {
+      "additional": {
+        "Classical.choice": [
+          "Tempo.Joint.Trace.no",
+          "Tempo.Joint.Trace",
+          "Tempo.Joint.Trace.op",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_2",
+          "instIsStrictTotalOrderLt",
+          "instTrichotomousLt",
+          "_private.Mathlib.Order.RelClasses.0.instTrichotomousLt._proof_1",
+          "Classical.byContradiction",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tempo.Joint.Trace.seq": {
+      "additional": {
+        "Classical.choice": [
+          "Tempo.Joint.Trace.seq",
+          "Tempo.Joint.Trace",
+          "Tempo.Joint.Trace.op",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_2",
+          "instIsStrictTotalOrderLt",
+          "instTrichotomousLt",
+          "_private.Mathlib.Order.RelClasses.0.instTrichotomousLt._proof_1",
+          "Classical.byContradiction",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ],
+        "Quot.sound": [
+          "Tempo.Joint.Trace.seq",
+          "Tempo.Joint.Trace",
+          "Tempo.Joint.Trace.op",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_1",
+          "isStrictOrderConnected_of_isStrictTotalOrder",
+          "trichotomous",
+          "Std.Trichotomous.rel_or_eq_or_rel_swap",
+          "Classical.em",
+          "funext",
+          "Quot.sound"
+        ],
+        "propext": [
+          "Tempo.Joint.Trace.seq",
+          "Tempo.Joint.Trace",
+          "Tempo.Joint.Trace.op",
+          "Tempo.Op.effect",
+          "Rat.linearOrder",
+          "Rat.le_antisymm",
+          "propext"
+        ]
+      },
+      "cached": [],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tempo.Joint.Trace.yes": {
+      "additional": {
+        "Classical.choice": [
+          "Tempo.Joint.Trace.yes",
+          "Tempo.Joint.Trace",
+          "Tempo.Joint.Trace.op",
+          "Tempo.Op.effect",
+          "List.instLinearOrder",
+          "List.instLinearOrder._proof_2",
+          "instIsStrictTotalOrderLt",
+          "instTrichotomousLt",
+          "_private.Mathlib.Order.RelClasses.0.instTrichotomousLt._proof_1",
+          "Classical.byContradiction",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "constructor",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tickets.Good": {
+      "additional": {
+        "Classical.choice": [
+          "Tickets.Good",
+          "Tickets.Good.mk",
+          "Finset.instSetLike",
+          "Finset.instSetLike._proof_1",
+          "Multiset.Nodup.ext",
+          "List.perm_ext_iff_of_nodup",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "inductive",
+      "project": true,
+      "public": true,
+      "reachable": true
+    },
+    "Tickets.Good.size": {
+      "additional": {
+        "Classical.choice": [
+          "Tickets.Good.size",
+          "Tickets.Good",
+          "Tickets.Good.mk",
+          "Finset.instSetLike",
+          "Finset.instSetLike._proof_1",
+          "Multiset.Nodup.ext",
+          "List.perm_ext_iff_of_nodup",
+          "Classical.propDecidable",
+          "Classical.choice"
+        ]
+      },
+      "cached": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cached_only": [],
+      "graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "project": true,
+      "public": true,
+      "reachable": true
+    }
+  },
+  "effective_totals": {
+    "Classical.choice": 4,
+    "Classical.choice,Quot.sound,propext": 30801,
+    "Classical.choice,propext": 2,
+    "Quot.sound": 3,
+    "Quot.sound,propext": 801,
+    "empty": 2203,
+    "propext": 279
+  },
+  "external_nodes": 22747,
+  "project_nodes": 49386,
+  "query_totals": {
+    "Classical.choice": 4,
+    "Classical.choice,Quot.sound,propext": 30786,
+    "Classical.choice,propext": 2,
+    "Quot.sound": 3,
+    "Quot.sound,propext": 813,
+    "empty": 2207,
+    "propext": 278
+  },
+  "root_sets": {
+    "R65.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R65.execution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R65.optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "R65.steiner_forest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "target": "14f2494acacd03001700aeebb3f3ca17ed32d581bc3590c79997d7c4442c6be3",
+  "total": 72133
+}

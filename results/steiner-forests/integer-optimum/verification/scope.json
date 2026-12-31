@@ -1,0 +1,41 @@
+{
+  "compiled_auxiliaries": 126,
+  "constants": 49386,
+  "direct_project_axioms": [],
+  "freeze": "14f2494acacd03001700aeebb3f3ca17ed32d581bc3590c79997d7c4442c6be3",
+  "inventory": "8ff252a8a71bea457bdc4ea202d834a1803e66072a536661effae7482d18b3a7",
+  "legacy_unreferenced": [
+    "R65.baseline",
+    "R67.Price.Tables.certified",
+    "R67.Solver.deterministic",
+    "Tempo.Joint.deterministic"
+  ],
+  "located": {
+    "ctor": 695,
+    "def": 15859,
+    "induct": 537,
+    "opaque": 3,
+    "theorem": 16999
+  },
+  "modules": 2470,
+  "queries": 34093,
+  "query_mode": "public",
+  "reachable_from_each": {
+    "R65.complete": 23199,
+    "R65.execution": 13779,
+    "R65.optimum": 23197,
+    "R65.steiner_forest": 23204
+  },
+  "reachable_located": 17297,
+  "reachable_modules": 1697,
+  "reachable_price_constants": 7899,
+  "reachable_project": 23210,
+  "reachable_unsafe_or_partial": [],
+  "roots": [
+    "R65.steiner_forest",
+    "R65.optimum",
+    "R65.complete",
+    "R65.execution"
+  ],
+  "seen_aliases": 193
+}

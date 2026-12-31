@@ -1,0 +1,1830 @@
+{
+  "core": "14f2494acacd03001700aeebb3f3ca17ed32d581bc3590c79997d7c4442c6be3",
+  "entrypoints": [
+    "R65.complete",
+    "R65.execution",
+    "R65.optimum",
+    "R65.steiner_forest"
+  ],
+  "locations": {
+    "R65.App.Cost.fast": {
+      "begin": 59,
+      "end": 62,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Solve.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Solve",
+      "reachable": true,
+      "sha256": "df84ef0e3a1489039fa00c1502c44b121ab09237d83e22de92c0076e056f0fc2"
+    },
+    "R65.App.allQueries": {
+      "begin": 7,
+      "end": 9,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Operational.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Operational",
+      "reachable": true,
+      "sha256": "226f8198f29fe8cdb45e5d79f4fe6dbe552a39057430de7dcc4b029ded41d16c"
+    },
+    "R65.App.approved": {
+      "begin": 39,
+      "end": 60,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Combine.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Combine",
+      "reachable": true,
+      "sha256": "0bbc59a83f9779d5438d9814c708bce17ad287f23cee32d8fac222f8d223daa3"
+    },
+    "R65.App.concrete": {
+      "begin": 11,
+      "end": 11,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Concrete.lean",
+      "kind": "def",
+      "module": "RP.SF165.App.Concrete",
+      "reachable": true,
+      "sha256": "c4be45bdd2dc2dd9fe3c1330b33ada18928d2afc85f0a4dcd33c30a3b8491f34"
+    },
+    "R65.App.concrete_bits": {
+      "begin": 13,
+      "end": 13,
+      "entrypoints": [
+        "R65.complete",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Concrete.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Concrete",
+      "reachable": true,
+      "sha256": "c4be45bdd2dc2dd9fe3c1330b33ada18928d2afc85f0a4dcd33c30a3b8491f34"
+    },
+    "R65.App.stopped": {
+      "begin": 15,
+      "end": 17,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/SettledStop.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.SettledStop",
+      "reachable": true,
+      "sha256": "6919dd75b1da620670f433079cbea1e1a69b4e84f24d000986e2e33671bfb721"
+    },
+    "R65.Clock.bound_N": {
+      "begin": 162,
+      "end": 162,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Powers.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Powers",
+      "reachable": true,
+      "sha256": "14c896a633b7dfe89495871f6aca45646e5326fe5bb5f7f19829a92fce989332"
+    },
+    "R65.Clock.bound_i": {
+      "begin": 203,
+      "end": 203,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Powers.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Powers",
+      "reachable": true,
+      "sha256": "14c896a633b7dfe89495871f6aca45646e5326fe5bb5f7f19829a92fce989332"
+    },
+    "R65.Clock.bound_m": {
+      "begin": 111,
+      "end": 111,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Powers.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Powers",
+      "reachable": true,
+      "sha256": "14c896a633b7dfe89495871f6aca45646e5326fe5bb5f7f19829a92fce989332"
+    },
+    "R65.Clock.bound_n": {
+      "begin": 62,
+      "end": 62,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Powers.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Powers",
+      "reachable": true,
+      "sha256": "14c896a633b7dfe89495871f6aca45646e5326fe5bb5f7f19829a92fce989332"
+    },
+    "R65.Clock.check": {
+      "begin": 11,
+      "end": 48,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Numeric.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Numeric",
+      "reachable": true,
+      "sha256": "eec3bc7295a881b4abd320436b88973a078ccba53ea0fc2759d5bb20378d7025"
+    },
+    "R65.Clock.stopping": {
+      "begin": 92,
+      "end": 102,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Telescope.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Telescope",
+      "reachable": true,
+      "sha256": "a119b8e4c9a10f57787407085e5ade22f2456b535637661077d2cd2b863299dc"
+    },
+    "R65.Ledger.Fixed.all": {
+      "begin": 20,
+      "end": 54,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/FixedPay.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.FixedPay",
+      "reachable": true,
+      "sha256": "1f039c388d5ca94e90dfc494e7a86bca6571b47a170bcf9be6f54219b5d19004"
+    },
+    "R65.Ledger.Rails.Schedule.kept": {
+      "begin": 76,
+      "end": 84,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Schedulers.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Schedulers",
+      "reachable": true,
+      "sha256": "bf3a10ba1c5d0f0fe436940ee6402ed9ab3f60d048fd82c85592e6a157e94222"
+    },
+    "R65.Ledger.Rails.build": {
+      "begin": 58,
+      "end": 73,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Schedulers.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Schedulers",
+      "reachable": true,
+      "sha256": "bf3a10ba1c5d0f0fe436940ee6402ed9ab3f60d048fd82c85592e6a157e94222"
+    },
+    "R65.Ledger.Rails.choose": {
+      "begin": 24,
+      "end": 31,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Wires.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Wires",
+      "reachable": true,
+      "sha256": "1f3ad2ac43e95e03aa8334f8a3a05bb876564ac01de364772a0469608c3b999a"
+    },
+    "R65.Ledger.Rails.thin": {
+      "begin": 21,
+      "end": 33,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Orders.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Orders",
+      "reachable": true,
+      "sha256": "c922ba4548185b89f002ad273269f7cbc7744532abac20e3b95a15a2bfc3e4ad"
+    },
+    "R65.Ledger.Receipt.assembled": {
+      "begin": 100,
+      "end": 103,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Receipt.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Receipt",
+      "reachable": true,
+      "sha256": "c24b3a2675f72021dbd27acf473c1f9d072a36b259f6b0ca9ca95881267cb504"
+    },
+    "R65.Ledger.Receipt.valid": {
+      "begin": 33,
+      "end": 56,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Receipt.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Receipt",
+      "reachable": true,
+      "sha256": "c24b3a2675f72021dbd27acf473c1f9d072a36b259f6b0ca9ca95881267cb504"
+    },
+    "R65.Ledger.Role.allows": {
+      "begin": 76,
+      "end": 84,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Errors.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Errors",
+      "reachable": true,
+      "sha256": "b44404123902a43ea20ee2b6e3c96eb23657fde5d5352c7fee4be0a9470997bf"
+    },
+    "R65.Ledger.Round.billing": {
+      "begin": 107,
+      "end": 117,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Remainder.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Remainder",
+      "reachable": true,
+      "sha256": "e0cfc3468995bbb7d83797a29a543dfaab54e4af5e096655c426649f79dd34a6"
+    },
+    "R65.Ledger.Round.placed": {
+      "begin": 35,
+      "end": 88,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Seating.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Seating",
+      "reachable": true,
+      "sha256": "044477782f7618a59415fb7de38b138309e3bf826771013c53e111bea1be3040"
+    },
+    "R65.Ledger.Round.sole": {
+      "begin": 64,
+      "end": 73,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/BasicDays.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.BasicDays",
+      "reachable": true,
+      "sha256": "e5fc17db51d243edb3b13cf4577a9a785f7488c60223117bc1bbdb5dac99e7b9"
+    },
+    "R65.Ledger.Sizes.basic_bound": {
+      "begin": 42,
+      "end": 45,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Sizing.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Sizing",
+      "reachable": true,
+      "sha256": "b76a32e1e387d7d67bb0abf96f7ed12dd8933dee8568c8c2c73489198d194985"
+    },
+    "R65.Ledger.all_tests": {
+      "begin": 38,
+      "end": 59,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Extend.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Extend",
+      "reachable": true,
+      "sha256": "c19d221f43851211b1ab631bcc8040448ff6e494635da6f5fff3a3776afb1720"
+    },
+    "R65.Ledger.cell_pay": {
+      "begin": 107,
+      "end": 109,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/TwoPorts.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.TwoPorts",
+      "reachable": true,
+      "sha256": "a3bfa60b21e1983b4275eab5e356199cd876ef4b1c038faa42b5f853c25b1199"
+    },
+    "R65.Ledger.changes": {
+      "begin": 104,
+      "end": 117,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Matching.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Matching",
+      "reachable": true,
+      "sha256": "b589f7b7b35c1f9c496cc4ca2616c337a8dfbcbf9d11a73c1555ab972be1d989"
+    },
+    "R65.Ledger.daily_net": {
+      "begin": 76,
+      "end": 90,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Gather.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Gather",
+      "reachable": true,
+      "sha256": "3bfe2a88adfab3b3e005933053be059541d7d479ea64ad7a01c23efdfab45e81"
+    },
+    "R65.Ledger.dealer": {
+      "begin": 78,
+      "end": 95,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Trader.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Trader",
+      "reachable": true,
+      "sha256": "4801d97415fb157c6ebb390c223ff1ec911244c6ccb1faeec304617ef7505060"
+    },
+    "R65.Ledger.fair_revenue": {
+      "begin": 84,
+      "end": 107,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Fair.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Fair",
+      "reachable": true,
+      "sha256": "840fc6281d05375cf1c8e8154c1e4f40bdcd509e21d4ff1b9d6495a179ae4a42"
+    },
+    "R65.Ledger.from_earlier": {
+      "begin": 72,
+      "end": 104,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Shores.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Shores",
+      "reachable": true,
+      "sha256": "114ecaffb7fd041c4acfd70b5585dc30b43bb9f72823d38350cb1f9f37704196"
+    },
+    "R65.Ledger.full_book": {
+      "begin": 66,
+      "end": 75,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/FullBook.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.FullBook",
+      "reachable": true,
+      "sha256": "b00fe0af26e2a99627dd8784fbdb610deddae24dee2a77feb153643ce1d33112"
+    },
+    "R65.Ledger.grant": {
+      "begin": 21,
+      "end": 32,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/SheetGrant.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.SheetGrant",
+      "reachable": true,
+      "sha256": "4428a97076fb1c004bc4c166b8a78091031e0713c64cf09fb5ed8f8364b34811"
+    },
+    "R65.Ledger.idle_cover": {
+      "begin": 105,
+      "end": 113,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/WholeIdle.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.WholeIdle",
+      "reachable": true,
+      "sha256": "a3363b2c324cda5b8a0269a011caffd470349347d646e3495bd78a374ee11f27"
+    },
+    "R65.Ledger.in_budget": {
+      "begin": 70,
+      "end": 78,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Compensation.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Compensation",
+      "reachable": true,
+      "sha256": "60afe6acd5b34bddb56c641b682729f24ded9ff5c90e97fd9f1906383c0d3d72"
+    },
+    "R65.Ledger.integrated": {
+      "begin": 55,
+      "end": 68,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Charges.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Charges",
+      "reachable": true,
+      "sha256": "5229a04a35d1d5ae3f33f98a17372a74d5a79ca97a322c183ba8c2b22cad687d"
+    },
+    "R65.Ledger.irregular": {
+      "begin": 88,
+      "end": 102,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Irregular.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Irregular",
+      "reachable": true,
+      "sha256": "c0bbae7b30e7f849e3da06f4fa95f2d489657f3d0b8366b1d790c9ef6964ff07"
+    },
+    "R65.Ledger.listDue_sum": {
+      "begin": 42,
+      "end": 50,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Pulse.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Pulse",
+      "reachable": true,
+      "sha256": "c1f6b59fc0d0c71b6ae0987cf91e714a8197e02a7e45b02f5d6ea420879e6eb8"
+    },
+    "R65.Ledger.max_payout": {
+      "begin": 57,
+      "end": 63,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/FullBook.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.FullBook",
+      "reachable": true,
+      "sha256": "b00fe0af26e2a99627dd8784fbdb610deddae24dee2a77feb153643ce1d33112"
+    },
+    "R65.Ledger.measure_sum": {
+      "begin": 54,
+      "end": 69,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Energy.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Energy",
+      "reachable": true,
+      "sha256": "0bcfa488083bf6d8ff5d98782870e026736d95ce3c89d5443ed8f68d26e4fb49"
+    },
+    "R65.Ledger.one_direction": {
+      "begin": 60,
+      "end": 75,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Trader.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Trader",
+      "reachable": true,
+      "sha256": "4801d97415fb157c6ebb390c223ff1ec911244c6ccb1faeec304617ef7505060"
+    },
+    "R65.Ledger.one_shore": {
+      "begin": 31,
+      "end": 75,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/TwoPorts.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.TwoPorts",
+      "reachable": true,
+      "sha256": "a3bfa60b21e1983b4275eab5e356199cd876ef4b1c038faa42b5f853c25b1199"
+    },
+    "R65.Ledger.origin_total": {
+      "begin": 72,
+      "end": 84,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/NetRows.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.NetRows",
+      "reachable": true,
+      "sha256": "858c2a39dfd8cd8c1a8a3c1e25b977d58f439189c5c29f23f4daa00ae6b3bfbf"
+    },
+    "R65.Ledger.pays_all": {
+      "begin": 65,
+      "end": 71,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Budgeted.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Budgeted",
+      "reachable": true,
+      "sha256": "f66cc0df7a0dc49cffbd8ddce338aa20b825d7fc84cf380b2b75747f2c61f7f6"
+    },
+    "R65.Ledger.penalty_all": {
+      "begin": 85,
+      "end": 120,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/IncidenceMass.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.IncidenceMass",
+      "reachable": true,
+      "sha256": "02b29d5bd2c6d501102b4dcf712e54cb527678c1b983ddd4a3b0a19dcd07c3c1"
+    },
+    "R65.Ledger.people_exact": {
+      "begin": 43,
+      "end": 82,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Occupants.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Occupants",
+      "reachable": true,
+      "sha256": "59a2aa2e90d72af6779ac6aa16742572c380acf8604b97b096201e68a619639b"
+    },
+    "R65.Ledger.registers": {
+      "begin": 68,
+      "end": 77,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Extend.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Extend",
+      "reachable": true,
+      "sha256": "c19d221f43851211b1ab631bcc8040448ff6e494635da6f5fff3a3776afb1720"
+    },
+    "R65.Ledger.senior_room": {
+      "begin": 78,
+      "end": 93,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/TwoPorts.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.TwoPorts",
+      "reachable": true,
+      "sha256": "a3bfa60b21e1983b4275eab5e356199cd876ef4b1c038faa42b5f853c25b1199"
+    },
+    "R65.Ledger.simple_room": {
+      "begin": 68,
+      "end": 91,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/RegularFlow.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.RegularFlow",
+      "reachable": true,
+      "sha256": "02dee7b7c1f9acfb64014ad9e391ee1a415fa5808055bd01060b55f59b3390ca"
+    },
+    "R65.Ledger.slack": {
+      "begin": 43,
+      "end": 51,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Desk.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Desk",
+      "reachable": true,
+      "sha256": "14f9ea12c914cc9305eefbda881fd7fdc9a4562cfbf1fd9a4045c44a7ce0d0ab"
+    },
+    "R65.Ledger.stock": {
+      "begin": 47,
+      "end": 50,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Authorized.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Authorized",
+      "reachable": true,
+      "sha256": "f3c2fc36bdc72bb60cb30def5c51f5b2abb02e0c84ae4e36861e759d32cd6cd7"
+    },
+    "R65.Offer.combine": {
+      "begin": 79,
+      "end": 86,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Recursion.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Recursion",
+      "reachable": true,
+      "sha256": "85922ddf6b91bf0f124c6ec607a695d8ce7b4016edf9880fa7024a4009c35d42"
+    },
+    "R65.Offer.upper": {
+      "begin": 88,
+      "end": 116,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Recursion.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Recursion",
+      "reachable": true,
+      "sha256": "85922ddf6b91bf0f124c6ec607a695d8ce7b4016edf9880fa7024a4009c35d42"
+    },
+    "R65.Public.Scene.bridge": {
+      "begin": 65,
+      "end": 86,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Public/Pack.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Public.Pack",
+      "reachable": true,
+      "sha256": "f5d226f195b725cac04c75699413fbc184c9c6d57007cd611290813971b0d7da"
+    },
+    "R65.Public.Scene.first_private": {
+      "begin": 40,
+      "end": 66,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Public/Protection.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Public.Protection",
+      "reachable": true,
+      "sha256": "6bb204bc0d3d68ae604c2dea91d974b985efca5a00ec2a5112f9edd75b86fb04"
+    },
+    "R65.Public.Scene.isolated": {
+      "begin": 78,
+      "end": 89,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Public/Protection.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Public.Protection",
+      "reachable": true,
+      "sha256": "6bb204bc0d3d68ae604c2dea91d974b985efca5a00ec2a5112f9edd75b86fb04"
+    },
+    "R65.Public.Scene.winner": {
+      "begin": 35,
+      "end": 43,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Public/Principal.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Public.Principal",
+      "reachable": true,
+      "sha256": "9cbaee2da5950c715600caed27aa6bf8e76f04f1ac7a09a56155e5e2c4919187"
+    },
+    "R65.Public.active": {
+      "begin": 28,
+      "end": 30,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Public/Frame.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Public.Frame",
+      "reachable": true,
+      "sha256": "6f309e995898e234fb8a2143b5f8f2b26d6de7e4476031ffd1d43a0592066929"
+    },
+    "R65.Public.compare_all": {
+      "begin": 53,
+      "end": 62,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Public/Frame.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Public.Frame",
+      "reachable": true,
+      "sha256": "6f309e995898e234fb8a2143b5f8f2b26d6de7e4476031ffd1d43a0592066929"
+    },
+    "R65.Rate.Atlas.action_paid": {
+      "begin": 74,
+      "end": 76,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/Payment.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.Payment",
+      "reachable": true,
+      "sha256": "73a67908451b5c2f323f2cb57a0c6a429736121d7ef4514b75ae267c2cdcb5c8"
+    },
+    "R65.Rate.Graph.Code.open_bridge": {
+      "begin": 127,
+      "end": 141,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/Graph/Prices.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.Graph.Prices",
+      "reachable": true,
+      "sha256": "55dc0fa007fe673a966a123b5a7613acbbecefcf88695b4f713c3410402a9ef2"
+    },
+    "R65.Rate.Graph.authorized": {
+      "begin": 70,
+      "end": 76,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/Graph/Authorized.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.Graph.Authorized",
+      "reachable": true,
+      "sha256": "de32ce213228053d7877d09ec5e46f976933440116010cd36c7115b211636e78"
+    },
+    "R65.Rate.Graph.even_law": {
+      "begin": 17,
+      "end": 33,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/Graph/EvenHull.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.Graph.EvenHull",
+      "reachable": true,
+      "sha256": "4def2551c85eb1507b1090364fbf4da9f7c12bb81541e2bb2d44041d56018e29"
+    },
+    "R65.Rate.Graph.joint_rank": {
+      "begin": 52,
+      "end": 79,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/Graph/JointRank.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.Graph.JointRank",
+      "reachable": true,
+      "sha256": "fa7cb64933a55a04684bb672318bbb411262de6bb31b42203386f5120a6e1fd6"
+    },
+    "R65.Rate.Graph.physical_code": {
+      "begin": 55,
+      "end": 63,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/Graph/Source.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.Graph.Source",
+      "reachable": true,
+      "sha256": "8bc7ad1d3c90f90c4f0eae3a53eb28485fd0a5d0ada4b00fcb7de12d8dd47f2e"
+    },
+    "R65.Rate.LocalCharge.instant": {
+      "begin": 65,
+      "end": 69,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/LocalCharge/Final.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.LocalCharge.Final",
+      "reachable": true,
+      "sha256": "fd3700bca8507366d0d751d23ab8500482cabf052775e1f6dd49049a56c77099"
+    },
+    "R65.Rate.net_shore": {
+      "begin": 30,
+      "end": 43,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/Tracks.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.Tracks",
+      "reachable": true,
+      "sha256": "fb879b7887129d7bb6694738d9e0ad0b3770439e85c2f50f16225d2a8c9121eb"
+    },
+    "R65.Rate.p3": {
+      "begin": 19,
+      "end": 32,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/P3.lean",
+      "kind": "def",
+      "module": "RP.SF165.Rate.P3",
+      "reachable": true,
+      "sha256": "af3087e05142e936c7e153fbb0af6fa72edcad882983f0c68437ae234af26242"
+    },
+    "R65.Rate.regular_group": {
+      "begin": 45,
+      "end": 50,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Rate/Tracks.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Rate.Tracks",
+      "reachable": true,
+      "sha256": "fb879b7887129d7bb6694738d9e0ad0b3770439e85c2f50f16225d2a8c9121eb"
+    },
+    "R65.Rebate.usable": {
+      "begin": 89,
+      "end": 95,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Ledger/Coupon.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Ledger.Coupon",
+      "reachable": true,
+      "sha256": "6da1dc8a273cfeb97cf1957ee9cb507be7dc85ba0eafedbf23768eda001a29b5"
+    },
+    "R65.Sale.Desk.normalized": {
+      "begin": 81,
+      "end": 95,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Sale/PriceBound.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Sale.PriceBound",
+      "reachable": true,
+      "sha256": "c6fd30a7bf57797878554d38a84a205f7ed02d9e92a795cfa6766963a7314e58"
+    },
+    "R65.Sale.funded": {
+      "begin": 57,
+      "end": 68,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Sale/Fund.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Sale.Fund",
+      "reachable": true,
+      "sha256": "bfbf5705652c8f6d7d2c85d46c54349f71dddf2e45ad96a4207a1f99d6040815"
+    },
+    "R65.Sale.pooled": {
+      "begin": 34,
+      "end": 55,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Sale/Fund.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Sale.Fund",
+      "reachable": true,
+      "sha256": "bfbf5705652c8f6d7d2c85d46c54349f71dddf2e45ad96a4207a1f99d6040815"
+    },
+    "R65.Smooth.Market.admissible": {
+      "begin": 39,
+      "end": 42,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Joint/Tally.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Joint.Tally",
+      "reachable": true,
+      "sha256": "06f81c9a6f66dd42a91399881ce94622f0b4c4f9025a2ca95ec80162f93410a2"
+    },
+    "R65.Smooth.Market.common": {
+      "begin": 51,
+      "end": 75,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Joint/Common.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Joint.Common",
+      "reachable": true,
+      "sha256": "6a0d56f5ee94be84fa747bb04bb7a2af7c4dbc12428ba9167bb7b574a063a2f2"
+    },
+    "R65.Smooth.Market.shifted": {
+      "begin": 56,
+      "end": 67,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Joint/Transfer.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Joint.Transfer",
+      "reachable": true,
+      "sha256": "79f7669ec74e8e9d4f2698adb3092ed371585d3abb93c5a40066c401bbaf92b5"
+    },
+    "R65.Smooth.regret": {
+      "begin": 64,
+      "end": 71,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Joint/Regret.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Joint.Regret",
+      "reachable": true,
+      "sha256": "4b7d1d1519768961bf8180f837701243448ea4856c60792db51c73ce3956f3b7"
+    },
+    "R65.Stop.Body.Crop.splice": {
+      "begin": 85,
+      "end": 109,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Recut.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Recut",
+      "reachable": true,
+      "sha256": "e020a84b0a9ed3105a8b3d9c3f96e5a80e8bdc0851b648180f2a04e6e7b60370"
+    },
+    "R65.Stop.Body.Crop.stable_recut": {
+      "begin": 65,
+      "end": 91,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Crop.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Crop",
+      "reachable": true,
+      "sha256": "2a0d7929e8b8637b1c8e49d1669b0ac251a9f2a7d9069db875c81a3af71a154b"
+    },
+    "R65.Stop.Cut.Scan.census": {
+      "begin": 76,
+      "end": 86,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Degrees.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Degrees",
+      "reachable": true,
+      "sha256": "0c0fc4d8dc0a01d4a2d2b446e2e2263dcbf73d8a52a25ae96398b2259d324e31"
+    },
+    "R65.Stop.Field.same_charge": {
+      "begin": 55,
+      "end": 63,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Account.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Account",
+      "reachable": true,
+      "sha256": "4a8e44a1a08a1939f59260ebe11b295c42dccadfeec3a5f44306245f1b166c1b"
+    },
+    "R65.Stop.Flow.evidence": {
+      "begin": 72,
+      "end": 86,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Summary.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Summary",
+      "reachable": true,
+      "sha256": "f218114fa7d42809cf6308d42d49ba628f858ad75aeb0ca854ea86ccf536dcf6"
+    },
+    "R65.Stop.Layer.earned": {
+      "begin": 121,
+      "end": 131,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Qualify.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Qualify",
+      "reachable": true,
+      "sha256": "d9269f5d828993b412975b855bff2d7e8a6f5a24a76a1790978dafa0c6eb5a65"
+    },
+    "R65.Stop.Layer.persists": {
+      "begin": 133,
+      "end": 140,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Qualify.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Qualify",
+      "reachable": true,
+      "sha256": "d9269f5d828993b412975b855bff2d7e8a6f5a24a76a1790978dafa0c6eb5a65"
+    },
+    "R65.Stop.Layer.sheltered": {
+      "begin": 44,
+      "end": 59,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Protected.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Protected",
+      "reachable": true,
+      "sha256": "0722b9ff660d5f0dc0ec41fcaa6f3da2664468668cf6d5e8a32b42cd7e8138db"
+    },
+    "R65.Stop.Layer.total_vacancy": {
+      "begin": 76,
+      "end": 82,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/VacancyBill.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.VacancyBill",
+      "reachable": true,
+      "sha256": "246d2dd51f83152402a29c8934fc9711976cf8eaf49f2347c947061c44f64763"
+    },
+    "R65.Stop.Layer.vacant_port": {
+      "begin": 61,
+      "end": 69,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Protected.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Protected",
+      "reachable": true,
+      "sha256": "0722b9ff660d5f0dc0ec41fcaa6f3da2664468668cf6d5e8a32b42cd7e8138db"
+    },
+    "R65.Stop.Mixed.complete": {
+      "begin": 75,
+      "end": 76,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Mixed/Complete.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Mixed.Complete",
+      "reachable": true,
+      "sha256": "5fd4f4b4c0b04ce4f2ba3c7e07b6ede18036a847fa6046e51821dd392b1cb634"
+    },
+    "R65.Stop.Mixed.per_occurrence": {
+      "begin": 33,
+      "end": 43,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Mixed/Complete.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Mixed.Complete",
+      "reachable": true,
+      "sha256": "5fd4f4b4c0b04ce4f2ba3c7e07b6ede18036a847fa6046e51821dd392b1cb634"
+    },
+    "R65.Stop.Mixed.provide": {
+      "begin": 45,
+      "end": 73,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Mixed/Complete.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Mixed.Complete",
+      "reachable": true,
+      "sha256": "5fd4f4b4c0b04ce4f2ba3c7e07b6ede18036a847fa6046e51821dd392b1cb634"
+    },
+    "R65.Stop.Table.Valid.early": {
+      "begin": 99,
+      "end": 103,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Table.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Table",
+      "reachable": true,
+      "sha256": "5b08e25cbaf41aabac6676d837b41462b201c235c62b3347ab1ada28e60e3946"
+    },
+    "R65.Stop.Table.Valid.late": {
+      "begin": 105,
+      "end": 120,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Table.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Table",
+      "reachable": true,
+      "sha256": "5b08e25cbaf41aabac6676d837b41462b201c235c62b3347ab1ada28e60e3946"
+    },
+    "R65.Stop.Table.Valid.middle": {
+      "begin": 15,
+      "end": 34,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Summary.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Summary",
+      "reachable": true,
+      "sha256": "f218114fa7d42809cf6308d42d49ba628f858ad75aeb0ca854ea86ccf536dcf6"
+    },
+    "R65.Stop.Transfer.scene": {
+      "begin": 55,
+      "end": 70,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Shelter.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Shelter",
+      "reachable": true,
+      "sha256": "6f3926641a2ba7ba58c1d3a3a260cdd00f27ebecadb96e6619f456c6d916cb0a"
+    },
+    "R65.Stop.complete": {
+      "begin": 19,
+      "end": 44,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Stop/Complete.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Stop.Complete",
+      "reachable": true,
+      "sha256": "27e2893c065533013882fed6ecf849cbbec5d0c32c17983c4ebf324dad9b7bfb"
+    },
+    "R65.Supply.Bias.collect": {
+      "begin": 32,
+      "end": 40,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Bias/Final.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Bias.Final",
+      "reachable": true,
+      "sha256": "ece29fc32ebe1d66366cb32540f057c1536626eb0f97c56ef4f598a226eb3957"
+    },
+    "R65.Supply.Cost.test": {
+      "begin": 97,
+      "end": 107,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/TimeSearch.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.TimeSearch",
+      "reachable": true,
+      "sha256": "dddd3cb76ab39f4cf1bcc60882d71be47896a200318852ef678e25a1754d5f5a"
+    },
+    "R65.Supply.Fuel.firing": {
+      "begin": 42,
+      "end": 49,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Fuel/Final.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Fuel.Final",
+      "reachable": true,
+      "sha256": "c167adad6ebce1cef324dda7e5e4d2048e667b9290b231d2e65cb42dd1980bb2"
+    },
+    "R65.Supply.Period.combined": {
+      "begin": 61,
+      "end": 68,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Integrated.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Integrated",
+      "reachable": true,
+      "sha256": "e908645796a74699cc0f4b383a20ae86ab528ffd8f831ecc2ab4f42586710fcd"
+    },
+    "R65.Supply.Period.early_floor": {
+      "begin": 113,
+      "end": 132,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Bridge.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Bridge",
+      "reachable": true,
+      "sha256": "8f8810f9e90ff50c4a47e036ab81e8e905318bf24842cd1860aa0e4434759f21"
+    },
+    "R65.Supply.Period.measured": {
+      "begin": 123,
+      "end": 128,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Idle.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Idle",
+      "reachable": true,
+      "sha256": "720270411b386eb4dbced1e741d6d9e3e0ac56a27857d229280ab10df827a948"
+    },
+    "R65.Supply.Pins.Denied.original": {
+      "begin": 138,
+      "end": 157,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Physical.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Physical",
+      "reachable": true,
+      "sha256": "08e3d7acf00cb3479f580a1aa0797c49b2f7dbaac5c515e86f929da5a048e42a"
+    },
+    "R65.Supply.Pins.Relay.activate": {
+      "begin": 40,
+      "end": 48,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Sparse.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Sparse",
+      "reachable": true,
+      "sha256": "ce38741811011293c446d58893887df26c380e0d8c535061c44cf0c6cd8655e7"
+    },
+    "R65.Supply.rank_hit": {
+      "begin": 64,
+      "end": 82,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Rank.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Rank",
+      "reachable": true,
+      "sha256": "b00d99305e5a74cbbff738d7dc540689bf445482cdb1ba2fcea1595b14378313"
+    },
+    "R65.Supply.rank_miss": {
+      "begin": 84,
+      "end": 108,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Rank.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Rank",
+      "reachable": true,
+      "sha256": "b00d99305e5a74cbbff738d7dc540689bf445482cdb1ba2fcea1595b14378313"
+    },
+    "R65.Supply.rejection": {
+      "begin": 136,
+      "end": 149,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Search.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Search",
+      "reachable": true,
+      "sha256": "b6f16ce441f31bcba85cf19abadbddc29cc19e6d2526b50a9bec36dbd5ee6906"
+    },
+    "R65.Supply.success": {
+      "begin": 125,
+      "end": 134,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Supply/Search.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Supply.Search",
+      "reachable": true,
+      "sha256": "b6f16ce441f31bcba85cf19abadbddc29cc19e6d2526b50a9bec36dbd5ee6906"
+    },
+    "R65.all_levels": {
+      "begin": 25,
+      "end": 54,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Decision.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Decision",
+      "reachable": true,
+      "sha256": "469b64145cbf4d18e6880946899b12abed41ca699a57a61dc7621b9d5f62a0eb"
+    },
+    "R65.c21": {
+      "begin": 25,
+      "end": 26,
+      "entrypoints": [
+        "R65.complete"
+      ],
+      "file": "RP/SF165/App/Theorem.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Theorem",
+      "reachable": true,
+      "sha256": "1dcf5ed669ceacb189834f2f0c6a0f3cf350ab65bdb3db0ec64a4684603b433d"
+    },
+    "R65.c21_physical": {
+      "begin": 23,
+      "end": 23,
+      "entrypoints": [
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Theorem.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Theorem",
+      "reachable": true,
+      "sha256": "1dcf5ed669ceacb189834f2f0c6a0f3cf350ab65bdb3db0ec64a4684603b433d"
+    },
+    "R65.c21_ratio": {
+      "begin": 20,
+      "end": 21,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Theorem.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Theorem",
+      "reachable": true,
+      "sha256": "1dcf5ed669ceacb189834f2f0c6a0f3cf350ab65bdb3db0ec64a4684603b433d"
+    },
+    "R65.complete": {
+      "begin": 38,
+      "end": 38,
+      "entrypoints": [
+        "R65.complete"
+      ],
+      "file": "Candidate.lean",
+      "kind": "theorem",
+      "module": "Candidate",
+      "reachable": true,
+      "sha256": "e9f3e5f1d8f052d9606026ddf8b03560728a36baf005b0b91f28463f21c5651a"
+    },
+    "R65.execution": {
+      "begin": 11,
+      "end": 18,
+      "entrypoints": [
+        "R65.execution"
+      ],
+      "file": "RP/SF165/App/Forest.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Forest",
+      "reachable": true,
+      "sha256": "50932ee106b03391290a00a3acc5920bd8ebd32f1d892536d3973c828df87d34"
+    },
+    "R65.finish": {
+      "begin": 58,
+      "end": 65,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Decision.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Decision",
+      "reachable": true,
+      "sha256": "469b64145cbf4d18e6880946899b12abed41ca699a57a61dc7621b9d5f62a0eb"
+    },
+    "R65.income_ledger": {
+      "begin": 10,
+      "end": 12,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Theorem.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Theorem",
+      "reachable": true,
+      "sha256": "1dcf5ed669ceacb189834f2f0c6a0f3cf350ab65bdb3db0ec64a4684603b433d"
+    },
+    "R65.levelsReady": {
+      "begin": 37,
+      "end": 55,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Runtime.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Runtime",
+      "reachable": true,
+      "sha256": "5d46409809a8610a5e59791761e71a80066edb94c13cd67c230f9d1d9f45e331"
+    },
+    "R65.optimum": {
+      "begin": 30,
+      "end": 36,
+      "entrypoints": [
+        "R65.optimum"
+      ],
+      "file": "Candidate.lean",
+      "kind": "theorem",
+      "module": "Candidate",
+      "reachable": true,
+      "sha256": "e9f3e5f1d8f052d9606026ddf8b03560728a36baf005b0b91f28463f21c5651a"
+    },
+    "R65.physical": {
+      "begin": 30,
+      "end": 41,
+      "entrypoints": [
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/App/Forest.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.App.Forest",
+      "reachable": true,
+      "sha256": "50932ee106b03391290a00a3acc5920bd8ebd32f1d892536d3973c828df87d34"
+    },
+    "R65.restore": {
+      "begin": 67,
+      "end": 76,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Decision.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Decision",
+      "reachable": true,
+      "sha256": "469b64145cbf4d18e6880946899b12abed41ca699a57a61dc7621b9d5f62a0eb"
+    },
+    "R65.steiner_forest": {
+      "begin": 15,
+      "end": 28,
+      "entrypoints": [
+        "R65.steiner_forest"
+      ],
+      "file": "Candidate.lean",
+      "kind": "theorem",
+      "module": "Candidate",
+      "reachable": true,
+      "sha256": "e9f3e5f1d8f052d9606026ddf8b03560728a36baf005b0b91f28463f21c5651a"
+    },
+    "R65.uniform_drift": {
+      "begin": 32,
+      "end": 39,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Core/Drift.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Core.Drift",
+      "reachable": true,
+      "sha256": "d92b31ab753fda12a929c519a895240990f38f99e067f6ec9d86142d451f6387"
+    },
+    "R67.Input.Instance.graph": {
+      "begin": 30,
+      "end": 35,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF167/Entry.lean",
+      "kind": "def",
+      "module": "RP.SF167.Entry",
+      "reachable": true,
+      "sha256": "5ceb86465b0b1339dc8c008f8bd0fcdccaaf80fcd50aff8d64a49ea47bd5dfa7"
+    },
+    "R67.Net.bill": {
+      "begin": 45,
+      "end": 45,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF167/Physical.lean",
+      "kind": "def",
+      "module": "RP.SF167.Physical",
+      "reachable": true,
+      "sha256": "d64e9b9ef5e8453b731aff98f26e725f924f7f961e4a3957f0e338eaa2452a2d"
+    },
+    "R67.Net.forest": {
+      "begin": 39,
+      "end": 40,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF167/Physical.lean",
+      "kind": "def",
+      "module": "RP.SF167.Physical",
+      "reachable": true,
+      "sha256": "d64e9b9ef5e8453b731aff98f26e725f924f7f961e4a3957f0e338eaa2452a2d"
+    },
+    "R67.Net.opt": {
+      "begin": 91,
+      "end": 93,
+      "entrypoints": [
+        "R65.complete",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF167/Residual.lean",
+      "kind": "def",
+      "module": "RP.SF167.Residual",
+      "reachable": true,
+      "sha256": "5001ae416f23f7d0c63bb12c9be7380c7c698957ec6201eb81b05e3800ec34b8"
+    },
+    "R67.Net.serves": {
+      "begin": 38,
+      "end": 38,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF167/Physical.lean",
+      "kind": "def",
+      "module": "RP.SF167.Physical",
+      "reachable": true,
+      "sha256": "d64e9b9ef5e8453b731aff98f26e725f924f7f961e4a3957f0e338eaa2452a2d"
+    },
+    "Tempo.Joint.FastMarket.reply": {
+      "begin": 46,
+      "end": 50,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF165/Joint/TimeResponse.lean",
+      "kind": "theorem",
+      "module": "RP.SF165.Joint.TimeResponse",
+      "reachable": true,
+      "sha256": "837ba48bf4f9357eea1b9ef47662f9f70a585fcbfe5edc8b94f97e1a617512fd"
+    },
+    "Tempo.Joint.Strong.lowered": {
+      "begin": 20,
+      "end": 38,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF167/SyncFinal.lean",
+      "kind": "theorem",
+      "module": "RP.SF167.SyncFinal",
+      "reachable": true,
+      "sha256": "1a9077dc0defbe383a61e3bd693a7432302b8993a9cb97c62a2d52e7598a9dd0"
+    },
+    "Tempo.Joint.allGraphs": {
+      "begin": 8,
+      "end": 10,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/SF167/SyncResults.lean",
+      "kind": "theorem",
+      "module": "RP.SF167.SyncResults",
+      "reachable": true,
+      "sha256": "39309cf8c21aaa2b1c0abe7fd4dd6ad1c8d32400d393e52abac509a88cbdc0e3"
+    },
+    "Tempo.Stack.Complete": {
+      "begin": 7,
+      "end": 8,
+      "entrypoints": [
+        "R65.complete",
+        "R65.execution",
+        "R65.optimum",
+        "R65.steiner_forest"
+      ],
+      "file": "RP/Tempo/Five.lean",
+      "kind": "def",
+      "module": "RP.Tempo.Five",
+      "reachable": true,
+      "sha256": "9e84aedaed38b38860e5f5541bb178f8fe1759242e75e2c7ee91ceed1116605e"
+    }
+  }
+}

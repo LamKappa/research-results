@@ -1,6 +1,18 @@
 # Steiner forests
 
-## Approximation for prescribed pairs
+## Prescribed pairs and the integer optimum
+
+**[A Deterministic 1.6563-Approximation for Steiner Forest](integer-optimum/README.md)** · v1 · AI research candidate
+
+[Paper (PDF)](integer-optimum/paper.pdf) · [LaTeX](integer-optimum/paper.tex) · [Lean theorem](integer-optimum/formal/Candidate.lean#L15) · [Verification](integer-optimum/verification.md) · [Model](integer-optimum/model.md) · [Build](integer-optimum/formal/README.md) · [Contributions](integer-optimum/AI.md) · [History](integer-optimum/CHANGELOG.md) · [Diagram](#path-integer-optimum)
+
+**Prescribed pairs, measured against an optimal forest.** On a finite undirected multigraph with nonnegative rational costs, a deterministic algorithm connects every required pair and pays once for each edge it uses. The cost is at most **1.6563** times the integer optimum. The algorithm detects infeasibility and runs in polynomial bit time.
+
+The algorithm determines which demands share a component. Its input contains the graph and demand list alone. Parallel edges keep their identifiers, repeated demands remain separate and a feasible zero-cost instance yields a zero-cost forest. The output is acyclic.
+
+The 1.67835 paper below retains a bound against a cost-dependent LP and a sampling guarantee. The **1.6563** factor applies to the deterministic output relative to the integer optimum.
+
+## Cost-dependent LP and sampling for prescribed pairs
 
 **[A 1.67835-Approximation for Steiner Forest](approximation/README.md)** · v3 · AI research candidate
 
@@ -56,6 +68,17 @@ Both the terminal set and $k$ are part of the input. The graph may have zero-cos
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/approximation/32566d3940e9c84a-dark.png">
   <img src="../../assets/research/steiner-forests/approximation/32566d3940e9c84a-light.png" alt="Research path for A 1.67835-Approximation for Steiner Forest">
+</picture>
+
+### Path integer-optimum
+
+**A Deterministic 1.6563-Approximation for Steiner Forest**
+
+[Research record and sources](integer-optimum/research/route.md) · [Paper](integer-optimum/paper.pdf) · [Verification](integer-optimum/verification.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/integer-optimum/128612cf59d5c4e9-dark.png">
+  <img src="../../assets/research/steiner-forests/integer-optimum/128612cf59d5c4e9-light.png" alt="Research path for A Deterministic 1.6563-Approximation for Steiner Forest">
 </picture>
 
 ### Path linear-exchanges

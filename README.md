@@ -2,11 +2,12 @@
 
 **Algorithms and combinatorial optimization** · [Research paths](RESEARCH.md) · [Verification and credit](#verification-and-credit)
 
-Fifteen entries in fourteen papers. Each result is an AI research candidate with a versioned proof and verification record.
+Sixteen entries in fifteen papers. Each result is an AI research candidate with a versioned proof and verification record.
 
 | Problem | Main result | Paper | Evidence |
 | :--- | :--- | :---: | :---: |
-| **[Steiner Forest](#a-167835-approximation-for-steiner-forest)** | **1.67835** for prescribed demand pairs | [PDF](results/steiner-forests/approximation/paper.pdf) | [Lean · A–C](results/steiner-forests/approximation/verification/theorems.md) |
+| **[Steiner Forest · integer optimum](#a-deterministic-16563-approximation-for-steiner-forest)** | **1.6563** for prescribed demand pairs | [PDF](results/steiner-forests/integer-optimum/paper.pdf) | [Lean · Main](results/steiner-forests/integer-optimum/formal/Candidate.lean#L15) |
+| **[Steiner Forest · LP and sampling](#a-167835-approximation-for-steiner-forest)** | **1.67835** against a cost-dependent LP | [PDF](results/steiner-forests/approximation/paper.pdf) | [Lean · A–C](results/steiner-forests/approximation/verification/theorems.md) |
 | **[Steiner Forest exchanges](#a-linear-lower-bound-on-improving-exchanges-in-steiner-forest)** | A cheaper solution can require **linearly many changes** | [PDF](results/steiner-forests/linear-exchanges/paper.pdf) | [Lean · A–D](results/steiner-forests/linear-exchanges/verification/theorems.md) |
 | **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [Lean · K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
 | **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [Lean · F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
@@ -23,6 +24,12 @@ Fifteen entries in fourteen papers. Each result is an AI research candidate with
 | **[Integer MinConv](#integer-min-plus-convolution-with-unbounded-integer-registers)** | Minima and tie counts on **unbounded integer registers** | [PDF](results/min-plus-convolution/integer-registers/paper.pdf) | [Lean · A](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremA.lean#L81) · [B](results/min-plus-convolution/integer-registers/formal/Evidence/TheoremB.lean#L16) |
 
 *The two budget problems share one paper. Each linked title below opens the full result and its version history.*
+
+## [A Deterministic 1.6563-Approximation for Steiner Forest](results/steiner-forests/integer-optimum/README.md)
+
+**Prescribed pairs, measured against an optimal forest.** On a finite undirected multigraph with nonnegative rational costs, a deterministic algorithm connects every required pair and pays once for each edge it uses. The cost is at most **1.6563** times the integer optimum. The algorithm detects infeasibility and runs in polynomial bit time.
+
+[Paper (PDF)](results/steiner-forests/integer-optimum/paper.pdf) · [LaTeX](results/steiner-forests/integer-optimum/paper.tex) · [Lean theorem](results/steiner-forests/integer-optimum/formal/Candidate.lean#L15) · [Verification](results/steiner-forests/integer-optimum/verification.md) · [Research path](results/steiner-forests/README.md#path-integer-optimum) · [Compare results](results/steiner-forests/README.md)
 
 ## [A 1.67835-Approximation for Steiner Forest](results/steiner-forests/approximation/README.md)
 

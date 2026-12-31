@@ -1,0 +1,783 @@
+{
+  "version": "steiner-forests/integer-optimum/v1",
+  "tex_sha256": "f0f991d16930b9ef484e2bbe3f1c91f2a7315337423feac7985baa0133f8b7db",
+  "pdf_sha256": "a246cb0fc971791f3d12488b17c8c05b1ae20d9f956f7013593c1b8d0535c93b",
+  "input_set_sha256": "e00786f051748d6c33c44795c364469bbf4a874fa08b1e01b6abf27e216fd95a",
+  "solver_set_sha256": "14f2494acacd03001700aeebb3f3ca17ed32d581bc3590c79997d7c4442c6be3",
+  "basis": "Theorem A and Proposition 43 are the principal guarantees. Other rows record the formal proof route for the use in this paper. They are not a claim that every intermediate English argument has a statement of identical generality in Lean.",
+  "claims": {
+    "thm:main": {
+      "title": "Theorem A · Deterministic approximation on original edge indices",
+      "number": "A",
+      "section": 1,
+      "tex_start": 141,
+      "tex_end": 155,
+      "pdf_page": 1,
+      "tex_excerpt_sha256": "0b44632ea8ef4c2056f9b844f32f5dfea13b597da7f5f1f8ef6899f821c6c6fa",
+      "statement": "One fixed deterministic five-stack program and exponent work on every valid list input. It rejects exactly infeasible instances. Its successful answer is an original-index forest for all demands, costs at most 16563/10000 times each feasible set, and costs zero at zero optimum. The equivalent integer minimum follows by choosing a cheapest set.",
+      "resources": "The arithmetic and bit bounds apply to the same output on every valid input. The bit machine has five stacks, and the time includes both transfers. All exponents precede the input. The solver uses no random bits.",
+      "roots": {
+        "R65.steiner_forest": "formal/Candidate.lean#L15",
+        "R65.optimum": "formal/Candidate.lean#L30",
+        "R65.complete": "formal/Candidate.lean#L38",
+        "R65.execution": "formal/RP/SF165/App/Forest.lean#L11"
+      }
+    },
+    "prop:decision": {
+      "title": "Proposition 1 · One decision",
+      "number": "1",
+      "section": 2,
+      "tex_start": 315,
+      "tex_end": 321,
+      "pdf_page": 4,
+      "tex_excerpt_sha256": "081cbc9bdfb52265e9474cf474225160e6a24573e2154dd6fec37ac3fdbdf56a",
+      "statement": "For each feasible prefix containing the free edges, combine the stop and all actual residual purchases on the same minimal completion. The drift bound uses coefficient μp and the strict margin ν, including the already served case.",
+      "resources": "The node uses public finite searches and list operations with fixed constants. The full polynomial bound includes their actual composition in Section 26. The comparison completion occurs only in the proof.",
+      "roots": {
+        "R65.App.approved": "formal/RP/SF165/App/Combine.lean#L39",
+        "R65.Offer.combine": "formal/RP/SF165/Core/Recursion.lean#L79",
+        "R65.uniform_drift": "formal/RP/SF165/Core/Drift.lean#L32",
+        "R65.Public.compare_all": "formal/RP/SF165/Public/Frame.lean#L53",
+        "R65.Ledger.pays_all": "formal/RP/SF165/Ledger/Budgeted.lean#L65"
+      }
+    },
+    "lem:replay": {
+      "title": "Lemma 2 · Replay",
+      "number": "2",
+      "section": 3,
+      "tex_start": 472,
+      "tex_end": 476,
+      "pdf_page": 6,
+      "tex_excerpt_sha256": "60eca79517fce5176d4859c44b3820bb3192be80208317305bcc92bb8226c6a5",
+      "statement": "Replay a trial in the recorded edge order. Reverse deletion gives a real completion bounded by its real price, link prices and component maxima. The empty trial supplies the ordinary factor-two starting estimate.",
+      "resources": "The trial search is deterministic with fixed time and size parameters. It enumerates the finite law and keeps the cheapest real delivery. Expectations are internal estimates.",
+      "roots": {
+        "R67.Net.replay_result": "formal/RP/SF167/Replay.lean#L82",
+        "R67.Net.trial_delivery": "formal/RP/SF167/TrialReplay.lean#L70",
+        "R67.Net.ordinaryUpper": "formal/RP/SF167/Replay.lean#L104"
+      }
+    },
+    "lem:identity": {
+      "title": "Lemma 3 · Group identity",
+      "number": "3",
+      "section": 3,
+      "tex_start": 537,
+      "tex_end": 542,
+      "pdf_page": 6,
+      "tex_excerpt_sha256": "80c1dc715056084c32cb302808619b136cddfdc796d06e1ee51ac20f2e0e81b4",
+      "statement": "The historical groups obtained from the comparison links contain all pending owners of a block. Twice their integrated count is the comparison value and is at most the ordinary duration.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R67.Net.group_rank": "formal/RP/SF167/Groups.lean#L59",
+        "R67.Net.group_volume": "formal/RP/SF167/Groups.lean#L50",
+        "R65.Public.setup": "formal/RP/SF165/Public/Scene.lean#L33",
+        "R65.Public.compare_all": "formal/RP/SF165/Public/Frame.lean#L53"
+      }
+    },
+    "lem:discount": {
+      "title": "Lemma 4 · Discounted replay",
+      "number": "4",
+      "section": 4,
+      "tex_start": 703,
+      "tex_end": 706,
+      "pdf_page": 8,
+      "tex_excerpt_sha256": "b68a0289ee910df4dd289d951efd96dcd8cf1c1afdd6a8e751cd81664b0d7e59",
+      "statement": "A rank and path witness for each lowered point permits discounted component maxima in the delivery bound. The real delivery is still tested on every name.",
+      "resources": "The trial search is deterministic with fixed time and size parameters. It enumerates the finite law and keeps the cheapest real delivery. Expectations are internal estimates.",
+      "roots": {
+        "R65.Stop.retained": "formal/RP/SF165/Stop/Replay.lean#L57",
+        "R65.Stop.deliver": "formal/RP/SF165/Stop/Replay.lean#L117",
+        "R65.Stop.rests": "formal/RP/SF165/Stop/Program.lean#L73"
+      }
+    },
+    "lem:scanner": {
+      "title": "Lemma 5 · Two prescribed vertices",
+      "number": "5",
+      "section": 4,
+      "tex_start": 807,
+      "tex_end": 819,
+      "pdf_page": 10,
+      "tex_excerpt_sha256": "b09e1b26adb8822514dfaa460a1a4e9e46cbf11109758004735485d68d46f9a6",
+      "statement": "For the stated finite rooted search, unrooted or rooted improvement is allowed. Otherwise all trees through the pin satisfy the loss bound. The formal calculation uses the two-terminal tables and the leaf reduction.",
+      "resources": "The trial search is deterministic with fixed time and size parameters. It enumerates the finite law and keeps the cheapest real delivery. Expectations are internal estimates.",
+      "roots": {
+        "R65.Stop.Leaf.test_bound": "formal/RP/SF165/Stop/NoHit.lean#L17",
+        "R67.Net.Band.two_ports": "formal/RP/SF167/BandChain.lean#L15",
+        "R67.Net.Band.final_chain": "formal/RP/SF167/BandChain.lean#L49",
+        "R67.Net.Band.Desk.print_spec": "formal/RP/SF167/DeskPush.lean#L74",
+        "R65.Stop.Leaf.failed_at": "formal/RP/SF165/Stop/Probe.lean#L79",
+        "R65.Stop.Fast.Market.select": "formal/RP/SF165/Stop/FastShop.lean#L79"
+      }
+    },
+    "lem:micro": {
+      "title": "Lemma 6 · Discrete arrivals",
+      "number": "6",
+      "section": 4,
+      "tex_start": 1001,
+      "tex_end": 1009,
+      "pdf_page": 12,
+      "tex_excerpt_sha256": "ed286d0287f04cb9dce81f54e93b8040d5b5afa72b9fc6d373a83b7610123330",
+      "statement": "At every true state the finite law has the specified one-key hit and two-key miss bounds. Signed comparison prices imply the batch-cost inequality. Probabilities are used in the proof of a deterministic enumeration.",
+      "resources": "The trial search is deterministic with fixed time and size parameters. It enumerates the finite law and keeps the cheapest real delivery. Expectations are internal estimates.",
+      "roots": {
+        "R65.Stop.Units.Auction.Record.finish": "formal/RP/SF165/Stop/Register.lean#L136",
+        "R65.Stop.Units.Auction.Rules.marginal": "formal/RP/SF165/Stop/Batch.lean#L90",
+        "R65.Stop.Units.Auction.Rules.joint": "formal/RP/SF165/Stop/Batch.lean#L97",
+        "R65.Stop.Units.Auction.Rules.batch_bill": "formal/RP/SF165/Stop/BatchBound.lean#L54",
+        "R65.Stop.Domain.joint": "formal/RP/SF165/Stop/Family.lean#L63",
+        "R65.Stop.Fast.Market.batch": "formal/RP/SF165/Stop/FastBatch.lean#L62"
+      }
+    },
+    "lem:degree": {
+      "title": "Lemma 7 · Degree budget",
+      "number": "7",
+      "section": 5,
+      "tex_start": 1188,
+      "tex_end": 1193,
+      "pdf_page": 15,
+      "tex_excerpt_sha256": "be7c18dcb3c8d63dc3b0a0be76ea0cfe60ed546a8afbce1f2be83d4adb332ec6",
+      "statement": "The channel and winner counts give a nonnegative degree surplus and a lower bound on total last-leaf credit. The formal scan uses a common rational mesh.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Stop.Cut.Scan.total": "formal/RP/SF165/Stop/Survival.lean#L98",
+        "R65.Stop.Cut.Scan.census": "formal/RP/SF165/Stop/Degrees.lean#L76",
+        "R65.Stop.Cut.Scan.leaf_tail": "formal/RP/SF165/Stop/Degrees.lean#L88"
+      }
+    },
+    "lem:double": {
+      "title": "Lemma 8 · A suffix of a scan",
+      "number": "8",
+      "section": 5,
+      "tex_start": 1280,
+      "tex_end": 1284,
+      "pdf_page": 16,
+      "tex_excerpt_sha256": "8034d9b07b707e08512c88813533db7746c72732456c2b36abf61086c7f1bc79",
+      "statement": "For a qualifying vertex the integrated vacancy on a suffix up to the original second prize is at most half of the suffix length. Empty suffixes give zero.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Stop.Cut.Scan.double_cut": "formal/RP/SF165/Stop/Double.lean#L62",
+        "R65.Stop.Cut.Scan.suffix": "formal/RP/SF165/Stop/Suffix.lean#L65"
+      }
+    },
+    "lem:vacancies": {
+      "title": "Lemma 9 · Sharing the cost of the links",
+      "number": "9",
+      "section": 5,
+      "tex_start": 1316,
+      "tex_end": 1322,
+      "pdf_page": 16,
+      "tex_excerpt_sha256": "3fbc93ea732bf2d8410cedcdc495419b9ac46ea0ac80da44e906ba8f9ab1f80f",
+      "statement": "The simultaneous comparison and the protected interval partition give the displayed bound on the first deficit. The formal proof combines pointwise and suffix estimates, including ties.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Stop.Layer.uncapped": "formal/RP/SF165/Stop/Qualify.lean#L106",
+        "R65.Stop.Layer.persists": "formal/RP/SF165/Stop/Qualify.lean#L133",
+        "R65.Stop.Layer.combined": "formal/RP/SF165/Stop/Global.lean#L23",
+        "R65.Stop.Field.same_charge": "formal/RP/SF165/Stop/Account.lean#L55",
+        "R65.Stop.Layer.total_vacancy": "formal/RP/SF165/Stop/VacancyBill.lean#L76"
+      }
+    },
+    "lem:gate": {
+      "title": "Lemma 10 · Second point",
+      "number": "10",
+      "section": 6,
+      "tex_start": 1484,
+      "tex_end": 1487,
+      "pdf_page": 19,
+      "tex_excerpt_sha256": "6f000b57f3f7294fdad90a62038e459196eaf17bd14adcf4020a6740ba502e81",
+      "statement": "For a stable tree with a possibly paid maximum, the remaining steps admit the stated expected increment. Equivalently the suffix gain is bounded from below relative to the singleton budget. A deterministic choice of surviving tails suffices.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Stop.Body.universal": "formal/RP/SF165/Stop/GateProof.lean#L68",
+        "R65.Stop.Offer.Splice.step": "formal/RP/SF165/Stop/CutMenu.lean#L63",
+        "R65.Stop.Offer.Splice.bound": "formal/RP/SF165/Stop/Splice.lean#L43",
+        "R65.Stop.Offer.Stable.bound": "formal/RP/SF165/Stop/Splice.lean#L68",
+        "R65.Stop.blend": "formal/RP/SF165/Stop/GateAlgebra.lean#L54"
+      }
+    },
+    "prop:stop": {
+      "title": "Proposition 11 · Stopping",
+      "number": "11",
+      "section": 6,
+      "tex_start": 1631,
+      "tex_end": 1634,
+      "pdf_page": 20,
+      "tex_excerpt_sha256": "4f5b1dd1230ab399fd3df6e3288bc3632976448d260853f92d29d0be66f12210",
+      "statement": "The stopping rule satisfies the first node estimate and the scalar combination. The formal proof sums the three time ranges and uses outward rational bounds for the powers. Its coefficient is a component of the full induction.",
+      "resources": "The trial search is deterministic with fixed time and size parameters. It enumerates the finite law and keeps the cheapest real delivery. Expectations are internal estimates.",
+      "roots": {
+        "R65.Stop.complete": "formal/RP/SF165/Stop/Complete.lean#L19",
+        "R65.Clock.stopping": "formal/RP/SF165/Core/Telescope.lean#L92",
+        "R65.Clock.check": "formal/RP/SF165/Core/Numeric.lean#L11",
+        "R65.finishClock": "formal/RP/SF165/Core/Drift.lean#L12",
+        "R65.App.stopped": "formal/RP/SF165/App/SettledStop.lean#L15"
+      }
+    },
+    "lem:delete": {
+      "title": "Lemma 12 · Deletion test",
+      "number": "12",
+      "section": 7,
+      "tex_start": 1765,
+      "tex_end": 1771,
+      "pdf_page": 22,
+      "tex_excerpt_sha256": "5d2248b11d4258f34e69dbe12a22c41d1f0c136a1e65f82f070e37ae16460955",
+      "statement": "For a real purchase, injectivity of the realized masks on a space containing all deleted labels suffices for completion. Collision filtering gives the required joint measurement on surviving claims.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R67.Net.retire": "formal/RP/SF167/Parity.lean#L122",
+        "R67.Net.can_redeem": "formal/RP/SF167/PhysicalPrice.lean#L120",
+        "R67.Bid.joint": "formal/RP/SF167/Bids.lean#L73",
+        "R67.Bid.secured": "formal/RP/SF167/Pooling.lean#L58"
+      }
+    },
+    "lem:lift": {
+      "title": "Lemma 13 · Pricing a binary space",
+      "number": "13",
+      "section": 7,
+      "tex_start": 1835,
+      "tex_end": 1842,
+      "pdf_page": 23,
+      "tex_excerpt_sha256": "ce06017dacbb7e3395e7c4453b1109f78083e49d28dad49bdb31ad17a592911f",
+      "statement": "For each space generated by at most the fixed rank limit of public rows, the lifted search is sound and includes a least-price detecting set. Failure bounds every eligible order. The tests preserve original edge identity.",
+      "resources": "The input search is deterministic and polynomial for the fixed rank, list, geometric and memory limits. Feasible purchases use real edge indices. Hidden materials and charging witnesses are comparison objects.",
+      "roots": {
+        "R67.Lift.sound": "formal/RP/SF167/RankMenu.lean#L41",
+        "R67.Lift.complete": "formal/RP/SF167/RankMenu.lean#L47",
+        "R67.Lift.offers_exact": "formal/RP/SF167/RankMenu.lean#L65",
+        "R65.Supply.rank_miss": "formal/RP/SF165/Supply/Rank.lean#L84",
+        "R65.Supply.Cost.liftMenu": "formal/RP/SF165/Supply/RankTime.lean#L104",
+        "R65.Supply.Cost.rankSale": "formal/RP/SF165/Supply/RankTime.lean#L146"
+      }
+    },
+    "lem:lists": {
+      "title": "Lemma 14 · Simultaneous lists",
+      "number": "14",
+      "section": 7,
+      "tex_start": 1966,
+      "tex_end": 1977,
+      "pdf_page": 25,
+      "tex_excerpt_sha256": "bc411894e356792198abb213e213265f7feea2206e000f5283ea07610dfd1ded",
+      "statement": "A binary matrix of fixed column incidence bound has a deterministic family of short lists with the stated omission bound and simultaneous faithfulness for every retained subset. The cost is polynomial for fixed list parameters.",
+      "resources": "The input search is deterministic and polynomial for the fixed rank, list, geometric and memory limits. Feasible purchases use real edge indices. Hidden materials and charging witnesses are comparison objects.",
+      "roots": {
+        "Tickets.weighted_correct": "formal/RP/Ticket/Weighted.lean#L22",
+        "Tickets.schedule_length": "formal/RP/Ticket/Schedule.lean#L55",
+        "Tickets.schedule_rate": "formal/RP/Ticket/Schedule.lean#L61",
+        "Tickets.faithful_set": "formal/RP/Ticket/Matrix.lean#L44",
+        "Tickets.all_subsets": "formal/RP/Ticket/Matrix.lean#L72",
+        "Tempo.Joint.Ready.namedPages": "formal/RP/SF167/SyncCall.lean#L252"
+      }
+    },
+    "prop:reject": {
+      "title": "Proposition 15 · A common refund",
+      "number": "15",
+      "section": 8,
+      "tex_start": 2163,
+      "tex_end": 2178,
+      "pdf_page": 27,
+      "tex_excerpt_sha256": "677e5c1e2638382be25b77a5c180e0f5f80da1cdce5ade3eec67e07cb9e65c4d",
+      "statement": "One bounded refund vector for a fixed minimal optimum precedes every price and batch. It covers all surviving claims by deletion and gives the residual inequality after public failure. The second assertion uses the ledger, closure response and level averages together.",
+      "resources": "The node uses public finite searches and list operations with fixed constants. The full polynomial bound includes their actual composition in Section 26. The comparison completion occurs only in the proof.",
+      "roots": {
+        "R65.Rebate.usable": "formal/RP/SF165/Ledger/Coupon.lean#L89",
+        "R65.Ledger.Fixed.all": "formal/RP/SF165/Ledger/FixedPay.lean#L20",
+        "R65.Ledger.Receipt.valid": "formal/RP/SF165/Ledger/Receipt.lean#L33",
+        "R65.Ledger.pays_all": "formal/RP/SF165/Ledger/Budgeted.lean#L65",
+        "R65.Smooth.Market.shifted": "formal/RP/SF165/Joint/Transfer.lean#L56",
+        "R65.income_ledger": "formal/RP/SF165/App/Theorem.lean#L10"
+      }
+    },
+    "lem:round": {
+      "title": "Lemma 16 · Simultaneous rounding",
+      "number": "16",
+      "section": 8,
+      "tex_start": 2287,
+      "tex_end": 2299,
+      "pdf_page": 29,
+      "tex_excerpt_sha256": "0de3a4d1a93921bfa3814b04087a094f86edc4818bee4abe49e8d8387ae4af36",
+      "statement": "For any admissible refund vector and completion costs, the public coordinate rounding satisfies the slot inequality. Repeated orders retain separate identities. The collision and quadratic estimates apply before union by real edge ID.",
+      "resources": "The node uses public finite searches and list operations with fixed constants. The full polynomial bound includes their actual composition in Section 26. The comparison completion occurs only in the proof.",
+      "roots": {
+        "R65.Sale.Pack.start_bound": "formal/RP/SF165/Sale/Compression.lean#L155",
+        "R65.Sale.Pack.universal": "formal/RP/SF165/Sale/UniformBound.lean#L44",
+        "R65.Sale.point": "formal/RP/SF165/Sale/Pool.lean#L60",
+        "R65.Sale.pooled": "formal/RP/SF165/Sale/Fund.lean#L34",
+        "Tempo.Joint.Public.purchase65": "formal/RP/SF165/Sale/Dispatch.lean#L79"
+      }
+    },
+    "lem:compatibility": {
+      "title": "Lemma 17 · Compatibility",
+      "number": "17",
+      "section": 9,
+      "tex_start": 2426,
+      "tex_end": 2429,
+      "pdf_page": 31,
+      "tex_excerpt_sha256": "3e00712f5d5567d6d544704c1d6a0cfdc057b65eb468e694178a7cc93c044346",
+      "statement": "A recipient intersecting a priority signature with a separate two-crossing record is one of its two actual side labels. Both the priority and the private interval conditions are used.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R67.Era.same_last": "formal/RP/SF167/ClosingSide.lean#L55",
+        "R65.Rebate.consistent": "formal/RP/SF165/Ledger/Payees.lean#L81",
+        "R65.Ledger.Fixed.label_choice": "formal/RP/SF165/Ledger/Fixed.lean#L43"
+      }
+    },
+    "lem:cographic": {
+      "title": "Lemma 18 · Sparsity",
+      "number": "18",
+      "section": 9,
+      "tex_start": 2466,
+      "tex_end": 2478,
+      "pdf_page": 31,
+      "tex_excerpt_sha256": "8db4ff7fce9854144315fdfd32a44d5524050144217d94adfa08e50cc7a5460a",
+      "statement": "For either tree-path system under the specified quotients and restrictions, the number of distinct nonzero rows is bounded by the stated multiples of rank. The formal proof uses a graph representation of dependencies.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R67.Net.user_code": "formal/RP/SF167/Cographic.lean#L145",
+        "R67.Hierarchy.code": "formal/RP/SF167/PublicRank.lean#L15",
+        "R67.PotentialCode.kernel_count": "formal/RP/SF167/SparseCode.lean#L99",
+        "R67.PotentialCode.sparse": "formal/RP/SF167/SparseCode.lean#L156",
+        "R67.Hierarchy.sparse": "formal/RP/SF167/PublicRank.lean#L25"
+      }
+    },
+    "lem:deletes": {
+      "title": "Lemma 19 · Simultaneous deletion",
+      "number": "19",
+      "section": 9,
+      "tex_start": 2499,
+      "tex_end": 2507,
+      "pdf_page": 32,
+      "tex_excerpt_sha256": "e66588871baabe71aee253c971af3300ce787e6578acd4ec479c38865d1b8728",
+      "statement": "A measurement faithful on the surviving span suffices to release the fixed amounts simultaneously. The proof uses reservation, greedy selection in a quotient and replacement of each reserved sum by one side before restoring the demands.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R67.Net.Receipts.select": "formal/RP/SF167/VoucherInvoice.lean#L55",
+        "R67.escrow_faithful": "formal/RP/SF167/Reserve.lean#L42",
+        "R67.Wide.third_combine": "formal/RP/SF167/ThirdSelect.lean#L15",
+        "R67.Net.redeem": "formal/RP/SF167/PhysicalPrice.lean#L46",
+        "R65.Ledger.Fixed.terms": "formal/RP/SF165/Ledger/Fixed.lean#L55",
+        "R65.Ledger.Fixed.all": "formal/RP/SF165/Ledger/FixedPay.lean#L20"
+      }
+    },
+    "lem:ship": {
+      "title": "Lemma 20 · Removing auxiliary edges",
+      "number": "20",
+      "section": 10,
+      "tex_start": 2696,
+      "tex_end": 2699,
+      "pdf_page": 34,
+      "tex_excerpt_sha256": "941338c694499f58505bd5808467868fad7120a1289ccf58ad5279df4ba40a0f",
+      "statement": "A strict gain in the working graph becomes a certified order on real IDs. Cancel competing claims, compensate a positive substitute and recompute all measurements after auxiliary edges have been removed.",
+      "resources": "The input search is deterministic and polynomial for the fixed rank, list, geometric and memory limits. Feasible purchases use real edge indices. Hidden materials and charging witnesses are comparison objects.",
+      "roots": {
+        "R65.Supply.Provisional.compensate": "formal/RP/SF165/Supply/Collision.lean#L103",
+        "R65.Supply.Pins.recovered": "formal/RP/SF165/Supply/Graph.lean#L83",
+        "R65.Supply.Pins.verified": "formal/RP/SF165/Supply/Delivery.lean#L46",
+        "R65.Supply.Pins.success": "formal/RP/SF165/Supply/Delivery.lean#L122"
+      }
+    },
+    "prop:physical": {
+      "title": "Proposition 21 · Physical comparison",
+      "number": "21",
+      "section": 10,
+      "tex_start": 2811,
+      "tex_end": 2821,
+      "pdf_page": 36,
+      "tex_excerpt_sha256": "c01f532cf67ee5a4b640e348f73a942e3b37ab51641e7bbfcb334339dafe4d7a",
+      "statement": "For the registered comparison with fixed paths, allowed replacement names and residual charges, rejection implies one consistent choice of selected rows and joint charge bound. The formal proof uses the concrete comparison records and the same upper allowance per owner.",
+      "resources": "The input search is deterministic and polynomial for the fixed rank, list, geometric and memory limits. Feasible purchases use real edge indices. Hidden materials and charging witnesses are comparison objects.",
+      "roots": {
+        "R65.Supply.Pins.Denied.joint": "formal/RP/SF165/Supply/Physical.lean#L116",
+        "R65.Supply.Pins.Denied.original": "formal/RP/SF165/Supply/Physical.lean#L138",
+        "R65.Supply.Transport.Frame.earns": "formal/RP/SF165/Supply/Settlement.lean#L221",
+        "R65.Supply.Sale.Certified.combine": "formal/RP/SF165/Supply/JointOffers.lean#L106",
+        "R65.Supply.Sale.Certified.family": "formal/RP/SF165/Supply/JointOffers.lean#L145"
+      }
+    },
+    "lem:transport": {
+      "title": "Lemma 22 · Common edge capacities",
+      "number": "22",
+      "section": 10,
+      "tex_start": 2885,
+      "tex_end": 2899,
+      "pdf_page": 36,
+      "tex_excerpt_sha256": "43171afd081517d3b89ff863a3e8b495c1b973779e9411ad6c60408a6be8f529",
+      "statement": "With the specified current lists, permitted charges can be reassigned simultaneously under common capacities and small-scale bounds. Each charged row also has actual return paths. Capacity transfers are proof witnesses.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Supply.Transport.Frame.weighted_cuts": "formal/RP/SF165/Supply/Flow.lean#L114",
+        "R65.Supply.Transport.Frame.possible": "formal/RP/SF165/Supply/Flow.lean#L135",
+        "R65.Supply.Transport.Frame.cash_full": "formal/RP/SF165/Supply/Settlement.lean#L45",
+        "R65.Supply.Transport.Frame.cash_limit": "formal/RP/SF165/Supply/Settlement.lean#L50",
+        "R65.Supply.Transport.Frame.endpoint": "formal/RP/SF165/Supply/Settlement.lean#L84",
+        "R65.Supply.Transport.Frame.returns": "formal/RP/SF165/Supply/Settlement.lean#L98",
+        "R65.Supply.Transport.Frame.local_cash": "formal/RP/SF165/Supply/Settlement.lean#L179"
+      }
+    },
+    "lem:send": {
+      "title": "Lemma 23 · Realization",
+      "number": "23",
+      "section": 11,
+      "tex_start": 3181,
+      "tex_end": 3192,
+      "pdf_page": 40,
+      "tex_excerpt_sha256": "dedd495b3c943b3f01c88295d46ab5b81ddc0118c0efd428e67302d9e916d19e",
+      "statement": "A valid working prefix supports the next table call with the stated debit and merger allowance. Negative pieces and posted task lists have realizations. The formal evaluator also bounds descent and re-entry.",
+      "resources": "The input search is deterministic and polynomial for the fixed rank, list, geometric and memory limits. Feasible purchases use real edge indices. Hidden materials and charging witnesses are comparison objects.",
+      "roots": {
+        "R65.Supply.Sale.Dispatch.route_run": "formal/RP/SF165/Supply/Routes.lean#L352",
+        "R65.Supply.Sale.Dispatch.routeBy_ok": "formal/RP/SF165/Supply/Routes.lean#L433",
+        "R65.Supply.Sale.Dispatch.up_ok": "formal/RP/SF165/Supply/Ship.lean#L77",
+        "R65.Supply.Sale.Dispatch.alert_ok": "formal/RP/SF165/Supply/Ship.lean#L154",
+        "R65.Supply.Sale.Dispatch.deal": "formal/RP/SF165/Supply/Dispatch.lean#L396",
+        "R65.Supply.Sale.Dispatch.dispatch_ok": "formal/RP/SF165/Supply/Dispatch.lean#L312"
+      }
+    },
+    "lem:density": {
+      "title": "Lemma 24 · Local concentration",
+      "number": "24",
+      "section": 12,
+      "tex_start": 3704,
+      "tex_end": 3711,
+      "pdf_page": 47,
+      "tex_excerpt_sha256": "4641f3f28421cf55b3e8e2e958ed6163d21dbc12895d63031516701c2e0448fe",
+      "statement": "For activated rows at or below the chosen scale, the local total duration is controlled by capped edge mass near the set of sites. The proof iterates this estimate over the finite attachment rounds.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Supply.Net.Source.priced": "formal/RP/SF165/Supply/Carrier.lean#L410",
+        "R65.Supply.Net.Source.new_density": "formal/RP/SF165/Supply/Carrier.lean#L514",
+        "R65.Supply.Net.Tower.screen": "formal/RP/SF165/Supply/Movement.lean#L452"
+      }
+    },
+    "lem:closure": {
+      "title": "Lemma 25 · Simultaneous response",
+      "number": "25",
+      "section": 14,
+      "tex_start": 4073,
+      "tex_end": 4087,
+      "pdf_page": 52,
+      "tex_excerpt_sha256": "4cd83d14ef21862b94693f1e3ffce0274241633577da3ddf0e914a256e7060dc",
+      "statement": "The publicly computed mixture transfers every compatible row inequality to the same response for any closed set. The signed cost is bounded by one certificate tolerance plus the two-coordinate scan loss.",
+      "resources": "The response is deterministic using fixed scans, least maximum closures and exact finite means. The threshold law certifies compatible marginals. Its extra error is accounted for separately.",
+      "roots": {
+        "R65.Smooth.Market.shifted": "formal/RP/SF165/Joint/Transfer.lean#L56",
+        "R65.Smooth.Market.paid": "formal/RP/SF165/Joint/Budget.lean#L67",
+        "R65.Smooth.regret": "formal/RP/SF165/Joint/Regret.lean#L64",
+        "R65.Smooth.Market.common": "formal/RP/SF165/Joint/Common.lean#L51",
+        "Tempo.Joint.FastMarket.reply": "formal/RP/SF165/Joint/TimeResponse.lean#L46"
+      }
+    },
+    "lem:rates": {
+      "title": "Lemma 26 · Price certificate",
+      "number": "26",
+      "section": 16,
+      "tex_start": 4491,
+      "tex_end": 4497,
+      "pdf_page": 57,
+      "tex_excerpt_sha256": "2f7ee33fd06e5afbfd9bf592fddc0377d70e1cfc22bc586ea58a8b6a0049fa74",
+      "statement": "The fixed finite certificate gives the payment, eligibility and posterior tests on every stated price region. Lean uses exact plan means and checked upper bounds on competing charges. The independent rational replay also checks the unpadded data.",
+      "resources": "Finite rational arithmetic and interpolation with fixed parameters. The monetary tests allow σ. The eligibility conditions are exact. No empirical rounding assumption or numerical optimizer is used at execution.",
+      "roots": {
+        "R65.Rate.Atlas.action_paid": "formal/RP/SF165/Rate/Payment.lean#L74",
+        "R65.Rate.Atlas.action_posterior": "formal/RP/SF165/Rate/Strategy.lean#L38",
+        "R65.Rate.Cell.paid": "formal/RP/SF165/Rate/Payment.lean#L55",
+        "R65.Rate.margin_polar": "formal/RP/SF165/Rate/Affine.lean#L57",
+        "R65.Rate.Fast.local_sound": "formal/RP/SF165/Rate/Limits.lean#L111",
+        "R65.Rate.Fast.Evidence.sound": "formal/RP/SF165/Rate/Local.lean#L16"
+      }
+    },
+    "lem:partition": {
+      "title": "Lemma 27 · Loss in separating meetings",
+      "number": "27",
+      "section": 17,
+      "tex_start": 4798,
+      "tex_end": 4805,
+      "pdf_page": 61,
+      "tex_excerpt_sha256": "3d7ed4f5b76528b5e90879ff39138694692fb772b7cec89d9ad93f44d6f30055",
+      "statement": "The width-three meeting relation permits bounded parts with at most six ε times the comparison cost in lost duration. The formal separating set may include additional rows and still satisfies the same cap.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R67.Era.Season.global_debit": "formal/RP/SF167/ChargeBranches.lean#L43",
+        "R65.Ledger.variable_groups": "formal/RP/SF165/Ledger/Rescale.lean#L24",
+        "R65.Ledger.Rails.budget": "formal/RP/SF165/Ledger/Schedulers.lean#L47",
+        "R65.Ledger.Rails.build": "formal/RP/SF165/Ledger/Schedulers.lean#L58",
+        "R65.Ledger.Rails.thin": "formal/RP/SF165/Ledger/Orders.lean#L21"
+      }
+    },
+    "prop:shared": {
+      "title": "Proposition 28 · Shared cost",
+      "number": "28",
+      "section": 18,
+      "tex_start": 5043,
+      "tex_end": 5055,
+      "pdf_page": 64,
+      "tex_excerpt_sha256": "226794dba6dd598baca812c7fc4478ba1d563a02effa9e56335833ec4b7da2aa",
+      "statement": "For each compatible profile and the same enlarged registers, the combined budget and every faithful measurement with allowed unused crossings obey the two stated bounds. The measurements are for the proof only.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Supply.Period.combined": "formal/RP/SF165/Supply/Integrated.lean#L61",
+        "R65.Supply.Period.limit_eq": "formal/RP/SF165/Supply/Idle.lean#L116",
+        "R65.Supply.Period.measured": "formal/RP/SF165/Supply/Idle.lean#L123",
+        "R65.Supply.Period.idle": "formal/RP/SF165/Supply/Idle.lean#L130",
+        "R65.Supply.Pins.Ordinary.timed": "formal/RP/SF165/Supply/Timed.lean#L63"
+      }
+    },
+    "lem:relay": {
+      "title": "Lemma 29 · Two uses of the same support",
+      "number": "29",
+      "section": 19,
+      "tex_start": 5267,
+      "tex_end": 5275,
+      "pdf_page": 67,
+      "tex_excerpt_sha256": "5be3025d2b5891ad14090251a2e77caa0798e999a0019bb581beb6f21e37af7c",
+      "statement": "At a fixed owner and support the two relay comparisons bound the base, protected crossings and waiting payments plus the maximum of the two aggregate supplements. Discarding an additional nonnegative term gives the printed inequality.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Supply.Pins.Relay.joint": "formal/RP/SF165/Supply/RelayFunds.lean#L134",
+        "R65.Supply.Pins.seeds": "formal/RP/SF165/Supply/Seeds.lean#L78",
+        "R65.Supply.Pins.Relay.transact": "formal/RP/SF165/Supply/RelayOrder.lean#L122",
+        "R65.Supply.Pins.Relay.revenue": "formal/RP/SF165/Supply/RelayFunds.lean#L107",
+        "R65.Supply.Pins.Confined.extra_via": "formal/RP/SF165/Supply/Inactive.lean#L96"
+      }
+    },
+    "lem:activate": {
+      "title": "Lemma 30 · Activating names",
+      "number": "30",
+      "section": 19,
+      "tex_start": 5348,
+      "tex_end": 5350,
+      "pdf_page": 68,
+      "tex_excerpt_sha256": "655c2ceaea6892f439acc1dd4fba572d0ca2fcc93efa154f1e1c78bc310942a3",
+      "statement": "At the same support the failed rank search pays the other aggregate supplement. The comparison can introduce many temporary names only in the proof, through the reduced linear system.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Supply.Pins.Relay.activate": "formal/RP/SF165/Supply/Sparse.lean#L40",
+        "R65.Supply.Activation.obtain_run": "formal/RP/SF165/Supply/Run.lean#L60",
+        "R65.Supply.Activation.Skeleton.together": "formal/RP/SF165/Supply/Folds.lean#L107",
+        "R65.Supply.Activation.Run.single_loss": "formal/RP/SF165/Supply/Gain.lean#L37",
+        "R65.Supply.Rejects.cut": "formal/RP/SF165/Supply/Rank.lean#L114"
+      }
+    },
+    "prop:pure": {
+      "title": "Proposition 31 · Pure positions",
+      "number": "31",
+      "section": 20,
+      "tex_start": 5605,
+      "tex_end": 5624,
+      "pdf_page": 71,
+      "tex_excerpt_sha256": "2a585e4cec2555176ef01824dd362b749409cbde5c8b08fc56284446cb901239",
+      "statement": "For every owner the pure payments give the stated local lower bounds and the integrated inequality with the same advances to mixed records. The formal proof also applies the absent-row adjustment when combining the accounts.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Ledger.Round.sole": "formal/RP/SF165/Ledger/BasicDays.lean#L64",
+        "R65.Ledger.settle_day": "formal/RP/SF165/Ledger/Warrant.lean#L42",
+        "R65.Ledger.full_book": "formal/RP/SF165/Ledger/FullBook.lean#L66",
+        "R65.Rate.LocalCharge.instant": "formal/RP/SF165/Rate/LocalCharge/Final.lean#L65",
+        "R65.Ledger.daily_net": "formal/RP/SF165/Ledger/Gather.lean#L76",
+        "R65.Ledger.Round.main_entry": "formal/RP/SF165/Ledger/Origin.lean#L78"
+      }
+    },
+    "prop:mixed": {
+      "title": "Proposition 32 · Mixed positions",
+      "number": "32",
+      "section": 20,
+      "tex_start": 5637,
+      "tex_end": 5656,
+      "pdf_page": 72,
+      "tex_excerpt_sha256": "94a598b19bb4226c3ae833bd432ffa0157ca48dc8ceca4fd1371ae34fd87072d",
+      "statement": "The mixed payments cover the regular, senior and irregular net requirements, using the common cutoff and the same table. Their cost includes the shared error allowance and the same receipt shares as the deletion proof.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Stop.Mixed.complete": "formal/RP/SF165/Stop/Mixed/Complete.lean#L75",
+        "R65.Stop.Mixed.provide": "formal/RP/SF165/Stop/Mixed/Complete.lean#L45",
+        "R65.Stop.Mixed.per_occurrence": "formal/RP/SF165/Stop/Mixed/Complete.lean#L33",
+        "R65.Stop.Mixed.total_budget": "formal/RP/SF165/Stop/Mixed/Billing.lean#L93"
+      }
+    },
+    "lem:guard": {
+      "title": "Lemma 33 · Additional coordinates",
+      "number": "33",
+      "section": 21,
+      "tex_start": 5769,
+      "tex_end": 5780,
+      "pdf_page": 73,
+      "tex_excerpt_sha256": "2a0c2a27e7c7d0b02980db658c93c5c8308ad33ee4a627d170af8f8f498440d0",
+      "statement": "A simultaneous enlargement by at most twelve coordinates for each other basic row distinguishes the two prescribed pairs under full-vector sum equality. In total at most 25 times the common cutoff names are used.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Test.joint": "formal/RP/SF165/Ledger/Triple.lean#L64",
+        "R65.Ledger.all_tests": "formal/RP/SF165/Ledger/Extend.lean#L38",
+        "R65.Ledger.registers": "formal/RP/SF165/Ledger/Extend.lean#L68"
+      }
+    },
+    "lem:parity": {
+      "title": "Lemma 34 · Parity test",
+      "number": "34",
+      "section": 21,
+      "tex_start": 5843,
+      "tex_end": 5850,
+      "pdf_page": 74,
+      "tex_excerpt_sha256": "8f43faa06d77d8c61b2922bb91f534ca1b02885f8f28f209c0eaf6413dec5205",
+      "statement": "For finite undirected graphs the stated rational odd-subset cut tests give an even-subgraph law. The formal proof derives odd-cut domination internally. The manuscript uses its equivalent signed-cost consequence.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Rate.Graph.even_law": "formal/RP/SF165/Rate/Graph/EvenHull.lean#L17",
+        "R65.Rate.Graph.hull_of": "formal/RP/SF165/Rate/Graph/EvenHull.lean#L62",
+        "R65.Rate.Graph.Ends.joins": "formal/RP/SF165/Rate/Graph/Join.lean#L13"
+      }
+    },
+    "lem:publicbit": {
+      "title": "Lemma 35 · Public bit",
+      "number": "35",
+      "section": 21,
+      "tex_start": 5950,
+      "tex_end": 5957,
+      "pdf_page": 75,
+      "tex_excerpt_sha256": "8b54d26707944c8a1b1fa33eff21a324d88e26a9d4fd5745de1f20d61efd70f7",
+      "statement": "For a favored owner the public-row distribution and actual corrected bit yield the first-bit charge, including one signed-pair term per unordered pair. The formal sum over ordered partners carries a factor of one half.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Supply.Bias.collect": "formal/RP/SF165/Supply/Bias/Final.lean#L32",
+        "R65.Supply.Bias.earned_all": "formal/RP/SF165/Supply/Bias/Expectation.lean#L104",
+        "R65.Supply.Bias.public_code": "formal/RP/SF165/Supply/Bias/Public.lean#L57",
+        "R65.Supply.Bias.faithful_basic": "formal/RP/SF165/Supply/Bias/Witness.lean#L32"
+      }
+    },
+    "lem:bridges": {
+      "title": "Lemma 36 · Internal bridges",
+      "number": "36",
+      "section": 22,
+      "tex_start": 6072,
+      "tex_end": 6082,
+      "pdf_page": 77,
+      "tex_excerpt_sha256": "8aa4ee331016c8f4790aac452dae195b05c3b1c64a91087359212067bd4c15c5",
+      "statement": "In the graph of the restricted edge labels there is a bit reading one on the last label with the stated probabilities on boundaries, bridges, strong and remaining internal edges. The measured weights are on the actual original edges.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Rate.Graph.Code.open_bridge": "formal/RP/SF165/Rate/Graph/Prices.lean#L127",
+        "R65.Rate.Graph.View.open_bridge": "formal/RP/SF165/Rate/Graph/Single.lean#L16",
+        "R65.Rate.Graph.physical_code": "formal/RP/SF165/Rate/Graph/Source.lean#L55"
+      }
+    },
+    "lem:ports": {
+      "title": "Lemma 37 · Port ranks",
+      "number": "37",
+      "section": 22,
+      "tex_start": 6133,
+      "tex_end": 6144,
+      "pdf_page": 78,
+      "tex_excerpt_sha256": "a9c6d3fb93dcac835c0aac18062c2a7b8b87b23c9430d92b5d7268ca74da5b87",
+      "statement": "The ordinary and port-restricted rank inequalities hold for the stated sets after quotienting by all boundaries. The joint estimate requires the one-port choice and distinct classes modulo the designated subspace. The formal rank bound needs only the inequality direction of the intermediate dimension calculation.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Rate.Graph.four_ports": "formal/RP/SF165/Rate/Graph/Quarter.lean#L65",
+        "R65.Rate.Graph.joint_rank": "formal/RP/SF165/Rate/Graph/JointRank.lean#L52"
+      }
+    },
+    "lem:extension": {
+      "title": "Lemma 38 · Joint income",
+      "number": "38",
+      "section": 22,
+      "tex_start": 6275,
+      "tex_end": 6283,
+      "pdf_page": 79,
+      "tex_excerpt_sha256": "58177aa0a7ebc9815e800a71c475bcdbf2795e7834724ee9713b9d21928125f0",
+      "statement": "Under the stated protected-space hypothesis the single-bit and multibit income estimates hold for the same edge weights. The extension uses a weighted choice of independent classes and preserves the assigned boundary constraints.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Rate.Graph.View.trading": "formal/RP/SF165/Rate/Graph/Trading.lean#L48",
+        "R65.Rate.Graph.View.single_income": "formal/RP/SF165/Rate/Graph/Ceiling.lean#L62",
+        "R65.Rate.Graph.View.ordinary_income": "formal/RP/SF165/Rate/Graph/Income.lean#L53",
+        "R65.Rate.Graph.View.joint_income": "formal/RP/SF165/Rate/Graph/Income.lean#L63",
+        "R65.Ledger.ceiling": "formal/RP/SF165/Ledger/Fair.lean#L112"
+      }
+    },
+    "lem:triple": {
+      "title": "Lemma 39 · Three vectors",
+      "number": "39",
+      "section": 22,
+      "tex_start": 6350,
+      "tex_end": 6358,
+      "pdf_page": 80,
+      "tex_excerpt_sha256": "91fb70c43cb4b33eb2a2ab17a5ae116bc6d9e9e12acee6c5ca3b7db7fceec6c7",
+      "statement": "For a triple of actual nonroot directions summing to the root, the block and boundary classification yields the stated price-relevant alternatives. The geometric cases are separate declarations. The combined application uses outside requests with fixed opposite ports.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Rate.Graph.Code.bare_triple": "formal/RP/SF165/Rate/Graph/BareTriple.lean#L44",
+        "R65.Rate.Graph.Code.wall_pair": "formal/RP/SF165/Rate/Graph/WallTriple.lean#L18",
+        "R65.Rate.Graph.Code.single_wall": "formal/RP/SF165/Rate/Graph/WallTriple.lean#L55",
+        "R65.Rate.Graph.Code.bridge_walls": "formal/RP/SF165/Rate/Graph/Twin.lean#L62",
+        "R65.Rate.Graph.Code.triple": "formal/RP/SF165/Rate/Graph/Triple.lean#L49"
+      }
+    },
+    "lem:twoactual": {
+      "title": "Lemma 40 · Two actual crossings",
+      "number": "40",
+      "section": 22,
+      "tex_start": 6394,
+      "tex_end": 6403,
+      "pdf_page": 81,
+      "tex_excerpt_sha256": "91059f95be19c362b4e8f77782352ec17879df78587883def212292b0e0743bd",
+      "statement": "An outside real direction and two actual projections with the prescribed sum give a free boundary, an admissible port quotation, or the two unused-mass lower bounds of the third alternative. The application needs only the resulting price inequalities.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Rate.Graph.View.quote_double": "formal/RP/SF165/Rate/Graph/DoubleQuote.lean#L16",
+        "R65.Rate.Graph.Code.double_class": "formal/RP/SF165/Rate/Graph/Twin.lean#L36",
+        "R65.Rate.Graph.Code.bridge_class": "formal/RP/SF165/Rate/Graph/Twin.lean#L78"
+      }
+    },
+    "lem:localfund": {
+      "title": "Lemma 41 · Crossing payments",
+      "number": "41",
+      "section": 23,
+      "tex_start": 6468,
+      "tex_end": 6479,
+      "pdf_page": 82,
+      "tex_excerpt_sha256": "7ff6a9e4c2f14b09004ba0312000d69397808d9fdbe48c683809df4be702457f",
+      "statement": "The same allocation covers the head, gives nonnegative amounts on other rows, gives the stronger outside and nonsingle rates, and covers the complementary two-occurrence test. This uses the actual crossing-label checks.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Supply.Fuel.firing": "formal/RP/SF165/Supply/Fuel/Final.lean#L42",
+        "R65.Supply.Fuel.head": "formal/RP/SF165/Supply/Fuel/Head.lean#L97",
+        "R65.Supply.Fuel.positive": "formal/RP/SF165/Supply/Fuel/Private.lean#L48",
+        "R65.Supply.Fuel.outer": "formal/RP/SF165/Supply/Fuel/Private.lean#L83",
+        "R65.Supply.Fuel.across": "formal/RP/SF165/Supply/Fuel/Private.lean#L93"
+      }
+    },
+    "lem:positions": {
+      "title": "Lemma 42 · Group payment",
+      "number": "42",
+      "section": 25,
+      "tex_start": 6977,
+      "tex_end": 6983,
+      "pdf_page": 88,
+      "tex_excerpt_sha256": "6872ba96eefbe210ca4ca1623a5bd570f3447a65f144363ece4de5bbcd814eac",
+      "statement": "The position payments cover the joint award and the signed lifetime adjustments up to the short private intervals and the group errors. Accounting by group uses the same two endpoints throughout each owner's lifetime.",
+      "resources": "A comparison in the deterministic proof. It does not give the program an optimal forest, a partition, a probability sampler or a separate optimization oracle.",
+      "roots": {
+        "R65.Ledger.Round.all_charges": "formal/RP/SF165/Ledger/Seating.lean#L91",
+        "R65.Ledger.cell_pay": "formal/RP/SF165/Ledger/TwoPorts.lean#L107",
+        "R65.Ledger.integrated": "formal/RP/SF165/Ledger/Charges.lean#L55",
+        "R65.Ledger.senior_room": "formal/RP/SF165/Ledger/TwoPorts.lean#L78",
+        "R65.Ledger.irregular": "formal/RP/SF165/Ledger/Irregular.lean#L88"
+      }
+    },
+    "prop:resources": {
+      "title": "Proposition 43 · Uniform implementation",
+      "number": "43",
+      "section": 26,
+      "tex_start": 7224,
+      "tex_end": 7232,
+      "pdf_page": 91,
+      "tex_excerpt_sha256": "8d8ba2221f13f66e76121c93ce58aeaa2b3ba2f30d1030b200a8cd8dc8156563",
+      "statement": "One rational control trace has the two polynomial charges in Section 26. The bit computation for the same function starts and ends with empty auxiliary stacks and charges control, input and output. The exponent is fixed before the input. The claim is existence, with no extraction or practical exponent asserted.",
+      "resources": "The arithmetic and bit bounds apply to the same output on every valid input. The bit machine has five stacks, and the time includes both transfers. All exponents precede the input. The solver uses no random bits.",
+      "roots": {
+        "R65.execution": "formal/RP/SF165/App/Forest.lean#L11",
+        "Tempo.Joint.same_program": "formal/RP/SF167/SyncBoth.lean#L41",
+        "Tempo.Joint.Strong.lowered": "formal/RP/SF167/SyncFinal.lean#L20",
+        "Tempo.Stack.implements": "formal/RP/Tempo/Lower.lean#L59",
+        "Tempo.Stack.stack_transfer": "formal/RP/Tempo/Five.lean#L15"
+      }
+    }
+  }
+}
