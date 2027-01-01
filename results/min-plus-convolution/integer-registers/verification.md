@@ -1,8 +1,27 @@
 # Verification of Integer Min-Plus Convolution with Unbounded Integer Registers
 
+**AI research candidate · min-plus-convolution/integer-registers/v6 · 1 January 2027**
+
+The algorithms use unbounded integer registers. The time bound does not apply to the short-word Word RAM. No human proof review is claimed.
+
+[Paper, version 2 (13 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/a74874c570bafd7225bb48c008e8c64653eee929/results/min-plus-convolution/integer-registers/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `352e228f54f8e4437e4112ba4abc045c1da118c2dc231af424133b053c345cdc` |
+| `paper.pdf` | `8624664eab7ebb45d771b03c6722785a63e7d06de48643bbdd5a5bbff08fc45b` |
+
+[Theorem A, 1.1](paper.tex#L134) and [Theorem B, 1.2](paper.tex#L141) retain the original two bounds. The proofs appear on pages 3–9 and 10–12, respectively. The original Lemmas 1–3 are now 3.1, 4.1 and 5.1. Equation (1) in the original paper is now (4.1).
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/a74874c570bafd7225bb48c008e8c64653eee929/results/min-plus-convolution/integer-registers/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
+
 **AI research candidate · min-plus-convolution/integer-registers/v5 · 16 December 2026.** The two programs use unbounded integer registers with unit-cost addition, subtraction and comparison. Ordinary work is bit charged. No corresponding short-word Word RAM or arbitrary-real-input result is claimed. No human proof review is claimed. There has been no peer review.
 
-[Theorem A](formal/Evidence/TheoremA.lean#L81) · [Theorem B](formal/Evidence/TheoremB.lean#L16) · [Rebuild instructions](formal/README.md) · [Manuscript](paper.pdf) · [Source](paper.tex)
+[Theorem A](formal/Evidence/TheoremA.lean#L81) · [Theorem B](formal/Evidence/TheoremB.lean#L16) · [Rebuild instructions](formal/README.md) · [Manuscript](https://github.com/LamKappa/research-results/blob/a74874c570bafd7225bb48c008e8c64653eee929/results/min-plus-convolution/integer-registers/paper.pdf) · [Source](https://github.com/LamKappa/research-results/blob/a74874c570bafd7225bb48c008e8c64653eee929/results/min-plus-convolution/integer-registers/paper.tex)
 
 Version 5 adds the [AI research path](research/route.md). Its sources are the v1 paper, the [prescribed-entry result](https://github.com/LamKappa/research-results/blob/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram/paper.tex#L250) and the v3 proof and review records. The checks below are unchanged. We did not recompile the paper or rerun Lean for v5.
 
@@ -25,8 +44,8 @@ The declarations accept just two arbitrary finite arrays of signed binary words.
 
 | Claim | Fixed program and formal result |
 | --- | --- |
-| [A, line 119](paper.tex#L119), pp. 1–7 | [MinPlus.TheoremA](formal/Evidence/TheoremA.lean#L81) uses an integer pointer program. Its charge $T$ satisfies $T^2\le (L+1)^3 F_A^2$ with $F_A=8\cdot 10^{21}\cdot 2^{30 e(L)}(B+10)^6$. |
-| [B, line 126](paper.tex#L126), pp. 1 and 8–10 | [MinPlus.TheoremB](formal/Evidence/TheoremB.lean#L16) uses a single-prime transform per band. Its charge satisfies $T^2\le (L+1)^3 F_B^2$ with $F_B=8(10^{20}+3^{53})(B+20)^{58}$. |
+| [A, line 119](https://github.com/LamKappa/research-results/blob/a74874c570bafd7225bb48c008e8c64653eee929/results/min-plus-convolution/integer-registers/paper.tex#L119), pp. 1–7 | [MinPlus.TheoremA](formal/Evidence/TheoremA.lean#L81) uses an integer pointer program. Its charge $T$ satisfies $T^2\le (L+1)^3 F_A^2$ with $F_A=8\cdot 10^{21}\cdot 2^{30 e(L)}(B+10)^6$. |
+| [B, line 126](https://github.com/LamKappa/research-results/blob/a74874c570bafd7225bb48c008e8c64653eee929/results/min-plus-convolution/integer-registers/paper.tex#L126), pp. 1 and 8–10 | [MinPlus.TheoremB](formal/Evidence/TheoremB.lean#L16) uses a single-prime transform per band. Its charge satisfies $T^2\le (L+1)^3 F_B^2$ with $F_B=8(10^{20}+3^{53})(B+20)^{58}$. |
 
 Here $L$ is total length, $B$ is the [supplied precision and address parameter](formal/MinPlus/Binary.lean) and $e(L)$ is the integer square root of the integer binary logarithm of $L+2$. The [rate proof](formal/Evidence/Rate.lean) derives the natural-number forms using the squared volume bound. All quantities are nonnegative. Taking square roots gives the claimed three-halves bounds, with the exponential factor depending only on length. Both algorithms are deterministic and use no random source. These conservative constants and exponents are fixed before the input.
 

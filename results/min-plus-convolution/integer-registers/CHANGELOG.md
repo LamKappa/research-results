@@ -1,3 +1,7 @@
+## v6 · exposition · 1 January 2027
+
+Manuscript version 2. The revised text explains why retaining one maximizing pair during refinement is enough for a witness but not for counting ties. It separates the two counting methods and their costs. The mathematical results and proofs are unchanged. [Paper](paper.pdf) · [Previous text](https://github.com/LamKappa/research-results/blob/a74874c570bafd7225bb48c008e8c64653eee929/results/min-plus-convolution/integer-registers/paper.pdf) · [Verification](verification.md)
+
 ## v5 · route · 2026-12-16
 
 The [AI research path](research/route.md) replaces the v4 web supplement. It traces the two counting methods and the changes to the cost analysis during formalization. The v1 paper and v3 Lean proofs are unchanged.

@@ -1,12 +1,14 @@
 # Integer Min-Plus Convolution with Unbounded Integer Registers
 
-**AI research candidate · min-plus-convolution/integer-registers/v5 · 16 December 2026.** We study integer min-plus convolution (MinConv) with unbounded integer registers. Only exact addition, subtraction and comparison of auxiliary integers have unit cost. Ordinary input, addressing, control and output are charged by bits. **Neither time bound is established here on a short-word Word RAM or for arbitrary real inputs.**
+**AI research candidate · min-plus-convolution/integer-registers/v6 · Manuscript version 2 · 1 January 2027** We study integer min-plus convolution (MinConv) with unbounded integer registers. Only exact addition, subtraction and comparison of auxiliary integers have unit cost. Ordinary input, addressing, control and output are charged by bits. **Neither time bound is established here on a short-word Word RAM or for arbitrary real inputs.**
 
-**Version 3 adds Lean proofs of both theorem statements, including their time bounds in Model A.** The [version 1 paper](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) is unchanged. Its description of proof coverage records what was available in version 1. Theorem B now has a proof using one prime per band for the convolution requests.
+**Version 3 added Lean proofs of both theorem statements, including their time bounds in Model A.** The [version 1 paper](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) was unchanged in v3. Its description of proof coverage records what was available in version 1. Theorem B now has a proof using one prime per band for the convolution requests.
+
+This revision changes the exposition only. The [previous text](https://github.com/LamKappa/research-results/blob/a74874c570bafd7225bb48c008e8c64653eee929/results/min-plus-convolution/integer-registers/paper.pdf) and the [verification record](verification.md) distinguish the manuscript and evidence versions.
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Theorem A](formal/Evidence/TheoremA.lean#L81) · [Theorem B](formal/Evidence/TheoremB.lean#L16) · [Build and replay](formal/README.md) · [Verification and limits](verification.md) · [Licenses](LICENSE.md)
 
-[AI research path](research/route.md) · Version 5 records how we obtained two algorithms and revised their cost accounting during formalization. The [paper remains at v1](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) and the [extended proofs at v3](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v3).
+[AI research path](research/route.md) · Version 5 records how we obtained two algorithms and revised their cost accounting during formalization. That release retained the [original v1 paper](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v1) and the [extended proofs at v3](https://github.com/LamKappa/research-results/releases/tag/min-plus-convolution/integer-registers/v3).
 
 ## Output and guarantees
 
@@ -37,17 +39,17 @@ For arrays of length at most $n$ allowing positive infinity, [Chen, Mao and Zhan
 
 ## Rebuild and cite
 
-Compile the single self-contained source three times in a fresh directory with pdfLaTeX, New PX, TikZ, microtype, fancyhdr, titlesec, hyperref and the other packages in the preamble. TeX Live 2026 produced 11 A4 pages.
+The [TeX source](paper.tex) is self-contained. Use pdfLaTeX with Latin Modern and the packages listed in the preamble. Compile in a clean directory until the references are stable. The resulting paper has 13 pages.
 
 ```sh
 set -eu
-export SOURCE_DATE_EPOCH=1797379200 FORCE_SOURCE_DATE=1 TZ=UTC
+export SOURCE_DATE_EPOCH=1798761600 FORCE_SOURCE_DATE=1 TZ=UTC
 for pass in 1 2 3
 do
   pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error paper.tex
 done
 ```
 
-Cite *Integer Min-Plus Convolution with Unbounded Integer Registers*, AI-generated research manuscript, version 1, 16 December 2026, `min-plus-convolution/integer-registers/v1`, with the relevant theorem letter. Cite `min-plus-convolution/integer-registers/v3` for the extended formal evidence. OpenAI models working through Codex developed the mathematics, proof code and manuscript. Separate AI reviewers checked the paper and the correspondence to Lean. No human proof review or peer review is claimed. LamKappa serves only as release maintainer. Original manuscript and documentation use CC BY 4.0. Original code and configuration use Apache-2.0. See the [rights map](LICENSE.md).
+*Integer Min-Plus Convolution with Unbounded Integer Registers*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub min-plus-convolution/integer-registers/v6](https://github.com/LamKappa/research-results/tree/min-plus-convolution/integer-registers/v6/results/min-plus-convolution/integer-registers). Cite `min-plus-convolution/integer-registers/v3` for the extended formal evidence. OpenAI models working through Codex developed the mathematics, proof code and manuscript. Separate AI reviewers checked the paper and the correspondence to Lean. No human proof review or peer review is claimed. LamKappa serves only as release maintainer. Original manuscript and documentation use CC BY 4.0. Original code and configuration use Apache-2.0. See the [rights map](LICENSE.md).
 
 For public corrections, [open an issue](https://github.com/LamKappa/research-results/issues) identifying the version, claim and disputed step. Use a private maintainer channel for sensitive reports. Keep unpublished material and private logs out of public issues.
