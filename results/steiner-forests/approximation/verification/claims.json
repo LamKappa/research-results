@@ -4,9 +4,9 @@
     {
       "category": "Theorem",
       "label": "thm:forest",
-      "line": 159,
+      "line": 203,
       "number": "A",
-      "page": 1,
+      "page": 5,
       "relationship": "Joint",
       "resources": "The graph-only joint program computes the answer and this LP. Neither an optimal point nor a reference partition is supplied to the program. See C for execution. Sparse support drops only unused ambient identifiers. Free components appear in the root support equations and all original edge coordinates remain available.",
       "roots": [
@@ -50,9 +50,9 @@
     {
       "category": "Theorem",
       "label": "thm:random",
-      "line": 188,
+      "line": 235,
       "number": "B",
-      "page": 2,
+      "page": 5,
       "relationship": "Joint",
       "resources": "The bit count is at most $m(430+8w(N))$. The order cap depends only on list lengths and the number of used identifiers. The charge for a continuation uses the single-order inequality, even when later lists depend on the ticket. See C for the common input and sampling program.",
       "roots": [
@@ -91,9 +91,9 @@
     {
       "category": "Theorem",
       "label": "thm:resources",
-      "line": 199,
+      "line": 246,
       "number": "C",
-      "page": 2,
+      "page": 5,
       "relationship": "Joint",
       "resources": "Cell and control charges are polynomial in list sizes. Limb charges and intermediate digit bounds are polynomial in the binary size parameters. The bit implementation includes reading and writing. The LP has a quadratic row bound and quartic constraint term bound in N. Its separate stream has length O(N⁴(B+N)). The existential implementation theorem is for the formal syntax and valid encodings. The feasibility of expanding the fixed constants on current hardware is outside the claim.",
       "roots": [
@@ -151,9 +151,9 @@
     {
       "category": "Proposition",
       "label": "prop:common",
-      "line": 445,
+      "line": 499,
       "number": "1",
-      "page": 5,
+      "page": 8,
       "relationship": "Chain",
       "resources": "The numeric reply theorem is used through all_paid, with the concrete certified atlas, the proved bounds on the settings and the ordered list of all edges. This discharges the conditional market interface. The current proof uses actual_removal on the original measured claims.",
       "roots": [
@@ -184,9 +184,9 @@
     {
       "category": "Lemma",
       "label": "lem:round",
-      "line": 509,
+      "line": 573,
       "number": "2",
-      "page": 6,
+      "page": 9,
       "relationship": "Chain",
       "resources": "The sparse evaluator has the same estimator on positive signatures. The slot comparison uses the common cap M times exposure. Each slot has a fixed index even when its purchase is empty.",
       "roots": [
@@ -206,9 +206,9 @@
     {
       "category": "Lemma",
       "label": "lem:descent",
-      "line": 569,
+      "line": 638,
       "number": "3",
-      "page": 6,
+      "page": 10,
       "relationship": "Chain",
       "resources": "The numeric lemma proves the rational margin. The descent depth removes all the initial excess. For the generated LP the child variables satisfy the same hypotheses as the integral comparison.",
       "roots": [
@@ -225,9 +225,9 @@
     {
       "category": "Lemma",
       "label": "lem:replay",
-      "line": 685,
+      "line": 759,
       "number": "4",
-      "page": 8,
+      "page": 12,
       "relationship": "Chain",
       "resources": "Trial cost and physical cost are different objects. Zero-cost and already purchased edges need no new payment.",
       "roots": [
@@ -242,9 +242,9 @@
     {
       "category": "Lemma",
       "label": "lem:identity",
-      "line": 750,
+      "line": 829,
       "number": "5",
-      "page": 9,
+      "page": 13,
       "relationship": "Chain",
       "resources": "The comparison depends on the chosen minimal completion. The representative links are used in this comparison and give no free physical edges.",
       "roots": [
@@ -263,9 +263,9 @@
     {
       "category": "Lemma",
       "label": "lem:prices",
-      "line": 836,
+      "line": 917,
       "number": "6",
-      "page": 10,
+      "page": 14,
       "relationship": "Chain",
       "resources": "The indexed choices in the forest calculation and the subsequent stopping search are justified separately. The algorithm does not enumerate hidden comparison labels.",
       "roots": [
@@ -284,9 +284,9 @@
     {
       "category": "Lemma",
       "label": "lem:scanner",
-      "line": 977,
+      "line": 1061,
       "number": "7",
-      "page": 12,
+      "page": 15,
       "relationship": "Chain",
       "resources": "The shifted tables operate on a finite list of nonempty levels. The program proof includes unsuccessful tests and delivery of real edge witnesses.",
       "roots": [
@@ -305,9 +305,9 @@
     {
       "category": "Lemma",
       "label": "lem:delete",
-      "line": 1238,
+      "line": 1324,
       "number": "8",
-      "page": 15,
+      "page": 19,
       "relationship": "Chain",
       "resources": "The measurement need only be injective on the span in question. Realization uses the prefix and the actual set of bought edges.",
       "roots": [
@@ -324,9 +324,9 @@
     {
       "category": "Lemma",
       "label": "lem:lift",
-      "line": 1308,
+      "line": 1394,
       "number": "9",
-      "page": 16,
+      "page": 20,
       "relationship": "Chain",
       "resources": "The executable link scan preserves every test of the full mask family. The hidden comparison has no bound on the number of names involved. Enumeration, reachability, prices and tie choices are included.",
       "roots": [
@@ -359,9 +359,9 @@
     {
       "category": "Lemma",
       "label": "lem:lists",
-      "line": 1437,
+      "line": 1524,
       "number": "10",
-      "page": 18,
+      "page": 21,
       "relationship": "Chain",
       "resources": "The finite degree and inverse error are fixed parameters of the list routine. The time proof is distinct from the weighted degree reduction. The graph application fixes the precision independently of the input.",
       "roots": [
@@ -384,9 +384,9 @@
     {
       "category": "Proposition",
       "label": "prop:reject",
-      "line": 1749,
+      "line": 1840,
       "number": "11",
-      "page": 22,
+      "page": 25,
       "relationship": "Chain",
       "resources": "The one-table error is p times the sum of 183 times epsilon times comparison cost and 14 times missing exposure. It is weakened in the level estimate. The two closure comparisons share one maximizer. The time correction remains signed.",
       "roots": [
@@ -437,9 +437,9 @@
     {
       "category": "Lemma",
       "label": "lem:compatibility",
-      "line": 1908,
+      "line": 2005,
       "number": "12",
-      "page": 24,
+      "page": 27,
       "relationship": "Chain",
       "resources": "The compatibility field is discharged using the real owners, the two-position interval and the two simultaneous pure positions.",
       "roots": [
@@ -459,9 +459,9 @@
     {
       "category": "Lemma",
       "label": "lem:cographic",
-      "line": 1958,
+      "line": 2055,
       "number": "13",
-      "page": 24,
+      "page": 28,
       "relationship": "Chain",
       "resources": "The stronger count handles the seven-class contradiction. The marked-row version follows from the rank estimate for a nonempty family. Restricted coordinates in the guard argument use the path representation.",
       "roots": [
@@ -480,9 +480,9 @@
     {
       "category": "Lemma",
       "label": "lem:deletes",
-      "line": 1991,
+      "line": 2092,
       "number": "14",
-      "page": 25,
+      "page": 28,
       "relationship": "Chain",
       "resources": "The formal proof uses finite levels for the integral over prices. It separates direct payments, the remaining classes and the disjoint reservations. The chronological compatibility is supplied by the preceding lemma.",
       "roots": [
@@ -509,9 +509,9 @@
     {
       "category": "Proposition",
       "label": "prop:physical",
-      "line": 2145,
+      "line": 2249,
       "number": "15",
-      "page": 27,
+      "page": 30,
       "relationship": "Chain",
       "resources": "The Docket comparison and its clearance step apply to both list types at the indicated rates. Selection by the public closure and selection by the physical comparison have different roles.",
       "roots": [
@@ -539,9 +539,9 @@
     {
       "category": "Lemma",
       "label": "lem:transport",
-      "line": 2232,
+      "line": 2337,
       "number": "16",
-      "page": 27,
+      "page": 31,
       "relationship": "Chain",
       "resources": "The two-crossing case includes an excursion out of and back into a block. Distances are used for the capacity window. Witness paths use actual original edge indices.",
       "roots": [
@@ -566,9 +566,9 @@
     {
       "category": "Lemma",
       "label": "lem:send",
-      "line": 2530,
+      "line": 2646,
       "number": "17",
-      "page": 31,
+      "page": 35,
       "relationship": "Chain",
       "resources": "The finite memories, early stop and final tasks are covered by the dispatch lemmas, including real path delivery. The fixed claims are supplied by the outer search.",
       "roots": [
@@ -591,9 +591,9 @@
     {
       "category": "Lemma",
       "label": "lem:density",
-      "line": 3048,
+      "line": 3165,
       "number": "18",
-      "page": 38,
+      "page": 41,
       "relationship": "Chain",
       "resources": "The conclusion concerns the specified comparison forest and local levels. It bounds the number of items the search must retain together.",
       "roots": [
@@ -611,9 +611,9 @@
     {
       "category": "Lemma",
       "label": "lem:rates",
-      "line": 3583,
+      "line": 3700,
       "number": "19",
-      "page": 45,
+      "page": 48,
       "relationship": "Chain",
       "resources": "The literal plan and tree data are checked by kernel reduction and composition. At query time a tree traversal gives the public tariff, switch and response. The auxiliary plans are proof witnesses. The formal domain is rational and includes every actual query.",
       "roots": [
@@ -646,9 +646,9 @@
     {
       "category": "Lemma",
       "label": "lem:partition",
-      "line": 3805,
+      "line": 3924,
       "number": "20",
-      "page": 48,
+      "page": 51,
       "relationship": "Chain",
       "resources": "The weighted partition uses bounded later-neighbor sets and a lifetime shift. The application combines the two-track order with one possible later solo owner who is already in the group when another owner closes.",
       "roots": [
@@ -672,9 +672,9 @@
     {
       "category": "Lemma",
       "label": "lem:guard",
-      "line": 4005,
+      "line": 4125,
       "number": "21",
-      "page": 51,
+      "page": 54,
       "relationship": "Chain",
       "resources": "The extremal tests use at most eighteen names per prescribed pair. The original pivots already distinguish the required span. The cographic argument is made after restriction. The resulting masks have rank at most three and are realized by a purchase from the tree.",
       "roots": [
@@ -702,9 +702,9 @@
     {
       "category": "Lemma",
       "label": "lem:joint",
-      "line": 4478,
+      "line": 4598,
       "number": "22",
-      "page": 57,
+      "page": 59,
       "relationship": "Chain",
       "resources": "The mask average and common rank-three test are analytical comparisons. They rely on failure of the public bounded-rank search. They require no hidden identifying information as input.",
       "roots": [
@@ -740,9 +740,9 @@
     {
       "category": "Lemma",
       "label": "lem:pureincome",
-      "line": 4679,
+      "line": 4804,
       "number": "23",
-      "page": 59,
+      "page": 62,
       "relationship": "Chain",
       "resources": "The critical pair check uses actual edge labels, notification and a lower bound on a sponsor rate. The statements about mixed rows and group time then close the total revenue bound in the price response proposition.",
       "roots": [
@@ -772,8 +772,8 @@
     }
   ],
   "declarations": "076855b859cabdaa2702a8f385acc2394239232c6f197c5a949612a202e73be7",
-  "paper": "5392f2914a25641980a108e460bac148b23105ed600c473fd9379f9c91a6ef49",
-  "pdf": "71b3ad6e4490630248ff6652d7d5a07c7945456121ff9d8106b350549e9a23ac",
+  "paper": "8561f1b07a52703e693daaf49305490adcff70ce835496b9a692341549028197",
+  "pdf": "7bea1e9fb0b342301c3fe90e6d75a96f734324beca9b1fc4364e727ad903c01c",
   "project": "2c0cf77083284c90cfad549821ded6a947d51c4a5f60c7f645084ee45a4eac11",
   "roots": {
     "R67.Badge.group": {
@@ -5425,5 +5425,5 @@
       "projection": false
     }
   },
-  "version": 3
+  "version": 4
 }

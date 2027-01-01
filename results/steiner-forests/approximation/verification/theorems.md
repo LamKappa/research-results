@@ -1,6 +1,6 @@
 # From the manuscript to Lean
 
-**Steiner Forest · v3 · AI research candidate**
+**Steiner Forest · proof inputs v3 · manuscript locations v4 · AI research candidate**
 
 The map covers three main theorems, three propositions and twenty lemmas. Start with [A](#thm-forest), [B](#thm-random) and [C](#thm-resources). The [verification record](../verification.md) describes the checks and their limits. The [machine-readable map](claims.json) fixes the manuscript and proof inputs. The [declaration index](declarations.json) and [axiom replies](axioms.json) include the broader set of queries.
 
@@ -10,7 +10,7 @@ The public lists, prices, choices, prefixes and forests are defined from the giv
 
 ## thm-forest
 
-**Theorem A. Deterministic forest and linear program.** [PDF page 1](../paper.pdf#page=1) · [TeX line 159](../paper.tex#L159)
+**Theorem A. Deterministic forest and linear program.** [PDF page 5](../paper.pdf#page=5) · [TeX line 203](../paper.tex#L203)
 
 The input is an indexed list of nonnegative rational edges and an indexed list of mandatory pairs. The projection fixes all original incidence coordinates of every feasible set. On feasible inputs both real minima have rational witnesses. The ordinary bound, the generated LP, integer optimum and the cost of the actual returned forest occur in a single chain with coefficient 33567/20000. On infeasible inputs the answer is empty in the option type and the LP is infeasible. The ordinary cut bound is compared in value.
 
@@ -52,7 +52,7 @@ The graph-only joint program computes the answer and this LP. Neither an optimal
 
 ## thm-random
 
-**Theorem B. One path of purchases.** [PDF page 2](../paper.pdf#page=2) · [TeX line 188](../paper.tex#L188)
+**Theorem B. One path of purchases.** [PDF page 5](../paper.pdf#page=5) · [TeX line 235](../paper.tex#L235)
 
 The integer seed interval corresponds bijectively to all Boolean lists of the prescribed length. Every seed returns a feasible original forest on feasible inputs. Its mean is bounded by 33567/20000 times the integer optimum. At zero optimum every seed and the deterministic program give the same forest. The refusal branch holds for all seeds.
 
@@ -89,7 +89,7 @@ The bit count is at most $m(430+8w(N))$. The order cap depends only on list leng
 
 ## thm-resources
 
-**Theorem C. Programs, time and output size.** [PDF page 2](../paper.pdf#page=2) · [TeX line 199](../paper.tex#L199)
+**Theorem C. Programs, time and output size.** [PDF page 5](../paper.pdf#page=5) · [TeX line 246](../paper.tex#L246)
 
 Fixed programs are quantified before the input. One graph-only computation produces the deterministic answer, the LP and the required number of bits. Another consumes the graph and the specified bits. The same trace satisfies both charges. The bit simulation uses five stacks, with a separate program that writes the actual LP stream. For known edge and demand counts the stream is self-delimiting.
 
@@ -145,7 +145,7 @@ Cell and control charges are polynomial in list sizes. Limb charges and intermed
 
 ## prop-common
 
-**Proposition 1. Common comparison.** [PDF page 5](../paper.pdf#page=5) · [TeX line 445](../paper.tex#L445)
+**Proposition 1. Common comparison.** [PDF page 8](../paper.pdf#page=8) · [TeX line 499](../paper.tex#L499)
 
 Fix the history and the public orders. For each minimal completion the stopping and purchase inequalities use the same groups. A single refund vector precedes all batch choices. The residual set is dominated by the comparison set after removal of the prefix and the bought edges. Zero-volume histories have the empty order list.
 
@@ -174,7 +174,7 @@ The numeric reply theorem is used through all_paid, with the concrete certified 
 
 ## lem-round
 
-**Lemma 2. Simultaneous rounding.** [PDF page 6](../paper.pdf#page=6) · [TeX line 509](../paper.tex#L509)
+**Lemma 2. Simultaneous rounding.** [PDF page 9](../paper.pdf#page=9) · [TeX line 573](../paper.tex#L573)
 
 The estimator is affine in each coordinate. The public choice works for every admissible refund vector and every allowed collection of residual costs simultaneously. Interference is directed and charged on occurrences. The purchase is the union of edge identifiers.
 
@@ -192,7 +192,7 @@ The sparse evaluator has the same estimator on positive signatures. The slot com
 
 ## lem-descent
 
-**Lemma 3. Descent.** [PDF page 6](../paper.pdf#page=6) · [TeX line 569](../paper.tex#L569)
+**Lemma 3. Descent.** [PDF page 10](../paper.pdf#page=10) · [TeX line 638](../paper.tex#L638)
 
 The one-step drift uses the same scalar in the two inequalities. The minimum of the options pays the weighted average bound with the residual excess and also works when T vanishes.
 
@@ -207,7 +207,7 @@ The numeric lemma proves the rational margin. The descent depth removes all the 
 
 ## lem-replay
 
-**Lemma 4. Replay.** [PDF page 8](../paper.pdf#page=8) · [TeX line 685](../paper.tex#L685)
+**Lemma 4. Replay.** [PDF page 12](../paper.pdf#page=12) · [TeX line 759](../paper.tex#L759)
 
 The trial may use temporary pairs. Their cost pays for actual tight edges in the specified order. The completion serves the original demands and keeps the actual union price.
 
@@ -220,7 +220,7 @@ Trial cost and physical cost are different objects. Zero-cost and already purcha
 
 ## lem-identity
 
-**Lemma 5. Group identity.** [PDF page 9](../paper.pdf#page=9) · [TeX line 750](../paper.tex#L750)
+**Lemma 5. Group identity.** [PDF page 13](../paper.pdf#page=13) · [TeX line 829](../paper.tex#L829)
 
 The links at mergers identify the history groups. At any positive interval all participants in one block belong to a common live group. The group quantity is twice the integrated count and is bounded by ordinary growth.
 
@@ -237,7 +237,7 @@ The comparison depends on the chosen minimal completion. The representative link
 
 ## lem-prices
 
-**Lemma 6. Simultaneous prices.** [PDF page 10](../paper.pdf#page=10) · [TeX line 836](../paper.tex#L836)
+**Lemma 6. Simultaneous prices.** [PDF page 14](../paper.pdf#page=14) · [TeX line 917](../paper.tex#L917)
 
 The sum of the individual vertex prices is at least the stated lower bound. The prices certify a replacement for each feasible proposed connection. Excess components of the old trial are removed under the same rules as in the stopping procedure.
 
@@ -254,7 +254,7 @@ The indexed choices in the forest calculation and the subsequent stopping search
 
 ## lem-scanner
 
-**Lemma 7. Search without a prescribed root.** [PDF page 12](../paper.pdf#page=12) · [TeX line 977](../paper.tex#L977)
+**Lemma 7. Search without a prescribed root.** [PDF page 15](../paper.pdf#page=15) · [TeX line 1061](../paper.tex#L1061)
 
 The finite scan either returns an actual profitable connection or bounds all trees on the remaining claims. It accounts for the largest claim only once.
 
@@ -271,7 +271,7 @@ The shifted tables operate on a finite list of nonempty levels. The program proo
 
 ## lem-delete
 
-**Lemma 8. Deletion test.** [PDF page 15](../paper.pdf#page=15) · [TeX line 1238](../paper.tex#L1238)
+**Lemma 8. Deletion test.** [PDF page 19](../paper.pdf#page=19) · [TeX line 1324](../paper.tex#L1324)
 
 Every closed separating cut of a failed completion would be a nonzero combination of removed labels annihilated by the purchase. The original walk semantics makes this impossible. Surviving order claims are jointly distinguished by the batch.
 
@@ -286,7 +286,7 @@ The measurement need only be injective on the span in question. Realization uses
 
 ## lem-lift
 
-**Lemma 9. Pricing a binary space.** [PDF page 16](../paper.pdf#page=16) · [TeX line 1308](../paper.tex#L1308)
+**Lemma 9. Pricing a binary space.** [PDF page 20](../paper.pdf#page=20) · [TeX line 1394](../paper.tex#L1394)
 
 For generators from the ordinary signatures the lifted graph has at most eight states over a vertex. At most three disagreements and at most twelve pairs of lifted vertices suffice. The projected edges are charged by original index. Combining the price comparison with detection gives optimality, including dependent generators.
 
@@ -317,7 +317,7 @@ The executable link scan preserves every test of the full mask family. The hidde
 
 ## lem-lists
 
-**Lemma 10. Simultaneous lists.** [PDF page 18](../paper.pdf#page=18) · [TeX line 1437](../paper.tex#L1437)
+**Lemma 10. Simultaneous lists.** [PDF page 21](../paper.pdf#page=21) · [TeX line 1524](../paper.tex#L1524)
 
 For every subfamily of retained rows, the lists held by that subfamily alone distinguish its span. The tables have equal weights and the omission bound holds for each displayed row. The auxiliary copies enter only in constructing lists.
 
@@ -338,7 +338,7 @@ The finite degree and inverse error are fixed parameters of the list routine. Th
 
 ## prop-reject
 
-**Proposition 11. Price response.** [PDF page 22](../paper.pdf#page=22) · [TeX line 1749](../paper.tex#L1749)
+**Proposition 11. Price response.** [PDF page 25](../paper.pdf#page=25) · [TeX line 1840](../paper.tex#L1840)
 
 For each minimal completion the same group quantity and refund vector cover every failed price test. A complete table is evaluated before averaging. The error from missing basic rows is integrated over tables and levels. The aggregate test feeds the actual update using internal capped prices.
 
@@ -387,7 +387,7 @@ The one-table error is p times the sum of 183 times epsilon times comparison cos
 
 ## lem-compatibility
 
-**Lemma 12. Compatibility of receipts.** [PDF page 24](../paper.pdf#page=24) · [TeX line 1908](../paper.tex#L1908)
+**Lemma 12. Compatibility of receipts.** [PDF page 27](../paper.pdf#page=27) · [TeX line 2005](../paper.tex#L2005)
 
 For a priority mixed row with a separate double crossing, a first-kind recipient sharing a name must equal a side label. A second-kind recipient cannot share a name.
 
@@ -405,7 +405,7 @@ The compatibility field is discharged using the real owners, the two-position in
 
 ## lem-cographic
 
-**Lemma 13. Sparsity.** [PDF page 24](../paper.pdf#page=24) · [TeX line 1958](../paper.tex#L1958)
+**Lemma 13. Sparsity.** [PDF page 28](../paper.pdf#page=28) · [TeX line 2055](../paper.tex#L2055)
 
 The cut representations apply to path labels and the laminar public signatures. Rank is taken after quotient and restriction to distinct nonzero classes. Equality of size and rank is an allowed alternative.
 
@@ -422,7 +422,7 @@ The stronger count handles the seven-class contradiction. The marked-row version
 
 ## lem-deletes
 
-**Lemma 14. Simultaneous deletion.** [PDF page 25](../paper.pdf#page=25) · [TeX line 1991](../paper.tex#L1991)
+**Lemma 14. Simultaneous deletion.** [PDF page 28](../paper.pdf#page=28) · [TeX line 2092](../paper.tex#L2092)
 
 Given a faithful realized measurement on the surviving claims, the same preassigned refund vector can be paid by deleting material in the present completion. The remaining completion excludes earlier and newly purchased edge indices.
 
@@ -447,7 +447,7 @@ The formal proof uses finite levels for the integral over prices. It separates d
 
 ## prop-physical
 
-**Proposition 15. Physical comparison.** [PDF page 27](../paper.pdf#page=27) · [TeX line 2145](../paper.tex#L2145)
+**Proposition 15. Physical comparison.** [PDF page 30](../paper.pdf#page=30) · [TeX line 2249](../paper.tex#L2249)
 
 For each permissible comparison the same witness sets of optional rows control the additional path union and the unchosen charges. Failure of the strict test bounds the net rewards. Restricting claims to positive net rewards preserves detection. The no-vertex instance has no pivot and no positive occurrence.
 
@@ -473,7 +473,7 @@ The Docket comparison and its clearance step apply to both list types at the ind
 
 ## lem-transport
 
-**Lemma 16. Common edge capacities.** [PDF page 27](../paper.pdf#page=27) · [TeX line 2232](../paper.tex#L2232)
+**Lemma 16. Common edge capacities.** [PDF page 31](../paper.pdf#page=31) · [TeX line 2337](../paper.tex#L2337)
 
 The unselected charges are placed simultaneously. The total capacity and the small-row bound apply to the same placement. Proximity to an endpoint of the edge carrying the assigned mass and physical access to installed material are separate obligations. That edge can lie outside the current path union.
 
@@ -496,7 +496,7 @@ The two-crossing case includes an excursion out of and back into a block. Distan
 
 ## lem-send
 
-**Lemma 17. Realization.** [PDF page 31](../paper.pdf#page=31) · [TeX line 2530](../paper.tex#L2530)
+**Lemma 17. Realization.** [PDF page 35](../paper.pdf#page=35) · [TeX line 2646](../paper.tex#L2646)
 
 Each call starts at a vertex connected to an anchor. The existing optional claims already have the required connections and an anchored representative. Net cost counts newly claimed rewards only once and accounts for the change in anchored components.
 
@@ -517,7 +517,7 @@ The finite memories, early stop and final tasks are covered by the dispatch lemm
 
 ## lem-density
 
-**Lemma 18. Local concentration.** [PDF page 38](../paper.pdf#page=38) · [TeX line 3048](../paper.tex#L3048)
+**Lemma 18. Local concentration.** [PDF page 41](../paper.pdf#page=41) · [TeX line 3165](../paper.tex#L3165)
 
 The comparison adds a set of rows when the total scale of its eligible rows is large. The bound follows from the empty case and the recurrences on radius, visible cost and numbers of incidences, applied for a bounded number of activation rounds. The number of distance levels may depend on the instance.
 
@@ -533,7 +533,7 @@ The conclusion concerns the specified comparison forest and local levels. It bou
 
 ## lem-rates
 
-**Lemma 19. Response rule.** [PDF page 45](../paper.pdf#page=45) · [TeX line 3583](../paper.tex#L3583)
+**Lemma 19. Response rule.** [PDF page 48](../paper.pdf#page=48) · [TeX line 3700](../paper.tex#L3700)
 
 The closed rational boxes include both sides of split boundaries. The checked leaf inequalities extend to all relevant prices and fractions. Every terminal role that applies to a row uses the same response even when the plan differs. A missing second cap is extended with zero length.
 
@@ -564,7 +564,7 @@ The literal plan and tree data are checked by kernel reduction and composition. 
 
 ## lem-partition
 
-**Lemma 20. Loss in separating meetings.** [PDF page 48](../paper.pdf#page=48) · [TeX line 3805](../paper.tex#L3805)
+**Lemma 20. Loss in separating meetings.** [PDF page 51](../paper.pdf#page=51) · [TeX line 3924](../paper.tex#L3924)
 
 The elimination condition uses three later neighbors. For the set of requested known two-owner rows the cost of separation is the exposure of entire rows. Each loss can be assigned once to a pivot in one endpoint budget. It is bounded by six times epsilon times the common cost.
 
@@ -586,7 +586,7 @@ The weighted partition uses bounded later-neighbor sets and a lifetime shift. Th
 
 ## lem-guard
 
-**Lemma 21. A common measurement.** [PDF page 51](../paper.pdf#page=51) · [TeX line 4005](../paper.tex#L4005)
+**Lemma 21. A common measurement.** [PDF page 54](../paper.pdf#page=54) · [TeX line 4125](../paper.tex#L4125)
 
 For a retained owner whose priority last row occurs as a real label, one set of additional original names and one measurement preserve every designated pair simultaneously. At least one crossing is detected in any pair summing to that last row. Two detections imply designation.
 
@@ -612,7 +612,7 @@ The extremal tests use at most eighteen names per prescribed pair. The original 
 
 ## lem-joint
 
-**Lemma 22. Joint price bound.** [PDF page 57](../paper.pdf#page=57) · [TeX line 4478](../paper.tex#L4478)
+**Lemma 22. Joint price bound.** [PDF page 59](../paper.pdf#page=59) · [TeX line 4598](../paper.tex#L4598)
 
 All comparisons use the same tree budget. Restoring gross rewards, grouping known rows, displacing by timely names, the common threshold and the three owner choices are combined with their exact lengths. Receipts spent here are debited in the row calculation.
 
@@ -646,7 +646,7 @@ The mask average and common rank-three test are analytical comparisons. They rel
 
 ## lem-pureincome
 
-**Lemma 23. Pure income.** [PDF page 59](../paper.pdf#page=59) · [TeX line 4679](../paper.tex#L4679)
+**Lemma 23. Pure income.** [PDF page 62](../paper.pdf#page=62) · [TeX line 4804](../paper.tex#L4804)
 
 The charge over pure rows retains the sign of the last-row offset. Disjoint repeated positions receive a reduced payment. Short rows and missing basic rows have separate exposure allowances. The payment bound subtracts the exact integral of the signed adjustment.
 

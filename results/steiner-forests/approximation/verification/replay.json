@@ -1064,7 +1064,7 @@
     "setup_note": "Specifying the package name in the compilation setup reproduced the different object bytes of the proof entry. Both builds have identical exported terms and printed axioms.",
     "source": "afa32cc9ad18b686cb6ac7060e52ecf69c0611e9dc4c0e4907922a3df8b7441f",
     "status": 0,
-    "supplemental_claims": "ccc2996d2c142195a1a21c1fa042c726adc13173fa166ba5f17bc7ada958ffa9",
+    "supplemental_claims": "a7edc8fd32aca899f42bf4fad111574cff98ced296a36a4f017aa0824ae5bd2c",
     "supplemental_query_log_sha256": "f1962fe2efc43a6ac35f909d514357e821afac57addd5de79cca34d38f16b03a",
     "unchanged_parent_files": 10976
   },

@@ -1,69 +1,96 @@
-% AI-generated research manuscript. Version 3, 22 December 2026.
-% Revision of steiner-forests/approximation/v2, commit 77fa7772679fcedd2fc99e06db03e2ba60dafd66.
+% AI-generated research manuscript. Version 4, 1 January 2027.
+% Editorial revision of A 1.67835-Approximation for Steiner Forest,
+% steiner-forests/approximation/v3, 22 December 2026, CC BY 4.0.
+% https://github.com/LamKappa/research-results/tree/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation
+% Version 3 revised steiner-forests/approximation/v2,
+% commit 77fa7772679fcedd2fc99e06db03e2ba60dafd66.
 % Shared statements, figures, exposition and proofs from v2 under CC BY 4.0.
-% The new construction, analysis and constant are documented below.
-% The layout adapts the article style of steiner-forests/paper/v1
-% (AI-generated manuscript, maintained at LamKappa/research-results).
+% Historical typography notice for v3, which adapted the article style of
+% steiner-forests/paper/v1 (AI-generated manuscript, LamKappa/research-results).
 % https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
 % Layout source under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-% Updated title, metadata, notation, text, proofs and bibliographic entries.
-% Run pdfLaTeX three times. No external figures, styles, or shell escape.
+% Version 3 replaced the title, text, mathematics, figures, references and metadata.
+% Version 4 revises the exposition and typography. The mathematics is unchanged.
+% Run pdfLaTeX three times with shell escape disabled.
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
-            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm}
-% All figures are native TikZ. No external conversion is needed.
 \newcommand{\DoNotLoadEpstopdf}{}
-\usepackage{newpxtext,newpxmath}
-\usepackage{microtype}
-\linespread{1.025}
-\usepackage{enumitem,booktabs,caption,fancyhdr}
-\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[headheight=14pt,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,booktabs,array,longtable}
+\usepackage{needspace,fancyhdr,xcolor}
+\usepackage[english]{babel}
+\usepackage{tikz,caption}
 \usetikzlibrary{arrows.meta}
-\usepackage{titlesec}
-\definecolor{ink}{HTML}{153F54}
-\definecolor{sea}{HTML}{00695F}
-\definecolor{rust}{HTML}{A33A27}
-\definecolor{slate}{HTML}{485761}
-\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
-            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
+\colorlet{ink}{black}
+\colorlet{slate}{black}
+\colorlet{rust}{black}
+\colorlet{sea}{black}
+\usepackage[unicode]{hyperref}
+\hypersetup{hidelinks}
+\hypersetup{pdfdisplaydoctitle,bookmarksnumbered,allbordercolors=black,pdfborder={0 0 0}}
 \hypersetup{pdftitle={A 1.67835-Approximation for Steiner Forest},
   pdfauthor={AI-generated research manuscript},
-  pdfsubject={AI research candidate. Prescribed pairs, low-rank measurements and a cost-dependent linear relaxation.},
+  pdfsubject={AI research candidate. Version 4. Prescribed pairs, low-rank measurements and a cost-dependent linear relaxation.},
   pdfkeywords={Steiner Forest, generalized Steiner tree, minimum-cost R-join, approximation algorithm, Lean}}
-\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
-\ifdefined\pdftrailerid \pdftrailerid{} \fi
-\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 \input{glyphtounicode}
 \pdfgentounicode=1
+% Unicode equivalents of the large operators and delimiters used below.
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{circleplusdisplay}{2A01}
+\pdfglyphtounicode{hatwide}{0302}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightbt}{23A0}
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Steiner Forest with prescribed pairs}
-\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\renewcommand{\subsectionmark}[1]{}
-\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
-\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
-  justification=justified,singlelinecheck=false,skip=6pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .2pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{4pt}
-\emergencystretch=1em
+\newcommand{\runningtitle}{Steiner Forest with Prescribed Pairs}
+\fancyhead[L]{\small\runningtitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+
+\numberwithin{equation}{section}
+\captionsetup{hypcap=false}
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
-\raggedbottom
+% Published statement identifiers A--C and 1--23 are fixed by the verification index.
 \newtheorem{mainA}{Theorem}
 \newtheorem{mainB}[mainA]{Theorem}
 \newtheorem{mainC}[mainA]{Theorem}
@@ -108,44 +135,61 @@
   rededge/.style={draw=rust,line width=1.35pt},
   emphline/.style={draw=sea,line width=1.35pt}
 }
-\begin{document}
-\thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries A 1.67835-Approximation for Steiner Forest\par}
-\vspace{10pt}
-{\large AI-generated research manuscript\par}
-\vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 3
- \enspace$\cdot$\enspace 22 December 2026\par}
-\end{center}
 
+\title{A 1.67835-Approximation for Steiner Forest}
+\author{AI-generated research manuscript\\[3pt]\normalsize AI research candidate}
+\date{Version 4, 1 January 2027 (editorial revision)\\[3pt]
+      \normalsize Bound first published in Version 3, 22 December 2026}
+\begin{document}
+\maketitle
 \begin{abstract}
-Steiner Forest asks for a minimum-cost subgraph connecting each
-of a list of vertex pairs. For finite undirected multigraphs with
-nonnegative rational costs we give a deterministic polynomial-time
-\(1.67835\)-approximation. A cut records the names of all pairs it
-separates. We can price a purchase that distinguishes every nonzero
-combination of three such records, even when a single test involves
-many original pairs. We use this freedom when two earlier edge
-labels add to a label seen later. One choice of additional demand
-coordinates protects all the relevant tests for a tree. A single
-refund vector then pays for every subset of orders retained by the
-algorithm. We also give a cost-dependent linear relaxation with
-the same guarantee and a polynomial-time sampler that follows one
-path of decisions. The Lean development covers the approximation,
-the encoding and the computation bounds.
+In Steiner Forest we must connect each prescribed pair of vertices,
+paying only once for edges shared by several paths. On finite undirected
+multigraphs with nonnegative rational costs, we give a deterministic
+polynomial-time algorithm that detects infeasibility and, on feasible
+inputs, returns a forest of cost at most \(1.67835\) times the value
+of a cost-dependent linear relaxation. A polynomial-time sampler
+follows one path of decisions. Every seed gives a feasible forest on a
+feasible input, and the uniform mean cost is at most \(1.67835\) times
+the integer optimum.
+
+To estimate the saving from a purchase without knowing the optimal
+routes, we label each edge of a comparison forest by the demands
+that use it.
+The demands separated by a cut give the binary sum of the
+labels on the edges crossing it. With two crossings,
+several pairs of labels can give the same sum. We price purchases that
+distinguish all vectors in the span of up to three cut records by
+parity tests, even when a test involves many demands. One choice of
+coordinates on a comparison tree lets us recognize designated earlier
+pairs among the possible decompositions. A single vector of refunds
+works for every subset of the proposed orders and hence for all
+the continuations included in the relaxation. The Version 3 Lean development covers the approximation,
+encoding and computation bounds.
 \end{abstract}
+
+\clearpage
+\begingroup
+\makeatletter
+\let\savedsectionentry\l@section
+\renewcommand{\l@section}{\Needspace{7\baselineskip}\savedsectionentry}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
 \section{Problem and results}\label{sec:results}
-An instance consists of a finite undirected multigraph \(G=(V,E)\),
-nonnegative rational edge costs \(c_e\), and a list
-\((s_d,\bar s_d)_{d\in\Needs}\) of demands. A solution \(H\subseteq E\)
-must contain a path between \(s_d\) and \(\bar s_d\) for every \(d\).
-It costs \(c(H)=\sum_{e\in H}c_e\). Two paths may share an edge at
-no extra cost. The optimum is denoted by \(\OPT\). This is the
-minimum-cost \(R\)-join of Agrawal, Klein and Ravi~\cite{akr}, also
-called generalized Steiner tree~\cite{aghjm}. There is no bound on
-the number of components. Vertices outside the demand list may be
-used freely.
+Paths for different demands can share a costly edge. A Steiner Forest
+algorithm must decide which demands to connect together without
+being given a partition. Formally, the input is a finite undirected
+multigraph \(G=(V,E)\) with nonnegative rational costs \(c_e\) and
+a list of demands \((s_d,\bar s_d)_{d\in\Needs}\). A feasible set
+\(H\subseteq E\) contains an \(s_d\)--\(\bar s_d\) path for every \(d\).
+We minimize \(c(H)=\sum_{e\in H}c_e\) and denote the minimum by
+\(\OPT\). We may use vertices outside the list and any number of
+components. This is the minimum-cost \(R\)-join of Agrawal, Klein
+and Ravi~\cite{akr} for unit requirements, also called generalized
+Steiner tree~\cite{aghjm}.
 
 Edges and demands have separate indices, even when their endpoints
 coincide. Loops, parallel edges, repeated pairs, pairs with identical
@@ -172,18 +216,21 @@ is the ordinary demand-cut bound. The constructed LP is infeasible
 on an infeasible input.
 \end{mainA}
 
-A demand cut is a set \(U\subseteq V\) containing exactly one end of
-some demand. The ordinary bound minimizes \(c^\top x\) over
-\(x\ge0\) with \(x(\delta U)\ge1\) for every demand cut. The rows of
-our second LP depend on the input costs. A preliminary test can settle the instance using only the root
-rows. This also suffices for an infeasible graph. On the longer
-branch, further rows impose conditions on residual solutions to a
-fixed depth. In particular, \eqref{eq:main} is a comparison of optimum
-\emph{values}. We prove no such upper bound relative to the ordinary
-cut LP alone or to Forest-BCR~\cite{bgt}. The algorithm needs no LP
-solution. One fractional assignment on the longer branch must
-account for what remains after \emph{each} of several possible
-purchases.
+A \emph{demand cut} \(U\subseteq V\) contains exactly one end of at least
+one demand. The ordinary LP minimizes \(c^\top x\) over \(x\ge0\) with
+\(x(\delta U)\ge1\) for each such cut. Our LP uses the costs to choose
+its rows. It needs only the root rows when the graph is infeasible
+or a preliminary test succeeds. Otherwise a single assignment must
+also account for the residual costs after \emph{each} of several
+possible purchases, recursively to a fixed depth. The algorithm
+constructs these rows without solving the LP.
+
+The first inequality in \eqref{eq:main} compares optimum values.
+The vector \(X\) itself may fail to cover a demand cut crossed by
+a zero-cost edge.
+We obtain no corresponding upper bound on \(c(H)\) in terms of the
+ordinary cut LP alone or Forest-BCR~\cite{bgt}. For sampling we
+compare directly with \(\OPT\).
 
 \begin{mainB}\label{thm:random}
 A polynomial-time algorithm computes a length
@@ -210,29 +257,29 @@ output has length \(O(N^4(B+N))\) bits and is self-delimiting given
 \(m\) and \(d_0\).
 \end{mainC}
 
-The recursion depth is fixed at \(34\,404\,638\,728\,046\,247\,189\,885\,449\).
-Several search parameters are much larger. Section~\ref{sec:time} specifies the operations and the
-input convention. The existence of these programs makes no prediction
-about the practical cost of expanding the recursion.
+The full deterministic recursion has fixed depth
+\(34\,404\,638\,728\,046\,247\,189\,885\,449\). Several search
+parameters are much larger. The polynomial bounds concern the model
+in Section~\ref{sec:time} and give no estimate of practical performance.
 
-\subsection{The obstacle presented by a partition}
+\subsection{Sharing edges without fixing a partition}
 
-Knowing which pairs belong to each tree of an optimum would suffice
-to reduce the problem to separate Steiner tree instances. An algorithm
-that tries to discover these groups must allow them to change when it
-buys edges. Buying a path may settle a pair, let another pair use a
-different path, or do both at once. Charging each pair its own saving
-can spend the same edge many times.
+If we knew the groups of demands served by the trees of an optimum,
+we could solve a separate Steiner tree instance for each group.
+The difficulty is that the groups can change as we buy edges.
+In Figure~\ref{fig:label} a purchase for one demand changes the route
+of another. Both paths lose the same edge. Crediting the saving to
+each path would count that edge twice.
 
-We use the following test. Fix a forest \(F\) serving all the demands
-and label each edge by the binary vector of the demands whose paths
-use it. If a cut is crossed by just one edge of \(F\), its label is
-known from the input alone. Even if many cuts have that same label,
-a single purchased path can sometimes replace \emph{all} the edges
-with the label. With several labels we test whether the purchased demand
-coordinates, or more generally the parity measurements realized
-by a purchase, distinguish all vectors in the span of the labels. This is the
-reason for keeping the original names of demands. Figure~\ref{fig:label} shows a single replacement.
+Instead, fix a comparison forest \(F\) serving the demands and label each
+edge by the binary vector of demands using it. On a cut crossed just
+once by \(F\), the label is precisely the set of demands separated
+by the cut, which we can read from the input. One path can sometimes
+replace \emph{all} the edges carrying that label. With several labels
+we must consider cancellations. The test is whether the demand
+coordinates or parity measurements realized by a purchase distinguish
+the vectors in the span of the labels. This is why we keep each
+demand's original name.
 
 \begin{figure}[htb]
 \centering
@@ -276,45 +323,44 @@ The cut signature alone never certifies a purchase. The purchase
 must have a path in the original graph.}\label{fig:label}
 \end{figure}
 
-The test uses hidden labels only for analysis. What the algorithm
-sees is a list of cuts produced by ordinary moat growth. It uses
-that list twice. A trial solution pays for one representative per
-component, with a charge given by a time in the growth process.
-A second procedure buys selected original connections and earns a
-reduction in the price of a residual instance. The two estimates
-contain the \emph{same} term for groups of comparison trees, with
-opposite signs. Matching these terms is essential. Combining two
-bounds proved for unrelated partitions would leave an unpaid term.
+The algorithm sees cuts from ordinary moat growth. Only the analysis
+sees \(F\). We use the same growth history in two ways. We can stop
+with a trial solution, charging one representative per component
+according to its lifetime. Or we can buy connections in the original
+graph and complete the remaining demands. The first estimate charges
+for groups of trees of \(F\). In the second, the saving on completion
+helps pay precisely that charge. Estimates for different partitions
+would leave a difference we could not cancel.
 
+\subsection{Double crossings and the improvement over 1.6885}
 
-\subsection{What changes in this version}
+Version 2~\cite{prior} combined these estimates to obtain \(1.6885\).
+The \(1.67835\) construction of Version 3 retains the short lists of
+demands and the search for physical connections. The change concerns
+what the search can recognize when a cut meets the same tree twice.
 
-The previous version~\cite{prior} obtained \(1.6885\) by combining
-the two estimates just described. Its short lists and search for
-physical connections remain useful. Consider a comparison tree on
-which two earlier records are crossed once, with labels \(i,j\)
-satisfying \(i+j=h\). Suppose that \(h\) is the signature at the last two
-positions occupied by this tree. A record of \(h\) may cross the
-tree once, or twice with the two earlier labels. In either case,
-measuring just \(h\) can miss a saving. An order able to distinguish
-the two earlier labels can also replace both edges in the latter
-case. There is a difficulty in using this observation. The public
-search cannot even tell whether the two crossings carried \(i,j\)
-or another decomposition of \(h\).
+Suppose two earlier cuts each cross the tree once, with edge labels
+\(i,j\) satisfying \(i+j=h\) over \(\GF\). Suppose also that \(h\)
+is the signature at the tree's last two \emph{positions}, the two
+growing blocks still containing endpoints of its separated demands.
+A record of \(h\) may have one crossing, or it may have two with
+labels \(i,j\). Measuring \(h\) alone can miss a saving in either
+case. An order distinguishing the span of \(i,j\) can replace both
+edges in the second case. Yet the algorithm sees the same \(h\) for
+every decomposition into two labels.
 
-Our solution uses measurements of rank at most three. An additional
-test can distinguish an earlier pair, yet the comparison may still
-need many demand coordinates to keep other pairs from imitating it.
-We show how to add these coordinates once per tree and how to use
-them in a common linear map. A crossing pair outside the protected
-list then releases the cost of an edge in the comparison. A pair
-on the list makes a payment to its actual labels. The proof needs
-both conclusions for the same choice of coordinates. This is where
-independently choosing a best measurement at each occurrence would
-lose information. The rest of the change concerns when to apply
-such a measurement and how to preserve the refund for all later
-choices of orders. The comparison tree, the new coordinates and
-the map are all hidden from the algorithm.
+We use measurements of rank at most three. Distinguishing a given
+earlier pair can take just one additional test, but ruling out other
+pairs that imitate it can involve many demand coordinates. We choose
+the extra coordinates once for the tree and use one linear map.
+A crossing pair outside the protected list then frees the cost of an
+edge in the comparison. For a pair on the list we can credit the
+actual edge labels of that pair.
+Both conclusions must hold for the same choice, so choosing a map
+afresh at each occurrence would lose information. The tree, the
+extra coordinates and the map remain private to the analysis.
+We show when to use the measurement and how to retain the resulting
+refunds through subsequent choices of orders.
 
 \subsection{Context}
 
@@ -340,17 +386,20 @@ the old components in contact with a path need not have a common
 exit. We therefore analyze the physical union and its possible
 deletions directly.
 
-\subsection{Guide to the proof}
+\subsection{How the estimates enter the algorithm}
 
-The algorithm can be read before the comparisons used to prove
-its guarantee. At a node, run the stopping procedure of
-Section~\ref{sec:stop} and the price updates in
-Section~\ref{sec:updates}. Each update uses a test on the lists
-of Section~\ref{sec:menu}. Task prices, actual paths and the
-fallback rates are computed by Sections~\ref{sec:realize}
-and~\ref{sec:rates}. Section~\ref{sec:interface} explains how
-to use the resulting orders, or one can go directly to
-Section~\ref{sec:lottery} for the sampling algorithm.
+At each internal node the deterministic algorithm computes a stopping
+solution (Section~\ref{sec:stop}) and updates prices to build a list
+of orders (Section~\ref{sec:updates}). At a given price we first
+try the bounded-rank search. If that fails, we try the lists of
+Section~\ref{sec:menu} using the prices and paths of
+Section~\ref{sec:realize}. Only if both searches fail do we use
+the response rates of Section~\ref{sec:rates}.
+
+Section~\ref{sec:interface} shows how the two estimates imply the
+ratio. The deterministic choices there also specify the children
+in the LP of Section~\ref{sec:matrix}. The sampler of
+Section~\ref{sec:lottery} uses individual orders directly.
 
 \begin{center}
 \small
@@ -373,15 +422,17 @@ Sections & Question answered & Start\\
 
 \section{Two estimates at one node}\label{sec:interface}
 
-A node has an already purchased edge set \(P\). At the root, buy all
-edges of zero cost. For residual feasibility and comparison paths, identify the
-connected components of \(P\), keeping the original edge indices.
-The trial graph used in making a stopping solution retains the
-individual vertices. A completion is a set \(F\) for which
-\(P\cup F\) serves all demands. We work throughout with the original
-list of names. A name whose ends have coalesced needs no further
-edges. A minimal completion is inclusion-minimal. It is a forest on
-the contracted graph, with no edge internal to a component of \(P\).
+Write \(P\) for the edges already bought, initially all zero-cost
+edges. For residual feasibility and comparison paths, contract the
+components of \(P\), retaining original edge indices. The trial graph
+for stopping keeps the individual vertices. Throughout, demands keep
+their names, even when contraction identifies their endpoints and
+they need no more edges.
+
+A \emph{completion} \(F\) serves every demand together with \(P\).
+An inclusion-minimal completion is a forest on the contracted graph
+and has no edge internal to a component of \(P\). We will compare two
+actions at this node, stopping and buying, against one such \(F\).
 
 \step{Constants}
 Every terminating decimal in this paper is exact. We use
@@ -411,18 +462,21 @@ Put \(Y=\sum_{i\in\Sigs}y_i\). All these quantities are public,
 meaning computable from the input and \(P\). The term \emph{comparison}
 will refer to a choice made only in the proof.
 
-The algorithm constructs a completion of cost \(Z\), called the
-stopping solution, and a list of orders indexed by \(j\in\Offers\).
-An order \(j\) supplies real edges \(Q_j\subseteq E\), binary
-masks \(\masks_j\subseteq\GF^\Needs\), a set of claims
-\(I_j\subseteq\Sigs\), and a weight \(x_j\). We allow distinct
-orders with identical data. Each mask \(m'\in\masks_j\) has a
-witness in \(P\cup Q_j\). In every component of this union, the
-number of endpoints of the demands in \(m'\), with multiplicity,
-is even. Equivalently, after contracting \(P\), a subgraph of
-\(Q_j\) has odd vertices precisely at vertices with an odd number
-of such endpoints. Pair endpoints inside each component and take
-the symmetric difference of their paths to see the equivalence.
+The node offers two kinds of output.
+The \emph{stopping solution} is a completion of cost \(Z\).
+The other output is a list of \emph{orders} indexed by \(j\in\Offers\).
+Order \(j\) offers edges \(Q_j\subseteq E\) with order weight \(x_j\) and
+claims a set \(I_j\subseteq\Sigs\) of signatures. Distinct entries
+can have identical data.
+
+An order justifies its claims by binary masks
+\(\masks_j\subseteq\GF^\Needs\). Each \(m'\in\masks_j\) must have
+a witness in \(P\cup Q_j\). In each component of this union, count
+the endpoints of demands in \(m'\) with multiplicity. The count must
+be even. Equivalently, after contracting \(P\), a subgraph of \(Q_j\)
+has odd vertices precisely where the endpoint count is odd.
+Indeed, pair the endpoints within each component and take the symmetric
+difference of paths joining the paired endpoints.
 
 An order \emph{sees} a row \(i\) when
 \(\langle i,m'\rangle=1\) in \(\GF\) for some \(m'\in\masks_j\).
@@ -436,11 +490,11 @@ Set
  c_j=c(Q_j),\qquad
  \xi_i=\sum_{j:\,i\in I_j}x_j,\qquad C_*=\sum_j x_j c_j .
 \]
-For a subset \(S\subseteq\Offers\) buy
-\(Q(S)=\bigcup_{j\in S}Q_j\). Keep the claim on \(i\) by
-\(j\in S\) exactly when no other member of \(S\) sees \(i\).
-Let \(I(S)\) be the set of surviving claims. No edge is discarded
-by this rule.
+Buying a subset \(S\subseteq\Offers\) adds the entire union
+\(Q(S)=\bigcup_{j\in S}Q_j\). We count the claim of \(j\in S\) on \(i\)
+exactly when no other member of \(S\) sees \(i\). Write \(I(S)\) for the
+surviving claims. This rule removes claims from the accounting and
+leaves the purchased edges intact.
 
 \begin{proposition}[Common comparison]\label{prop:common}
 At every feasible node the construction gives
@@ -466,19 +520,27 @@ The list and the stopping solution are independent of \(F\).
 For fixed \(F\), the same \(\clockG,w\) work for every subset \(S\).
 \end{proposition}
 
-The quantity \(\clockG\) measures the time that groups of trees of
-\(F\) are active. An order costs us \(p\) times its price in the
-comparison. A unit decrease in the price of a future completion
-is then worth \(pr=J\). The excess of this value over the payment
-must cover the group charge, up to a multiple of the slack \(T-Y\).
-The large bound \(M y_i\) allows another row to transfer a refund
-to \(i\). The rounding below accounts for this factor explicitly.
-Sections~\ref{sec:growth}--\ref{sec:balance} prove the proposition.
+The order of choices matters. First the algorithm fixes the list and
+the stopping solution. For any minimal \(F\), the analysis then chooses
+a group charge and refunds. Only the residual completion \(F_S\)
+needs to be chosen anew for each \(S\).
+
+In \eqref{eq:stop}, \(\clockG\) measures how long groups of trees
+of \(F\) are active. In \eqref{eq:pay} we charge \(p\) per unit of
+purchase cost. Saving a unit of future completion cost is worth
+\(pr=J\), since we aim to pay at most \(r\) times that future cost.
+The difference must pay \(k\clockG\) up to the slack in \eqref{eq:pay}.
+The cap \(M y_i\) allows refunds to pass from another row to \(i\).
+Sections~\ref{sec:growth}--\ref{sec:balance} establish the proposition.
+We first show how to use it without knowing \(F\) or the refunds.
 
 \subsection{From many orders to a fixed number of continuations}
 
-Use \(A=B_0^3\) slots, each of weight \(h_0\), so that \(Ah_0=B_0\).
-For distinct \(j,\ell\) define the directed collision cost
+A slot specifies one child in the deterministic recursion. We need to
+control both the total weight of claims on each signature and the loss
+when another order sees the same signature in a slot. Use \(A=B_0^3\)
+slots of weight \(h_0\), so \(Ah_0=B_0\). For distinct \(j,\ell\)
+define the directed collision cost
 \[
  D_{j\ell}=\sum_{i\in I_j:\,\ell\text{ sees }i} y_i,\qquad D_{jj}=0 .
 \]
@@ -492,8 +554,10 @@ never loads an edge beyond its cost, so
  \sum_{j,\ell}x_jx_\ell D_{j\ell}\le V_*C_* .
 \end{equation}
 
-Start \(q_{tj}=x_j/B_0\) for every slot \(t\) and order \(j\).
-Let \(\mathcal D_i=\{(t,j):i\in I_j\}\). For \(q\) in the unit cube put
+Initialize \(q_{tj}=x_j/B_0\) for each slot \(t\) and order \(j\).
+Let \(\mathcal D_i=\{(t,j):i\in I_j\}\). The three terms of the
+objective below charge for purchases, collisions and deviation from
+the target weights \(\xi_i\), respectively. For \(q\) in the unit cube set
 \begin{align}
  R_i(q)&=\left(\xi_i-h_0\sum_{b\in\mathcal D_i}q_b\right)^2
              +h_0^2\sum_{b\in\mathcal D_i}q_b(1-q_b),\nonumber\\
@@ -542,12 +606,13 @@ now gives \eqref{eq:batch}.
 \end{proof}
 
 \subsection{The deterministic algorithm}\label{sec:det}
-First test connectivity of every pair in the input graph.
-On a feasible instance take the union of the free edges and
-the ordinary completion from Section~\ref{sec:growth}. Prune this
-entire union, testing the original demands after each deletion.
-If the result costs at most \(rY\), return that result. This test is made at the root. Otherwise start the
-following recursion with depth \(D=34\,404\,638\,728\,046\,247\,189\,885\,449\).
+Test each pair for connectivity in the full graph and report
+infeasibility if a test fails. Otherwise, at the root, combine
+the free edges with the ordinary completion of Section~\ref{sec:growth}.
+Prune the whole union, checking the original demands after each
+deletion. Return the result if its cost is at most \(rY\).
+Only if this root test fails do we recurse, starting with depth
+\(D=34\,404\,638\,728\,046\,247\,189\,885\,449\).
 
 \begin{enumerate}
 \item At depth zero, take the ordinary completion.
@@ -558,13 +623,17 @@ prefix \(P\cup Q_t^*\) and depth one less.
 and recursive completions. Return an option of minimum cost.
 In a tie prefer stopping, then the largest slot index.
 \end{enumerate}
-For a fully specified tie order use the serial order of the input
-indices of \code{R67.Orders.order} in growth and final pruning.
-Inside each option we use the price of the union. Reusing a physical
-edge never raises the final price. Empty purchases
-are allowed in the list of slots. At the root take the union with
-the free edges and prune it, deleting edges while all original
-pairs remain connected. In a minimal answer a cycle is impossible.
+Growth and final pruning use the serial order of input indices in
+\code{R67.Orders.order}. A slot may buy nothing. Within each option
+we charge for the union, so an edge used more than once costs only
+once. At the root add the free edges and prune while preserving
+connectivity for all original pairs. The resulting minimal set is
+acyclic.
+
+The next lemma explains why even empty slots are harmless. The
+minimum over stopping and all continuations is bounded by a weighted
+average in which stopping has weight one and each slot has weight
+\(ph_0\).
 
 \begin{lemma}[Descent]\label{lem:descent}
 Assume the inequalities of Proposition~\ref{prop:common} and the
@@ -578,10 +647,12 @@ If all the child prices are bounded by \((r+\sigma)T_t\),
 \((r+\max(0,\sigma-\nu/(1+pB_0)))T\).
 \end{lemma}
 \begin{proof}
-Add \eqref{eq:stop} to \eqref{eq:batch} and apply \eqref{eq:pay}.
-The terms \(k\clockG\) cancel. The \(Y\) terms without an error coefficient
-also cancel. Use \(C_*\le R V_*Y\) and \(Y\le T\). The margin in the resulting
-coefficient of \(T\) is
+Insert \eqref{eq:stop} and \eqref{eq:batch} on the left of
+\eqref{eq:drift}. The terms \(k\clockG+pC_*-J\sum_i\xi_iw_i\)
+now occur together, so \eqref{eq:pay} replaces them by at most
+\(2u(T-Y)+10^{-6}T\). This cancels the \(2uY\) from stopping.
+With \(C_*\le R V_*Y\) and \(Y\le T\), the margin in the coefficient
+of \(T\) is
 \begin{align*}
   r-\bigg[2u+\alpha+9\Delta k+10^{-6}
       +JM\left(\frac{R V_*^2}{B_0}
@@ -612,9 +683,10 @@ This second use is why a single \(w\) must work for all slots.
 
 \section{What an ordinary growth history records}\label{sec:growth}
 
-We use the growth, replay and trial exchange arguments
-of the preceding version~\cite{prior}. We give the proofs here,
-including the constants used for this version.
+The ordinary run supplies both the cuts whose signatures orders can
+claim and the times used to price a stopping solution. We give the growth, replay
+and trial exchange arguments of Version 2~\cite{prior} with the
+constants for \(1.67835\).
 
 Throughout a call, a \emph{block} is a connected component of the
 edges already included in the ordinary run, starting with \(P\).
@@ -628,11 +700,12 @@ leaves an active block, so there is a possible next step. There are
 at most \(m\) steps. The procedure can use all vertices occurring
 in the two lists and ignore the rest.
 
-A record \(U\) consists of an active block together with one interval
-of positive duration \(y_U\). We use the same letter for its vertex
-set. Thus one cut can give several records. All time integrals below
-are sums over finitely many such intervals. For its signature write
-\(\sigma(U)\). For a fixed minimal \(F\), put
+For each interval of positive duration, make one record \(U\) per
+active block. Write \(U\) also for the block's vertex set, \(y_U\)
+for the duration and \(\sigma(U)\) for the signature. A single cut
+may recur. Every time integral below is a finite sum over intervals.
+To distinguish unused edge cost from the cost of extra crossings,
+fix a minimal \(F\) and put
 \[
  j_U=|F\cap\delta U|,\quad
  R_{\rm sl}=T-\sum_U j_U y_U,\quad
@@ -663,11 +736,12 @@ This also deals with zero-duration steps. Each vertex \(v\) is
 selected for an initial interval of length \(\lambda_v\). Give it
 prize \(P_v=2\lambda_v\), so \(\sum_v P_v=2Y\).
 
-The trial graph retains the original vertices occurring in the two
-input lists. It contains the real edges at their additional costs
-(zero on \(P\)). The components used to score a trial depend on
-which of those edges it includes. All of \(P\) is available at delivery. The trial graph also has a temporary link \(xy\) if \(x,y\)
-end up in the same ordinary block and
+We now use a \emph{trial graph} on the vertices occurring in the
+input lists, before contraction. A trial can include real edges at
+their additional costs (zero on \(P\)). Only included edges affect
+the trial components, even though all of \(P\) is available at
+delivery. A temporary link \(xy\) is available if \(x,y\) finish
+in the same ordinary block and
 \begin{equation}\label{eq:temp}
              b_{xy}=2\tau(x,y)\le \min(P_x,P_y),
 \end{equation}
@@ -688,16 +762,17 @@ From \(A'\) one can construct a completion of \(P\) costing at most
 completion of cost at most \(2Y\).
 \end{lemma}
 \begin{proof}
-Start with the extra real edges of \(A'\) and \(P\), then insert the
-ordinary edges in their original order. Process these insertions
-in reverse, discarding an insertion whenever all demands still hold.
-An edge already in the starting set stays available throughout.
-Just before an ordinary step, the edges from that step onwards that
-survive this rule form a minimal completion relative to the starting
-set and the entire earlier prefix. This follows by backward induction.
-At a step retain its edge only when the surviving suffix needs it.
-Necessity of an edge in that suffix persists when this step's edge
-is dropped.
+Buy the extra real edges of \(A'\). Starting with these edges and
+\(P\), insert the ordinary edges in order. Scan the insertions
+backwards and discard each one whose removal preserves all demands.
+Edges in the starting set remain available throughout.
+
+Consider the moment just before an ordinary step. Relative to the
+starting set and the entire earlier prefix, the surviving edges from
+this step onwards form a minimal completion. For the backward
+induction, keep the current edge exactly when the surviving suffix
+needs it. If we drop it, every necessary edge of the suffix remains
+necessary.
 
 At time \(t\), contract the starting set and the entire earlier
 ordinary prefix. Call a contracted block awake if it contains an
@@ -709,25 +784,29 @@ Every unit of load at this time on a surviving edge is charged to
 one of these incidences. This pays for the edge because it was
 tight when inserted.
 
-If all trial links were also contracted, the number of awake blocks
-would be at most the number of trial components containing a
-representative still in office at \(t\). Indeed each awake block
-contains such a vertex. Twice the integral of this latter count
-is \(P(A')\). Restoring one link to the uncontracted state adds at
-most one awake block and adds none once its two ends are together
-in the ordinary run. The additional integral, including the factor
-two, is at most \(b_{xy}\). Summing over links proves the lemma.
-The construction itself never uses a trial link as a path.
+To count awake blocks, temporarily contract all trial links as well.
+Each awake block then contains a current representative, and a trial
+component cannot meet two contracted blocks. A trial component \(B'\)
+contains a representative up to its longest lifetime, so twice the
+integral of the number of components so represented is \(P(A')\).
+
+Undo the link contractions one at a time. Restoring \(xy\) to the
+uncontracted state adds at most one awake block, and none after
+\(x,y\) meet in the ordinary run. Thus the extra charge is at most
+\(2\tau(x,y)=b_{xy}\). Summing proves the bound without ever using
+a temporary link as a path.
 \end{proof}
 
 \subsection{A charge shared by the two estimates}\label{sec:groups}
 
-For the proof fix a single minimal comparison \(F\). Call its trees
-in the \(P\)-quotient \emph{owners}. A demand with distinct endpoints
-in this quotient has a unique owner. We may omit owners with no
-demand to begin with. Let \(t_d\) be the time a demand \(d\) is first
-together in the ordinary history, and \(t_B\) the maximum such time
-of an owner \(B\). Write \(n_B(t)\) for the number of distinct ordinary
+To use replay in the comparison we need a trial built from \(F\)
+whose charge can also be recovered from purchases. Fix one minimal
+\(F\) for both purposes. Call its trees in the \(P\)-quotient
+\emph{owners}. Each demand still having distinct endpoints belongs
+to a unique owner. Omit owners with no demand. Let \(t_d\) be the
+first time the ends of \(d\) are together in the ordinary history,
+and \(t_B\) the largest such time for owner \(B\).
+Write \(n_B(t)\) for the number of distinct ordinary
 blocks containing pending endpoints of \(B\) at time \(t\). We call
 such a block a position of \(B\). Its count is nonincreasing, and
 is at least two while positive. Each position requires an incident
@@ -811,15 +890,17 @@ partitions may vary from one comparison to the next, while the
 history and \(\clockG\) stay fixed.
 
 \section{The stopping solution}\label{sec:stop}
-We prove \eqref{eq:stop}. The procedure operates on the trial graph
-of Section~\ref{sec:growth}. It can delete edges of a trial, including
-edges made redundant by a new connection inside an existing tree.
-The prefix \(P\) remains purchased.
+Lemma~\ref{lem:replay} turns a trial into real edges. To prove
+\eqref{eq:stop} we need to find a trial that compares well with
+\(A_F\) without seeing \(F\). We price the part of the current
+trial that a new connection could replace, even within an existing
+tree. Deleting edges from a trial leaves the purchased prefix \(P\)
+available.
 
 \subsection{How much can a new connection replace?}
 
-For the moment write \(w\) for any nonnegative edge price and use
-the score
+In this subsection \(w\) denotes nonnegative trial edge prices.
+We use the score
 \[
                 \Phi(A')=w(A')+P(A').
 \]
@@ -852,10 +933,12 @@ We take the maximum of an empty prize set to be zero.
 \end{lemma}
 
 \begin{proof}
-Work on a tree of \(A'\), rooted at a vertex \(o\) of largest prize.
-If the tree has no positive prize, stability forces all its edge
-prices to be zero. Give it zero credits. Otherwise let \(A\) be its positive-prize vertices and \(E'\) its positive-price
-edges. For each \(e\in E'\), take the side of \(e\) away from \(o\).
+The credits \(d_v\) must work for every future request \(S\).
+Compute them one tree at a time. Root a tree of \(A'\) at a vertex
+\(o\) of largest prize. If that prize is zero, stability forces every
+edge price in the tree to be zero, and we assign zero credits.
+Otherwise let \(A\) be its positive-prize vertices and \(E'\) its
+positive-price edges. For each \(e\in E'\), take the side away from \(o\).
 These sides form a laminar family. Two vertices have the same
 \emph{pattern} on \(R\subseteq E'\) if their membership in all the
 sides indexed by \(R\) agrees. Write \(P_R\) for the sum of the
@@ -952,12 +1035,12 @@ are zero and they can only reduce the untouched charge. For a
 nonempty request containing no winner, take no cut.
 
 \step{Realizing the saving}
-In each old tree touched by \(S\), \eqref{eq:anchor} bounds the cost
-of the retained edges and the prizes of untouched pieces. It saves
-the tree maximum and all requested credits except at most the largest
-one in this tree. Minimizing by the zero-prize rule does at least as
-well. After adding \(K\) all pieces that meet \(S\) are in one
-component. To bound its prize we can restore just the largest of the
+Apply \eqref{eq:anchor} separately in each tree touched by \(S\).
+Relative to the original score, the retained edges and the prizes of
+untouched pieces save the tree maximum and all requested credits
+except at most the largest in that tree. The zero-prize minimization
+saves at least as much. Now insert \(K\). All pieces meeting \(S\)
+lie in one component. To bound its prize we can restore just the largest of the
 old touched tree maxima. Any other component joined incidentally
 can still be charged its former prize. For nonnegative numbers,
 their sum minus their maximum is nondecreasing in each number.
@@ -970,9 +1053,10 @@ and the cost of inserting \(K\).
 
 \subsection{Finding a profitable connection}\label{sec:highquote}
 
-The search needs a certificate for failure. In particular it must
-not guess the terminal set of a component of \(A_F\). The following
-form of the search makes the largest prize in a component explicit.
+A successful exchange need only improve the current trial. Failure
+must give a bound for every component of \(A_F\), even though we
+know neither its terminals nor its largest prize. This explains the
+maximum term and the different thresholds in the two outcomes below.
 
 \begin{lemma}[Search without a prescribed root]\label{lem:scanner}
 Let \(q_v\ge0\) be rational vertex rewards in a nonnegatively priced
@@ -989,13 +1073,12 @@ or certifying, for every connected choice \(K,S\),
 \end{lemma}
 
 \begin{proof}
-A successful search can first return any material joining the
-claimed vertices. Retaining a spanning tree of their component
-only reduces the cost or leaves it unchanged. A vertex on the
-tree may be left unclaimed. The net price of a
-tree with claims \(S\) is \(w(K)-(1-\Delta)q(S)\). Every table
-entry below has actual material and a list of distinct claims
-whose net price is at most the displayed table price.
+We can return any material connecting the claims, then keep a spanning
+tree of their component at no increase in cost. Vertices on the tree
+can remain unclaimed. For claims \(S\) define the net price to be
+\(w(K)-(1-\Delta)q(S)\). With each table entry we store a witness
+in the search graph and a list of distinct claims realizing a net price at most
+the entry's price.
 On a forest we can test all connected subtrees for \eqref{eq:hit}.
 Try each vertex \(a\) as a root of largest claimed prize, set rewards
 above \(q_a\) to zero, and maximize reward minus edge price in a
@@ -1177,12 +1260,14 @@ no strict improvement occurs. Otherwise at most \(200000000n'\)
 changes are possible per level. Indeed the score never exceeds
 \(2Y\), even when moving to the next level.
 
-For levels before the last, let \(C_j,V_j\) be the two trial costs and
-\(D_j'=\sum_v d_v\). Apply \eqref{eq:nohit} in each component of
-\(A_F\), retaining all its positive \(q\)-claims and taking a
-spanning tree if needed. The loss from thresholding the \(d_v\)'s
-is at most \(\Delta Y\), and \(4\Delta\sum q_v\le8\Delta Y\).
-Lemmas~\ref{lem:identity} and~\ref{lem:prices} give
+For each level before the last, write \(C_j,V_j\) for the two trial
+costs and \(D_j'=\sum_v d_v\) for the final sum of credits there.
+At this point the search has failed. We may therefore apply
+\eqref{eq:nohit} to every component of \(A_F\), retaining all its
+positive \(q\)-claims and taking a spanning tree if necessary.
+Thresholding the \(d_v\)'s costs at most \(\Delta Y\), and
+\(4\Delta\sum q_v\le8\Delta Y\). With Lemmas~\ref{lem:identity}
+and~\ref{lem:prices} we obtain
 \[
        C_j/(2\rho_j)+V_j\le D_j'\le T/\rho_j+\clockG+9\Delta Y .
 \]
@@ -1200,20 +1285,21 @@ bounded by
  2z_0(z_0-\Delta)Y+2(1-z_0)T+
  \bigl[1-\Delta-z_0(z_0-\Delta)\bigr](\clockG+9\Delta Y).
 \]
-There is a small transfer between the first and last coefficients.
-Put \(\delta_0=\Delta z_0(1-z_0)/(1-\Delta)\). On division by
-\(1-\Delta\), the coefficients of \(Y\) and \(\clockG+9\Delta Y\)
-are \(2(u-\delta_0)\) and \(k+\delta_0\), respectively. Now
-\(\clockG+9\Delta Y\le2Y\). Replay this last trial. Lemma~\ref{lem:replay}
-proves \eqref{eq:stop}, and the score bound gives \(Z\le2Y\).
+Put \(\delta_0=\Delta z_0(1-z_0)/(1-\Delta)\). Dividing by
+\(1-\Delta\) gives coefficients \(2(u-\delta_0)\) on \(Y\)
+and \(k+\delta_0\) on \(\clockG+9\Delta Y\). Since
+\(\clockG+9\Delta Y\le2Y\), the terms in \(\delta_0\) have
+nonpositive sum. At the last level \(\rho=1\), so replay costs
+at most the final score by Lemma~\ref{lem:replay}. This proves
+\eqref{eq:stop}, and the score bound gives \(Z\le2Y\).
 
 \section{Which connections can an order replace?}\label{sec:signatures}
 
-We turn to the purchase estimate \eqref{eq:pay}. We have three
-tasks. The algorithm has to certify a proposed purchase without
-seeing \(F\). It has to search a sufficiently rich family of such
-purchases. Finally a lower bound on the costs of \emph{that family}
-must imply the required inequality. We start with certification.
+We now turn to \eqref{eq:pay}. To credit a purchase for edges
+it might replace, we first need a test the algorithm can perform
+without \(F\). We then need to search enough purchases that failure
+to find a cheap one implies an inequality for \(F\). The same test
+will serve both individual orders and the unions bought in slots.
 
 \subsection{Edge labels and restrictions}
 
@@ -1243,27 +1329,26 @@ completes \(P\cup Q\). In particular the conclusion holds when
 \(H\) is spanned by the surviving claims of a batch.
 \end{lemma}
 \begin{proof}
-A component of the alleged solution that separates a demand
-gives a nonzero signature in \(H\) by \eqref{eq:xor}. Being closed
-on \(P\cup Q\), it gives zero on every mask of the purchase.
-This contradicts injectivity.
+Suppose a component of \(P\cup Q\cup(F\setminus R')\) separates
+a demand. Its signature is nonzero, and \eqref{eq:xor} puts it
+in \(H\) because only edges in \(R'\) can cross it in \(F\).
+But the component is closed on \(P\cup Q\). Every realized mask
+therefore evaluates to zero on its signature, contradicting injectivity.
 
-For a batch, suppose a sum of surviving claims vanishes on all
-its masks. Split the sum by order of origin. When tested on the
-masks of one order, all other summands vanish by the survival
-rule. Hence that order's contribution vanishes by injectivity.
-Do this for each order. Each mask remains realized after taking
-a union, which proves the assertion.
+For a batch, take a sum of surviving claims that vanishes on all
+the masks and group its terms by order of origin. On the masks of
+a given order, all other groups vanish by the survival rule.
+Injectivity for that order forces its own group to sum to zero.
+This holds for every order, and the union still realizes each mask.
 \end{proof}
 
 \subsection{Exact pricing in bounded rank}\label{sec:lift}
 
-This search handles combinations of many names. Its rank limit
-is on the space to be distinguished. The number of original
-demands that can enter a test has no constant bound. A useful
-comparison for a single direction is the shortest nonzero path
-problem in a group-labeled graph~\cite{iy}. We need a union
-of edges realizing several tests, with shared edges charged once.
+We bound the dimension of the space the tests must distinguish.
+Even a single test may involve arbitrarily many original demands.
+For one direction a useful comparison is the shortest nonzero path
+problem in a group-labeled graph~\cite{iy}. Here we must price a
+union of edges realizing several tests, counting shared edges once.
 
 For a set of \(\ell\le 3\) public rows \(i_1,\ldots,i_\ell\), put
 \(H=\spn\{i_1,\ldots,i_\ell\}\). Let \(b_d\in\GF^\ell\) have
@@ -1275,8 +1360,9 @@ entries \(i_j(d)\). Say that \(Q\) detects \(H\) if
 An injective family of realized measurements implies this condition.
 
 \step{A short list of all the tests that matter}
-We show the converse in a form that also supplies the collision
-test from Section~\ref{sec:interface}. For any \(Q\), use an auxiliary
+To prove the converse, we extract a list of masks from \(Q\) that
+also tells us which rows to count as collisions in
+Section~\ref{sec:interface}. Use an auxiliary
 graph of links. Each real edge of \(P\cup Q\) has link label zero
 and each demand gives a link with label its unit vector in
 \(\GF^\Needs\). Scan the links in a fixed order, keeping a root
@@ -1314,12 +1400,12 @@ most three, the sum of the nonnegative prizes of its claims is
 at most its cost times the common cost multiplier.
 \end{lemma}
 \begin{proof}
-We give the construction and prove both directions. Use a graph
-on \(V\times\GF^\ell\). An original edge \(e=xy\) gives an edge
-between \((x,z)\) and \((y,z)\) for each \(z\), priced at \(c_e\)
-or at zero on \(P\). A demand \(d\) gives a free auxiliary edge
-between \((s_d,z)\) and \((\bar s_d,z-b_d)\). These edges keep
-track of a change of state.
+We record the \(\ell\) cut coordinates in a state, so a path can
+change state by traversing an auxiliary demand edge. In the graph on
+\(V\times\GF^\ell\), each original edge \(e=xy\) joins
+\((x,z)\) to \((y,z)\) for each \(z\), at price \(c_e\) or zero
+on \(P\). Each demand \(d\) gives a free auxiliary edge between
+\((s_d,z)\) and \((\bar s_d,z-b_d)\).
 
 \step{The list}
 Guess at most \(\ell\) triples \((e,z,z')\), each consisting of a
@@ -1413,19 +1499,20 @@ Set \(d_*=\eps^{-1}\), \(b_*=2d_*^2+1\). Define
  \{i\}&\text{otherwise}.
  \end{cases}
 \]
-These auxiliary rows are used only in making a family of short
-lists. A purchase has to certify its own claims. We do not require
-an order or a surviving batch to distinguish the auxiliary rows
-of those claims. This difference from the previous version permits
-the general measurements of Section~\ref{sec:lift}. Indeed, a mask
-can pair to zero with \(i\) and to one with a subrow of \(i\).
+We use the auxiliary rows only to construct short lists.
+An order or surviving batch must distinguish its claims, with
+no such obligation for their auxiliary rows. The distinction from
+Version 2 matters for the general measurements of
+Section~\ref{sec:lift}. A mask can pair to zero with \(i\) and
+to one with a subrow of \(i\).
 
 \subsection{Short lists for every retained subfamily}\label{sec:lists}
 
-The algorithm will use some names as pivots and will offer additional
-choices on rows that vanish on the pivots. A row may have arbitrarily
-many coordinates. We need short lists, assigned \emph{before} optional
-rows are chosen. The distinction is visible in the three rows
+The algorithm will fix pivot names and offer optional rows that
+vanish on the pivots. A row may contain arbitrarily many names,
+so we assign it a short list \emph{before} knowing which other rows
+will be taken. Preserving the full rank alone would be insufficient.
+Consider the rows
 \[
                  (1,1,0),\quad (0,1,1),\quad (1,0,1).
 \]
@@ -1545,10 +1632,10 @@ factored form. This proves the lemma.
 \end{proof}
 
 \subsection{The public tables}\label{sec:menu}
-The next parameters are very large fixed integers. We spell them
-out because the order of choices affects the proof. For an exposure
-cutoff \(1/n_0\), use the rows \(i\in\Sigs(n_0)\). Replace each by
-the distinct indexed copies \((i,j)\), \(j\in\mathcal E_i\), carrying
+We apply Lemma~\ref{lem:lists} to indexed copies so that admitting a
+row also makes lists available for its auxiliary family. At exposure
+cutoff \(1/n_0\), replace each \(i\in\Sigs(n_0)\) by copies
+\((i,j)\), \(j\in\mathcal E_i\), carrying
 row \(j\). A column meets at most \(2n_0b_*\) copies, since each
 copy is supported on its parent. Apply Lemma~\ref{lem:lists} with
 parameter \((b_*+1)d_*\). Admit \(i\) only when all its copies are
@@ -1559,9 +1646,9 @@ size at most
 \[
           q(n_0)=b_* W(2n_0b_*,2(b_*+1)d_*).
 \]
-The name
-lists of any chosen parents together are faithful on the union of
-their auxiliary families. We will use the consequence for the parents alone.
+For any selection of admitted parents, the union of their lists is
+faithful on the union of their auxiliary families. In particular it
+is faithful on the selected parents.
 
 For \(j=0,\dots,d_*-1\), start with \(n_0=2\) and set
 \begin{equation}\label{eq:sweep}
@@ -1602,24 +1689,27 @@ Only displayed prices of positive value need be claimed.
 Additional rows in one order must come from one table, be separate
 from the registered claims and vanish on \(D'\). The order must
 connect the pivots and every name in the lists of the additional
-rows it takes. To see joint faithfulness, write any sum as the sum
-of a base vector and an additional vector. Restricting to \(D'\)
-first eliminates the base vector, since the additional vector
-vanishes there. The lists then eliminate the additional vector.
-The distance test never limits registration of a base. It is a
-condition only on additional rows. These rules separate two issues
-that will be used repeatedly. The lists justify the deletion test,
-whereas the physical search must still pay for connecting the
-listed pairs.
+rows it takes. To check faithfulness, consider a sum of a base vector
+and an additional vector that vanishes on all chosen names. On \(D'\)
+the additional vector is zero, so faithfulness there forces the base
+vector to be zero. The lists then force the additional vector to be
+zero as well.
+
+The distance test applies only to additional rows. Registering a
+base never requires this test. The lists justify deletion, but the
+physical search must still pay for connecting the listed pairs.
 
 \section{Finding orders by changing prices}\label{sec:auction}
 
-There is no order at a node with \(Y=0\). Its ordinary completion
-has zero cost, and Proposition~\ref{prop:common} holds with zero
-group charge and refunds. Assume \(Y>0\) and put \(s_0=|\Sigs|\).
-All queries in this section use the current prefix \(P\). Entering
-an order into the list leaves \(P\) unchanged. Real purchases are
-made only after the list has been assembled.
+The price updates construct the list of orders at a fixed prefix
+\(P\). A success records an order and lowers the internal prices
+of its claims. On failure we apply nonnegative increments from the
+public response, subject to the internal price cap. Neither step buys edges. Purchases come
+only after the list is complete.
+
+If \(Y=0\) there are no orders, the ordinary completion costs zero,
+and zero group charge and refunds satisfy Proposition~\ref{prop:common}.
+Henceforth assume \(Y>0\) and put \(s_0=|\Sigs|\).
 
 \subsection{Success at a given price}
 
@@ -1638,17 +1728,17 @@ its claims have positive net prize and
 \begin{equation}\label{eq:success}
                  p\,c(Q_j)<\sum_{i\in I_j}u_i^{\rm net}.
 \end{equation}
-Try the search of Lemma~\ref{lem:lift} first. Then try the tables
-of Section~\ref{sec:menu}, in order of level and list index,
-trying a full table before its priority restriction. Within
-each, enumerate the registered bases and use the physical search
-of Sections~\ref{sec:physical}--\ref{sec:surface}. Its orders
-use unit masks for the names they connect. Restrict the claims
-of a returned order to the positive net prizes, retaining its
-physical edges and measurements. Such a restriction cannot
-destroy injectivity. A successful order has a nonempty claim
-set. Seeing even one public row forces a crossing of a cut closed
-on \(P\), so the order uses at least one new edge.
+First run the bounded-rank search of Lemma~\ref{lem:lift}.
+Next scan the tables of Section~\ref{sec:menu} by level and list
+index, trying each full table before its priority restriction. For
+each table enumerate the registered bases and run the physical search
+of Sections~\ref{sec:physical}--\ref{sec:surface}. These orders use
+unit masks for the names they connect.
+
+Keep only claims with positive net prizes. The edges and masks stay
+in the order, so injectivity persists on the smaller span. Success
+requires a nonempty claim set. Seeing even one public row forces the
+order to cross a cut closed on \(P\), hence to buy at least one new edge.
 
 The searches can stop at the first success in a fixed enumeration.
 For specificity we use the finite orders of the supplied Lean
@@ -1659,16 +1749,17 @@ response, even when all the net prizes are zero.
 
 \subsection{Response on one table}\label{sec:rule}
 
-Use each filtered full table once. Call its retained rows present
-and the other rows absent. For all rows put
-\(f_i=\min\{1,2/\chi_i-1\}\). The response is a finite collection
-of binary decision trees specified in Section~\ref{sec:rates}.
-Here we define its public interface. Each decision compares the
-price \(s_i\) or fraction \(f_i\) with a rational threshold.
-Equality at a tree split takes the left branch. First read three
-numbers \(g_i,D_i,D_i^\perp\in[0,2]\) and a switch at every row,
-assuming no notifications. These data are independent of subsequent
-notifications.
+For the response use each filtered full table once. Its retained rows
+are \emph{present}, the others \emph{absent}. For all rows put
+\(f_i=\min\{1,2/\chi_i-1\}\). The binary decision trees in
+Section~\ref{sec:rates} compare \(s_i\) or \(f_i\) with rational
+thresholds, taking the left branch on equality.
+
+The computation has two stages. First, assuming no notifications,
+read three numbers \(g_i,D_i,D_i^\perp\in[0,2]\) and a switch for
+each row. These values remain fixed. They determine a closure
+problem whose solution tells us which notifications to send before
+reading the final rates.
 
 \step{Choosing a set by maximum closure}
 From each present row \(i\) draw an arc to each row \(j\) with
@@ -1742,9 +1833,9 @@ Class & Row & Price and status & Rate restriction\\
 \end{tabular}
 \end{table}
 
-Average \(v_i\) uniformly over the tables at each level and then
-uniformly over the levels, obtaining \(\bar v_i\). The cost
-estimate needed of this computation is the following.
+First average \(v_i\) uniformly over the tables at a given level,
+then average the level means uniformly to obtain \(\bar v_i\).
+We need the following estimate for this order of averaging.
 
 \begin{proposition}[Price response]\label{prop:reject}
 For every minimal completion \(F\), use the group charge of
@@ -1791,8 +1882,11 @@ bounded by \(pR y_i\).
 
 \begin{proof}[Proof of Proposition~\ref{prop:common} from
 Proposition~\ref{prop:reject}]
-Fix \(F\) before any step of the analysis. The same \(w\) applies
-to every iteration. Use the potential
+Fix \(F\) once. Proposition~\ref{prop:reject} supplies one
+\(w\) for all iterations, and \eqref{eq:refund} applies
+to every batch built from successful orders. To combine these two
+kinds of steps, measure the internal prices against the refund per
+unit of exposure, using the potential
 \[
            p\sum_i y_i(\widehat s_i-rw_i/y_i)^2 .
 \]
@@ -1825,11 +1919,13 @@ This proves all the assertions with the same \(F,\clockG,w\).
 
 \section{A single refund vector}\label{sec:refunds}
 
-Keep the ordinary history and the same minimal comparison \(F\)
-throughout this section. A refund belongs to a signature. Its source
-is one or more crossings in specified records of the history. The
-source may be a record of a different signature. We will set every
-refund before we know which orders survive.
+Fix the ordinary history and the minimal comparison \(F\).
+An edge saved at a double crossing may carry the label of an
+earlier record. We therefore distinguish the record \emph{funding}
+a refund from the signature \emph{receiving} it. We assign the
+amounts now, before learning which claims survive. In
+Section~\ref{sec:reserve} we will choose the edges to delete
+after seeing those claims.
 
 \subsection{The basic amounts}
 
@@ -1855,10 +1951,11 @@ occurrences in different blocks. Put
    f_i=\min\{1,2/\chi_i-1\},\qquad
    w_i^0=S_i+\max\{M_i,B_i-f_i y_i\}.
 \end{equation}
-We have \(0\le w_i^0\le y_i\). Only a priority signature can benefit
-strictly from the second term in the maximum. Equivalently, the
-deduction there can be \(2\tau_i-y_i\), since for any other
-signature both deductions are at least \(B_i\).
+Thus \(0\le w_i^0\le y_i\). Only a priority signature can gain
+strictly by using \(B_i-f_i y_i\) in place of \(M_i\). Indeed the
+deduction for a priority signature equals \(2\tau_i-y_i\), and
+for any other signature both \(f_i y_i\) and \(2\tau_i-y_i\)
+are at least \(B_i\).
 
 \subsection{Receipts paid to another signature}
 
@@ -1884,10 +1981,10 @@ crossing label equal to such an \(i\), give \(i\) a payment of
 \(y_U\). Apply the rule to both sides, once per label per record,
 regardless of the number of witnesses for qualification.
 \end{enumerate}
-The second type of record has both edges in \(B\). Indeed a
-separate record of width two has a mixed signature. Its two actual
-labels in the second rule are different, since their sum is nonzero.
-In particular the two rules never compete for a crossing.
+The rules use disjoint crossings. In the second rule \(h\) has
+only names of \(B\), whereas a separate width-two record would
+have a mixed signature. Hence both edges belong to \(B\).
+They carry different labels because their sum is nonzero.
 
 Set
 \begin{equation}\label{eq:refunds}
@@ -1935,10 +2032,10 @@ an endpoint block of \(d\). That block has signature \(j\). We get
 
 \subsection{Sparsity of the two row systems}
 
-We recall a sparsity property, including the representation needed
-when taking a quotient. Consider the binary matrix with rows indexed
-by the edges of a tree and columns by some paths in the tree.
-Identify the two ends of every path, forming a multigraph.
+We will select deletions by rank after accounting for labels
+already paid for. To track what happens to rank, consider a binary
+matrix whose rows are the edges of a tree and whose columns are
+paths in that tree. Identify the ends of each path to form a multigraph.
 A set of rows sums to zero precisely when the corresponding edge
 set is a cut of the multigraph. Indeed, assign a bit to each tree
 vertex by summing membership of edges along its path from a fixed
@@ -1986,8 +2083,12 @@ vertices we now have \(2n'\ge3v'\) and \(r'=n'-v'+1\), giving
 are loops and \(n'=r'\). This proves both bounds.
 \end{proof}
 
-\subsection{The choice of material}\label{sec:reserve}
+\subsection{Choosing which edges to delete}\label{sec:reserve}
 
+The amounts \(w_i\) are now fixed. Given the surviving rows, we
+first reserve certain priority signatures. We can then delete
+directly covered labels, use sparsity to pay for the remaining
+separate records, and finally choose one side of each reservation.
 \begin{lemma}[Simultaneous deletion]\label{lem:deletes}
 Suppose the new real edges \(Q'\) realize a linear measurement
 \(\pi\) faithful on the span of the set \(L\) of surviving public
@@ -1999,10 +2100,10 @@ after this purchase with
 \end{lemma}
 \begin{proof}
 Write \(C\) for the recipients in \(L\) with positive extra payment.
-In a provisional calculation raise the basic rate of every separate
-record of width two to one if either of its two labels belongs to
-\(C\). Leave the other separate rates at \(1/3\). Denote the new
-total by \(M'_i\). The target only increases.
+For this proof only, increase the basic rate on a separate width-two
+record to one if either label belongs to \(C\). Keep the rate \(1/3\)
+on the other separate records. Write \(M'_i\) for the resulting
+total in place of \(M_i\). This can only increase the target.
 
 \step{Reserving a full signature}
 Reserve \(i\in L\) if \(B_i-f_i y_i>M'_i\). Such signatures are
@@ -2075,27 +2176,30 @@ pays for the remaining records. Delete the real edges of the selected
 classes.
 
 \step{Replacing each reservation}
-Each reserved vector is the sum of its two fixed sides. In projection
-one side can replace the sum while retaining independence modulo
-\(\pi G_1\), all selected classes and the other reservations.
-Do this successively. Delete all edges of the chosen label. They
-cost at least \(B_i\) by charging one such edge at each separate
-width-two occurrence of \(i\). The independence precludes any
-reuse of a deleted class. The resulting projection is faithful on
-the span of the deleted labels. Apply Lemma~\ref{lem:delete} and
-omit any remaining comparison edges already purchased.
+Each reserved vector is the sum of its two fixed sides. In the
+projection, at least one side can replace that sum while preserving
+independence modulo \(\pi G_1\), the selected classes and the other
+reservations. Otherwise their sum too would lie in the span we
+must avoid. Make the replacements successively.
+
+For each chosen label delete all edges with that label. At every
+separate width-two occurrence of \(i\), one such edge crosses the
+cut. Summing its loads gives at least \(B_i\) in deleted cost.
+Independence prevents reuse of any deleted class. The projection
+is now faithful on the span of all deleted labels, so
+Lemma~\ref{lem:delete} applies. Omit any remaining comparison
+edges that the purchase already supplies.
 \end{proof}
 
 \section{Pricing a group of real connections}\label{sec:physical}
 
-We now give the physical part of the proof. Two prices play different
-roles. The algorithm sees a net reward \(u_i^{\rm net}\) and a length
-scale \(y_i\) for each optional row, with
-\(0\le u_i^{\rm net}\le y_i\). For a comparison, an unselected row can
-also have a charge on physical edges already used by other rows. We
-need a bound that accounts for selected and unselected rows in
-\emph{one} subset. Minimizing the charges for the two kinds separately
-would not suffice.
+For an optional row the algorithm sees a net reward
+\(0\le u_i^{\rm net}\le y_i\) and a length scale \(y_i\).
+In the comparison, selecting that row earns its reward, but leaving
+it out may also yield a charge on edges used by other rows.
+Changing the selection changes which edges can carry those charges.
+We therefore need one choice of rows that accounts for both terms
+at once.
 
 \subsection{The comparison to be priced}
 
@@ -2133,14 +2237,14 @@ records, subject to
  q_U\le p b_U,\qquad
  \sum_{U:\sigma(U)=i}q_U y_U\le y_i .
 \end{equation}
-Only an eligible record draws its amount \(q_U y_U\).
-Let \(\mu_i(I)\) be its sum over all eligible records of \(i\)
-and \(\Lambda_B(I)=\sum_{i\in Z_B\setminus I}\mu_i(I)\).
-For each \(U\) counted here the path of the first listed name
-crosses the cut once because its crossing count is odd and at most two.
-Every listed path meets \(L_B(I)\), by the same argument and
-the second condition. It is important that this condition tests
-\emph{all} the crossing edges.
+An eligible record draws the amount \(q_U y_U\). Sum these amounts
+over eligible records of \(i\) to obtain \(\mu_i(I)\), and write
+\(\Lambda_B(I)=\sum_{i\in Z_B\setminus I}\mu_i(I)\).
+At such a record each listed path, in particular the first one,
+crosses exactly once. Its crossing count is odd and at most two.
+The paths can use different crossings. Requiring \emph{all} crossing
+edges to belong to \(L_B(I)\) ensures that every listed path meets
+this set.
 
 \begin{proposition}[Physical comparison]\label{prop:physical}
 The search either gives an order satisfying \eqref{eq:success} or
@@ -2156,11 +2260,12 @@ The search sees neither the positions of these paths in \(F\)
 nor the sets \(I_B\).
 \end{proposition}
 
-We prove the proposition in three steps. First place the amounts
-on edges near their actual demand endpoints. Then compute prices
-for ordered pairs of vertices and show how to realize them on
-the input graph. Finally exhibit, for the hidden comparison, a
-bounded set of ordered pairs whose prices are small enough.
+To prove \eqref{eq:physical}, we first move the amounts to edges
+near the demand endpoints. Section~\ref{sec:realize} shows how to
+price ordered vertex pairs and realize those prices on the input
+graph. Sections~\ref{sec:comparison} and~\ref{sec:surface} then
+construct a bounded set of such pairs from the hidden paths and
+bound their total price.
 
 \subsection{Placing the charges}\label{sec:transport}
 Fix \(B,I\) for now, and abbreviate \(Z=Z_B\) and \(L=L_B(I)\).
@@ -2254,7 +2359,10 @@ Define
 \[
         q_{if}=a_f\one_{\{d_{if}=c_f\}}+\eps d_{if}.
 \]
-Taking empty maxima as zero, it suffices to check for each
+The rows sharing \(f\) will use nested portions of a single
+interval. Thus the capacity available to a set of rows is the
+largest accessible length on each edge, summed over edges.
+Taking empty maxima as zero, it suffices to check for every
 \(A\subseteq Z\) that
 \begin{equation}\label{eq:hall}
        \sum_{i\in A}\mu_i(I)\le \sum_f \max_{i\in A}q_{if}.
@@ -2359,9 +2467,11 @@ record. Every listed path of this row then meets a real path supplying
 for every listed endpoint.
 \end{proof}
 
-Write \(m_I(i,H)=\sum_{e\in H}m_I(i,e)\). For later use, the
-first inequality of \eqref{eq:load} yields, for \emph{every} real
-edge set \(H\),
+Write \(m_I(i,H)=\sum_{e\in H}m_I(i,e)\).
+Split the mass according to whether its edge lies in \(H\).
+Off \(H\) use the first inequality of \eqref{eq:load} and the fact
+that \(a_e\) vanishes off \(L_B(I)\). For \emph{every} real edge
+set \(H\) this gives
 \begin{equation}\label{eq:handoff}
  \Lambda_B(I)\le
   \sum_{i\in Z\setminus I}m_I(i,H)
@@ -2373,17 +2483,20 @@ again never earns an additional saving for having left.
 
 \section{Computing and realizing the prices}\label{sec:realize}
 
-The physical search follows the preceding version~\cite{prior}.
-In this and the next two sections put \(K=K_{\rm list}\).
-The distance and memory bounds are local to these sections.
-We include the details because the new comparison changes the
-amount placed on individual crossing edges. The search itself uses
-only the public graph, table and current rewards.
-We will use Lemma~\ref{lem:transport} later to bound the prices.
-Use \(p\) times additional edge cost as the unit of money.
-The direct price of \(xy\) is
-\(d(x,y)=p\,\mathrm{dist}_{G/P}(x,y)\). Use only reachable pairs.
-Write \(u_i'=u_i^{\rm net}\).
+In pricing an ordered pair we can offset some of the cost of joining
+its endpoints by rewards earned along the way. Several such pairs may
+draw on the same rows. We must therefore be able to execute the
+chosen instructions together, counting each reward once.
+
+We follow the physical search of Version 2~\cite{prior}. The
+comparison for \(1.67835\) changes the amounts placed on individual
+crossings. Lemma~\ref{lem:transport} enters the bound on the prices,
+while the search uses only the public graph, table and current rewards.
+In this and the next two sections write \(K=K_{\rm list}\) and use
+local distance and memory bounds. Scale additional edge costs by
+\(p\), so the direct price of a reachable pair \(xy\) is
+\(d(x,y)=p\,\mathrm{dist}_{G/P}(x,y)\). Use only reachable pairs
+and write \(u_i'=u_i^{\rm net}\).
 
 \subsection{Parameters of the search}\label{sec:constants}
 
@@ -2426,13 +2539,13 @@ Since \(n',m,d_0\) enter none of these expressions, the bounds leave the polynom
 
 \subsection{What is enumerated}\label{sec:enumerated}
 
-In each table try every registered base. Optional rows that vanish
-on the pivots form the pool for this base. Try every subset of the
-pool of size at most \(b_{\rm g}U_0\) as \emph{forced} rows. All
-their lists must be served together with the pivots. The fixed reward
-is the sum of the registered and forced rewards. Remove every forced
-row from the pool for the whole of this test. In particular it cannot
-reappear on a cheaper scale.
+For each table, try every registered base. The optional rows in
+that table vanishing on the base's pivots form a pool. Enumerate every choice of at most
+\(b_{\rm g}U_0\) rows from this pool as \emph{forced} rows.
+Their lists and the pivots must all be served. Add the registered
+and forced rewards to obtain the fixed reward. Remove the forced
+rows from the pool for the entire test, so they cannot reappear
+on a cheaper scale.
 
 For the remaining pool construct a price \(\pi(x,y)\) for each
 ordered pair. An early success during this construction is an
@@ -2517,15 +2630,18 @@ The minimizing table may differ across tasks.
 
 \subsection{How to execute a table entry}\label{sec:execute}
 
-During execution maintain purchased material, a set of claimed
-optional rows from the remaining pool and a set of anchor vertices.
-Each such claim requires the connections on its list and a physical
-connection of \(a(i)\) to some anchor. The fixed pivots and forced
-lists are handled by the tasks.
-Define the debit to be \(p\) times the price of the physical union
-minus the rewards of the rows claimed so far. Count a reward only
-once. During a call the anchor set is fixed. Let \(m'\) be the
-decrease in the number of components containing anchors.
+During execution we keep the purchased material, the optional rows
+already claimed from the remaining pool, and a set of anchors. For
+each such row \(i\) we must connect every pair on its list and
+connect \(a(i)\) to an anchor by real edges. The tasks handle the
+fixed pivots and forced lists.
+
+The \emph{debit} is \(p\) times the cost of the physical union
+minus the rewards already claimed, each counted once. During one
+call keep the anchors fixed and let \(m'\) count the decrease in
+the number of components containing anchors. This decrease covers
+the merger term in the debit bound even if the call earns no new
+reward.
 
 \begin{lemma}[Realization]\label{lem:send}
 A call of the table \((q,h_{\rm old})\) from a vertex \(x\) already connected
@@ -2615,13 +2731,15 @@ components. Otherwise its own new material would witness the
 path bound just rejected. This observation controls the cost of
 following pointers, even over many levels.
 
-For the tasks, process the chosen tables in nonincreasing order
-of their allowances. Introduce the start of each task as an anchor,
-increasing the component count by at most one. With allowance
-\(h_{\rm old}\), the sum of the debit and \(h_{\rm old}\) times the component count
-increases by at most \(q(x,y)+2h_{\rm old}\). Lowering \(h_{\rm old}\) between
-tasks only decreases this sum. It starts at zero, so the final debit
-is at most the posted price sum. The physical paths realize the
+Execute the tasks in nonincreasing order of the allowances of
+their chosen tables. Track the debit plus \(h_{\rm old}\) times
+the number of anchor components. Introducing the start of a task
+as an anchor adds at most \(h_{\rm old}\) to this quantity. The
+term \(h_{\rm old}m'\) in the call bound cancels the decrease from
+merging anchor components. Thus the total increase per task is at
+most \(q(x,y)+2h_{\rm old}\). Lowering \(h_{\rm old}\) between
+tasks only decreases the quantity. It starts at zero, so the final
+debit is at most the sum of the posted prices. The paths realize the
 connections of the test graph. Claim the fixed rewards only after
 their named pairs are connected.
 \end{proof}
@@ -2652,10 +2770,10 @@ polynomial cost for the fixed parameters.
 
 \subsection{A metric for the comparison}\label{sec:metric}
 
-There is a reason to use ordered tasks even though the graph is
-undirected. A table can choose different instructions depending
-on the starting point. In the proof we use a symmetric upper
-bound on the prices. We now give its precise properties.
+The graph is undirected but the instructions can depend on which
+end of a task we start from. To compare the prices with paths in
+a forest, we construct a symmetric upper bound. Its triangle
+inequality will allow us to subdivide paths.
 
 Start at \(d\). Suppose a pseudometric \(d_-\) on each reachable
 component satisfies \(A(v,w)\le d_-(v,w)\le d(v,w)\).
@@ -2714,13 +2832,13 @@ Indeed \(\pi\le\min(d,q'+8R_*t)\).
 
 \section{A comparison built from the paid paths}\label{sec:comparison}
 
-We must justify the failure assertion of
-Proposition~\ref{prop:physical} for the actual prices of
-Section~\ref{sec:realize}. The difficulty is that an edge on which
-we plan to save may subsequently be used to reach a new demand.
-We will reconsider the optional rows whenever this happens.
-All the choices in this section are for comparison. In particular
-no step in the algorithm minimizes the cost of an unknown Steiner
+Suppose the search fails. To prove Proposition~\ref{prop:physical}
+we must exhibit tasks whose posted prices satisfy the required
+bound. An edge we counted as a saving may later be needed to reach
+a new demand. We therefore reconsider the optional rows whenever
+we add paths and charge only the masses for the final choice.
+The forests and selections in this section belong to the comparison.
+The algorithm never has to minimize the cost of an unknown Steiner
 forest.
 
 \subsection{Cutting off large rows}
@@ -2751,13 +2869,13 @@ demands of this owner. Then
 The second inequality uses \(Ku'|J_0|\le T_0\) and will pay for
 the number of actual roots.
 
-Choose these forced sets for all owners in the group before using
-any pair table. Their union is among the enumerated choices. All
-remaining candidates of each owner are in its residual pool.
-For this owner use the largest public cutoff at most \(u'/\Omega\),
-and a shift losing at most \(\delta T_0\) more of its candidate
-scales. Such a shift exists by averaging. If there are no candidates
-left, use the direct option. Extra rows of other owners in the public
+Choose the forced sets of \emph{all} owners in the group before
+consulting a pair table. The search enumerates their union.
+Each owner's remaining candidates still belong to the residual
+pool. For the owner under consideration use the largest public
+cutoff at most \(u'/\Omega\). Averaging gives a shift that loses
+at most \(\delta T_0\) more of its candidate scales. Use the direct
+option if no candidates remain. Extra rows of other owners in the public
 tables are allowed. Write \(Z'\) for the remaining comparison rows,
 \(\mathcal H\) for the positive band maxima of this table, and
 \(t(i)\in\mathcal H\) for the band of \(i\in Z'\).
@@ -2771,13 +2889,12 @@ Distinct maxima differ by at least a factor ten. Put
 
 \subsection{A forest and the separate costs of its access paths}
 
-We describe the structure the comparison needs. This also fixes the
-accounting when a path touches old material at a point other than
-the one initially used to estimate its distance. In the rest of the
-geometric argument lengths use original additional costs, without
-the multiplier \(p\). The symbol \(d\) from Section~\ref{sec:realize}
-continues to include \(p\). Every point used in this argument
-is a graph vertex, including the points chosen along segments.
+An endpoint may join the old forest at a different vertex from the
+one that gave the distance estimate. We keep track of the actual
+access paths separately. In the geometric argument all points,
+including those on segments, are graph vertices. Lengths use original
+additional costs. The distance \(d\) from
+Section~\ref{sec:realize} retains the multiplier \(p\).
 
 \step{Segments}
 Mark a set \(X\) of vertices of a forest so that every edge lies
@@ -2861,16 +2978,16 @@ number of lists near a segment.
 
 \subsection{One round of attachments}\label{sec:attachments}
 
-The tradeoff here is related to that between total weight and
-root distances in the work of Khuller, Raghavachari and
-Young~\cite{kry}. We need a path with just one final added
-connection, and we allow several sites. We prove the version
-we use, which will be applied twice.
+We need short routes to a set of sites while controlling total cost.
+The tradeoff is related to the one between total weight and root
+distances in Khuller, Raghavachari and Young~\cite{kry}. Here there
+can be several sites, and each route may use at most one new
+connection at its end. We prove the following observation and apply
+it twice.
 
-Suppose points \(v\)
-can reach a set \(U\) of sites in a graph \(H'\), and each has a
-route in the entire graph of length at most \(r_v\) to some site in
-\(U\). The two sites may differ. Add shortest connections of total
+Suppose each point \(v\) can reach the set \(U\) of sites in a graph
+\(H'\), and in the entire graph has a route of length at most \(r_v\)
+to some site in \(U\). The two sites may differ. Add shortest connections of total
 cost at most \(c(H')/D\) so that each point reaches a site by an
 old path followed by at most one added connection, of combined
 length at most \((1+4D)r_v\).
@@ -2886,9 +3003,10 @@ most twice. The length bound follows from \(r_w\le r_v\).
 Zero-length additions cause no extra charge.
 
 \step{Which items enter}
-Start with \(I=J_0\) and \(H=H_0'\). At the beginning of a round
-recompute the masses of Lemma~\ref{lem:transport} for the current
-\(I\). Let
+We activate rows whose assigned mass on the current forest is large
+relative to their scale. Start with \(I=J_0\) and \(H=H_0'\).
+At the start of each round recompute the masses of
+Lemma~\ref{lem:transport} for this \(I\) and put
 \[
             A'=\{i\in Z'\setminus I:m_I(i,H)\ge\delta y_i\}.
 \]
@@ -3024,13 +3142,12 @@ outside \(L(I')\) and of the hooks before redirection is at most
 \(L(I)\) and the total redirection cost at most
 \(2K\delta\sum_{i\in Z_1} y_i\le2\delta T_0\).
 This gives \eqref{eq:spill} since \((2+8N_0)/D=\delta\).
-For \eqref{eq:miss} the two discarded sets of scales cost at most
-\(2\delta T_0\), the last triggered set costs at most
-\(\delta T_0\), and the remaining entries have less than
-\(\delta y_i\) each on \(H\). These bounds all use the last
-assignment of masses. In particular we may use
-\eqref{eq:handoff} at the final \(I\) without adding charges from
-any earlier assignment.
+For \eqref{eq:miss} use only the last assignment of masses.
+The two discarded sets of scales cost at most \(2\delta T_0\).
+The final triggered set costs at most \(\delta T_0\), and every
+remaining entry has less than \(\delta y_i\) on \(H\). Thus we
+can apply \eqref{eq:handoff} to the final \(I\) without accumulating
+charges from earlier rounds.
 
 \subsection{The local concentration estimate}\label{sec:concentration}
 
@@ -3076,11 +3193,11 @@ does not require the assignments of different rounds to agree.
 
 \section{Bounding the posted prices}\label{sec:surface}
 
-We now turn the preceding construction into tasks that the search
-actually tests. Fix the table chosen for one owner in the comparison.
-Use the successive pseudometrics of Section~\ref{sec:metric}. Write
-\(d_t\) for the one after band \(t\), with \(d_0=d\) locally
-in this section. The lower index zero denotes the initial metric.
+We convert the comparison forest into tasks the search actually
+tests. The aim is to remove one band at a time while crediting
+the rewards of its activated rows. Fix the table chosen for one
+owner. Write \(d_t\) for the pseudometric of Section~\ref{sec:metric}
+after band \(t\). Locally \(d_0=d\) denotes the initial metric.
 
 \subsection{Passing from endpoints to points on segments}
 
@@ -3224,13 +3341,13 @@ The \(8R_*\) in \(E_*\) comes from the per-segment \(4R_*t\).
 The use of a metric majorant makes the inequality valid when
 joining many lower-band links along one branch.
 
-The comparison may have arbitrarily many bands. To keep the error
-from growing with this number, use \eqref{eq:strip} successively
-from small bands to large ones, maintaining the bound for
-\emph{every} admissible marking of the remaining forest. Initially
-\({\cal C}_d(H,X)\le p c(H)\) for any such marking.
-At the step for \(t\), the previous marking error is
-\(2E_*t_-|X|\). It satisfies
+To bound the error independently of the number of bands, remove
+them in increasing order of scale using \eqref{eq:strip}. When a
+band is removed, the marking on the right can depend on the marking
+chosen on the left. We therefore maintain the bound for \emph{every}
+admissible marking of the remaining forest. Initially
+\({\cal C}_d(H,X)\le p c(H)\) for any such marking. At scale \(t\)
+the previous marking error is \(2E_*t_-|X|\). We have
 \begin{equation}\label{eq:telescopegeo}
    2E_*t_-|X|+E_*t|A|
          \le 2E_*t|A|+\delta\sum_{i\in Z_t}y_i.
@@ -3273,39 +3390,38 @@ Since \(\delta T_0=\eps T_B/100\), this error is below
 \(2\eps T_B\) for positive \(T_B\). The zero-cost case was handled
 directly.
 
-Use the union of the task sets of the owners, paying shared tasks
-at most once. All prices come from one public test with the union
-of the forced sets removed. Individual comparisons can use different
-cutoffs and shifts because the posted price is a minimum and
-Lemma~\ref{lem:send} supports their joint execution.
-Failure means the fixed reward is at most this task price.
-A registered superset pays at least the proposed base reward since
-the rewards are nonnegative. Subtract the forced rewards from
-the task bounds. This gives exactly \eqref{eq:physical}.
+Finally unite the owners' task sets, paying for a shared task at
+most once. There is a single public test, with the union of all
+forced sets removed. The owners may still use different cutoffs
+and shifts. Each posted price is a minimum over tables, and
+Lemma~\ref{lem:send} realizes all the chosen tasks together.
+
+Failure bounds the fixed reward by this total task price.
+The registered superset contributes at least the proposed base
+reward by nonnegativity. Moving the forced rewards to the other
+side of the task bounds now gives \eqref{eq:physical}.
 \end{proof}
 
 \section{The finite response rule}\label{sec:rates}
 
-The response must cover two different sources of cost. When a
-comparison tree has many positions, a purchase can sometimes use
-connections in different parts of the tree at once. With only two
-positions left, it is important to know which earlier payments share
-an edge with a later refund. The public program sees neither the
-number of positions nor the sharing. We specify all the alternatives
-it must cover with the same \(v_i\).
+A failed search must yield rates \(v_i\) usable for every comparison
+consistent with the public table. With many positions, a tree may
+offer connections in several places at once. With just two positions
+left, a crossing used to fund a refund may already have paid an earlier
+label. The program knows neither the number of positions nor which
+crossings are shared.
 
-We give the numerical inequalities here, separately from their use.
-They involve rational numbers and piecewise affine bounds. The
-finite data consist of three lists of plans and six binary trees of
-replies. The data and two arithmetic checks accompany this paper.
-The witnesses below never enter a purchase test.
+We give the inequalities that a single response must satisfy in
+these cases. They use three lists of plans and six binary trees of
+replies. The accompanying data and two arithmetic checks concern
+rational bounds on a continuous domain. The auxiliary witnesses for
+the inequalities play no part in the purchase test.
 
 \subsection{Notation and constants}
 
-In Sections~\ref{sec:rates}--\ref{sec:balance}, measure money in
-units obtained by dividing the prize calculations by \(p\).
-In particular a gross prize is \(s_i y_i\), and the comparison
-price of a physical edge is its cost. Put
+From here through Section~\ref{sec:balance} we divide the prize
+calculations by \(p\). Thus \(s_i y_i\) is the gross prize for a row,
+and a physical edge enters the comparison at its original cost. Put
 \begin{equation}\label{eq:priceconstants}
 \begin{aligned}
  w&=.38508874758,& C&=1+w, & K&=.23436509540,\\
@@ -3314,9 +3430,10 @@ price of a physical edge is its cost. Put
  b_3&=.33942244036,& b&=.66056755964 .
 \end{aligned}
 \end{equation}
-Here \(w\) is the basic amount for two crossings, \(K\) bounds
-a payment per position, \(Q,\omega,\beta\) are lengths of three
-parts of the comparison, and \(d\) is an idle time. In particular
+Here \(w\) is the basic amount for two crossings and \(K\) bounds
+the bonus per participant at a mixed position. Both symbols are local to this analysis.
+We split the comparison into periods of lengths \(Q,\omega,\beta\)
+and use \(d\) for idle time. In particular
 \[
  \begin{gathered}
  Q+\omega+\beta=1,\quad b_3+b+10^{-5}=1,\quad
@@ -3354,13 +3471,13 @@ transfer using \eqref{eq:closure}.
 
 \subsection{Pure rows before the cutoff}\label{sec:earlyrule}
 
-These inequalities must hold in every allowed state of every
-class. A row is called flexible if it is present and in class 1.
-Put \(D'=(s-f)_+\) if flexible and zero otherwise. The four columns
-of each following vector concern a single crossing, a double
-crossing traversed by the pivot paths, a double crossing missed by
-those paths, and at least three crossings. The first entry is a
-loss, the others are incomes.
+We require the following inequalities in every allowed state of
+every class. Call a row \emph{flexible} if it is present and in
+class 1. Then put \(D'=(s-f)_+\) for a flexible row and zero
+otherwise. Each vector below starts with the loss at a single
+crossing. Its next three entries are incomes for a double crossing
+traversed by the pivot paths, a double crossing missed by those paths,
+and a record with at least three crossings, in that order.
 
 Choose three bits \(\chi,A_0,A_1\). For a flexible row test
 \(\chi=0,1\), with \(A_0=0,1\) in state \(\mathrm A\) and
@@ -3440,12 +3557,12 @@ Define
 \[
  H_1=s-1+(r-s)v+P^+,\qquad H_2=w+(1-v)s+P^+ .
 \]
-A plan has five entries \((c,x,y,z,U)\), together with
-\(c^+\) that upper bounds the positive part of \(c\).
-The symbol \(y\) within a plan denotes time and is unrelated to
-any row duration \(y_i\). On each tabulated vertex use
-\(c^+=\max(c,0)\). Take all six entries affinely when combining
-vertices of one list. The common constraints are
+A plan specifies \((c,x,y,z,U)\) and an upper bound \(c^+\) on
+the positive part of \(c\). Here \(y\) measures time within the
+plan, separately from the exposure \(y_i\) of a row. At a tabulated
+vertex set \(c^+=\max(c,0)\). When mixing vertices of one list,
+combine all six entries affinely, including \(c^+\). The common
+constraints are
 \begin{equation}\label{eq:plandomain}
  \begin{aligned}
  -a/2&\le c\le c^+\le K,\quad c^+\ge0,\quad x,y,z,U\ge0,\\
@@ -3503,14 +3620,14 @@ the public response.
 
 \subsection{Mixed positions}\label{sec:mixedchecks}
 
-At a record, call the owners of its names the participants. Each
-participant has at least one crossing there. We distinguish the
-row by the number of participants and the record by its width
-\(j_U\). These two numbers agree precisely at separate records
-of a mixed row. Indeed a participating owner has an odd number
-of crossings on the path of any one of its separated names. If
-each crossing is in a different tree, \eqref{eq:xor} makes all
-those trees participants.
+The \emph{participants} at a record are the owners of the names
+in its row. The participant count depends only on the row, whereas
+the width \(j_U\) counts actual crossings at this occurrence.
+Every participant has at least one crossing, since the path of
+each separated name crosses an odd number of times. For a mixed
+row the two counts agree precisely at separate records. Indeed,
+if every crossing belongs to a different tree, \eqref{eq:xor}
+makes each such tree a participant.
 
 For two participants set
 \begin{equation}\label{eq:tworates}
@@ -3589,10 +3706,11 @@ specified above, at every allowed price and fraction.
 \end{lemma}
 
 \begin{proof}
-Except for bit fields and indices, the raw numerical fields in
-the compact input use units of \(10^{-11}\). The derived bounds
-and plan mixtures use exact fractions and can have finer denominators. The ordinary, priority
-and upgrade lists have 21, 48 and 68 entries, respectively.
+The compact data store numerical fields in units of \(10^{-11}\),
+apart from bits and indices. We use exact fractions for derived
+bounds and plan mixtures, whose denominators may be finer.
+The ordinary, priority and upgrade lists contain 21, 48 and 68
+entries, respectively.
 A leaf supplies the three amounts and the switch used for closure.
 For each allowed state it supplies \(v,t\), auxiliary durations
 for the early tests, and any required last-row plans by lists of
@@ -3619,13 +3737,13 @@ Class & Price & Fraction & Leaves & Maximum depth\\
 \bottomrule
 \end{tabular}
 \end{center}
-At an internal node replace the upper endpoint of one interval by
-the split value for the left child and the lower endpoint by that
-value for the right child. Check both children including equality.
-Ordered leaves imply that the comparison used at every reachable
-split leads into a box containing the query point. More directly,
-the inequality used to choose the branch supplies the one new
-endpoint condition. Apply induction down the tree.
+At a split, the left child replaces the upper endpoint of one
+interval by the split value. The right child replaces its lower
+endpoint by that value. Check the ordering of the leaf intervals
+and include equality in both children. At run time equality goes
+left. In either branch the comparison supplies exactly the new
+endpoint condition. Induction down the tree thus places every query
+in the box checked at its leaf.
 
 Here are the exact finite tests for a leaf
 \([s_-,s_+]\times[f_-,f_+]\).
@@ -3671,26 +3789,27 @@ receipt shares. There are nine choices of \((m,j,e)\) in
 \eqref{eq:mixknown}.
 \end{enumerate}
 
-The supplied certificate passes these tests. The Lean definitions
-\code{R67.Price.check} and \code{R67.Price.Table.verify} implement
-the tests and tree recursion. The proof of
-\code{R67.Price.Tables.certified} uses exact kernel reduction on
-subtrees, followed by composition at the saved split points.
-Section~\ref{sec:verification} gives the compact input and replay
-instructions. The finite tests and the preceding extensions prove
-the lemma without any premise about how the data were found.
+The certificate passes these tests. In the Version 3 Lean development,
+\code{R67.Price.check} implements the local tests and
+\code{R67.Price.Table.verify} checks the recursion.
+The proof of \code{R67.Price.Tables.certified} combines exact kernel
+reductions on subtrees at the saved split points. See
+Section~\ref{sec:verification} for the compact input and replay
+instructions. The box bounds and the extensions above prove the
+claim independently of how the data were found.
 \end{proof}
 
 \section{Comparing bounded groups of owners}\label{sec:grouping}
 
-Fix a rejected price vector. The history, \(F\), the group charge
-\(\clockG\) and the vector \eqref{eq:refunds} remain fixed. We now fix
-one level \(j\) of \eqref{eq:sweep} and one full table there.
-Use \(l=l_j\) and call its list bound \(q_j\). We distinguish
-the history groups, which can be large, from groups of at most
-\(b_{\rm g}\) owners to which we apply
-Proposition~\ref{prop:physical}. None of the following partitions
-is given to the algorithm.
+The groups used to define \(\clockG\) can be arbitrarily large.
+Proposition~\ref{prop:physical} allows at most \(b_{\rm g}\) owners
+per comparison. We construct two partitions for this purpose, one
+based on lifetimes and one designed to keep specified pairs together.
+
+Fix a rejected price vector, a level \(j\) of \eqref{eq:sweep} and
+a full table at that level. Keep the history, \(F\), \(\clockG\)
+and the refunds in \eqref{eq:refunds} fixed. Write \(l=l_j\) and
+\(q_j\) for the list bound. Only the analysis uses the partitions.
 
 \subsection{Choosing pivots in the comparison}
 
@@ -3708,11 +3827,11 @@ a spanning forest of the graph on the owner's positions whose
 edges are its pending demands. Take their original names as pivots.
 If no demand remains the pivot set is empty.
 
-An owner participates in a signature if it owns a name of that
-signature. Call a row timely for that owner if it has any occurrence
-when the owner is at or below its cap. Call it known if timely for
-every participating owner. A pure known row is called basic and a
-pure row that is not known is called early.
+An owner participates in a signature when it owns one of its names.
+A row is \emph{timely} for a participant if it occurs at least once
+when that owner is at or below its cap. A row is \emph{known} if it
+is timely for every participant. We call a pure row \emph{basic} if
+known and \emph{early} otherwise.
 Pivots of an owner detect every linear combination of its timely
 restrictions. In fact a later position is a union of old positions
 as far as pending names are concerned. Its row on the old pending
@@ -3785,10 +3904,10 @@ for each position in an exceptional group.
 
 \subsection{Paying for meetings of two owners}\label{sec:meetings}
 
-When a record has exactly two participating owners, we will
-sometimes need them in the same comparison group even during an
-irregular interval. The next argument makes this possible without
-a maximum degree assumption on the graph of meetings.
+A record with two participants can require them to be in the same
+part even on an irregular interval. To keep the loss from splitting
+such pairs small, we will bound the width of an elimination order
+without imposing a maximum degree on the graph of meetings.
 
 \step{Which pairs to keep}
 A meeting is a record with exactly two participants. It may have
@@ -3953,14 +4072,15 @@ We will use this inequality once.
 
 \subsection{Using the two partitions}\label{sec:coupling}
 
-Assign length \(b_3\) to the second partition. Use the ordinary
-partition for the rest. Its length \(1-b_3\) is at least \(b\).
-Of that length reserve \(\omega\) for comparisons that may
-change the pivot tests of specific owners. The remaining
-\(1-b_3-\omega\) is split into \(Q-b_3\) and \(\beta\), both
-positive. Thus the two full-list comparisons, of combined length
-\(Q\), may use different partitions. The optional positions are
-pure, so their owner is fixed in either one. A basic pure signature
+Use the second partition for time \(b_3\) and the ordinary partition
+for the remaining \(1-b_3\ge b\). Within this remaining time,
+reserve \(\omega\) for comparisons that may change the pivot tests
+on particular trees. Split \(1-b_3-\omega\) into the two positive
+lengths \(Q-b_3\) and \(\beta\).
+
+The full-list comparisons thus use \(b_3\) on one partition and
+\(Q-b_3\) on the other. The optional positions are pure, so each
+keeps the same owner on both partitions. A basic pure signature
 can be tested on either partition whenever its owner keeps the
 pivots. At a regular occurrence a mixed signature has its
 participants in the same ordinary part. At any occurrence of a
@@ -3971,18 +4091,18 @@ for a signature justified by several meetings.
 
 \section{Using the same tree in several comparisons}\label{sec:revenue}
 
-We now bound the amounts obtainable from rejected orders. Fix the
-price vector and the table from Section~\ref{sec:grouping}. In this
-section all prices are still divided by \(p\). Put \(g_i^*=s_i y_i\).
-An order of rank at most three with real edges \(L\) and public
-claims \(I\) gives, by failure of the first search,
+Keep the rejected price vector and the table of
+Section~\ref{sec:grouping}. We have two ways to bound prizes,
+one for each search that failed. In units divided by \(p\), write
+\(g_i^*=s_i y_i\). For an order of rank at most three with real
+edges \(L\) and public claims \(I\), the first search gives
 \begin{equation}\label{eq:rankfail}
         \sum_{i\in I}g_i^*\le c(L)+|I|\tau_0/p .
 \end{equation}
-We will use it even for measurements supported on many names.
-A comparison with physical lists can include many owners by
-using the bounded partitions just constructed.
-Both bounds must pay for the same positions.
+This applies even when a mask involves many names. The physical
+search, in turn, lets us compare several owners in a single part
+of either bounded partition. We must allocate the costs of the same
+tree across both comparisons without spending a crossing twice.
 
 \subsection{Protecting earlier pairs of labels}\label{sec:upgrade}
 
@@ -4014,10 +4134,11 @@ the pair is designated.
 \end{lemma}
 
 \begin{proof}
-Two properties of tree paths enter the proof. The first prevents
-unwanted pairs from copying a designated pair after restricting
-to a few names. The second permits a single linear map to handle
-all the remaining pairs.
+Consider pairs whose full labels sum to \(h\). We first add
+coordinates so that agreement with a designated pair
+on the restricted labels implies agreement on the full labels.
+We then use independence of complementary directions to choose a
+single linear map that deals with every other pair at once.
 
 \step{Distinguishing a prescribed pair}
 The use of extreme coordinates was suggested by the description
@@ -4063,14 +4184,13 @@ with \(v\) inside, \(W_j\) is contained in every first shore.
 Separation persists toward the smaller ones. This proves
 monotonicity in one direction or the other for each bit.
 
-The competitors disagreeing with \(i\) on a coordinate therefore
-form a prefix or a suffix. Take a coordinate for a longest nonempty
-prefix and for a longest nonempty suffix, whenever they exist.
-In each class these at most two tests catch every disagreement.
-Altogether \(2+8\cdot2=18\) names suffice for this pair.
-If the oriented first labels agree on all added coordinates,
-they agree everywhere, and adding \(h\) proves the same for
-the partners.
+For any coordinate the competitors disagreeing with \(i\) form
+a prefix or a suffix. Within each class choose a coordinate for a
+longest nonempty prefix and one for a longest nonempty suffix,
+whenever they exist. These two extreme sets cover every disagreement
+in the class. Thus \(2+8\cdot2=18\) names suffice for the pair.
+Agreement with the oriented first label on all these names implies
+agreement everywhere. Adding \(h\) gives agreement of the partners.
 
 \step{Independence of complementary directions}
 Take the union of these tests with the original pivots, obtaining
@@ -4107,23 +4227,22 @@ with a designated pair. The first part of the proof then forces
 the complete labels to be that pair.
 \end{proof}
 
-For an owner to which the lemma does not apply take \(R_B\) to be
-its original pivots. Fix these sets for all the comparisons below.
-Write \(P_B\) for the union of the paths of \(R_B\) in \(F\).
+When the lemma does not apply, take \(R_B\) to be the original
+pivots. Fix all the sets \(R_B\) for the rest of the comparisons.
+Here \(P_B\) denotes the union in \(F\) of the paths of \(R_B\).
+
 Each output coordinate of a measurement on \(R_B\) is a mask.
-Purchasing exactly the edges with nonzero image realizes all its
-masks, since the odd-degree boundary of a symmetric difference of
-paths is the sum of their boundaries. This purchase is a subset
-of \(P_B\). For the particular measurement of
-Lemma~\ref{lem:guard}, at each double crossing of \(h\) either
-one real edge remains unused or the record supplies a receipt
-to a sponsor. We never presume that both savings are available.
+Buy precisely the edges whose image is nonzero. This realizes
+the masks because the odd-degree boundary of a symmetric difference
+of paths is the sum of their boundaries. The purchase lies in \(P_B\).
+Under the measurement in Lemma~\ref{lem:guard}, a double crossing
+of \(h\) leaves one real edge unused or supplies a receipt to a sponsor.
+We count only one of these savings.
 
 \subsection{Funds available to one owner}\label{sec:funds}
 
-We use a simple accounting convention. For \(L\subseteq B\), the
-cost \(c(L)\) and the following unused amount add to at most
-\(T_B=c(B)\):
+An edge omitted from \(L\subseteq B\) can contribute at most its
+load. Thus \(c(L)+U_B(L)\le T_B=c(B)\), where the unused amount is
 \begin{equation}\label{eq:unused}
         U_B(L)=\sum_U |(B\setminus L)\cap\delta U|\,y_U .
 \end{equation}
@@ -4189,10 +4308,9 @@ for the following choices.
  \item With the priority lists, choose \(V_B=W_B+G_B\) or
  \(V_B=W_B+D_B\) separately on each tree.
 \end{enumerate}
-Here and in this section the order of quantifiers matters.
-Choose the sets \(Z_B\) and rates first. The sets \(I_B\)
-in \eqref{eq:physical} can then be arbitrary witnesses to that
-inequality. For the desired conclusion it suffices to bound
+We choose the candidate sets \(Z_B\) and rates before applying
+\eqref{eq:physical}. We cannot prescribe the witnesses \(I_B\)
+that this inequality will give us. Instead we prove
 \begin{equation}\label{eq:ownerfunds}
  V_B\le \sum_{i\in I_B}g_i^*+\Lambda_B(I_B)/p+
                 U_B(L_B(I_B))+e_B
@@ -4344,9 +4462,9 @@ of \(B\), \(N_i=y_i-S_i\), \(q_i=N_i/y_i\), and
   X_U=r\sum_i v_i x_{Ui},\qquad
   X_B^*=\sum_{U:\,\sigma(U)\in\mathcal I_B}X_U .
 \]
-Here \(X_U\) includes the duration of its record. We will take
-all of \(X_B^*\) out of subsequent income from these records.
-We use three estimates on the same owner.
+The receipt \(X_U\) already includes the duration of its record.
+We will deduct the whole of \(X_B^*\) from subsequent income at
+these records. The following three estimates use the same owner.
 
 \step{Idle time}
 Let
@@ -4448,16 +4566,18 @@ Then
 \begin{equation}\label{eq:manybits}
  z_B(W_B+D_B+I_B^3)\le z_B(\mathcal C_B+L_B^>)+X_B^* .
 \end{equation}
-Take the common measurement of Lemma~\ref{lem:guard}. The
-prizes in \(I_B^3\) cost at most the price of its union plus
-\(p_B\tau_0/p\), by \eqref{eq:rankfail}. The support lies
-in \(P_B\), so \eqref{eq:emptyfunds} applies. For a double
-crossing of \(h\) with no unused edge, the two actual labels
-are designated and one is a sponsor \(i\). Thus
+Apply the common measurement of Lemma~\ref{lem:guard}.
+By \eqref{eq:rankfail} the prizes in \(I_B^3\) cost at most the
+price of its union plus \(p_B\tau_0/p\). Its support lies in
+\(P_B\), so \eqref{eq:emptyfunds} applies.
+
+Consider the term \(N_h\) at a double crossing. If neither edge
+is unused, the actual labels form a designated pair with a sponsor
+\(i\). Its receipt gives
 \(X_U\ge r v_i y_U\ge rb_v y_U\ge z_B y_U\).
-Use this receipt once for this record. Pay for the wider records
-of \(h\) from \(L_B^>\), and use \eqref{eq:unused} for the rest.
-This proves \eqref{eq:manybits}.
+Use this receipt once at that record. Charge the wider records of
+\(h\) to \(L_B^>\) and use \eqref{eq:unused} for the rest. This
+proves \eqref{eq:manybits}.
 When \(y_B\) or \(z_B\) vanishes, any corresponding unused
 expression \(I_B^1\) or \(I_B^3\) can be set to zero.
 
@@ -4509,12 +4629,14 @@ and \eqref{eq:ownerbudget}.
 
 \section{Paying for the live groups}\label{sec:balance}
 
-We prove Proposition~\ref{prop:reject}. In this section we use
-the same comparison \(F\) as in Sections~\ref{sec:refunds} and
-\ref{sec:joint}. Remain on a single full table at level \(j\).
-The quantities defined using an owner, an occurrence in \(F\),
-or an analysis plan will be eliminated before taking the table
-average.
+We can now pay the group charge in Proposition~\ref{prop:reject}.
+First we bound the total transfers allowed by the public closure.
+Then we allocate the joint price bound to individual records and
+compare the resulting income with the time that groups remain live.
+
+Use the same \(F\) as in Sections~\ref{sec:refunds} and~\ref{sec:joint}.
+Work on one full table at level \(j\) and eliminate the auxiliary
+owner, occurrence and plan variables before averaging the rates.
 
 \subsection{Two perturbations of the public closure}\label{sec:move}
 
@@ -4593,7 +4715,10 @@ Since \(\lambda=1.451\), adding the bounds proves
 
 \subsection{Income from the records}\label{sec:ledger}
 
-For each row start with the following amount.
+To compare the available funds with \(a\clockG\), start each row
+with its crossing terms and receipts, its basic refund at rate
+\(r v_i\), and its net contribution from the base, transfers and
+posted rate. In symbols, set
 \begin{equation}\label{eq:inflow}
  \begin{aligned}
    \mathcal R_i={}&\sum_{U:\,\sigma(U)=i}
@@ -4686,11 +4811,11 @@ The payments satisfy
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:levy} we can charge just \(a-f_h c_B\)
-on every record of a retained owner's row \(h\) to prove
-\eqref{eq:purecost}. This change is for adding the payments over
-time. When we count positions in an individual interval, \(h\)
-will still have its original amount \(a+c'_B\).
+The payment \(a+c'_B\) on a retained owner's row \(h\) serves two
+purposes. We keep it unchanged when counting positions within an
+interval. When summing over time for \eqref{eq:purecost}, we use
+\eqref{eq:levy} to charge only \(a-f_h c_B\) per unit of duration
+on the records of \(h\).
 
 For a basic \(i\) on \(B\) write \(q=q_i\), and temporarily omit
 the subscript \(B\) on the plan. The lower bound per unit
@@ -4979,10 +5104,11 @@ claims in \eqref{eq:mixcost}.
 
 \subsection{Averaging over the tables}
 
-Add \eqref{eq:purecost}, \eqref{eq:timefund} and
-\eqref{eq:mixcost}. The signed terms \(2c'_B t_B\) cancel,
-giving \eqref{eq:inflowlower}. Substituting in
-\eqref{eq:inflowupper} and using \(p a=k\) gives
+The adjustment \(2c'_B t_B\) enters the group requirement and
+the pure income estimate with the signs needed for cancellation.
+Adding \eqref{eq:purecost}, \eqref{eq:timefund} and \eqref{eq:mixcost}
+therefore gives \eqref{eq:inflowlower}. Compare this with
+\eqref{eq:inflowupper} and multiply by \(p\). Since \(p a=k\),
 \begin{equation}\label{eq:onetable}
   k\clockG+p\sum_i(s_i y_i-rw_i)v_i
       \le 2u(T-Y)+p(183\eps T+14\mathcal L) .
@@ -5014,22 +5140,26 @@ Thus the two successive averages of \(\mathcal L\) are at most
 may depend on the level.
 
 
-For each level the caps can be chosen before averaging over
-its tables. The vector \(w_i\) and the charge \(\clockG\) are
-the same for all levels, tables and price vectors. Therefore we
-can average \eqref{eq:onetable} in the order used by the
-algorithm. Since \(p\le1\), \(183+3\cdot14\le10^4\) and
-\(s_i\bar v_i=\widehat s_i\bar v_i\), this gives
-\eqref{eq:response}. The compatible deletion bound was
-proved in Section~\ref{sec:refunds}.
+At each level choose the caps before averaging over its tables.
+The refunds \(w_i\) and group charge \(\clockG\) are common to
+all levels, tables and price vectors. We can therefore average
+\eqref{eq:onetable} over tables within a level and then over levels,
+just as the algorithm does. Since \(p\le1\),
+\(183+3\cdot14\le10^4\) and \(s_i\bar v_i=\widehat s_i\bar v_i\),
+we obtain \eqref{eq:response}. Section~\ref{sec:refunds} gives
+the deletion bound for these very refunds.
 \end{proof}
 
 \section{An explicit linear program}\label{sec:matrix}
 
-We can impose the two estimates at a node and the effect of all its
-children as simultaneous conditions on a fractional point. This
-requires a choice of coordinates. In particular, a pair of flows
-for two different demands may need the same edge to full capacity.
+We now use the same descent argument with fractional costs.
+There are two requirements. Every feasible edge set must lift
+without changing its original incidence vector, and one fractional
+point must constrain the residual costs for all the selected
+continuations at each node. To meet the first requirement we distinguish original edge
+variables from residual capacities. For the second we give the
+children separate capacities but require them to use their parent's
+single vector of refunds.
 
 \subsection{Support on a prefix}
 
@@ -5045,11 +5175,12 @@ The \emph{support rows} are
  \sum_e\delta_W(e) f_{de}&=\one_W(s_d)-\one_W(\bar s_d)
        && (d\in\Needs). \label{eq:flow}
 \end{align}
-Here \(W\) runs over components of \(P\), including singletons.
-The printer emits both inequalities of the equality for each
-vertex's block, allowing duplicates. At this node write
-\(T=c^\top x\). This is a linear form, with its own edge variables
-at each node. It need not be the value of a forest.
+Here \(W\) ranges over components of \(P\), including singletons.
+The printer emits the equality as two inequalities for each vertex's
+block, allowing duplicates. The bound by \(x_e\) applies to each
+demand separately, so two demands can both use the full capacity
+of an edge. Write \(T=c^\top x\) for this node's linear form.
+It has its own edge variables and need not equal a forest cost.
 
 Summing conservation over the blocks of a demand cut \(U\) which
 does not cross \(P\), for one demand separated by \(U\), gives a
@@ -5062,13 +5193,13 @@ and zero elsewhere. An already connected demand uses the zero flow.
 
 \subsection{Root and child rows}
 
-Use original variables \(X_e\), objective \(\min c^\top X\), and
-root rows \(x_e^{\rm root}\le X_e\le1\). On both the infeasibility
-exit and the preliminary success exit of Section~\ref{sec:det},
-add just the root support rows with \(P\) the entire free set.
-On the long branch use the whole tree of depth \(D\), including
-the root. Its prefixes, stopping costs, order lists and rounded
-slots are fixed before any LP variables are assigned.
+Use the original coordinates \(X_e\), minimize \(c^\top X\), and
+impose \(x_e^{\rm root}\le X_e\le1\). The root prefix consists of
+all free edges. If the connectivity test fails or the preliminary
+cost test succeeds in Section~\ref{sec:det}, add only the root
+support rows. Otherwise use the entire tree of depth \(D\),
+including the root. The algorithm fixes its prefixes, stopping
+costs, order lists and rounded slots before any variables are assigned.
 
 Every node has its support rows. At each nonleaf add a scalar
 \(\clockG\) and variables \(w_i\) for \(i\in\Sigs\). Impose
@@ -5076,12 +5207,13 @@ Every node has its support rows. At each nonleaf add a scalar
  \clockG\le Y,\qquad 0\le w_i\le M y_i,\qquad
  \text{\eqref{eq:stop} and \eqref{eq:pay} with }T=c^\top x .
 \]
-There is no separate lower bound on \(\clockG\). Quantities such as
-\(Z,C_*,\xi_i\) are constants. In particular the \(x_j\) of an order
-weight in Section~\ref{sec:interface} is unrelated to a variable
-\(x_e\) here. For each slot \(t\) with child prefix \(P\cup Q_t^*\),
-use a fresh copy of all child variables, writing \(x^t,T_t\)
-for its edge variables and linear form. Add
+We impose no separate lower bound on \(\clockG\). The orders fix
+\(C_*,\xi_i\) and the stopping procedure fixes \(Z\). In particular
+the order weight \(x_j\) in Section~\ref{sec:interface} is a
+constant, whereas \(x_e\) here is a capacity variable. For slot
+\(t\) use a fresh copy of all variables at the child with prefix
+\(P\cup Q_t^*\). Denote its capacities and cost form by \(x^t,T_t\)
+and impose
 \begin{equation}\label{eq:child}
       x^t_e\le x_e\quad(e\in E),\qquad
       T_t+\sum_{i\in I(S_t)} w_i\le T .
@@ -5094,42 +5226,44 @@ of the demand list.
 \subsection{Proof of Theorem A}
 
 \step{Lifting}
-Take an arbitrary feasible edge set \(H_0\) and set
-\(X=\one_{H_0}\). Prune \(H_0\) to a minimal completion of the
-free prefix, which includes discarding edges internal to its
-blocks. Fill its support rows as above. At a nonleaf apply
-Proposition~\ref{prop:common} to the current minimal completion
-\(F\), using its cost for \(T\). Choose the common \(\clockG,w\) once.
-For each child take \(F_{S_t}\) from \eqref{eq:refund} and prune
-it further to a minimal completion of the enlarged prefix. Its
-incidence vector is dominated coordinatewise by that of \(F\).
-Nonnegative costs give the second row of \eqref{eq:child}. Repeat
-in every subtree. Edges bought along a branch are available in
-that child's prefix, with no need to add them to \(X\). This proves
-the lift even if \(H_0\) has cycles.
+Fix any feasible edge set \(H_0\) and keep \(X=\one_{H_0}\)
+throughout. To assign the root capacities, prune \(H_0\) to a
+minimal completion of the free prefix, discarding in particular
+edges internal to its blocks. Set the capacities and flows as in
+the support construction above.
+
+At a nonleaf with minimal completion \(F\) and \(T=c(F)\), apply
+Proposition~\ref{prop:common} once to choose \(\clockG,w\).
+For each slot take \(F_{S_t}\) from \eqref{eq:refund} and prune
+it to a minimal completion of the enlarged prefix. This subset of
+\(F\) gives the first inequalities of \eqref{eq:child}. Nonnegative
+costs and \eqref{eq:refund} give the second. Repeat in every subtree.
+A purchase is available in the child's prefix even if its edges
+are absent from \(H_0\). This proves the lift with \(X\) unchanged,
+including when \(H_0\) contains cycles.
 
 \step{Bounding the output}
-For any feasible LP point the support rows give \(T\ge Y\) at
-every node. At a leaf the ordinary answer costs at most \(2T\).
-At a nonleaf the rows give all the numerical hypotheses used in
-Lemmas~\ref{lem:round} and~\ref{lem:descent}. In particular the
-child bounds hold simultaneously. The group variable occurs with opposite
-signs when the two estimates are added. No lower bound on it is
-used in the descent. Induct as in Section~\ref{sec:det}
-to bound the output by \(rT_{\rm root}\le r c^\top X\). The
-preliminary success exit satisfies this bound directly. The
-argument never decomposes a fractional point into forests.
+Now fix any feasible LP point. At every node the support rows give
+\(T\ge Y\), so a leaf costs at most \(2T\). At a nonleaf,
+\eqref{eq:child} supplies all child bounds simultaneously.
+Together with the other rows this gives the numerical hypotheses
+used in Lemmas~\ref{lem:round} and~\ref{lem:descent}. The group
+variable cancels between the estimates, so the descent uses no
+lower bound on it. Induction as in Section~\ref{sec:det} bounds the
+output by \(rT_{\rm root}\le r c^\top X\). The preliminary success
+exit meets this bound directly. We never need a decomposition of
+the point into forests.
 
 \step{Feasibility and the ordinary bound}
 If some pair is disconnected in the graph, the whole component
 of its first endpoint is a demand cut with no crossing edge,
 contradicting \eqref{eq:flow} at the root. Otherwise a lift exists.
-To compare with the ordinary LP, take \(x^{\rm root}\) and set all
-free coordinates to one. Every demand cut crossed by a free edge
-is now covered. Every other demand cut was covered by the flow
-argument. The change costs zero, giving the first inequality of
-\eqref{eq:main}. The original coordinates \(X\) themselves need
-not cover a cut crossed by free edges.
+For the ordinary LP start from \(x^{\rm root}\) and raise every
+free coordinate to one. This covers every cut crossed by a free
+edge. The flow argument already covers all other demand cuts.
+The change costs zero and proves the first inequality of
+\eqref{eq:main}, even though \(X\) itself can fail to cover a cut
+crossed by free edges.
 
 Finally both LPs have finitely many rational rows. Project onto
 their respective objective axes by eliminating variables. Each
@@ -5144,58 +5278,66 @@ Theorem~\ref{thm:forest}, subject to the time bound in Section~\ref{sec:time}.
 
 \section{Following one random path}\label{sec:lottery}
 
-Use the same two preliminary tests as in Section~\ref{sec:det}.
-On the longer branch there is another way to use the strict
-decrease in Lemma~\ref{lem:descent}. It avoids both the rounding
-to slots and the expansion of a tree of continuations.
+The sampler uses the same two preliminary tests as the deterministic
+algorithm in Section~\ref{sec:det}. On the long branch we choose
+between stopping and buying \emph{one} order. We can skip slot
+rounding and follow only the chosen continuation because we compare
+with a minimum integral completion at the current prefix.
 
-At a prefix \(P\), let \(t\) be the number of orders and put
+At prefix \(P\), let \(t\) be the number of orders. Normalize the
+weight one for stopping and the weights \(px_j\) for buying, and
+set the number of bits for this draw as follows.
 \[
      M_t=1+p\sum_j x_j,\qquad
      q_j=px_j/M_t,\qquad
      b_t=w\bigl(\lceil4\cdot10^6t(1+pt)\rceil\bigr).
 \]
-Arrange \(2^{b_t}\) tickets in a list. In the stored order,
-most recent successful order first, give \(j\)
-exactly \(\lfloor 2^{b_t}q_j\rfloor\) consecutive tickets and
-give all remaining tickets to stopping. Read the next \(b_t\)
-bits, least significant bit first, as a ticket number starting
-at zero. A stop ticket returns the stopping solution. On a ticket
-for \(j\), buy \(Q_j\), recurse with prefix \(P\cup Q_j\) and
-take the union. If \(t=0\), there is one stop ticket and no bits
-are read. Cap the number of draws at \(m\), using the stopping
-solution at the cap. After the initial call add the free edges and
-prune as before.
+Number \(2^{b_t}\) tickets starting at zero. In stored order,
+most recent successful order first, assign \(j\) a consecutive
+block of \(\lfloor 2^{b_t}q_j\rfloor\) tickets. Assign every
+remaining ticket to stopping. Read the next \(b_t\) bits least
+significant bit first to obtain the ticket number.
+
+On a stop ticket, return the stopping solution. On a ticket for
+\(j\), buy \(Q_j\), recurse with prefix \(P\cup Q_j\) and take
+the union. When \(t=0\), the sole ticket stops and consumes no
+bits. Allow at most \(m\) draws, using the stopping solution at
+the cap. After the initial call add the free edges and prune as
+in the deterministic algorithm.
 
 \subsection{The mean price}
 
-Let \(T\) now be the minimum completion cost at \(P\), and \(T_j\)
-the analogous value at \(P\cup Q_j\). For a singleton, every claim
-survives. Thus \eqref{eq:refund} gives
-\(T_j\le T-\sum_{i\in I_j}w_i\) for the same \(w\) for all \(j\).
-By \eqref{eq:stop} and \eqref{eq:pay},
+For the analysis alone, let \(T\) be the minimum completion cost
+at \(P\) and \(T_j\) the corresponding minimum at \(P\cup Q_j\).
+Fix a minimal optimum completion at \(P\). Every claim survives
+in a singleton, so \eqref{eq:refund} gives
+\(T_j\le T-\sum_{i\in I_j}w_i\) for all \(j\) with the same \(w\).
+Equations~\eqref{eq:stop} and~\eqref{eq:pay} now give
 \begin{align}
  Z+p\sum_j x_j(c_j+rT_j-rT)
  &\le Z+pC_*-J\sum_i \xi_iw_i \nonumber\\
  &\le (r-\nu)T . \label{eq:one}
 \end{align}
-The coefficient check in Lemma~\ref{lem:descent} has room to
-spare here since neither of the two rounding penalties is needed.
+The coefficient check of Lemma~\ref{lem:descent} applies with
+both slot rounding penalties omitted. We will use part of the
+resulting margin to round probabilities to ticket counts.
 
 \begin{proof}[Proof of Theorem~\ref{thm:random}]
-Induct on the remaining number of draws, which is always at
-least \(m-|P|\). Every continuation adds a new edge index.
-At zero remaining draws there can be no order, and
-\eqref{eq:one} bounds the stopping price. At every draw all
-outcomes give a completion by induction, regardless of the bits.
+First compute the mean recursively with a uniform ticket at each
+draw. We justify this calculation for a fixed-length seed below.
+Induct on the number of draws remaining. This number is always
+at least \(m-|P|\), since each continuation adds a new edge index.
+With zero draws left there is no order, and \eqref{eq:one} bounds
+the stopping price. At every draw, stopping gives a completion and
+so does every continuation by induction, for every choice of bits.
 
-By induction a continuation costs at most \(c_j+rT_j\) in the
-mean. For the ideal probabilities \(1/M_t,q_j\), the mean of these
-upper bounds and \(Z\) would be at most
-\(rT-\nu T/M_t\) by \eqref{eq:one}. Since the continuation bounds
-are nonnegative, rounding each probability down and transferring
-the excess to stopping increases this estimate by at most
-\(t Z/2^{b_t}\). For \(t>0\), \(M_t\le1+pt\) and
+For order \(j\), induction bounds the mean cost of buying and
+continuing by \(c_j+rT_j\). Averaging these bounds and \(Z\) with
+ideal probabilities \(q_j\) and \(1/M_t\), respectively, gives at
+most \(rT-\nu T/M_t\) by \eqref{eq:one}. Rounding each order's
+probability down moves at most \(t/2^{b_t}\) in total to stopping.
+The continuation bounds are nonnegative, so the estimate increases
+by at most \(t Z/2^{b_t}\). For \(t>0\), \(M_t\le1+pt\) and
 \[
  2^{b_t}\ \ge\ \frac{4t(1+pt)}{\nu},\qquad
  \frac{tZ}{2^{b_t}}\ \le\ \frac{2tT}{2^{b_t}}
@@ -5222,25 +5364,28 @@ gives \(t\le t_{\max}\). For \(h'\ge\max(1,h)\) we have
 \]
 by integer arithmetic. Taking \(h'=2^{2w(N)}\ge mn'\)
 and \(p\le1\) gives \(b_{t_{\max}}\le430+8w(N)\).
-To see that the finite uniform mean equals the recursive
-mean, split an integer in \([0,2^l)\) into its remainder and
-quotient on division by \(2^{b_t}\), with \(l\) the number of
-unused bits. The split is a bijection onto the product of the
-ticket set and \([0,2^{l-b_t})\). Thus each particular ticket
-leaves a uniform unused suffix. The bit budget applies even
-when the next list depends on that ticket. Unused bits at a leaf
-simply repeat the leaf's value. This is the fixed-length
-sampling interface. The feasibility argument also allows any
-nonnegative integer seed by taking its low bits, but the time
-bound for the bit-list program concerns the prescribed length.
+It remains to justify the uniform mean over exactly \(2^b\)
+strings when later ticket counts depend on earlier draws.
+With \(l\) bits unused, divide the integer in \([0,2^l)\) by
+\(2^{b_t}\). Remainder and quotient give a bijection onto the
+ticket set times \([0,2^{l-b_t})\). Conditional on any particular
+ticket, the unused suffix is therefore uniform. The per-draw bound
+leaves enough bits for every continuation. Unused bits at a leaf
+simply repeat that leaf's value, proving that the two means agree.
+
+Feasibility also holds for any nonnegative integer seed by using
+its low bits. The bit-list program's time bound concerns the
+prescribed length.
 \end{proof}
 
 \section{Computation and encoding}\label{sec:time}
 
-We prove Theorem~C. Two issues call for some care. The graph may
-have many more isolated vertices than entries in the input lists.
-Also, even polynomially many exact rational operations could in
-principle build numbers of exponential bit length.
+To prove Theorem~\ref{thm:resources} we charge the same program
+execution in two ways. The arithmetic count must be polynomial
+in the list size even if most vertex identifiers are unused.
+For the bit bound we must also control intermediate fractions,
+since polynomially many rational operations alone could produce
+exponentially long numbers.
 
 \subsection{The model}
 
@@ -5274,8 +5419,9 @@ record \((X_1,X_2)\) the amount
 \[
               (|X_1|+|X_2|+2)^8 .
 \]
-Here \(|X|\) adds field sizes. In one accounting each field has
-size one. In the other the size of a reduced \(a/b\), \(b>0\), is
+In both accounts \(|X|\) sums the sizes of the fields. The
+arithmetic account assigns size one to each field. The binary
+account assigns a reduced fraction \(a/b\), \(b>0\), size
 \[
           4+\left\lfloor\log_2\max(1,|a|)\right\rfloor
              +\lfloor\log_2 b\rfloor .
@@ -5286,16 +5432,17 @@ simulation. Actual bit steps will be counted separately.
 
 \subsection{Number of operations}
 
-All tables admit sequential implementations. Represent sets by
-sorted lists without repetitions, tie orders by fixed orders of
-the encodings, and a function on an explicit set by a list of its
-values indexed by the keys in that set. A scan suffices for a lookup.
-Use one entry per recorded signature, with \(d_0\) binary coordinates,
-and retain the multiplicities of orders. When an update depends
-on the old table, complete the new table from that old copy before
-replacing it. In particular, a lookup in a lower level need not
-recursively regenerate its entries. We give the size bounds to
-justify this evaluation convention.
+Implement the tables by sequential scans. Represent a set by a
+sorted list without repetitions, use fixed orders of encodings to
+break ties, and store a function on an explicit domain as a list
+of values indexed by the domain keys. A lookup needs one scan.
+Keep one entry of \(d_0\) binary coordinates per recorded signature
+and preserve multiplicities of orders.
+
+When a table depends on its preceding version, finish the new
+table before replacing the old one. In particular, looking up a
+lower-level entry requires no recursive reconstruction. We next
+bound the sizes and numbers of these scans.
 
 \step{Connectivity and stopping}
 Use only the \(n'\) listed vertices. Flooding for \(n'\) rounds
@@ -5365,12 +5512,12 @@ are never computed.
 
 
 \step{Computing the least maximum closure}
-Here are details for the tie choice in Section~\ref{sec:rule}.
-We give the proof for a closure problem on a set of \(n_c\)
-vertices with weights \(w_x\) of either sign. In our application
-\(n_c=2s_0\). We use a variant of the push and relabel
-method~\cite{gtflow}. Start a skew flow \(F_{xy}\) and heights
-\(h_x\) at zero. The excess is \(e_x=w_x-\sum_y F_{xy}\).
+The tie rule in Section~\ref{sec:rule} requires the least maximizer.
+Consider a closure problem on \(n_c\) vertices with weights \(w_x\)
+of either sign. Here \(n_c=2s_0\). Use the following variant of
+the push and relabel method~\cite{gtflow}. Initialize a skew flow
+\(F_{xy}\) and heights \(h_x\) to zero. Write
+\(e_x=w_x-\sum_y F_{xy}\) for the excess.
 A step \(xy\) is available if there is an implication \(x\to y\)
 or \(F_{xy}<0\). Take the first vertex with positive excess and
 height below \(n_c+1\).
@@ -5431,9 +5578,10 @@ the actual price sequence by Section~\ref{sec:updates}.
 The objective \eqref{eq:est} sums over \(A\) slots, at most
 \(t^2\) order pairs per slot for \(t\) orders, and the recorded
 signatures. Recompute the two endpoint values at each coordinate.
-The full tree has at most \(\sum_{j=0}^D A^j\) nodes, a constant.
-For a sample only the selected child is needed. The ticket
-counts use comparisons, since
+For the deterministic program, \(A\) and the recursion depth \(D\)
+are fixed, so the full tree has at most \(\sum_{j=0}^D A^j\)
+nodes, a constant. A sample follows only the selected child at
+each draw. To compute ticket counts by comparisons, observe that
 \[
      2^{b_t}\le 1+2\lceil4\cdot10^6t(1+pt)\rceil .
 \]
@@ -5453,12 +5601,12 @@ The graph word has \(O(1+s)\) fields, each with
 \(O(1+L_{\rm bit})\) bits, including length headers. The extra list for
 sampling has polynomial length in \(s\).
 
-It remains to control the numbers created by the tables. A single
-sum, difference, product or quotient of reduced fractions needs
-at most the sum of their bit lengths plus a constant in each of
-numerator and denominator, using a common measure for both.
-Repeatedly applying this estimate to two old large entries would
-not suffice. We use the following more specific bounds.
+For a sum, difference, product or quotient of two reduced fractions,
+the bit lengths of the new numerator and denominator are bounded
+by the sum of the two input lengths plus a constant, using a common
+measure for both fields. Repeating this estimate with two large
+entries at every step could double the bound at each update. We
+instead track which denominators can pass to the next step.
 
 \begin{enumerate}
 \item Put \(D_0=2^m\prod_e v_e\). During ordinary growth positive
@@ -5518,22 +5666,22 @@ One can enlarge the exponents to include the output operations
 below. In particular every recorded numerator in absolute value
 and every denominator is at most \(2^{(L_{\rm bit}+2)^{d_2}}\).
 
-For clarity about uniformity, all list scans, updates and recoveries
-above can be written using composition, tests and list folds. A
-polynomial bound for a loop in the list sizes can be implemented
-by nested scans with a flag for early termination. For a given
-task the syntax of the program is independent of which charge
-will be used. Formally one constructs a single program for
-inputs indexed by pairs (instance, choice of charge), giving it
-only the word of the first coordinate. The same output and control
-trace then give the two estimates by evaluating their charges
-separately. Pairing computations yields one program for the
-deterministic solution, LP and seed length. The sample program
-uses the prescribed additional list.
+For uniformity, implement the scans, updates and recoveries by
+composition, tests and list folds. A loop with a polynomial bound
+in the list sizes can use nested scans with an early termination
+flag. In the formal construction the input index is a pair
+(instance, choice of charge), but the program receives only the
+word of the first coordinate. Thus its syntax, control trace and
+output are identical for the two accounts. Evaluating the charges
+on that trace gives both bounds. Pairing computations yields a
+single program for the deterministic solution, LP and seed length.
+The sampler takes the prescribed additional list.
 
 \subsection{Size and encoding of the LP}
 
-With every equality counted twice, let
+We first count rows and terms, then bound the bit length of each
+term, including its variable address. Count each equality twice.
+Let
 \[
  b_0'=2m+d_0(2m+2n'),\qquad
  b_{j+1}'=b_0'+2mn'+3+A(m+1+b_j').
@@ -5614,13 +5762,14 @@ For exact reproduction, keep the row and term orders of the
 program in Section~\ref{sec:matrix}, as specified by
 \code{R67.Input.Sparse.program} and \code{R67.Wire.table}. Preserve
 repeated rows and the indicated order within each sum.
-Indices are zero based. A child address has at most \(D\) slot
-indices. Given the dimensions, every field ends unambiguously by
-induction on the encoding. Each term, including its coefficient,
-uses \(O(B+N)\) bits by \eqref{eq:coefficient}. The same bound
-covers each constant and the list delimiters per item. Thus the
-explicit output uses \(O(N^4(B+N))\) bits. A mask costs \(d_0\) bits only where it occurs. There is no
-table indexed by all possible masks.
+Use zero-based indices. Each child address contains at most \(D\)
+slot indices. Given the dimensions, induction on the encoding
+identifies the end of each field. A mask uses \(d_0\) bits where
+it occurs, with no table over all possible masks. Including the
+coefficient, each term takes \(O(B+N)\) bits by
+\eqref{eq:coefficient}. This bound also covers constants and the
+list delimiters per item. The explicit stream thus has length
+\(O(N^4(B+N))\) bits.
 
 \subsection{From words to bit instructions}
 
@@ -5670,26 +5819,30 @@ This simulates the tree operations with polynomial overhead,
 including all copies. There is no single instruction for moving
 an unbounded tree.
 
-The bit machine starts with the encoded input and empty work
-stacks and ends with its encoded result and empty work stacks.
-In the separate LP printer a final scan of the encoded Boolean
-list and a reversal leave exactly the LP stream described above.
-For \(l\) output bits the scan uses at most \(11l+1\) steps
-and the reversal at most \(7l+1\). Popping the end marker and
-sequencing the three operations add three steps. This gives
-\(18l+5\), as in \code{Tempo.Stack.raw}. Charge the full input
-and output lengths as well. The total
-is polynomial both in \(L_{\rm bit}+2\) and in the actual encoded input
-length plus two, since that input carries the graph sizes and
-number fields. The program inputs are valid graph words and,
-for sampling, exactly the prescribed number of bits. Printing the
-LP is included. Its mathematical minimum is used only in the
-analysis. This completes the proof of Theorem~\ref{thm:resources}.
+The bit machine starts with the encoded input and ends with the
+encoded result. Its work stacks are empty at both endpoints.
+The separate LP writer must leave the raw stream described above.
+For \(l\) output bits it scans the encoded Boolean list in at most
+\(11l+1\) steps and reverses in at most \(7l+1\) steps. Popping
+the end marker and sequencing the three operations add three
+steps, giving \(18l+5\) as in \code{Tempo.Stack.raw}.
+
+Charge the full input and output lengths as well. The result is
+polynomial in \(L_{\rm bit}+2\) and also in the actual encoded input
+length plus two, since the input carries the graph sizes and number
+fields. Inputs are valid graph words and, for sampling, exactly
+the prescribed number of bits. The cost includes printing the LP.
+Its minimum enters only the analysis. This proves
+Theorem~\ref{thm:resources}.
 
 \section{Verification and scope}\label{sec:verification}
 
-The \code{formal} directory uses Lean 4.35.0, with dependencies in
-\code{lake-manifest.json}. Start at \code{Candidate.lean}.
+Version 4 revises the exposition of Version 3. All formal and
+numerical checks reported here refer to the
+\href{https://github.com/LamKappa/research-results/tree/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation}{archived Version 3 materials}.
+The formal project uses Lean 4.35.0. In its \code{formal} directory,
+\code{lake-manifest.json} lists the dependencies and
+\code{Candidate.lean} is the entry point.
 
 \begin{itemize}
 \item In \code{R67.Input.Sparse}, the statement
@@ -5711,9 +5864,11 @@ properties. See also \code{Tempo.Report.whole},
 \code{R67.Input.Sparse.printed} and \code{R67.Input.Sparse.storage}.
 \end{itemize}
 
-The index in \code{verification/theorems.md} maps each claim to
-the relevant declarations. Checking that the statements match
-requires separate mathematical judgment.
+The \href{https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/theorems.md}{statement index}
+in \code{verification/theorems.md} maps the numbered claims to
+declarations. Its page and line references are to Version 3.
+Whether the formal statements express the mathematical claims
+requires separate judgment.
 
 
 \step{Finite data and replay}
@@ -5733,16 +5888,17 @@ The formal proof works from the literal inputs in
 proved by the table recursion.
 
 \step{Scope}
-The input has the typed form in Section~\ref{sec:time}. Text
-parsing, optimization of the printed LP and a physical source
-of randomness lie outside the claim. We give no benchmark of
-the full recursion. A proof about the program and its encoding
-does not certify the execution of other implementations.
-The deterministic bound uses the cost-dependent LP.
-The mean bound uses integer optimum.
+The programs take the typed inputs of Section~\ref{sec:time}.
+The bounds exclude text parsing, optimization of the printed LP
+and a physical source of randomness. We give no benchmark of the
+full recursion. The proof concerns these programs and their
+encodings and does not certify other implementations.
+The deterministic guarantee uses the cost-dependent LP.
+The sampling mean uses the integer optimum.
 
-\step{Checks performed}
-The project was built with Lean 4.35.0. The 9,420 recorded
+\step{Checks recorded for Version 3}
+The \href{https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification.md}{verification record}
+reports a build with Lean 4.35.0. The 9,420 recorded
 queries about transitive axioms give only subsets of
 \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 The queries include definitions and projections as well as
@@ -5786,7 +5942,7 @@ He initiated parallel work on stronger relaxations, brought
 intermediate results back into the investigation and requested
 formalization.
 
-In developing this version, Xu requested a structural improvement
+In developing Version 3, Xu requested a structural improvement
 for general instances and suggested comparing recent work on
 Steiner tree. He asked for a formal account of the resulting
 algorithm and bounds.
@@ -5794,7 +5950,7 @@ algorithm and bounds.
 \step{AI contributions and review}
 AI systems, including OpenAI Codex, developed the algorithms,
 proofs and finite certificates, built the Lean formalization
-and drafted the manuscript. Their work for this version includes
+and drafted the manuscript. Their work for Version 3 includes
 the bounded-rank search, the common measurement, the receipts
 for earlier labels, the price response and the computation
 and size bounds. The verification record distinguishes the
@@ -5803,24 +5959,26 @@ and arithmetic checks. AI reviewers can share blind spots.
 Xu examined particular mathematical arguments. No human review
 of the entire proof, peer review or priority is claimed.
 
-\step{Layout credit}
-The typography adapts the
-\href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{\code{steiner-forests/paper/v1} layout}
-from \code{LamKappa/research-results}, supplied under
+\step{Attribution and revisions}
+The typography of Version 3 drew on the
+\href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{earlier AI-generated manuscript}
+(\code{steiner-forests/paper/v1}) in the repository
+\code{LamKappa/research-results} under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
-The title, text, mathematics, figures, references and metadata
-were replaced. Several arguments, figures and parts of the text
-are adapted from version 2 of the present work~\cite{prior},
-also under CC BY 4.0. Sections~\ref{sec:lift},
-\ref{sec:auction}--\ref{sec:refunds} and
-\ref{sec:rates}--\ref{sec:balance} give the main changes.
-See the accompanying rights notice.
+Version 3 replaced the title, text, mathematics, figures, references and
+metadata. Several arguments, figures and passages were adapted
+from Version 2 of this work~\cite{prior}, also under CC BY 4.0.
+The principal mathematical changes from Version 2 to Version 3
+appear in Sections~\ref{sec:lift}, \ref{sec:auction}--\ref{sec:refunds}
+and~\ref{sec:rates}--\ref{sec:balance}. This edition revises the
+English text and typography of Version 3 under the same license.
+See the \href{https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/LICENSE.md}{rights notice}.
 
 \clearpage
 \begingroup
 \small
 \renewcommand{\refname}{References}
-\markright{References}
+\markboth{References}{References}
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{10}

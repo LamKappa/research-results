@@ -27,33 +27,33 @@
       "lemma": 21,
       "line": 104,
       "link": "lem:guard",
-      "page": 51,
+      "page": 54,
       "purpose": "Use at most three output coordinates and at most 25 times the pivot budget for names, simultaneously for all pairs of labels with the prescribed sum.",
-      "tex_line": 4005
+      "tex_line": 4125
     },
     "R67.Guard.audit_one_tree": {
       "lemma": 21,
       "line": 17,
       "link": "lem:guard",
-      "page": 51,
+      "page": 54,
       "purpose": "Compress the measurement after projection to the owner. All returned masks vanish outside the selected names of that owner. The double-crossing implication uses the same map.",
-      "tex_line": 4005
+      "tex_line": 4125
     },
     "R67.Market.audit_round": {
       "lemma": 2,
       "line": 191,
       "link": "lem:round",
-      "page": 6,
+      "page": 9,
       "purpose": "Sum all slots and apply the simultaneous estimator. The two final inequalities of the node are not hypotheses of this estimate.",
-      "tex_line": 509
+      "tex_line": 573
     },
     "R67.Market.audit_slot": {
       "lemma": 2,
       "line": 171,
       "link": "lem:round",
-      "page": 6,
+      "page": 9,
       "purpose": "Bound the physical cost of one rounded slot minus its net refund using just the individual refund cap and the residual estimate.",
-      "tex_line": 509
+      "tex_line": 573
     }
   },
   "edition": "f59839af981a6bfdfbded2585128d91835f075ae23369a7aefc569bb8868b8f0",

@@ -1,4 +1,27 @@
-# Verification of steiner-forests/approximation v3
+# Verification of A 1.67835-Approximation for Steiner Forest
+
+**AI research candidate · steiner-forests/approximation/v4 · 1 January 2027**
+
+The single-path sampler is compared in expectation with the integer optimum. The deterministic guarantee uses this paper’s LP. No human proof review is claimed.
+
+[Paper, version 4 (77 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `8561f1b07a52703e693daaf49305490adcff70ce835496b9a692341549028197` |
+| `paper.pdf` | `7bea1e9fb0b342301c3fe90e6d75a96f734324beca9b1fc4364e727ad903c01c` |
+
+## How to locate a proof
+
+[Theorems A, B and C](paper.pdf#page=5) keep the identifiers from v3. The [proof map](verification/theorems.md) uses those identifiers and directs readers to the 26 statements in the revised manuscript. Its [machine-readable index](verification/claims.json) uses the current page and TeX line numbers. The four [supplementary proofs](verification/bridges.json) refer to [Lemma 2](paper.tex#L573) and [Lemma 21](paper.tex#L4125). Their Lean locations are unchanged.
+
+The [original run record](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/replay.json) concerns v3. Its [local copy](verification/replay.json) retains the v3 paper, layout, claim-map hashes and all build results. Only the checksum for the supplementary index tracks the revised paper locations, as required by the unchanged [checker](verification/verify.py). The [original index](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/bridges.json) is still available.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
 
 **AI research candidate · v3 · 22 December 2026**
 
@@ -6,7 +29,7 @@ No human proof review is claimed for the complete manuscript. The [contribution 
 
 ## Scope by claim
 
-The [statement map](verification/theorems.md) links all three main theorems, three propositions and twenty lemmas to their proof locations. The [machine-readable map](verification/claims.json) includes 431 references to 388 distinct names. Four of these are structure fields. The map also cites the proofs constructing the relevant structures. Definitions and fields describe the interfaces. Each conclusion uses a chain of named statements.
+The [statement map](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/theorems.md) links all three main theorems, three propositions and twenty lemmas to their proof locations. The [machine-readable map](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/claims.json) includes 431 references to 388 distinct names. Four of these are structure fields. The map also cites the proofs constructing the relevant structures. Definitions and fields describe the interfaces. Each conclusion uses a chain of named statements.
 
 | Statement | Evidence and interpretation | Boundary |
 | --- | --- | --- |
@@ -20,30 +43,30 @@ For Lemma 2 the [universal estimator](formal/RP/SF167/UniformBound.lean#L44) use
 
 For Lemma 21, the [rank field](formal/RP/SF167/Designated.lean#L81) bounds the claim space. A separate [compression](formal/RP/SF167/Columns.lean#L13) bounds the number of output coordinates by the dimension of that space. It preserves every zero of the original map. The [measurement](formal/RP/SF167/Measurement.lean#L14) and [one-owner construction](formal/RP/SF167/OwnerShadow.lean#L54) use this property. In the latter the projection onto the owner's names comes before the restriction to the chosen coordinates. All other unit vectors therefore map to zero. The final [support bound](formal/RP/SF167/RankSupport.lean#L49) applies to this same choice, including the two-crossing implication.
 
-The [additional entry](formal/RP/SF167/PaperLinks.lean) gives the combined statements directly. For Lemma 2, see [one slot](formal/RP/SF167/PaperLinks.lean#L171) and [all slots](formal/RP/SF167/PaperLinks.lean#L191). For Lemma 21, see [the projected construction](formal/RP/SF167/PaperLinks.lean#L17) and [the common measurement](formal/RP/SF167/PaperLinks.lean#L104). These [four declarations](verification/bridges.json) are supplementary to the main statement map. The formal program uses rational computation. The paper also uses continuous descriptions of finite sums and box bounds. Where the domain of an auxiliary comparison can be enlarged to arbitrary real prices, the formal algorithm needs only its rational instances. The two real LP minima in A are stated explicitly.
+The [additional entry](formal/RP/SF167/PaperLinks.lean) gives the combined statements directly. For Lemma 2, see [one slot](formal/RP/SF167/PaperLinks.lean#L171) and [all slots](formal/RP/SF167/PaperLinks.lean#L191). For Lemma 21, see [the projected construction](formal/RP/SF167/PaperLinks.lean#L17) and [the common measurement](formal/RP/SF167/PaperLinks.lean#L104). These [four declarations](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/bridges.json) are supplementary to the main statement map. The formal program uses rational computation. The paper also uses continuous descriptions of finite sums and box bounds. Where the domain of an auxiliary comparison can be enlarged to arbitrary real prices, the formal algorithm needs only its rational instances. The two real LP minima in A are stated explicitly.
 
 ## Fixed files
 
 | Object | SHA-256 |
 | --- | --- |
-| [74-page paper](paper.pdf) | `71b3ad6e4490630248ff6652d7d5a07c7945456121ff9d8106b350549e9a23ac` |
-| [LaTeX](paper.tex) | `5392f2914a25641980a108e460bac148b23105ed600c473fd9379f9c91a6ef49` |
-| [Claim map](verification/claims.json) | `f5572b9255330df4f2f322c6da84fd0f0e05130fa5da1bf889ffe6d8de4ed242` |
+| [74-page paper](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/paper.pdf) | `71b3ad6e4490630248ff6652d7d5a07c7945456121ff9d8106b350549e9a23ac` |
+| [LaTeX](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/paper.tex) | `5392f2914a25641980a108e460bac148b23105ed600c473fd9379f9c91a6ef49` |
+| [Claim map](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/claims.json) | `f5572b9255330df4f2f322c6da84fd0f0e05130fa5da1bf889ffe6d8de4ed242` |
 | [Main proof inventory](verification/inputs.json) | `2c0cf77083284c90cfad549821ded6a947d51c4a5f60c7f645084ee45a4eac11` |
 | Main inventory relative to the formal directory | `b58adf86411053f3db4b9bde07aa99c4053a60d8857ae469f72b972661292a20` |
 | [Both proof entries](verification/edition.json) | `f59839af981a6bfdfbded2585128d91835f075ae23369a7aefc569bb8868b8f0` |
 | Both entries relative to the formal directory | `9b9d290f9e917661d2046da7fda487b438d901c4c21317493c61cb5ba2a804a7` |
 | [Numerical evidence](verification/rates.json) | `7067cae7f34ed803ba62b9d3db56d199dfa59cee980918ca6fc84d1e8968998e` |
 
-Each proof inventory is a sorted two-space-indented UTF-8 JSON object with one final newline. Each key starts with `formal/`. Each relative digest hashes sorted lines with the file digest, two spaces, the path without that prefix and a newline. The [payload inventory](SHA256.json) lists the other files including the evidence itself. It excludes its own digest and any repository-generated change log. Digests identify bytes. They do not prove correctness.
+Each proof inventory is a sorted two-space-indented UTF-8 JSON object with one final newline. Each key starts with `formal/`. Each relative digest hashes sorted lines with the file digest, two spaces, the path without that prefix and a newline. The [payload inventory](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/SHA256.json) lists the other files including the evidence itself. It excludes its own digest and any repository-generated change log. Digests identify bytes. They do not prove correctness.
 
-The [scope record](model.md) retains the sections on the instance, objective, lower bounds and information from [v2](https://github.com/LamKappa/research-results/blob/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation/model.md) byte for byte. The final section now describes the common computational model. The [results page](README.md#resource-bounds-in-v3) lists the bounds for each edition. The verification script pins the revised model checksum. The `receipt_reader` field in the [run record](verification/replay.json) identifies that script. The formal inputs, mathematical checks and recorded build and replay results are unchanged. A [source change list](verification/changes.json) distinguishes identical files, modified files and paths specific to v3.
+The [scope record](model.md) retains the sections on the instance, objective, lower bounds and information from [v2](https://github.com/LamKappa/research-results/blob/77fa7772679fcedd2fc99e06db03e2ba60dafd66/results/steiner-forests/approximation/model.md) byte for byte. The final section now describes the common computational model. The [results page](README.md#resource-bounds-in-v3) lists the bounds for each edition. The verification script pins the revised model checksum. The `receipt_reader` field in the [run record](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/replay.json) identifies that script. The formal inputs, mathematical checks and recorded build and replay results are unchanged. A [source change list](verification/changes.json) distinguishes identical files, modified files and paths specific to v3.
 
 ## Mathematical review
 
 The drafting AI checked the original formulation, final algorithm, proof dependencies, exact certificates and statement correspondence. A separate AI reader rederived the main interfaces, including growth and replay, the lifted graph, simultaneous refunds, shared physical paths, owner grouping, the LP, sampling and resource proofs. A second reader independently examined the new price response, the two-period payments and the continuous extension from the numerical data. Both reviewed the changes against the final TeX and PDF. Neither wrote the arguments under review.
 
-The reviews prompted clarifications about the owner already in a group at closure, the special measurement used for a double crossing, two cross-references, optional claims, vertex locations and working storage during the cycle scan. The second review compared all 26 numbered statements and 104 numbered equations across the manuscript revisions. Their mathematical content did not change. The [version-specific review summaries](verification/replay.json) distinguish the reviewed snapshots from independent formal replays. The readers used related AI systems and could share blind spots.
+The reviews prompted clarifications about the owner already in a group at closure, the special measurement used for a double crossing, two cross-references, optional claims, vertex locations and working storage during the cycle scan. The second review compared all 26 numbered statements and 104 numbered equations across the manuscript revisions. Their mathematical content did not change. The [version-specific review summaries](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/replay.json) distinguish the reviewed snapshots from independent formal replays. The readers used related AI systems and could share blind spots.
 
 ## Numerical verification
 
@@ -83,7 +106,7 @@ The source-side traversal of kernel constants and the Python traversal of the ex
 
 ### Independent project build
 
-The [run record](verification/replay.json) separates two entries. A third AI reader, independent of the proof implementation, started with zero compiled project modules and built all 1,372 modules of the main entry. The same reader checked the statements against the fixed manuscript and the inputs against the recorded dependency revisions. The build, live queries and selected type checks passed. All 1,372 compiled main-entry objects were byte-identical to those on the author side. The separate entry imports 627 of those modules. It was checked as an addition to the reader's own build. The main sources and configuration stayed byte-identical.
+The [run record](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/replay.json) separates two entries. A third AI reader, independent of the proof implementation, started with zero compiled project modules and built all 1,372 modules of the main entry. The same reader checked the statements against the fixed manuscript and the inputs against the recorded dependency revisions. The build, live queries and selected type checks passed. All 1,372 compiled main-entry objects were byte-identical to those on the author side. The separate entry imports 627 of those modules. It was checked as an addition to the reader's own build. The main sources and configuration stayed byte-identical.
 
 On the author side, the additional module was also compiled in a new workspace with its 627 imported project modules built from source. All 627 shared project objects matched byte for byte. For the extra module, a direct compiler call and the package build gave different object files. Repeating the compilation with and without the package name in the setup reproduced each file exactly. The exported proof terms and all four printed answers matched. The two stages used the same installed toolchain and precompiled public dependencies on the same machine. An offline path override supplied them locally with the original manifest. This evidence does not include rebuilding the compiler or public libraries from independently fetched sources.
 
@@ -97,7 +120,7 @@ The main paper reports 9,420 axiom queries. The additional module contributes fo
 | --- | --- | --- |
 | Compiled main entry | Lean's fresh import replay of `Candidate` | Accepted in a fresh kernel environment |
 | Main export | `leanchecker`, `leanchecker-paranoid`, `con-ron --verified` | Each accepted the file. The Rust checker reported 45,249 records. |
-| [Combination proofs](verification/bridges.json) | Check against the compiled imports, then replay the four-entry export with those three tools and the bundled Nanoda | Accepted. The file has 18,877 records and 20,081 declaration names. |
+| [Combination proofs](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/bridges.json) | Check against the compiled imports, then replay the four-entry export with those three tools and the bundled Nanoda | Accepted. The file has 18,877 records and 20,081 declaration names. |
 | Limited main export, 9,131 roots | Bundled Nanoda, with a larger stack | Accepted 42,200 declaration names. The two omitted dependency families are described below. |
 
 The separate four-entry export has SHA-256 `988262acbae0a1bce1218431d84ca16ae81bf193d6513236c7342cdac0932c40`. Its checkers read the same file. The two Lean variants share a kernel. The Rust implementations provide further checks but share the export step. The names in a dependency closure include library declarations. The statement map counts manuscript claims separately.
@@ -222,4 +245,4 @@ python3 -BI verification/dependencies.py replay/signature-export.log --nanoda-to
 
 ### Paper
 
-Build the [manuscript](paper.tex) with three passes of pdfLaTeX in a separate clean directory, following [the build notes](README.md#building-and-citing-the-paper). All figures are native TikZ. The source-side review covered every page at the supplied PDF digest, including dense equations and label positions. Fonts, line breaks and binary PDF bytes can depend on the TeX distribution. The [rights and attribution notice](LICENSE.md) identifies reused work.
+Build the [manuscript](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/paper.tex) with three passes of pdfLaTeX in a separate clean directory, following [the build notes](README.md#building-and-citing-the-paper). All figures are native TikZ. The source-side review covered every page at the supplied PDF digest, including dense equations and label positions. Fonts, line breaks and binary PDF bytes can depend on the TeX distribution. The [rights and attribution notice](LICENSE.md) identifies reused work.

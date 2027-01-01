@@ -22,7 +22,7 @@ The [scope note](integer-optimum/proof.md#scope-of-the-physical-comparison) clar
 
 ## Single-path sampling for prescribed pairs
 
-**[A 1.67835-Approximation for Steiner Forest](approximation/README.md)** · v3 · AI research candidate
+**[A 1.67835-Approximation for Steiner Forest](approximation/README.md)** · v4 · Paper v4 · AI research candidate
 
 **Single-path sampling.** On a feasible instance every seed returns a feasible forest. With a uniform seed, the expected cost is at most **1.67835** times the integer optimum. The earlier deterministic analysis uses a different cost-dependent LP. The two LPs have no established dominance relation. The 1.6563 analysis gives no new bound for this sampler. See [Theorem B](approximation/verification/theorems.md#thm-random) for the sampling argument and the [resource comparison](approximation/README.md#resource-bounds-in-v3) for the seed budget and recursion depth.
 
