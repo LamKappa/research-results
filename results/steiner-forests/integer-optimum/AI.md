@@ -22,7 +22,7 @@ The team also investigated chronological packing after reading [Correia's manusc
 
 Chang Xu proposed bringing the deterministic and LP guarantees together and requested verification of the resulting theorem. The revised proof keeps the original algorithm. AI systems developed the LP extension, supplied the new proofs and code, rewrote the article and prepared the verification records. This work included the mean before selecting a replay, the child subsets for a fixed refund vector, the support on the uncontracted graph and the sparse output proof. The [scope note](proof.md#scope-of-the-physical-comparison) distinguishes two clarifications of the earlier proof from the LP result.
 
-Chang Xu has reviewed and understood the main algorithmic framework. Some technical proof details developed with AI tools were verified through their Lean formalizations. Xu did not independently check them line by line. The scope of independent checks is described below.
+Chang Xu reviewed the algorithm and understands the ideas behind the forest construction. This describes his understanding of the overall method, without claiming the same depth of understanding for every proof step. The independent checks of the AI-developed arguments and their Lean formalizations are described below.
 
 ## Review boundary
 

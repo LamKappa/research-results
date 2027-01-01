@@ -56,4 +56,6 @@ For public corrections, [open an issue](https://github.com/LamKappa/research-res
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The human contributor has reviewed and understood the main idea of the integer convolution algorithm, without claiming a complete understanding of its analysis.
+
+AI tools contributed to the proofs. The [verification record](verification.md) explains what was formalized in Lean.

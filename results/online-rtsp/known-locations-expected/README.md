@@ -73,4 +73,6 @@ Suggested citation — *A Randomized 2.13-Competitive Algorithm for Closed Onlin
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. AI tools were used to develop technical proof details. The contributor did not independently check all of those details line by line. This result relies on a written proof and exact computational certificates. Lean formalization is incomplete. [Written proof and certificate checks](verification.md).
+**1 January 2027.** The human contributor has reviewed and understood the main ideas behind the randomized policy. This does not imply complete understanding of its analysis or the certificate calculations.
+
+AI tools helped develop the argument. The evidence is a written proof and exact computational certificates. Lean formalization is incomplete. See the [verification record](verification.md).

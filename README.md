@@ -141,7 +141,7 @@ For total length $L$ and width parameter $B$ covering input and address lengths,
 
 ## Verification and credit
 
-**Human review.** As of 1 January 2027, the human contributor has reviewed and understood the main algorithmic framework or construction of each listed result. Each entry describes the scope of human review, AI assistance and formal verification.
+**Human review.** As of 1 January 2027, the human contributor has reviewed and understood the main approach or construction in each paper. The depth of understanding can vary across arguments. Each result links to the relevant proof and verification record.
 
 These are AI research candidates curated by LamKappa. Contributions vary by paper. Each record separates the mathematical argument, formal coverage and independent checks. No complete human proof review, peer review or priority is claimed. A model run alone cannot establish correctness, originality or the difficulty of a problem.
 

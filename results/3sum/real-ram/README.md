@@ -53,4 +53,6 @@ OpenAI models working through Codex developed the proofs and prepared the manusc
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** For 3SUM on the additive Real RAM, the human contributor has reviewed and understood the overall algorithmic approach. A complete understanding of the analysis is not claimed.
+
+AI tools helped develop the proofs. See the [formal model and verification limits](verification.md).

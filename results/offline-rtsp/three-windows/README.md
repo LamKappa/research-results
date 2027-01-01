@@ -67,4 +67,6 @@ Chang Xu (LamKappa) maintains this release. [AI contribution and review](AI.md) 
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The human contributor has reviewed the three-window method and understands how the offline algorithm works. This does not imply an understanding of every step in the proof.
+
+For the AI-assisted proofs and their formal coverage, see the [Lean verification record](verification.md).

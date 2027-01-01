@@ -55,4 +55,6 @@ Cite *A Cost-Dependent LP Bound for the 1.6563-Approximation to Steiner Forest*,
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The human contributor has reviewed the Steiner Forest algorithm and understands the main ideas of the LP comparison, without claiming to understand all the technical details.
+
+AI systems developed the technical proofs. See the [scope of formal verification](verification.md).

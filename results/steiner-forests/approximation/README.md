@@ -68,4 +68,6 @@ Chang Xu maintains this release through the LamKappa account. See the [license t
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The human contributor has reviewed and understood the framework behind the single-path sampler and the deterministic algorithm. This does not imply a complete understanding of either proof.
+
+The [Lean evidence](verification.md) distinguishes the two guarantees developed with AI assistance.

@@ -48,4 +48,6 @@ Original text, figures, TeX and data use CC BY 4.0. Original Lean and code use A
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** In the setting where locations become known at release, the human contributor has reviewed and understood the routing strategy, without claiming to understand every step of its analysis.
+
+AI tools contributed to the analysis and formalization. See [what Lean checks](verification.md).

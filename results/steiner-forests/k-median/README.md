@@ -40,4 +40,6 @@ For public corrections, [open an issue](https://github.com/LamKappa/research-res
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Lean coverage in the joint paper](../paper/verification.md).
+**1 January 2027.** The human contributor’s review covered the main approach to connection and opening costs under a facility budget. The contributor understands this framework without claiming to understand every technical detail.
+
+The argument was developed with AI assistance. See the [joint paper’s Lean coverage of F1 and F2](../paper/verification.md).

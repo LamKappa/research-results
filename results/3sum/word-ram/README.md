@@ -44,4 +44,6 @@ pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-err
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The human contributor reviewed the design of the all-target Word RAM algorithms and understands their main ideas. No claim is made that this understanding extends to every technical detail.
+
+The [verification record](verification.md) describes the Lean checks on the AI-developed arguments.

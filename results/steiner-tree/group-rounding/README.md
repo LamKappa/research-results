@@ -59,4 +59,6 @@ The [first edition](https://github.com/LamKappa/research-results/tree/steiner-tr
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The human contributor has reviewed and understood the group-rounding approach to Steiner Tree. This statement concerns the overall algorithm and does not imply complete understanding of the 23/18 analysis.
+
+AI tools contributed to the proof and its formalization. See the [statement map and verification limits](verification.md).

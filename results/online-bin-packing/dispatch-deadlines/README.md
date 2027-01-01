@@ -94,4 +94,6 @@ Report ordinary mathematical, citation or reproduction errors via [GitHub Issues
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** For packing with dispatch deadlines, the human contributor has reviewed the approach to analyzing the online rules and understands the main ideas. No claim is made about understanding every technical step.
+
+AI tools were used in developing the proofs. See the [checks for the individual results](verification.md).

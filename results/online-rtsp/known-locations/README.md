@@ -76,4 +76,6 @@ Chang Xu (LamKappa) maintains this release. [AI contribution and review](AI.md) 
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The human contributor reviewed the deterministic policy for known locations and understands its design. This does not imply a full understanding of the competitive analysis.
+
+The proof was developed with AI assistance. See the [Lean statements and checks](verification.md).

@@ -4,7 +4,7 @@
 
 [Paper](paper.pdf) · [Theorem in Lean](formal/RP/SF165LP/Result.lean#L44-L57) · [Build instructions](formal/README.md) · [Numerical replay](numbers/README.md) · [Source and license notices](LICENSE.md)
 
-No human proof review is claimed for the manuscript as a whole. Chang Xu reviewed and understood the main algorithmic framework. He did not independently check every technical argument line by line. The [contribution statement](AI.md) describes the roles of AI systems and the scope of the checks. The paper has not undergone peer review.
+No human proof review is claimed for the manuscript as a whole. Chang Xu has reviewed and understood the overall algorithm. His understanding of individual technical arguments may vary. The [contribution statement](AI.md) describes the roles of AI systems and the scope of the checks. The paper has not undergone peer review.
 
 ## Theorem 1.1
 

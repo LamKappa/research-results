@@ -68,4 +68,6 @@ The original text, documentation, figures and LaTeX source are offered under [CC
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** For both budget models, the human contributor reviewed the witness-exchange approach and understands the central idea. This does not imply that every detail of the proofs is understood.
+
+The proofs were developed with AI tools. See [formal coverage of K1, K2, F1 and F2](verification.md).

@@ -41,4 +41,6 @@ Chang Xu maintains this release through the LamKappa account. See the [license t
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main construction behind the exchange lower bound. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The human contributor has reviewed and understood the main construction behind the exchange lower bound. This statement does not imply an understanding of every detail of the argument.
+
+AI tools helped develop the proof. The [verification record](verification.md) links the construction to its Lean statements.

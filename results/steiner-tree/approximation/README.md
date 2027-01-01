@@ -104,4 +104,6 @@ Original text, figures and TeX source are under CC BY 4.0. Original code and con
 
 ## Human review and AI use
 
-**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
+**1 January 2027.** The algorithmic framework for the 1.385 guarantee has been reviewed and understood by the human contributor. No claim is made about understanding every detail of the partition LP argument.
+
+The [verification record](verification.md) explains how the AI-assisted argument relates to the Lean proofs.
