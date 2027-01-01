@@ -1,14 +1,33 @@
-# A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations
+# Verification of A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations
+
+**AI research candidate · online-rtsp/known-locations/v2 · 1 January 2027**
+
+The competitive guarantee is deterministic, with locations known in advance. No human proof review is claimed.
+
+[Paper, version 2 (57 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/ce029784e2efebfb5118b05ed28d7cecb7ed66de/results/online-rtsp/known-locations/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `6a567335f13c187fb913a2d0236784e99eb74729d278abf27622a95de9b25f48` |
+| `paper.pdf` | `b9e2f73dabaa114bde0a30a0e209de8725d751912d2b26c4adae950a7e800c9a` |
+
+[T1, Theorem 1.1](paper.tex#L182) appears on page 5. The original five lemmas are now [2.1](paper.tex#L447), [4.1](paper.tex#L790), [5.1](paper.tex#L923), [7.1](paper.tex#L1295) and [9.1](paper.tex#L1797). The [full controller](paper.tex#L2901) and its [bit cost](paper.tex#L3048) appear on pages 42–47. Appendices [A](paper.tex#L3309), [B](paper.tex#L3608) and [C](paper.tex#L3777) start on pages 48, 51 and 54. The [proof map](proof-map.md) retains the original numbering and uses the previous source for those positions.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/ce029784e2efebfb5118b05ed28d7cecb7ed66de/results/online-rtsp/known-locations/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
 
 **Verification · online-rtsp/known-locations/v1 · AI research candidate · 23 December 2026**
 
 T1 is a deterministic, per-instance guarantee for closed Online Release-Time TSP (RTSP) with known locations, release times revealed online, and known nonpreemptive service times including zero. All labels and rational symmetric distances are known initially. One polynomial bit machine implements the policy. Locations first disclosed at release are outside the theorem. **No human proof review is claimed.**
 
-[PDF](paper.pdf) · [Source](paper.tex) · [Model](model.md) · [Proof map and lemmas](proof-map.md) · [Restoration guide](certificates/README.md) · [Machine-readable evidence](evidence/checks.json)
+[PDF](https://github.com/LamKappa/research-results/blob/ce029784e2efebfb5118b05ed28d7cecb7ed66de/results/online-rtsp/known-locations/paper.pdf) · [Source](https://github.com/LamKappa/research-results/blob/ce029784e2efebfb5118b05ed28d7cecb7ed66de/results/online-rtsp/known-locations/paper.tex) · [Model](model.md) · [Proof map and lemmas](proof-map.md) · [Restoration guide](certificates/README.md) · [Machine-readable evidence](evidence/checks.json)
 
 ## Claim and definitions
 
-The only result asserted here is [T1 on page 1](paper.tex#L155), with completion at most $219/100$ times the true offline optimum on each original instance. The comparison has no additive term. Section 14 gives the full algorithm and ratio. Section 15 accounts for the same run's bit cost. The five lemmas and Appendices A–C are supporting steps with their own stated hypotheses.
+The only result asserted here is [T1 on page 1](https://github.com/LamKappa/research-results/blob/ce029784e2efebfb5118b05ed28d7cecb7ed66de/results/online-rtsp/known-locations/paper.tex#L155), with completion at most $219/100$ times the true offline optimum on each original instance. The comparison has no additive term. Section 14 gives the full algorithm and ratio. Section 15 accounts for the same run's bit cost. The five lemmas and Appendices A–C are supporting steps with their own stated hypotheses.
 
 | In the `OnlineRTSP` namespace | What the entry does |
 | --- | --- |

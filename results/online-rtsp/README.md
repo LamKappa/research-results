@@ -1,6 +1,6 @@
 # Online TSP with known locations
 
-**[A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations](known-locations/README.md)** · v1 · AI research candidate
+**[A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations](known-locations/README.md)** · v2 · Paper v2 · AI research candidate
 
 [Paper (PDF)](known-locations/paper.pdf) · [LaTeX](known-locations/paper.tex) · [Model](known-locations/model.md) · [Lean theorem](known-locations/formal/Candidate/SealD.lean#L9) · [Reproduction and checks](known-locations/verification.md) · [Contributions](known-locations/AI.md) · [History](known-locations/CHANGELOG.md)
 

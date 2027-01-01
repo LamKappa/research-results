@@ -1,10 +1,12 @@
 # A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations
 
-**online-rtsp/known-locations · v1 · AI research candidate**
+**AI research candidate · online-rtsp/known-locations/v2 · Manuscript version 2 · 1 January 2027**
 
 We study **closed Online Release-Time TSP (RTSP)** with **known locations**, release times revealed online, and **known nonpreemptive service times**, including zero. The customer labels and symmetric distances are also known at time zero. T1 gives a **deterministic 2.19-competitive** policy on every rational instance. The same bit machine produces the feasible run in polynomial time. Locations disclosed only on release are outside this model.
 
-[Paper · 51 pages](paper.pdf) · [TeX](paper.tex) · [Model](model.md) · [Proof map](proof-map.md) · [Verification](verification.md)
+This revision changes the exposition only. The [previous text](https://github.com/LamKappa/research-results/blob/ce029784e2efebfb5118b05ed28d7cecb7ed66de/results/online-rtsp/known-locations/paper.pdf) and the [verification record](verification.md) distinguish the manuscript and evidence versions.
+
+[Paper · 57 pages](paper.pdf) · [TeX](paper.tex) · [Model](model.md) · [Original proof map](proof-map.md) · [Verification](verification.md)
 
 **Lean entry points**  
 [Fixed policy and execution](formal/Candidate/SealD.lean#L7) · [Existence theorem](formal/Candidate/SealD.lean#L12) · [Exact run statement](formal/Candidate/MeaningD.lean#L41) · [Restore and build](certificates/README.md) · [Check summary](evidence/checks.json)
@@ -54,20 +56,20 @@ Specify `+Candidate`. The default Lake target is `Research`. The [verification r
 
 ## Building and citing the paper
 
-Only `paper.tex` is needed to typeset the paper. The four figures are drawn in TikZ. Use pdfLaTeX with a full TeX Live 2026 installation, including the New PX and New TX fonts, English Babel, microtype, AMS math and theorem support, geometry, enumitem, booktabs, caption, fancyhdr, TikZ, titlesec and hyperref. From a new directory containing just that source, run
+The [TeX source](paper.tex) is self-contained. Use pdfLaTeX with Latin Modern and the packages listed in the preamble. Compile in a clean directory until the references are stable.
 
 ```sh
-export SOURCE_DATE_EPOCH=1797984000 TZ=UTC
+export SOURCE_DATE_EPOCH=1798761600 TZ=UTC
 for pass in 1 2 3
 do
   pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error -recorder paper.tex || exit 1
 done
 ```
 
-The reference build has 51 A4 pages. Other TeX and font versions can change the bytes and line breaks.
+The reference build has 57 A4 pages. Other TeX and font versions can change the bytes and line breaks.
 
 **Suggested citation**
 
-> *A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations*. AI research candidate, version 1, 23 December 2026. Tag `online-rtsp/known-locations/v1`, Theorem T1.
+> *A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub online-rtsp/known-locations/v2](https://github.com/LamKappa/research-results/tree/online-rtsp/known-locations/v2/results/online-rtsp/known-locations). Theorem T1.
 
 Chang Xu (LamKappa) maintains this release. [AI contribution and review](AI.md) · [Rights and attribution](LICENSE.md). Original text, figures and data use CC BY 4.0 to the extent rights are held. Original Lean and supporting programs use Apache-2.0. No human proof review is claimed. To report an error, use the repository issue tracker with the version, the first disputed step and a minimal non-sensitive example.
