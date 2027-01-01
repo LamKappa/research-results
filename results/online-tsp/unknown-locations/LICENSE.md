@@ -17,6 +17,6 @@ For the CC BY 4.0 material, credit the work by title, version and the credit lin
 
 ## Adaptation and third-party notices
 
-The layout adapts the research-results typesetting reference from the steiner-forests paper, version 1, published by LamKappa under CC BY 4.0. The title, running heads, metadata, theorem environments, figures and mathematical text were changed. The [source notice](paper.tex#L1) and Section 11 of the [paper](paper.pdf) identify the exact original revision and license.
+The layout adapts the research-results typesetting reference from the steiner-forests paper, version 1, published by LamKappa under CC BY 4.0. The title, running heads, metadata, theorem environments, figures and mathematical text were changed. The [source notice](https://github.com/LamKappa/research-results/blob/44c133a609d4d4c7e99d57483333e61a4191921b/results/online-tsp/unknown-locations/paper.tex#L1) and Section 11 of the [paper](paper.pdf) identify the exact original revision and license.
 
 The proofs reuse project implementations of static routing, matching and bit computation. Their adaptation to the disclosed metric and event protocols is described in the [technical history](research/route.md). Scholarly works cited in the paper, tools and third-party materials retain their own terms. No external Lean library or TeX distribution is redistributed as part of this entry. These notices do not assert exclusive rights over facts, mathematical ideas or third-party works.

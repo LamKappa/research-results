@@ -1,112 +1,127 @@
-% Layout adapted from the CC BY 4.0 research-results reference manuscript,
+% A 5/2-Competitive Algorithm for Closed Online TSP with Unknown Locations
+% AI-generated research manuscript. Version 2 revises the exposition and
+% typesetting of the first public manuscript (Version 1, 23 December 2026).
+% https://github.com/LamKappa/research-results/tree/44c133a609d4d4c7e99d57483333e61a4191921b/results/online-tsp/unknown-locations
+% Original text, figures and typesetting: CC BY 4.0.
+% https://creativecommons.org/licenses/by/4.0/
+% Version 1 layout attribution: LamKappa, research-results, steiner-forests,
+% version 1, CC BY 4.0. Headers, metadata, theorem environments and content
+% were changed in that adaptation. Version 2 uses a new layout and redraws
+% both figures. Original reference for the earlier adaptation:
 % https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
-% https://creativecommons.org/licenses/by/4.0/ . Changed headers, metadata, theorem environments and content.
-% Build with three runs of pdfLaTeX.
+% Run pdflatex -no-shell-escape paper.tex three times.
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
-            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm}
-% All figures are native TikZ. No external conversion is needed.
 \newcommand{\DoNotLoadEpstopdf}{}
-\usepackage{newpxtext,newpxmath}
-\usepackage{microtype}
-\linespread{1.025}
-\usepackage{enumitem,booktabs,caption,fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
-\usepackage{titlesec}
-\definecolor{ink}{HTML}{153F54}
-\definecolor{sea}{HTML}{00695F}
-\definecolor{rust}{HTML}{A33A27}
-\definecolor{slate}{HTML}{485761}
-\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
-            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={A 5/2-Competitive Algorithm for Closed Online TSP with Unknown Locations},
-  pdfauthor={AI-generated research manuscript},
-  pdfsubject={Deterministic competitive analysis for point requests in a symmetric metric},
-  pdfkeywords={online traveling salesman problem, OLTSP, closed online TSP, unknown locations, SmartStart, service priority, bit complexity}}
-\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
-\ifdefined\pdftrailerid \pdftrailerid{} \fi
-\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
-\input{glyphtounicode}
-\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[headheight=14pt,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,booktabs,array,longtable}
+\usepackage{needspace,fancyhdr,xcolor}
+\usepackage{tikz,float}
+\usepackage[unicode]{hyperref}
+\hypersetup{hidelinks}
+\hypersetup{bookmarksnumbered,pdfdisplaydoctitle}
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Closed online TSP with unknown locations}
-\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\renewcommand{\subsectionmark}[1]{}
-\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
-\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
-  justification=justified,singlelinecheck=false,skip=6pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .2pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{4pt}
-\emergencystretch=1em
-\widowpenalty=10000
-\clubpenalty=10000
-\displaywidowpenalty=10000
-\raggedbottom
-\newtheorem{lemma}{Lemma}
-\newtheorem{theorem}{Theorem}
-\newcommand{\OPT}{\mathrm{OPT}}
-\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
-\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\begin{document}
-\thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries A 5/2-Competitive Algorithm for\\[3pt]
-Closed Online TSP with Unknown Locations\par}
-\vspace{10pt}
-{\large AI-generated research manuscript\par}
-\vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 1
- \enspace$\cdot$\enspace 23 December 2026\par}
-\end{center}
+\newcommand{\runningtitle}{Closed online TSP with unknown locations}
+\fancyhead[L]{\small\runningtitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
 
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{
+  pdftitle={A 5/2-Competitive Algorithm for Closed Online TSP with Unknown Locations},
+  pdfauthor={AI-generated research manuscript},
+  pdfsubject={Deterministic competitive analysis for point requests in a symmetric metric. Version 2, 1 January 2027. AI research candidate.},
+  pdfkeywords={online traveling salesman problem, OLTSP, closed online TSP, unknown locations, SmartStart, service priority, bit complexity}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfgentounicode=1
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\newcommand{\OPT}{\mathrm{OPT}}
+% Preserve named PDF destinations from the first public edition.
+\newcommand{\oldanchor}[1]{\pdfdest name {#1} xyz\relax}
+\newcommand{\lead}[1]{\par\Needspace{3\baselineskip}\noindent\textbf{#1.}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\original}[2]{\href{https://github.com/LamKappa/research-results/blob/44c133a609d4d4c7e99d57483333e61a4191921b/results/online-tsp/unknown-locations/#1}{#2}}
+
+\title{A 5/2-Competitive Algorithm for\\
+Closed Online TSP with Unknown Locations}
+\author{AI-generated research manuscript\\AI research candidate}
+\date{Version 2, text revised 1 January 2027\\
+      Version 1 (first public release), 23 December 2026}
+\begin{document}
+\maketitle
 \begin{abstract}
-For closed online TSP with unknown locations we give a deterministic
-$5/2$-competitive algorithm of polynomial total bit complexity on
-arbitrary finite inputs. Each point is disclosed at release. The
-server receives no prediction or end signal. We convert a static
-metric TSP approximation of fixed rational ratio $\rho$ into an online guarantee of
-$1+\rho$ by comparing the last batch with an open suffix of the offline
-route. On two-batch inputs, suppose a policy with readable service
-orders must give the time-zero batch priority if the second batch
-arrives after departure. For this class the online infimum equals
-one plus the static infimum. If the input has at most two distinct
-release times, a checkpoint at which the server can mix the remaining
-requests gives a competitive ratio of $29/12$.
+In closed online TSP with unknown locations, the server learns each
+request's location and release time together at release. It receives no
+prediction or end signal and must return to the depot. We give a deterministic
+$5/2$-competitive algorithm with polynomial total bit complexity on every
+finite input. The offline server can reach a new customer before release.
+Even so, the part of its route from the first service of a batch to the
+final return spans a tree on the batch and the depot. Given a deterministic
+polynomial-time static metric TSP approximation of fixed rational
+ratio $\rho\ge1$, we take the shorter of its tour and a Prim insertion
+tour. With timed departures this gives an online ratio of $1+\rho$.
+For a class of deterministic polynomial-time policies with readable service orders,
+the online infimum equals one plus the static infimum. On two-batch
+inputs starting at time zero, the class requires all initial services
+to come first if the server was away from the depot before the second
+release. When at most two distinct release times are promised and all
+requests at each time arrive in one packet, a checkpoint that permits
+mixing the remaining requests gives a ratio of $29/12$.
 \end{abstract}
 
-\section{The problem and the guarantees}
-A unit-speed server starts at a depot $o$ at time zero. A finite sequence
-of requests arrives over time. At a release the server learns the new
-location through its distances to the depot and all previously revealed
-locations. Distances are consistent with a symmetric metric. Neither
-the number of requests nor any future request location or release time
-is supplied in advance. Service is instantaneous, at the requested
-location and at or after release. Passing through a location does not
-force service. The server may wait and must return to $o$.
+\clearpage
+\tableofcontents
+\clearpage
 
-Write $A$ for the completion time, including the final return, and
-$C=\OPT$ for the minimum completion time of a server that knows the
-whole instance and may travel before releases. Times and distances are nonnegative
-rationals encoded in binary. Computation is charged separately from
-travel in the event model of Section~\ref{sec:bits}.
+\section{The cost of returning to the depot}\label{intro}
 
+Suppose a new request arrives while the server is away from the depot.
+The online server may need a second round trip just for this request.
+An offline server can already be at the new site at release, with only
+the journey home left to make.
+
+In the closed online traveling salesman problem (OLTSP) studied here,
+a unit-speed server starts at the depot $o$ at time zero. A finite sequence
+of requests arrives in order of release. The server has no advance map,
+request count, size bound or information about future locations or times.
+At release, it learns a request's time and its distances to $o$ and all
+earlier requests in a symmetric metric. The server may wait. It must
+serve each request once at its site at or after release and return to $o$.
+Service is an explicit, instantaneous, nonpreemptive action. Passing a
+site need not serve a request there.
+
+Let $A$ be the online completion time through the final return and
+$C=\OPT$ the minimum such time with full information and travel allowed
+before releases. Times and distances are nonnegative rationals encoded in binary.
+Section~\ref{sec:bits} specifies the bit costs, charged separately from
+elapsed physical time.
+
+\Needspace{7\baselineskip}
+\oldanchor{theorem.1}
 \begin{theorem}\label{general}
 For the closed online traveling salesman problem (OLTSP) with unknown
 request locations, there is a deterministic online algorithm of
@@ -114,6 +129,8 @@ polynomial total bit complexity satisfying $2A\le 5C$ on every finite
 input.
 \end{theorem}
 
+\Needspace{7\baselineskip}
+\oldanchor{theorem.2}
 \begin{theorem}\label{transfer}
 Fix a rational $\rho\ge1$. Given a deterministic polynomial-bit-time
 $\rho$-approximation for static symmetric metric TSP, there exists a
@@ -121,257 +138,307 @@ deterministic polynomial-bit-time online algorithm in the same model
 satisfying $A\le(1+\rho)C$ on every finite input.
 \end{theorem}
 
-The inequalities have no additive term. Empty inputs have cost zero.
-The same bounds apply to every realized finite sequence when arrivals
-depend on the server's past actions.
+Both bounds are absolute and hold on each realized finite input, even
+when arrivals depend on past actions. The empty input costs zero.
 
-\step{Why a second route helps}
-The last batch can become known while the server is away. The offline
-server can already be at its first customer when the batch appears.
-Charging a new round trip to the time that remains would count an
-outward journey that the offline server may have completed earlier.
-We use a spanning tree to capture precisely the one-way information
-still available. The online server keeps its freedom to choose the
-shorter of two closed routes.
+For point requests at $\rho=3/2$, the reported SmartStart bound is
+\mbox{$(7+\sqrt{13})/4$} (Section~\ref{comparison}).
+Theorem~\ref{general} keeps the classical static guarantee of $3/2$.
+The key to the online bound is the cost of the last trip when the
+preceding trip ends late.
 
-\step{Two further questions}
-Sections~5--8 ask what is lost by serving the old batch first after
-departure. Sections~9--10 show how to exploit the freedom to change
-service order when there are at most two release times.
+\lead{Two bounds on one trip}
+A last trip of length at most $\rho C$ suffices if it starts by $C$.
+For an immediate departure upon return, let $s$ be the start of the
+preceding trip. All requests in the final batch were released after $s$.
+The offline path from its first service in that batch to $o$ spans a
+tree of weight at most $C-s$. The cheaper of the static tour and the insertion tour
+costs at most $\rho C$ and at most $2(C-s)$. The waiting rule bounds
+the preceding return by $(1+\rho)s$.
 
-\newpage
-\section{One batch, two comparisons}
+Sections~\ref{model}--\ref{infimum} examine the cost of giving earlier
+requests priority after departure. Sections~\ref{checkpoint}--\ref{cases}
+exploit the freedom to mix batches when there are at most two release times.
 
-A batch $B$ consists of the outstanding labels selected at a departure.
-Let $H(B)$ be the shortest static tour of their sites and the depot.
-Write $W(B)$ for the weight of a minimum spanning tree on the same
-points. Distinct labels may have distance zero. In particular, labels
-at the depot are allowed. We include the depot as a vertex. A site tree extends to
-all labels by zero edges. Merging labels at each site and deleting
-cycles converts any label tree back without increasing its weight.
+\section{Choosing a route for one batch}\label{batch}
 
-\subsection{Constructing the two candidates}
-For the first candidate, retain one representative of each distinct
-nondepot site. Run the static algorithm on their distance matrix with
-the depot first. Replace each representative by its labels and insert
-depot labels at the beginning. Inserting a label at distance zero
-preserves the tour length by the triangle inequality. The static call
-may return an empty order on the one-vertex matrix. Its resulting
-closed route on the batch costs at most $\rho H(B)$.
+Let $B$ be a batch of outstanding request labels. Write $H(B)$ for the
+minimum length of a static closed tour through their sites and $o$, and
+$W(B)$ for the weight of a minimum spanning tree on the same points.
+Distinct labels, including labels at $o$, can be at distance zero.
+We can work with either sites or labels when computing these costs.
+A site tree extends to the labels by zero edges. Conversely, identifying
+labels at each site and deleting cycles yields a site tree of no greater
+weight. A tour can likewise visit all labels of a site consecutively
+at no additional cost.
 
-The second candidate starts with the depot alone. From the current
-vertices and the unvisited labels, choose a shortest edge $ux$ with $u$
-already in the route and $x$ unvisited. Insert $x$ immediately after $u$.
-Use a fixed ordering to break ties. If $v$ follows $u$, including the
-closing step to the depot, the increase is at most
+\Needspace{9\baselineskip}
+\subsection{A static tour and an insertion tour}
+
+For the first candidate, keep one representative of each distinct
+nondepot site. Give the static algorithm the matrix of these sites and
+the depot, with the depot first. Expand each representative in the
+returned order to all its labels and put the depot labels first.
+A matrix with just the depot gives an empty nondepot order. Since two
+labels at distance zero have equal distances to every other site, the
+expanded route costs at most $\rho H(B)$.
+
+For the second candidate, start with $o$ alone. At each step take a
+shortest edge $ux$ from a vertex $u$ already in the route to an
+unvisited label $x$, breaking ties in a fixed order. Insert $x$ just
+after $u$. If $v$ follows $u$, possibly on the closing step to $o$,
+the change in length satisfies
 \[
                  d(u,x)+d(x,v)-d(u,v)\le 2d(u,x).
 \]
-The chosen edges form a Prim tree. Indeed, given a minimum spanning
-tree containing the choices so far, adding the next edge if absent
-creates a cycle. A second edge of the cycle crosses the same cut.
-Replacing it preserves minimality and all earlier choices. This argument
-allows zero distances. Thus the second candidate costs at most $2W(B)$.
-The algorithm takes the shorter route, preferring the first in a tie.
+The insertion edges form a Prim tree. To see this, maintain a minimum
+spanning tree containing all edges chosen so far. If it lacks $ux$,
+adding $ux$ creates a cycle with another edge crossing the same cut.
+That edge cannot be an earlier choice, since both ends of every earlier
+edge are already in the route. Replacing it by $ux$ preserves minimality,
+even with zero distances. Summing the insertion costs gives $2W(B)$
+as an upper bound.
 
+Choose the shorter route, preferring the first in a tie. The algorithm
+can compare the actual lengths without knowing $H(B)$.
+
+\Needspace{7\baselineskip}
+\oldanchor{lemma.1}
 \begin{lemma}\label{lem:two}
 The selected route of length $L(B)$ satisfies
-\[
-         L(B)\le \rho H(B),\qquad L(B)\le 2W(B).                 \tag{1}
-\]
+\oldanchor{equation.1}\oldanchor{AMS.1}
+\begin{equation}\label{choice}
+         L(B)\le \rho H(B),\qquad L(B)\le 2W(B).
+\end{equation}
 If all members of a nonempty batch are released at or after $s$, then
-\[
-         H(B)\le C,\qquad W(B)\le C-s.                          \tag{2}
-\]
+\oldanchor{equation.2}\oldanchor{AMS.2}
+\begin{equation}\label{suffix}
+         H(B)\le C,\qquad W(B)\le C-s.
+\end{equation}
 \end{lemma}
+
 \begin{proof}
-The candidate comparison proves (1). Shortcut the entire offline
-itinerary to the batch and the depot for the first bound in (2).
-For the second, let $u$ be the first time the offline server actually
-serves a member of $B$. Then $u\ge s$. Retain the service of every
-member of $B$ on the suffix starting at $u$, and retain the final depot.
-The resulting open path spans the required points and costs at most
-$C-u$. Its first vertex can be a customer. No outbound depot leg is
-needed to bound the tree.
+Each candidate bounds the length of the selected route, giving~\eqref{choice}.
+Shortcut an optimal offline itinerary to the services in $B$, keeping the
+initial and final depot, to get $H(B)\le C$.
+
+For the tree bound, let $u$ be the time of the first actual offline
+service in $B$. A visit before release cannot count as this service,
+so $u\ge s$. On the suffix starting at that service, retain all services
+in $B$ and the final depot. The resulting path has length at most $C-u$
+and spans all required vertices. Its first vertex can be a customer.
+Thus $W(B)\le C-u\le C-s$ without charging an outward leg.
 \end{proof}
 
-\subsection{Instantiating the static algorithm}
-For Theorem~1 we use Christofides' algorithm~\cite{chr}. Add a minimum-weight
-perfect matching on the odd-degree vertices of a minimum spanning tree.
-In their cyclic order on an optimal tour, the two alternating matchings
-have combined weight at most $H(B)$. This also covers two odd vertices
-by using both directions of the same edge. The empty matching costs zero.
-The resulting connected even multigraph admits an Euler circuit.
-Shortcutting it gives a tour of cost at most $W(B)+H(B)/2\le3H(B)/2$.
-We retain the Prim insertion candidate in this implementation.
+\subsection[The static algorithm for Theorem~\ref*{general}]{The static algorithm for Theorem~\ref{general}}
 
-\newpage
-\section{Departure times and the final trip}
+Use Christofides' algorithm~\cite{chr} for the first candidate. Add a
+minimum-weight perfect matching on the odd-degree vertices of a minimum spanning tree. To bound the
+matching cost, shortcut an optimal tour to these vertices. The two
+alternating matchings in cyclic order have combined weight at most
+$H(B)$, so the cheaper costs at most $H(B)/2$. With two odd vertices,
+use both directions of their edge. The empty matching costs zero.
+Shortcutting an Euler circuit of the connected even multigraph gives
+a tour of length at most $W(B)+H(B)/2\le3H(B)/2$, since $W(B)\le H(B)$. We still compare
+this route with the Prim insertion tour.
 
-Consider the following variant of the waiting rule of
-SmartStart~\cite{akr,krumke,liang}. At the depot, include all notifications
-at the current time $t$ before making a departure decision. With no
-outstanding labels the server stays at the depot. Otherwise compute the
-route from Section~2, of length $L$. Depart immediately if
-\[
-                            L\le \rho t.                         \tag{3}
-\]
-If (3) fails, set an alarm for $L/\rho$. Any intervening notification
-replaces the plan and the alarm. A notification at the alarm time has
-priority. Once a trip starts, perform all its designated services in
-order. Requests released during the trip go into the next batch,
-including requests at locations visited later on the current trip.
 
-Each trip removes at least one pending label. After the final
-notification, any remaining trip in progress ends in finite time and
-any pending batch has a finite alarm. The server may then remain at
-the depot indefinitely. This policy needs no end-of-input test.
+\Needspace{9\baselineskip}
+\section{When to leave the depot}\label{depart}
 
-\begin{proof}[Proof of the bounds in Theorems 1 and 2]
-Suppose there is a last trip, starting at $T$ with length $L$.
-If it is the first trip, or the server waited at the depot before it,
-then $T\le C$. Indeed, a final recomputation on a notification is at
-time at most $C$, and the final alarm satisfies $L/\rho\le C$ by
-Lemma~\ref{lem:two}. If the last recomputation was upon returning to
-the depot and the server then waited, that return was earlier than
-the alarm. Consequently $A=T+L\le(1+\rho)C$. The argument uses only
-the final value of $L$, even if successive route lengths decrease.
+We use a variant of the SmartStart waiting rule~\cite{akr,krumke,liang}.
+The server alternates between planning at the depot and executing a
+fixed trip.
 
-It remains to consider an immediate departure on return. Let $s$ be
-the start of the preceding trip. By (3), $T\le(1+\rho)s$. Every request
-of the final batch arrived strictly after $s$, since the preceding
-trip took all labels pending at its start. Thus $s\le C$ and
-Lemma~\ref{lem:two} gives $L\le2(C-s)$. We obtain
-\[
+\lead{At the depot}
+Process all notifications at the current time $t$ before dispatch.
+With no pending requests, stay at $o$. Otherwise form a batch from all
+pending labels and compute the route of Section~\ref{batch}. Depart at
+once if its length $L$ satisfies
+\oldanchor{equation.3}\oldanchor{AMS.3}
+\begin{equation}\label{alarm}
+                            L\le \rho t.
+\end{equation}
+If the test fails, set an alarm for $L/\rho$. A notification before or
+at the alarm replaces both the route and its alarm. Recompute with the
+new labels included.
+
+\lead{During a trip}
+Perform the designated services in order and return to $o$. Reserve
+every new arrival for the next batch, even if the current trip will
+pass its site. Each trip serves at least one pending label. After the
+last notification any trip in progress ends in finite time, and the
+remaining batch, if any, has a finite departure time. The server can
+then wait at $o$ indefinitely without testing for the end of the input.
+
+\begin{proof}[Competitive bounds in Theorems~\ref{general} and~\ref{transfer}]
+For a nonempty input let $T$ and $L$ be the start time and length of
+the last trip. Then $A=T+L$. Lemma~\ref{lem:two} gives $L\le\rho C$,
+so we first identify the departures for which $T\le C$ follows directly.
+
+\emph{First trip or departure after waiting.}
+A departure triggered by a notification occurs by time $C$. If the
+final plan uses an alarm, the alarm time $L/\rho$ is also at most $C$.
+In particular, if the last recomputation took place on return to the
+depot and the server waited, that return preceded the alarm.
+Thus $A\le(1+\rho)C$. Only the final plan matters here. Earlier
+recomputations could have produced longer routes.
+
+\emph{Immediate departure on return.}
+Let $s$ be the start time of the preceding trip. By~\eqref{alarm}
+its length was at most $\rho s$, so $T\le(1+\rho)s$. That trip took
+all labels pending at $s$, including all ties. Every member of the
+last batch was therefore released strictly after $s$. In particular
+$s\le C$, and the tree bounds in~\eqref{choice} and~\eqref{suffix}
+give $L\le2(C-s)$. Adding the two costs yields
+\oldanchor{equation.4}\oldanchor{AMS.4}
+\begin{equation}\label{late}
         A\le (1+\rho)s+2(C-s)
-          = (1+\rho)C-(\rho-1)(C-s)\le(1+\rho)C.                \tag{4}
-\]
-The bound remains valid when the server returns from its
-preceding trip after $C$. Taking $\rho=3/2$ proves the stated ratio
-in Theorem~1. Section~\ref{sec:bits} supplies the bit bounds for both theorems.
+          = (1+\rho)C-(\rho-1)(C-s)\le(1+\rho)C.
+\end{equation}
+This calculation allows $T>C$. Taking $\rho=3/2$ gives $2A\le5C$.
+Section~\ref{sec:bits} completes both proofs with the bit bounds.
 \end{proof}
 
-\step{An arrival at the alarm}
-On a line with depot $0$, let a request at $3$ arrive at time zero.
-At time $4$ another request arrives at $3$, just as the alarm rings.
-Both labels join the same trip. A request at $2$ then arrives at time $5$.
-For $\rho=3/2$ the server returns at $10$ and immediately leaves again,
-finishing at $14$. The offline server can wait at $3$ until time $4$,
-serve both labels there, and serve the last label at time $5$ on the
-way home. That second request also forces $C\ge4+3=7$.
+\lead{A release at the alarm}
+On the line with depot $0$ and $\rho=3/2$, release a request at $3$ at
+time zero. Its trip has length six, so the alarm is set for time four.
+A second request at $3$ arrives exactly then and joins the trip. A
+request at $2$ arrives at time five and must wait for the next trip.
+The server returns at time ten and immediately leaves again, finishing
+at time fourteen (Figure~\ref{timeline}).
 
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-\draw[slate,dashed] (4.9,.39)--(4.9,1.2);
-\draw[slate,dashed] (7.15,0)--(7.15,1.2);
-\node[anchor=east] at (1.7,1.2) {Offline};
-\node[anchor=east] at (1.7,0) {Online};
-\draw[slate,thick] (1.9,1.2)--(5.65,1.2);
-\draw[sea,very thick] (5.65,1.2)--(7.15,1.2);
-\draw[slate,dotted,thick] (1.9,0)--(4.9,0);
-\draw[ink,thick] (4.9,0)--(9.4,0);
-\draw[rust,very thick] (9.4,0)--(12.4,0);
-\foreach \x/\y/\lab in {1.9/1.2/0,1.9/0/0,4.9/0/s=4,5.65/1.2/u=5,7.15/1.2/C=7,9.4/0/T=10,12.4/0/A=14}
-  {\fill[ink] (\x,\y) circle (1.6pt);\node[above] at (\x,\y+.02) {$\lab$};}
-\node[below,sea] at (6.30,1.16) {suffix};
-\node[below] at (3.4,-.02) {wait};
-\node[below] at (7.15,-.02) {preceding trip};
-\node[below,rust] at (10.9,-.02) {last trip};
+Offline, wait at $3$ until time four, serve both labels there and
+serve the label at $2$ at time five on the way home. The second label
+forces $C\ge4+3=7$, matching the return time.
+
+\begin{figure}[H]
+\oldanchor{figure.caption.1}
+\small
+\centering
+\begin{tikzpicture}[x=.82cm,y=.88cm,font=\small]
+  \draw[black,densely dotted] (4,.15)--(4,1.33) (5,.15)--(5,1.33) (7,.15)--(7,1.33);
+  \node[left] at (-.25,1.33) {Offline};
+  \node[left] at (-.25,0) {Online};
+  \draw[black,line width=1pt] (0,1.33)--(5,1.33);
+  \draw[black,line width=2pt] (5,1.33)--node[below=2pt]{suffix}(7,1.33);
+  \draw[dashed] (0,0)--node[below=3pt]{wait}(4,0);
+  \draw[line width=1pt] (4,0)--node[below=3pt]{preceding trip}(10,0);
+  \draw[black,line width=2pt] (10,0)--node[below=3pt]{last trip}(14,0);
+  \foreach \t/\y/\lab in {0/1.33/0,5/1.33/u=5,7/1.33/C=7,0/0/0,4/0/s=4,10/0/T=10,14/0/A=14}{
+    \fill (\t,\y) circle (1.6pt);
+    \node[above=2pt,fill=white,inner sep=1.5pt] at (\t,\y) {$\lab$};}
 \end{tikzpicture}
-\captionof{figure}{The last trip starts after the offline optimum has returned.
-The suffix of length two pays for the tree used in the estimate (4).}
-\end{center}
+\caption{The suffix from the offline service at $2$ to the depot has length
+two. It spans the final batch and $o$, even though the last online trip
+starts after the offline return.}
+\label{timeline}
+\end{figure}
 
-\newpage
+\Needspace{9\baselineskip}
 \section{Execution and bit complexity}\label{sec:bits}
 
-\step{Information and benchmark}
-A row gives its index, release time and distances to the depot and
-earlier labels in input order. Rows in a tie have a fixed order and all precede dispatch.
-The table must define a symmetric distance with zero diagonal and the
-triangle inequality. Labels at zero distance may share a site. A
-service is an explicit action, recorded once per label. Equal times
-preserve actual service order. Service and return times are rational.
+\lead{Input and service records}
+A calendar lists rows in nondecreasing release order. Each row gives
+the next positive integer index, the release time and distances to $o$
+and all earlier labels in input order. The symmetric table has zero
+diagonal and satisfies the triangle inequality. Identifying labels at
+distance zero gives a metric. Tied rows arrive in input order before
+dispatch. The record lists each label once, preserving the actual
+order of simultaneous services. Service and return times are rational.
 
-For a fixed service order, from point $x$ at time $t$ the earliest
-service of $y$ is at $\max\{t+d(x,y),r_y\}$, with $r_y$ its release
-time. Add the last leg to $o$. Shortcutting in service order and taking
-earliest times can only advance those events. Conversely direct legs
-and waiting realize the recurrence. Minimizing it over permutations
-therefore gives $C$, even with offline travel before releases.
+\lead{Offline benchmark}
+Fix a service order. Start at $(o,0)$. From $(x,t)$, serve the next
+label $y$ at $\max\{t+d(x,y),r_y\}$, where $r_y$ is its release time.
+Add the last leg to $o$. Shortcutting and taking earliest times can
+only advance these events. Direct travel and waiting realize them,
+even with travel before releases. Minimizing over permutations gives $C$.
 
-\step{One call per row}
-Fixed finite control operates a fixed number of binary stacks.
-A step pushes one bit, pops and branches on empty, zero or one, or
-halts. Input and output stacks are separate. A leaf is a zero bit
-and a node is a one followed by two self-delimiting subtrees. Integers
-use binary magnitudes and rationals use a signed numerator and positive
-denominator in lowest terms. On $i$ input bits, $j$ transitions and
-$z$ output bits charge $1+4i+j+4z$ per call plus fixed initialization
-for the stream. The physical clock and motion run separately.
+\lead{Cost per call}
+A fixed finite control operates a fixed number of binary stacks, with
+separate input and output stacks. Each step pushes a bit, pops and
+branches on empty, zero or one, or halts. A leaf is a zero bit and a
+node is a one followed by two self-delimiting subtrees. Integers use
+binary magnitudes. Rationals use a signed numerator and a positive
+denominator in lowest terms. A call with $i$ input bits,
+$j$ transitions and $z$ output bits costs $1+4i+j+4z$. There
+is also a fixed initialization charge for the stream. Motion and the
+physical clock run separately.
 
-Pair the complete last output frame with the next row. The returned frame
-contains all disclosed rows, a bit saying whether the old proposal
-started strictly before the new timestamp, and a replacement proposal. The
-initial frame is fixed. Already started trips are irrevocable. Otherwise
-return the proposed labels to the pending set. The new instruction
-gives absolute departure, service and return times. With the depot
-available at $b$ and latest pending release $r$, schedule departure at
-$\max\{b,r,L/\rho\}$. Thus each arrival revises precisely the unstarted
-trip, even while the server is away. A tied arrival replaces an alarm
-before it fires. With no new input the schedule executes automatically.
-Induction over rows gives Section~3, with unchanged earlier trips and
-service histories under all strictly later extensions.
+\lead{One call per row}
+The input pairs the entire previous output frame, initially fixed, with
+the new row. The reply contains all rows seen so far, a bit recording
+whether the previous proposal started strictly before the new timestamp,
+and a new proposal. Preserve a started trip. Otherwise return its labels
+to the pending set. Add the new label and plan one trip for the pending
+set, even if the server is still away.
 
-\step{Static calls and total cost}
-A standalone bit machine takes the depot-first matrix of distinct
-sites and emits a permutation of nondepot indices, each with a
-self-delimiting binary code. Simulate it for its fixed polynomial
-bound, keeping halted states fixed. Each stack length is bounded by
-input size plus steps. The time bound is fixed with the subroutine. The matrix dimension gives the output count.
-The concrete solver implements a tree, minimum matching, Euler circuit
-and shortcutting~\cite{chr,tv}. It scales rational weights to integers
-and finds a minimum parity repair by budget search, odd-cut detection
-and edge deletion, then compresses it to a matching.
+If $b$ is the time the depot becomes available and $r$ the latest
+pending release, the new command specifies departure at
+$\max\{b,r,L/\rho\}$ and gives absolute service and return times.
+Thus an arrival at an alarm replaces the unstarted command. With no
+further input the command runs automatically. Induction on the rows
+now gives the policy of Section~\ref{depart}. At each update the started
+trips are unchanged, and the proposal is exactly the trip that would
+follow them under silence. Extending an input by rows strictly after
+time $t$ preserves dispatches and services through $t$.
 
-Let $N$ be the input bit length. Recomputing from each prefix takes
-$O(N)$ batch calls per update, including discarded proposals. All
-rows, orders and frames have polynomial size. The product of all input
-denominators times the fixed numerator of $\rho$ accommodates all clock
-values. Its bit length is $O(N)$, and each time adds at most polynomially
-many legs to a release or alarm. Hence all arithmetic and the sum over
-at most $N$ updates have polynomial bit cost.
+\lead{Static calls}
+The static bit machine receives just the depot-first matrix of distinct
+sites and outputs a permutation of the nondepot indices, each in a
+self-delimiting binary code. The matrix dimension determines the output
+count. Simulate the machine for its fixed polynomial time bound, keeping
+halted states fixed. Each stack length is at most the input size plus
+the number of steps. The concrete solver implements the tree, minimum
+matching, Euler circuit and shortcutting~\cite{chr,tv}. It scales the
+rational weights to integers, finds a minimum parity repair by budget
+search, odd-cut detection and edge deletion, and compresses that repair
+to a matching.
 
-\newpage
+\lead{Total cost}
+Let $N$ be the input bit length. Recomputing from the disclosed prefix
+uses $O(N)$ batch calls per update, including discarded proposals.
+For all clock values a common denominator is the product of the input
+denominators times the fixed numerator of $\rho$. This includes division by $\rho$ in an alarm.
+The product has
+$O(N)$ bits, and each clock value sums only polynomially many legs
+with a release or alarm. Thus the arithmetic, orders and timed commands have
+polynomial bit cost. Each frame contains just the rows, a bit and one
+proposal, so even charging the full frame on output and again on input
+gives polynomial total cost over at most $N$ updates.
+
+
+\Needspace{12\baselineskip}
 \section{Priority after departure}\label{model}
 
-The proof of Theorem~2 used an entire old trip to separate consecutive
-batches. For a converse we need only a restriction on the actual order
-of service. A policy may change routes, wait away from the depot and
-return any number of times.
+Section~\ref{depart} separates successive batches by a depot return.
+The converse needs only a cut in the service order on certain inputs.
+That cut lets us recover a static tour from an online run.
 
-\step{The class}
-Every policy considered in this section is deterministic, feasible
-and of polynomial total bit cost on \emph{all} finite calendars.
-Its actions through $u$ depend only on the input through $u$.
-Consider an input consisting of an initial batch at time zero and a
-second batch at $t>0$. If the server has been away from the depot at
-any instant strictly before $t$, require every initial service to
-precede every second-batch service. This applies even if the server
-has returned before $t$. It imposes no depot visit between batches.
-An arrival coinciding with first departure need not trigger priority.
+\lead{Policies and priority}
+Consider deterministic, feasible policies of polynomial total bit cost
+on \emph{every} finite calendar. Actions through time $u$ depend only
+on the input through $u$. Impose the following condition on a calendar
+consisting of an initial batch at time zero and a second batch at $t>0$.
+If the server was away from $o$ at any instant strictly before $t$,
+every initial service must precede every second-batch service.
 
-\step{A readable service order}
-There is a fixed polynomial-time recorder. Starting with a fixed bit
-string, it updates the retained string on each row using only that
-string and the row. A fixed polynomial-time reader of the resulting
-string lists the identifiers in actual service order on the continuation
-with no further arrivals. Both bounds are in the length of the prefix.
-The observation is required on every legal prefix, even one ending
-within a tie. In that case the reader describes what would happen
-if the tie ended there. It is a tool of the simulator. The online
-server receives no indication of future silence.
+Priority persists after a return before $t$. An arrival at first
+departure need not trigger it. A policy may reroute, wait away from
+$o$ and return any number of times. Priority requires no intermediate
+depot visit.
 
+\lead{Readable service orders}
+From a fixed initial bit string, a fixed recorder updates its string
+using only that string and the next row. A fixed reader maps the result
+to the identifiers in actual service order if arrivals cease there.
+Both machines run in polynomial time in the prefix bit length. This
+holds for every legal prefix, even within a tie, when the reader assumes
+the tie ends there. The reader is for the simulator. The policy
+receives no signal that arrivals have ceased.
+
+\Needspace{10\baselineskip}
+\oldanchor{theorem.3}
 \begin{theorem}\label{reverse}
 Suppose such a policy satisfies $A\le\beta C$ on all inputs with at
 most two distinct release times. For every fixed $\eta>0$ there is
@@ -382,84 +449,94 @@ performance requirement covers all calendars or only those with
 at most two release times.
 \end{theorem}
 
-\step{Why the forward policy belongs}
-In Section~3 all labels pending at departure are committed to the
-trip. In the specified two-batch history, leaving before $t$ therefore
-commits the whole initial batch. Earlier visits to the depot during
-the trip do not revoke that commitment. For this controller, prior
-departure means that some trip starting strictly before $t$ contains
-a label at positive distance from $o$. Any leading services at the
-depot take zero time. The frame of Section~4 stores all rows,
-so a reader can replay the controller and complete its pending
-proposal under silence. This establishes membership on arbitrary
-calendars for every static program used in Theorem~2.
+\lead{Membership of the forward policy}
+On these two-batch inputs a departure before $t$ commits the entire
+initial batch, even if the trip revisits $o$. For this controller,
+prior departure means a trip starting strictly before $t$ contains a
+label at positive distance from $o$. Leading depot services take zero
+time. The frame in Section~\ref{sec:bits} stores every row, so a reader
+can replay the controller and finish its proposal under silence.
+This gives membership for every static program in Theorem~\ref{transfer}.
 
-\step{Idea of the converse}
-A long delay before the first actual service can itself pay for a
-static tour. For a shorter delay we use a second batch designed to
-force another traversal of the uncompleted part of a comparison
-schedule. The extraction algorithm never has to observe departure.
+\lead{How to recover a static tour}
+We simulate the policy on several copies of one static instance. A long
+delay before the first service limits the time left for the old tours.
+For a short delay, we exhibit a trial in which priority forces the server
+to finish all old services before serving any new request. The new
+services then project to a second tour in each affected copy, up to
+one cut between the two service blocks.
+The reduction runs a fixed list of trials.
+Only the proof uses the first service time to identify a useful trial.
 
-\newpage
+\Needspace{16\baselineskip}
 \section{Extracting a static tour}\label{gadget}
 
-Take a static metric on $o$ and $n$ distinct nondepot sites. We may
-assume $n>0$, as the empty order handles $n=0$. Denote the optimal
-closed tour length by $H$. The reduction computes $w$, half the length
-of the Prim insertion tour. Optimality and the tree bound give
+Take a static metric with depot $o$ and $n$ distinct nondepot sites.
+Return the empty order for $n=0$. For $n>0$ let $H$ be the optimum
+closed tour length. We need a time scale computable without knowing
+$H$. Take $w$ to be half the length of the Prim insertion tour.
+The tree bound gives $w\le H$, and optimality gives $H\le 2w$. Thus
 \[
                         0<w\le H\le2w.
 \]
-Fix rational $\beta\ge1$ and $\eta>0$. Choose an integer $k\ge3$
-with $k\eta\ge\beta+4$ and put $\delta=w/(2kn)$. All trials use this
-same value of $\delta$.
+For now fix rational $\beta\ge1$ and rational $\eta>0$.
+Choose an integer $k\ge3$ with $k\eta\ge\beta+4$. Set
+$\delta=w/(2kn)$ for every trial.
 
-\step{The calendars}
-Make copies $0,\ldots,k-1$ sharing only $o$. Distances within a copy
-are unchanged. Between copies they are the sum of the two distances to
-$o$. At time zero release one request at each copied site other than
-$o$. In the first trial there are no other requests. For every pair
+\lead{Trial calendars}
+Make $k$ copies, numbered $0,\ldots,k-1$, sharing only $o$. Retain
+the distances within a copy. The distance between sites in different
+copies is the sum of their distances to $o$. Release one request at
+each copied nondepot site at time zero. These are the old labels.
+Use exactly the same time-zero rows, including lengths and order,
+in every trial.
+
+The first trial ends with these rows. Run one further trial for
+each pair of integers
 \[
-                  1\le i\le 2k,\qquad 1\le q<k,
+                  1\le i\le 2k,\qquad 1\le q<k.
 \]
-run one further trial. At time $t=iw$ release a new label for each old
-site in copies $q,\ldots,k-1$, on a leaf of length $\delta$ attached
-to that site. Distances to other points use the attachment edge.
-These are shortest-path metrics. The time-zero rows are identical
-in every trial, including row lengths and order.
+At time $t=iw$, release one new request for each old site in copies
+$q,\ldots,k-1$. Place it at a leaf attached to that site by an edge
+of length $\delta$ (Figure~\ref{copies}). Distances from a leaf use
+its attachment edge. These are shortest-path metrics.
 
-\begin{figure}[ht]
+\begin{figure}[!htbp]
+\oldanchor{figure.caption.2}
+\small
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,thick,>=Stealth,
- dot/.style={circle,fill=ink,inner sep=2.0pt},
- twig/.style={rectangle,solid,draw=rust,fill=white,inner sep=2.4pt}]
-\node[dot,label=below:{$o$}] (o) at (0,0) {};
-\foreach \x/\j in {-4/0,0/1,4/2}{
-  \node[dot] (a\j) at (\x-0.69,1.18) {};
-  \node[dot] (b\j) at (\x+0.69,1.18) {};
-  \node[dot] (c\j) at (\x,1.96) {};
-  \draw[ink] (a\j)--(c\j)--(b\j)--cycle;
-  \draw[slate,thin] (o)--(a\j) (o)--(b\j);
-  \node[font=\small] at (\x,2.86) {Copy \j};
-}
-\foreach \j in {1,2}{
-  \foreach \n/\dx/\dy in {a/-.53/.13,b/.53/.13,c/0/.47}{
-  \draw[rust,dashed] (\n\j)--++(\dx,\dy) node[twig] {};
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  site/.style={circle,inner sep=1.9pt,fill=black},
+  leaf/.style={rectangle,solid,draw=black,thick,fill=white,inner sep=2.45pt}]
+  \node[site,label=below:{$o$}] (root) at (0,0) {};
+  \foreach \j/\x in {0/-4.55,1/0,2/4.55}{
+    \node[site] (a\j) at (\x-.84,1.15) {};
+    \node[site] (b\j) at (\x+.84,1.15) {};
+    \node[site] (c\j) at (\x,2.02) {};
+    \draw[black] (a\j)--(root)--(b\j);
+    \draw[black,thick] (a\j)--(c\j)--(b\j);
+    \node at (\x,2.98) {Copy $\j$};
   }
-}
-\node[font=\small,anchor=west,text=rust] at (4.72,1.64) {$\delta$};
+  \foreach \j in {1,2}{
+    \foreach \n/\dx/\dy in {a/-.56/.18,b/.56/.18,c/0/.48}{
+      \draw[black,dashed,thick] (\n\j)--++(\dx,\dy) node[leaf] {};
+    }
+  }
+  \node at (5.76,1.65) {$\delta$};
 \end{tikzpicture}
-\caption{One trial with $k=3$ and $q=1$. Filled points other than $o$ are old sites.
-Squares arrive together. Only some metric edges are drawn.}\label{copies}
+\caption{A trial with $k=3$ and $q=1$. Filled points other than $o$
+are old sites. The square leaves arrive together in copies 1 and 2.
+Only selected metric edges are shown.}\label{copies}
 \end{figure}
 
-\step{The output}
-Read the old labels in service order in each trial. In each copy
-retain its own labels, map them back to the original sites and add the
-depot at both ends. Return the cheapest of all these tours and the
-input order. In particular, the simulator never chooses a release
-time by inspecting the running server.
+\lead{Extraction}
+Read the service order in each trial. For each copy keep just its old
+labels, in that order, map them back to the original sites and put $o$
+at both ends. Return the cheapest tour among all these tours and the
+input order. No release decision depends on observing the running server.
 
+\Needspace{9\baselineskip}
+\oldanchor{lemma.2}
 \begin{lemma}\label{projection}
 Let $P$ be the sum of the $k$ extracted tour lengths in a trial,
 and $D$ the length of the depot-to-depot walk in actual service order.
@@ -468,332 +545,412 @@ then $P+(k-q)H\le D+H$.
 \end{lemma}
 
 \begin{proof}
-Project leaves onto their parents. For each copy send all other copies
-to $o$. Each step pays for the sum of its projected lengths, by the
-distance formula. With only old labels, shortcut the depot visits to obtain
-$P\le D$. Under priority, split the projected walk between the last
-old and first new service. Returning to $o$ and restarting there adds
-at most $H$ since each parent lies within $H/2$ of $o$ along a shortest
-tour. The new part projects to a full tour in each of $k-q$ copies.
+Replace every leaf by its parent. For each copy project the resulting
+walk onto that copy by sending all other copies to $o$. A step within
+a copy contributes to only one projection. A step between copies
+contributes two radii, whose sum is the distance between its endpoints.
+Removing the leaf edges can only decrease costs. Thus the sum of the
+projected lengths is at most $D$. Without leaves, shortcutting the
+extra depot visits gives $P\le D$.
+
+With priority, cut between the last old and the first new service.
+Close the first part at $o$ and start the second there in every
+projection. In total we add at most two radii, one for each endpoint
+of the cut after replacing leaves by parents. Each radius is at most
+$H/2$, since the two arcs to $o$ on an optimal tour have total length
+$H$. Shortcutting the old parts gives the tours of total length $P$.
+The new parts visit every parent in each of $k-q$ copies, so they cost
+at least $(k-q)H$. Before shortcutting, the two parts together cost at most $D+H$.
 \end{proof}
 
-\newpage
-\section{Paying for the extracted tour}\label{replay}
+\Needspace{9\baselineskip}
+\section{Bounding the cost of the extracted tour}\label{replay}
 
-\step{Two ways to pay for the old tours}
 Let $s$ be the first actual service time in the trial without leaves.
-This quantity is used only in the proof. Whenever the first service
-occurs at $s$, the run of completion time $A$ satisfies
-\setcounter{equation}{4}
+In any trial with first service at this same time $s$, completion at
+$A$ implies
+\oldanchor{equation.5}
 \begin{equation}\label{first}
                          s+D\le A+H.
 \end{equation}
-The actual motion from that service through the final return covers
-the corresponding suffix of $D$. Restoring its missing first leg costs
-at most $H$, since each base radius is at most $H/2$ and $\delta\le H/2$.
-This argument also covers waiting or detours before the first service.
+Indeed, after that service the actual motion covers the suffix of $D$
+through the final return in at most $A-s$ time. Restoring the initial
+leg costs at most $H$, since a base site has radius at most $H/2$ and
+$\delta\le H/2$. This estimate allows arbitrary waiting or detours
+before the first service.
 
-If $s\ge(k-2)H$, use the trial without leaves. An offline server can
-tour the copies consecutively at cost $kH$. Lemma~\ref{projection}
-and~\eqref{first} give $P\le\beta kH+H-s\le((\beta-1)k+3)H$.
+\lead{Long delay, $s\ge(k-2)H$}
+Use the trial without leaves. An offline server can tour the copies
+consecutively at cost $kH$. Lemma~\ref{projection} and~\eqref{first}
+now give
+\[
+ P\le D\le\beta kH+H-s\le((\beta-1)k+3)H.
+\]
 
-Otherwise take the first multiple $t=iw$ strictly greater than $s$ and
-put $q=\lfloor t/H\rfloor+1$. Then
+\lead{Short delay, $s<(k-2)H$}
+Take the first multiple $t=iw$ strictly greater than $s$ and put
+$q=\lfloor t/H\rfloor+1$. Since $w\le H$ and $qH\le t+H$, we have
+\oldanchor{equation.6}
 \begin{equation}\label{grid}
                  s<t\le s+w,\qquad t\le qH\le s+2H.
 \end{equation}
-In particular $t<(k-1)H$, so $1\le q<k$, and $H\le2w$ gives
-$i\le2k$. This trial is on the list. By causality the service at $s$
-has already occurred when the leaves arrive. Every initial site is
-away from $o$, so priority applies regardless of the first departure
-time or any intermediate return.
+In particular $t<(k-1)H$, so $1\le q<k$, and $H\le2w$ implies
+$i\le2k$. The trial indexed by $(i,q)$ is on the list. Causality
+preserves the first service at $s$ because $s<t$. All initial sites
+are away from $o$, so this service triggers priority regardless of any
+intermediate return.
 
-The offline server completes $q$ copies at $qH$, then tours the
-remaining copies, visiting each leaf from its parent and returning.
-These extra steps cost $2(k-q)n\delta\le H$. Therefore $C\le(k+1)H$.
-By Lemma~\ref{projection} and~\eqref{first},
+An offline server finishes the first $q$ copies at $qH$. By then
+the leaves are available. On each remaining tour, it visits each leaf
+from its parent and returns to the parent. These detours cost
+$2(k-q)n\delta\le H$ in total, so $C\le(k+1)H$. Applying
+Lemma~\ref{projection} and~\eqref{first} to the same run gives
 \[
  \begin{aligned}
        s+P+(k-q)H&\le \beta(k+1)H+2H,\\
        P&\le ((\beta-1)k+\beta+4)H ,
  \end{aligned}
 \]
-where the second line uses~\eqref{grid}. In either case the output
-cost is at most $P/k\le(\beta-1+\eta)H$. Only two service blocks were
-needed. Without priority the cut between them need not exist.
+where the second line uses $qH-s\le2H$ from~\eqref{grid}.
+Of the $2H$ in the first line, $H$ pays for the cut between service
+blocks and $H$ restores the initial leg.
 
-\step{Reading a service order}
-For a prefix of bit length $N$, the update and reader have fixed
-polynomial bounds in $N$. Start with the fixed initial state for the empty prefix.
-Simulate each update on the preceding state and the next row, then run the
-reader once. A machine writing its full state uses at least that many
-output steps, so each intermediate string is polynomially bounded.
-There are at most $N$ rows. Decode the self-delimiting identifiers
-and look up the corresponding rows by index. Feasibility guarantees a
-permutation. This constructs the replay from the two machines, even
-when the policy would continue indefinitely waiting at home.
+In either case the cheapest extracted tour costs at most the average
+$P/k\le(\beta-1+\eta)H$ by the choice of $k$. We used a single cut.
+Mixing old and new services could remove that cut.
 
-\step{Cost of extraction}
-The number of calendars is $1+2k(k-1)$. Each has at most $2kn$ rows.
-Sums on the Prim insertion tour, division by $2kn$, the grid
-multiplications, and additions of the two radii and leaf fees use
-polynomially many bits. For example, summing $m$ input rationals
-can use their product denominator, whose bit length is at most the
-sum of their denominator lengths. The grid is fixed before any
-replay. Constructing the rows, decoding orders, projecting all
-$k$ copies and selecting the shortest tour are polynomial for each
-fixed $k$. Neither $H$ nor $s$ is needed as advice. The output
-machine receives just a static distance matrix.
+\lead{Simulating the reader}
+For a prefix of bit length $N$, start with the recorder's fixed initial
+string. Simulate an update with the preceding string and the next row
+for each of at most $N$ rows, then run the reader once. Each machine
+has a fixed polynomial bound in $N$. Writing a retained string takes at
+least its length in steps, so all intermediate strings have polynomial
+length. Decode the self-delimiting identifiers and look up their rows
+by index. Feasibility gives a permutation. The reader recovers it even
+if the policy would wait indefinitely at home after returning.
 
-\newpage
-\section{Which infima coincide?}\label{infimum}
+\lead{Cost of the reduction}
+There are $1+2k(k-1)$ calendars of at most $2kn$ rows each. Summing
+the edge lengths of the Prim insertion tour, computing $w$ and $\delta$, multiplying by grid
+indices and adding radii and leaf costs all use polynomially many bits.
+For instance, the product denominator of $m$ summands has bit length at
+most the sum of their denominator lengths. For fixed $k$, constructing
+the rows, decoding orders, projecting all $k$ copies and comparing the
+tours take polynomial time. The entire grid is fixed before replay.
+The static machine receives only a distance matrix. Neither $H$ nor
+$s$ is advice to that machine.
 
-\step{Two performance domains}
-Write $\mathcal S$ for rational static guarantees at least one, and
-$\mathcal I=1+\mathcal S$ for the corresponding guaranteed rates of
-the implemented controllers in Section~3. Let $\mathcal P_{\rm all}$
-and $\mathcal P_{\rm two}$ denote the rational guarantees at least one
-achieved by the class of Section~5, measured on all calendars and on
-calendars with at most two release times, respectively. Only the set
-on which $A\le\beta C$ is required changes. Feasibility, causality,
-the service recorder and polynomial running time remain mandatory
-on every finite calendar.
+\Needspace{12\baselineskip}
+\section{The two performance domains}\label{infimum}
 
-\step{What the extraction needs}
-Let $\mathcal O$ consist of rational rates $\beta\ge1$ with the
-following weaker condition. A single witness assigns every legal calendar
-a completion time and a timed list serving each original label exactly
-once. These times respect releases, travel from $o$ and between services,
-and the final return. Histories of
-services through $u$ agree for identical input through $u$. Two fixed
-machines supply the service recorder and reader of Section~5 for
-these same lists. A predicate at $t$ depends only on rows strictly
-before $t$. It must hold if every request is away from $o$ and a
-service has occurred before $t$. Require the priority implication of
-Section~5 with this predicate as the departure test and the competitive
-bound on calendars with at most two release times.
+Let $\mathcal S$ be the set of rational guarantees at least one for
+deterministic polynomial-time static metric TSP algorithms. Write
+$\mathcal I=1+\mathcal S$ for the corresponding guarantees of the
+controllers in Section~\ref{depart}. For the priority class of
+Section~\ref{model}, let $\mathcal P_{\rm all}$ and $\mathcal P_{\rm two}$
+be the rational guarantees at least one on all calendars and on
+calendars with at most two distinct release times, respectively.
+Only the domain of $A\le\beta C$ changes. Feasibility, causality,
+readability and polynomial cost are required on every finite calendar
+in both cases.
 
-\begin{proof}[Conclusion of Theorem~3]
-Section~5 supplies the left inclusion in
+\lead{The information needed for extraction}
+Let $\mathcal O$ consist of the rational rates $\beta\ge1$ for which
+a single witness satisfies the following weaker requirements.
+
+For each legal calendar the witness gives a completion time and a timed
+list serving each label exactly once. The times respect releases, travel
+from $o$ and between services, and the final return. Identical inputs
+through $u$ give identical service histories through $u$. Two fixed
+machines record and read the orders of these same lists as in
+Section~\ref{model}.
+
+The witness also supplies a predicate at $t$ that depends only on rows
+strictly before $t$. It must hold if every request is away from $o$ and
+some service occurred before $t$. Require the priority implication of
+Section~\ref{model} with this predicate as the departure test, and
+require $A\le\beta C$ on calendars with at most two release times.
+
+\Needspace{8\baselineskip}
+\begin{proof}[Conclusion of Theorem~\ref{reverse}]
+We have
 \[
        \mathcal I\subseteq\mathcal P_{\rm all}
        \subseteq\mathcal P_{\rm two}\subseteq\mathcal O .
 \]
-For the last inclusion, use actual service histories and take the
-predicate to mean that the server was away at some time strictly
-before $t$. Physical feasibility and causality give its two laws.
-A witness for $\mathcal O$ need not by itself implement motion.
+Section~\ref{model} proves the first inclusion. Restricting performance
+gives the second. For the third, use the actual service histories and
+take the predicate to mean that the server was away from $o$ at some
+instant strictly before $t$. Causality gives dependence on the strict
+prefix, and physical feasibility makes the predicate true after a
+service away from $o$. A witness in $\mathcal O$ need not implement
+motion.
 
-Sections~6--7 used only the outer conditions. Thus if a rational $x$
-is a lower bound for $\mathcal S$, then $x\le\beta-1+\eta$ for
-every $\beta\in\mathcal O$ and every rational $\eta>0$. A one-customer
-instance forces every achievable static ratio to be at least one.
-Consequently $x+1$ bounds both online sets from below. Conversely,
-a lower bound $x+1$ on either set gives $x$ on $\mathcal S$ by
-Theorem~2. These nonempty sets therefore satisfy
+Sections~\ref{gadget}--\ref{replay} used only these witness properties.
+In particular, the first service in the short-delay case occurs before
+the second release and forces the predicate. Thus for every
+$\beta\in\mathcal O$ and every rational $\eta>0$, the extraction gives
+a static guarantee of $\beta-1+\eta$. A one-customer instance forces
+each achievable static guarantee to be at least one.
+
+If a rational $x$ is a lower bound for $\mathcal S$, then
+$x\le\beta-1+\eta$ for all such $\eta$, hence $x+1\le\beta$.
+Thus $x+1$ bounds both online sets from below. Conversely, a lower
+bound $x+1$ on either online set gives the lower bound $x$ on
+$\mathcal S$ by Theorem~\ref{transfer}. The sets are nonempty by
+the static $3/2$ guarantee and its transfer. Since rational lower
+bounds determine real infima,
 \[
    \inf\mathcal P_{\rm all}=\inf\mathcal P_{\rm two}=1+\inf\mathcal S .
 \]
-Rational lower bounds determine the real infima. For a real online
-guarantee round upward by less than $\eta/2$ and use rational
-extraction slack below $\eta/2$. No endpoint attainment is needed.
+For a real online guarantee and any fixed $\eta>0$, round the guarantee
+up to a rational by less than $\eta/2$ and use positive rational
+extraction slack below $\eta/2$. No infimum need be attained.
 \end{proof}
 
-\step{Role of the machine model}
-The same inclusions hold for any family of feasible causal behaviors
-that admits every certified batching controller and enforces the
-priority and recording conditions. For the class in Section~5, one
-takes the behaviors realized by actual polynomial-time policies, with
-the predicate interpreted as prior physical departure. Even if other
-implementations retain different internal states, the lower bound
-only reads their service orders. The split in Lemma~2 need not exist
-for a policy free to mix both batches.
+The inclusions apply to any family of feasible causal behaviors that
+admits every certified batching controller and enforces priority and
+recording. For Section~\ref{model} we take behaviors of actual
+polynomial-time policies and interpret departure physically.
+Implementations may differ in their internal states. The reduction
+reads only the service orders and relies on the cut in
+Lemma~\ref{projection}, which need not exist without priority.
 
-\newpage
+
+\Needspace{9\baselineskip}
 \section{A checkpoint on the first tour}\label{checkpoint}
 
+Now assume a promise of at most two distinct release times. Each
+nonempty packet contains all rows at one time. The server knows the
+promise and receives no signal about whether a second packet will
+arrive. It may mix the two batches after departure.
+
+\Needspace{7\baselineskip}
+\oldanchor{theorem.4}
 \begin{theorem}\label{two}
 On inputs with at most two distinct release times, there is a
 deterministic polynomial-bit-time algorithm with $12A\le29C$.
 \end{theorem}
 
-Each nonempty packet contains all rows at a single time. The server knows the
-promise but receives no signal saying whether a second packet will
-arrive. The algorithm may mix batches after leaving the depot.
+The server commits to a prefix of the first tour. At a prescribed
+time it can replace the tail by a new route to $o$. This route may
+serve new requests before any remaining old ones.
 
-\step{An open route from a known point}
-Use all currently disclosed labels and $o$. Let $a$ be the first release
-time and $v$ the current vertex, possibly $o$. Compute a minimum
-spanning tree $T$. Toggle membership of $v$ and $o$ in its odd-degree
-set, toggling twice if $v=o$ as a vertex.
-Different labels at zero distance remain distinct vertices. Add a minimum-weight perfect
-matching on the resulting even set. This is the endpoint correction
-for the path variant of Christofides' algorithm~\cite{chr,hoo}.
-Equivalently, use a temporary edge $vo$ to identify the parity set.
-Only the tree and matching enter the walk. Take an Euler trail from
-$v$ to $o$, retaining the first occurrences of the required labels
-and shortcutting every other visit. The starting label, if any, has
-already been served. Other labels at the same point remain eligible.
+\lead{Routing from a given vertex}
+Let $a$ be the first release time and $v$ the current vertex, possibly
+$o$. Build a minimum spanning tree $T$ on $o$ and \emph{all} disclosed
+labels, including those already served. Keep distinct labels at zero
+distance as separate vertices. In the odd-degree set of $T$, toggle
+membership of $v$ and of $o$, toggling twice if $v=o$ as a vertex.
+Add a minimum-weight perfect matching on the resulting even set.
+This is the endpoint correction for the path variant of Christofides'
+algorithm~\cite{chr,hoo}. A temporary edge $vo$ gives the same parity
+test. Only the tree and matching enter the walk.
 
+Take an Euler trail from $v$ to $o$. Retain the first occurrence of
+each required label and shortcut the other visits. The starting label,
+if any, has already been served. Other labels at that site remain eligible.
+
+\Needspace{16\baselineskip}
+\oldanchor{lemma.3}
 \begin{lemma}\label{price}
 The resulting route has length at most $C-a+C/2$, for every completion
 of the input. This holds both for an initial closed tour and for an
 open route after some services.
 \end{lemma}
+
 \begin{proof}
-The offline suffix beginning at its first service of a disclosed label
-visits all these labels and returns to $o$. It spans the tree vertices,
-so $w(T)\le C-a$. Shortcut the entire offline route to a cycle on the
-disclosed labels and $o$. Its length is at most $C$. On the parity set,
-the two alternating matchings in cyclic order have total cost at most
-$C$. Use both arcs for a set of size two, and cost zero for the empty
-set. Thus the minimum matching costs at most $C/2$. Connectivity,
-parity and shortcutting give the claim.
+Start the offline suffix at the first service of any disclosed label.
+That service is at or after $a$. The suffix visits all disclosed labels
+and ends at $o$, so $w(T)\le C-a$ as in Lemma~\ref{lem:two}.
+
+For the matching, shortcut the entire offline route to a cycle on the
+disclosed labels and $o$, of length at most $C$. The two alternating
+matchings in cyclic order on the parity set have combined cost at most
+$C$. Use both arcs for two vertices and cost zero for an empty set.
+The minimum matching therefore costs at most $C/2$. Connectivity and
+the corrected degrees give the required Euler trail. Shortcutting
+preserves the upper bound $C-a+C/2$.
 \end{proof}
 
-\step{First packet}
+\lead{First packet}
 At time $a$ compute the closed route above from $o$, of length $h$.
-Start immediately. Follow it through the first service vertex $v$
-where the distance traveled is at least $h/9$. Write $b$ for this length.
-For $h=0$ take the empty prefix at $o$. All service steps, including
-zero-length ones, keep the prescribed order. Each step has length at
-most $h/2$ because the rest of the cycle connects its ends. The closing
-step has that bound as well, so the threshold is reached before a
-return step is needed. Consequently
+Start immediately and stop at the first service vertex $v$ at which
+the distance traveled reaches or exceeds $h/9$. Let $b$ be the length
+traveled. If $h=0$, take the empty prefix at $o$. Keep the prescribed
+order even for zero-length service steps.
+
+Every step, including the return step, has length at most $h/2$,
+because the rest of the cycle connects its endpoints. Thus for $h>0$
+the threshold is reached by a service vertex before the return step,
+and the overshoot is at most $h/2$. Define the decision time $p$ and
+the return time $R$ under silence by
+\oldanchor{equation.7}
 \begin{equation}\label{clock}
        h/9\le b\le 11h/18,\qquad p=a+11h/18,\qquad R=p+h-b .
 \end{equation}
-Wait at $v$ until $p$. With no further input, follow the rest of the
-original tour at $p$ and return to the depot at $R$.
+Since $a+b\le p$, the server can wait at $v$ until $p$. In the absence
+of another packet it then follows the remaining route home, arriving
+at $R$.
 
-\step{Second packet}
-If another packet arrives at $a<t\le p$, keep the whole prefix even
-if still en route. At $p$ use the open construction on all disclosed
-labels, retaining only the unserved initial labels and the new packet.
-This replaces the original tail. If $t>p$, leave both original
-commands intact. Start the Prim insertion tour of the new packet from
-$o$ at $\max\{t,R\}$. In particular this rule covers an arrival just
-after departure from the checkpoint and an arrival exactly at $R$.
+\lead{Second packet}
+If the second packet arrives at $a<t\le p$, finish the committed
+prefix even if the server is still en route. At $p$ replace the tail
+by the open route from $v$ on all disclosed labels, retaining only the
+unserved initial labels and the new packet.
 
-\newpage
+If $t>p$, keep both original commands. Start a Prim insertion tour
+for the new packet from $o$ at $\max\{t,R\}$. This rule includes an
+arrival just after the checkpoint departure and one exactly at $R$.
+
+\Needspace{9\baselineskip}
 \section{Why the checkpoint works}\label{cases}
 
-\begin{proof}[Proof of Theorem~4]
-Empty input requires no motion. Otherwise Lemma~\ref{price} gives
-$a+h\le3C/2$ for the very tour used in~\eqref{clock}. With no second
-packet,
+\begin{proof}[Competitive bound in Theorem~\ref{two}]
+The empty input needs no motion. Otherwise Lemma~\ref{price} applied
+to the tour used in~\eqref{clock} gives $a+h\le3C/2$, even if
+another packet will arrive.
+
+\emph{No second packet.}
+The lower bound $b\ge h/9$ in~\eqref{clock} limits the length left
+at the checkpoint. Thus
 \[
                       A=R\le a+3h/2\le9C/4 .
 \]
-When $t\le p$, the prefix is complete by $p$. Applying the open
-bound at $v$ gives
+
+\emph{Second packet by the decision time.}
+If $t\le p$, the prefix is complete by $p$ and the open route from
+$v$ replaces the tail. Lemma~\ref{price} uses the same first release
+time $a$, which cancels the $a$ in $p$. Hence
 \[
              A\le p+C-a+C/2
                 =11h/18+3C/2\le29C/12 .
 \]
-When $t>p$, the offline suffix from the first service of a new label
-bounds the new tree cost by $C-t$. If $t\ge R$, completion is at most
-$t+2(C-t)\le2C$. For $p<t<R$,
+
+\emph{Second packet after the decision time.}
+If $t>p$, the offline suffix from the first service of a new label
+bounds the new tree cost by $C-t$. The new trip therefore costs at
+most $2(C-t)$. For $t\ge R$ the server finishes by
+$t+2(C-t)\le2C$. For $p<t<R$ the server must first return at $R$.
+Using $t>p$ and then~\eqref{clock} gives
 \[
  \begin{aligned}
             A &\le R+2(C-t)\le 2C+h-b-p\\
               &\le 2C-a+5h/18\le29C/12 .
  \end{aligned}
 \]
-The inequalities do not divide by $C$. They include zero distances and
-zero optimum.
+All cases allow zero distances and zero optimum. None divides by $C$.
 \end{proof}
 
-\step{Choice of the clock}
-For a threshold $\lambda h$ and a decision after
-$(\lambda+1/2)h$ units, the early and late estimates above have
-coefficients $3/2+(3/2)(\lambda+1/2)$ and
-$2+(3/2)(1/2-2\lambda)$, respectively, near $\lambda=1/9$.
-They agree there. This explains the choice without an optimality
-claim over other policies.
+\Needspace{7\baselineskip}
+\lead{The threshold $h/9$}
+For a threshold $\lambda h$ and a decision $(\lambda+1/2)h$ time
+units after the first release, the early and late estimates near
+$\lambda=1/9$ have respective coefficients
+\[
+  3/2+(3/2)(\lambda+1/2)
+  \qquad\text{and}\qquad
+  2+(3/2)(1/2-2\lambda).
+\]
+They agree at $1/9$. This calculation explains the clock choice
+without asserting optimality over other policies.
 
-\step{Why the tree estimate matters}
-On the line let the depot be zero. Release $1,2,1/2,3$ together at
-$a=3/2$. The offline server can reach $3$ at time three and serve the
-others on return, so $C=6$. The tour in the displayed input order
-costs $h=9$, meeting both $3H/2$ and $2(C-a)$, where $H=6$.
-Its checkpoint has $b=1$, $p=7$, and $R=15$. Thus those two bounds
-alone would allow $A/C=5/2$. Lemma~\ref{price} rules out this choice.
+\lead{Which bound the first tour needs}
+On the line with depot zero, release $1,2,1/2,3$ together at $a=3/2$.
+The offline server can reach $3$ at time three and serve the others
+on return. The trip to $3$ and back forces $C=6$. The tour in input order has length $h=9$.
+It meets both bounds $3H/2$ and $2(C-a)$, with static optimum $H=6$.
+Yet it gives $b=1$, $p=7$ and $R=15$, allowing $A/C=5/2$ with just
+one packet. Lemma~\ref{price} excludes that tour. Our proof uses
+$a+h\le3C/2$ for the same tour that sets the clock.
 
-\step{A timed implementation}
-Present all rows with the same release time in one packet. One fixed
-machine posts the first packet and a two-command schedule. Another
-receives that entire frame paired with the second packet. It computes
-the comparison with $p$ and outputs the full updated schedule.
-Each command gives its start time, endpoints, ordered timestamped
-services and end time. Started commands remain in force. At an update with $t\le p$ only the first has started.
-For $t>p$ both have started.
-The device can therefore retain those commands and use only the last
-command of the second reply. At $t=p$ the replacement precedes dispatch.
-The commands and services before $t$ are identical on both histories.
+\lead{Timed commands}
+One fixed machine posts the first packet together with a schedule of two
+commands. Each command specifies its start time, endpoints, ordered
+timestamped services and end time. The prefix ends at $v$ with no
+implicit depot return. Another fixed machine receives that entire
+first frame paired with the second packet, compares $t$ with $p$ and
+outputs the full updated schedule.
 
+The device retains every command that started strictly before $t$.
+For $t\le p$ only the prefix has started. For $t>p$ both commands have
+started. In either case the device only needs to install the last
+command of the second reply. At $t=p$ replacement precedes dispatch. The two
+histories agree on commands started and services performed before $t$.
 
-\step{Total bit cost}
-The scan can close the current prefix and subtract its final radius to
-measure distance traveled. The two sublists, the clocks and the timed
-service lists have polynomial size. The tree and matching computations
-of Section~4 now run on all disclosed labels. The first frame length
-is at most the writing time of its machine. The second input adds one
-pairing bit and the second packet. With the per-call fee of Section~4,
-composition gives one polynomial for the total cost, including any
-discarded instruction.
+\lead{Total bit cost}
+The scan can measure distance traveled by closing the current prefix
+and subtracting the final radius. The two sublists, clocks and timed
+service lists have polynomial size. The tree and matching routines of
+Section~\ref{sec:bits} now work on all disclosed labels. The length of
+the first frame is at most the writing time of its machine. The second
+input adds one pairing bit and the second packet to that frame.
+Composing these polynomial bounds with the per-call fee of
+Section~\ref{sec:bits} gives one polynomial for the entire execution,
+including discarded instructions. This completes Theorem~\ref{two}.
 
-\newpage
-\section{Comparison and verification}
+\Needspace{11\baselineskip}
+\section{Comparison and verification}\label{comparison}
 
-\step{Waiting rules}
-SmartStart originated in online dial-a-ride~\cite{akr}.
-The comparison in~\cite[Theorem 2.18]{krumke}, restated
-in~\cite[Theorem 3]{liang}, gives for $\theta\ge\rho$ and $\theta>1$
+\lead{Waiting rules}
+SmartStart originated in online dial-a-ride~\cite{akr}. The comparison
+in~\cite[Theorem 2.18]{krumke}, restated in~\cite[Theorem 3]{liang},
+gives, for $\theta\ge\rho$ and $\theta>1$, the bound
 \[
        \max\left\{\theta,\frac{\rho\theta}{\theta-1},
                                   \frac{\theta}{2}+\rho\right\}.
 \]
 At $\rho=3/2$ the reported optimized bound for point requests is
-$(7+\sqrt{13})/4$. Section~3 takes $\theta=1+\rho$ and revises
-the alarm on notifications while waiting. The open suffix in Lemma~1
-pays for the tree in (4). This uses point requests with zero service
+$(7+\sqrt{13})/4$. Section~\ref{depart} takes $\theta=1+\rho$ and
+revises the alarm on notifications while waiting. The estimate
+in~\eqref{late} uses the open suffix of Lemma~\ref{lem:two} to pay
+for the tree. This argument uses point requests with zero service
 time. A spanning path need not respect pickup and delivery constraints.
-Theorem~1 uses the classical $3/2$ static guarantee. A stronger
+Theorem~\ref{general} uses the classical static ratio $3/2$. A stronger
 deterministic static guarantee is known~\cite{kko}. We make no claim
 of priority or optimality.
 
-\step{Evidence}
-The Lean project uses one distance-row model throughout.
-The general controller consumes one row at a time. The checkpoint
-controller consumes one simultaneous packet per release time.
-The proofs cover the selected routes, bit machines, service records
-and timing rules. For Theorem~3 they include the static extraction
+\lead{Formal evidence}
+The \original{verification.md}{Version 1 verification record} and its
+\original{verification/declarations.md}{declaration index} map the four
+theorems and three lemmas to Lean proofs. Both controllers use the same
+distance rows. The general controller reads one row at a time and the
+checkpoint controller reads one simultaneous packet per release time.
+The proofs cover the selected routes, bit machines, service records and
+timing rules. For Theorem~\ref{reverse} they include the static extraction
 and equality of rational lower bounds for both performance domains.
-Figure~1 uses a regression test of the controller.
-The clock calculation and line example in Section~10 are illustrative. The accompanying verification record
-maps all four theorems and three lemmas to their declarations.
+Figure~\ref{timeline} uses a controller regression test. The clock
+calculation and line example in Section~\ref{cases} are illustrative.
+This revision changes the exposition and typesetting. The Lean checks
+reported here are those of Version 1.
 
-\step{Contributions and reuse}
-The project received a suffix comparison, a two-candidate rule, a
-forward transfer and a fixed-clock converse in a supplied derivation.
-AI systems working through Codex developed the priority reduction,
-checkpoint algorithm, formalization and text, adapting earlier project
-proofs for static routing and bit computations. Separate AI reviewers
-examined the arguments and rebuilt the proofs on the same host.
-No human proof review, peer review or independent hardware validation
-is claimed. The
+\Needspace{8\baselineskip}
+\lead{Contributions and review}
+A supplied derivation contained the suffix comparison, two-candidate
+rule, forward transfer and a fixed-clock converse. AI systems working
+through Codex developed the priority reduction, checkpoint algorithm,
+formalization and text, adapting earlier project proofs for static
+routing and bit computation. Separate AI reviewers examined the arguments
+and rebuilt the proofs on the same host. Chang Xu (LamKappa) maintains
+the release. This role carries no claim of human authorship. No human proof review,
+peer review or independent hardware validation is claimed. The
+\original{AI.md}{original AI disclosure} details these roles.
+
+\lead{Reuse}
+This revision of the \original{paper.tex}{first public manuscript}
+retains the \original{LICENSE.md}{original licenses and credits}.
+Version 1 adapted the
 \href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{research-results layout}
-is adapted under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
-The content, figures, headers and metadata have changed.
+published by LamKappa under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0},
+changing content, figures, headers and metadata. Version 2 uses a new
+layout and redraws both figures. The original article, figures and TeX
+remain under CC BY 4.0.
 
 \begingroup
 \small
-\renewcommand{\refname}{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{10}
-\raggedright
-\setlength{\itemsep}{4pt}
-\setlength{\parskip}{0pt}
 \bibitem{akr} N.~Ascheuer, S.~O.~Krumke and J.~Rambau.
 Online dial-a-ride problems: Minimizing the completion time.
 \emph{STACS 2000}, LNCS 1770, 639--650 (2000).
