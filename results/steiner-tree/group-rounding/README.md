@@ -1,20 +1,22 @@
 # A 23/18-Approximation for Steiner Tree
 
-**steiner-tree/group-rounding · v1 · AI research candidate · 31 December 2026**
+**AI research candidate · steiner-tree/group-rounding/v2 · Manuscript version 2 · 1 January 2027**
 
 For Steiner Tree, also known as the Steiner problem in graphs, we give a deterministic polynomial bit-time algorithm on finite undirected graphs with nonnegative rational edge costs and any terminal set. The benchmark is the minimum cost of a connecting edge set. When this cost is positive and finite, the returned tree costs strictly less than $23/18$ times that minimum.
+
+This revision changes the exposition only. The [previous text](https://github.com/LamKappa/research-results/blob/a6373f05e7157d174de667cb852da9c7be913a31/results/steiner-tree/group-rounding/paper.pdf) and the [verification record](verification.md) distinguish the manuscript and evidence versions.
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean statement](formal/DD/Finish.lean#L49) · [Build](formal/README.md#build) · [Verification](verification.md) · [AI research path](research/route.md)
 
 ## Results
 
-**Theorem 1.** The output consists of original edge IDs, charged once. The algorithm reports infeasibility exactly. At zero optimum it returns a zero-cost solution. The empty terminal set gives empty support and a single terminal gives the vertex alone. The graph may contain parallel edges, loops, isolated vertices and zero costs. A [single program](formal/Candidate.lean#L13) supplies both the bit-time bound and the tree.
+**Theorem 1.1.** The output consists of original edge IDs, charged once. The algorithm reports infeasibility exactly. At zero optimum it returns a zero-cost solution. The empty terminal set gives empty support and a single terminal gives the vertex alone. The graph may contain parallel edges, loops, isolated vertices and zero costs. A [single program](formal/Candidate.lean#L13) supplies both the bit-time bound and the tree.
 
-**Theorem 2.** For one group with the stated clock constraints, the [integrated minimum reconnection cost](formal/DD/Minimum.lean#L28) is at most $23/18-10^{-11}$ times the cost of a connecting support. The edge costs are nonnegative reals. Independent exponential clocks mark sets of members. The total rate at each member is one. For every nonempty subset of the group, the rate meeting that subset plus the rate containing it must be at least two. Marks at different members can be dependent.
+**Theorem 2.1.** For one group with the stated clock constraints, the [integrated minimum reconnection cost](formal/DD/Minimum.lean#L28) is at most $23/18-10^{-11}$ times the cost of a connecting support. The edge costs are nonnegative reals. Independent exponential clocks mark sets of members. The total rate at each member is one. For every nonempty subset of the group, the rate meeting that subset plus the rate containing it must be at least two. Marks at different members can be dependent.
 
-**Theorem 3.** The [rounding bound](formal/DD/Core.lean#L22) uses this same coefficient for every feasible real vector of the rooted group LP. The deterministic [purchase rule](formal/DD/FixedVector.lean#L13) uses at most one step per nonroot terminal. The graph algorithm obtains suitable rational rates itself.
+**Theorem 2.2.** The [rounding bound](formal/DD/Core.lean#L22) uses this same coefficient for every feasible real vector of the rooted group LP. The deterministic [purchase rule](formal/DD/FixedVector.lean#L13) uses at most one step per nonroot terminal. The graph algorithm obtains suitable rational rates itself.
 
-**Theorem 4.** The [outside-leaf extension](formal/Exterior.lean#L447) covers an additional label sharing the same clocks. It requires only its singleton rate to be one. The nonnegative one-time exit fee is at most three tenths of the distance to a nearest internal leaf. The fee applies when the exterior label is marked and the outlet is used.
+**Theorem 5.1.** The [outside-leaf extension](formal/Exterior.lean#L447) covers an additional label sharing the same clocks. It requires only its singleton rate to be one. The nonnegative one-time exit fee is at most three tenths of the distance to a nearest internal leaf. The fee applies when the exterior label is marked and the outlet is used.
 
 ## What changes
 
@@ -38,18 +40,19 @@ The [component and facility budget paper, proof release v2](https://github.com/L
 
 ## Building and citing the paper
 
-From this directory, use pdfLaTeX with the New PX fonts, TikZ and the standard packages listed in the preamble. Both figures are drawn in the TeX source. Three passes resolve references. The supplied PDF has 36 pages.
+The [TeX source](paper.tex) is self-contained. Use pdfLaTeX with Latin Modern and the packages listed in the preamble. Compile in a clean directory until the references are stable. The resulting paper has 41 pages. The two diagrams and bibliography are included in the source.
 
 ```sh
-for i in 1 2 3; do
+export TZ=UTC SOURCE_DATE_EPOCH=1798761600 FORCE_SOURCE_DATE=1
+for i in 1 2 3 4; do
   pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex || exit 1
 done
 ```
 
 ## Suggested citation
 
-*A 23/18-Approximation for Steiner Tree*. AI-generated research manuscript, version 1 (2026). [steiner-tree/group-rounding/v1](https://github.com/LamKappa/research-results/tree/steiner-tree/group-rounding/v1/results/steiner-tree/group-rounding).
+*A 23/18-Approximation for Steiner Tree*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub steiner-tree/group-rounding/v2](https://github.com/LamKappa/research-results/tree/steiner-tree/group-rounding/v2/results/steiner-tree/group-rounding).
 
 Chang Xu (LamKappa) set the research goal, suggested the transfer from Steiner Forest and requested formal verification. He maintains this release. OpenAI models working through Codex developed the arguments, manuscript and code. Further AI checks, including reviews by models that did not write the manuscript, can share blind spots. No human proof review is claimed. No human mathematical authorship, peer review or priority claim is intended.
 
-Original text, figures and data are offered under CC BY 4.0 and original software under Apache-2.0, to the extent applicable rights are held. See [license scope](LICENSE.md). For corrections give the release identifier, exact claim and first disputed step in a [public issue](https://github.com/LamKappa/research-results/issues) without private material. Check the [current topic page](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/README.md) for updates.
+The [first edition](https://github.com/LamKappa/research-results/tree/steiner-tree/group-rounding/v1/results/steiner-tree/group-rounding) supplies the original notices and the proof project. The same terms apply to this revision. Original text, figures and data are offered under CC BY 4.0 and original software under Apache-2.0, to the extent applicable rights are held. See [license scope](LICENSE.md). For corrections give the release identifier, exact claim and first disputed step in a [public issue](https://github.com/LamKappa/research-results/issues) without private material. Check the [current topic page](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/README.md) for updates.

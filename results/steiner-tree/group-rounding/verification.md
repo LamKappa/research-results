@@ -1,8 +1,36 @@
 # Verification of A 23/18-Approximation for Steiner Tree
 
+**AI research candidate · steiner-tree/group-rounding/v2 · 1 January 2027**
+
+For positive optimum, the returned tree costs strictly less than 23/18 times the minimum cost of a connecting tree. Zero cost and infeasibility have separate guarantees. No human proof review is claimed.
+
+[Paper, version 2 (41 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/a6373f05e7157d174de667cb852da9c7be913a31/results/steiner-tree/group-rounding/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `239d22ef6ad3ec1849061cfccde7c54b9d625014e234c3e4697d93636395aa37` |
+| `paper.pdf` | `cbf8ba6b189e4f52ac493daa7452475615d5b745942e244400437f37a084b1de` |
+
+## Statement numbers in this edition
+
+| Original | Current statement | Proof in the revised PDF | Lean |
+| --- | --- | --- | --- |
+| 1 | [1.1, graph algorithm](paper.tex#L139) | [pp. 4–11](paper.pdf#page=4) and the last step on [p. 39](paper.pdf#page=39) | [DD.steinerTree2318](formal/DD/Finish.lean#L49) |
+| 2 | [2.1, one group](paper.tex#L290) | [p. 6](paper.pdf#page=6) and [pp. 11–39](paper.pdf#page=11) | [DD.optimal_charge](formal/DD/Minimum.lean#L28) |
+| 3 | [2.2, group vector](paper.tex#L306) | [pp. 6–7](paper.pdf#page=6) | [DD.group_vector](formal/DD/Core.lean#L22) |
+| 4 | [5.1, outside label](paper.tex#L700) | [pp. 11–13](paper.pdf#page=11) and [p. 39](paper.pdf#page=39) | [DD.Outside.outside_charge](formal/Exterior.lean#L447) |
+
+The [entry table](paper.pdf#page=40) separates the program on graph inputs from statements about real vectors. The clock constraints, loss inequality and residual test now appear as [(2.1)](paper.tex#L261), [(13.4)](paper.tex#L2498) and [(14.1)](paper.tex#L2639). The [certificate for real lengths](paper.pdf#page=35) uses the original data.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/a6373f05e7157d174de667cb852da9c7be913a31/results/steiner-tree/group-rounding/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
+
 **steiner-tree/group-rounding · v1 · AI research candidate · 31 December 2026**
 
-The [paper](paper.pdf) treats ordinary Steiner Tree on finite undirected graphs with nonnegative rational edge costs. The algorithm is deterministic and polynomial in input bits. The strict factor for positive optimum compares with an actual edge set. No human proof review is claimed.
+The [paper](https://github.com/LamKappa/research-results/blob/a6373f05e7157d174de667cb852da9c7be913a31/results/steiner-tree/group-rounding/paper.pdf) treats ordinary Steiner Tree on finite undirected graphs with nonnegative rational edge costs. The algorithm is deterministic and polynomial in input bits. The strict factor for positive optimum compares with an actual edge set. No human proof review is claimed.
 
 ## Statement map
 
@@ -19,7 +47,7 @@ The coefficient in 2–4 is $\beta=23/18-10^{-11}$. The minimum in 2 can be a fo
 
 ## What the finite test covers
 
-[Section 14](paper.pdf#page=30) describes the real inequalities. The [price table](certificates/prices.json) contains the 58 state rows, six slopes and six hinge coefficients. These integers are also in [Data.lean](formal/DD/Tile/Data.lean). Run `python3 -BI check_certificate.py` from this directory with Python 3.11 or later. No optimizer or network is used.
+[Section 14](https://github.com/LamKappa/research-results/blob/a6373f05e7157d174de667cb852da9c7be913a31/results/steiner-tree/group-rounding/paper.pdf#page=30) describes the real inequalities. The [price table](certificates/prices.json) contains the 58 state rows, six slopes and six hinge coefficients. These integers are also in [Data.lean](formal/DD/Tile/Data.lean). Run `python3 -BI check_certificate.py` from this directory with Python 3.11 or later. No optimizer or network is used.
 
 - The [checker](check_certificate.py) reconstructs the rows with unpacked exact arithmetic. It checks the order, enabled rows and coefficient signs in (55), including one deliberate change to a multiplier that must fail. The observed counts were 176 batch files, 574 sublists, 2,300 tasks, 77,739 splits, 86,318 active leaves and 2,014,100 nonzero multipliers. The ordered job list has SHA-256 `dc299e296bbd496396f4548e18b8f8e802562e9ea2303a98c32e64e41d8fd57f`.
 - The Lean proof separately [decodes packed comparisons](formal/DD/Tile/Stream.lean#L138), [covers the task list](formal/DD/Fan/End.lean#L185) and [returns to real lengths](formal/DD/Nominal.lean#L7). The [long-stem allowance](formal/DD/Constants.lean#L67) covers all three simultaneous losses in (53). The [ten-position argument](formal/DD/Block/Ten.lean#L13) and [induction](formal/DD/Block/Settle.lean#L49) handle arbitrary depths.
@@ -39,7 +67,7 @@ The proof inputs total 127,495,384 bytes, including 125,005,392 bytes in the bat
 
 ## Version fingerprints
 
-The [TeX](paper.tex) was compiled three times with shell escape disabled and rebuilt separately in a clean directory with identical PDF bytes. All 36 pages were rendered and inspected. The [build and citation notes](README.md#building-and-citing-the-paper) give the paper commands. For the recorded local builds the time zone was UTC and `SOURCE_DATE_EPOCH=1798675200`. Different TeX distributions need not produce identical bytes.
+The [TeX](https://github.com/LamKappa/research-results/blob/a6373f05e7157d174de667cb852da9c7be913a31/results/steiner-tree/group-rounding/paper.tex) was compiled three times with shell escape disabled and rebuilt separately in a clean directory with identical PDF bytes. All 36 pages were rendered and inspected. The [build and citation notes](README.md#building-and-citing-the-paper) give the paper commands. For the recorded local builds the time zone was UTC and `SOURCE_DATE_EPOCH=1798675200`. Different TeX distributions need not produce identical bytes.
 
 | SHA-256 input | Digest |
 | --- | --- |

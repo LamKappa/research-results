@@ -1,68 +1,73 @@
-% Original manuscript text and diagrams, CC BY 4.0.
-% Series design adapted under CC BY 4.0 from
+% A 23/18-Approximation for Steiner Tree. Manuscript version 2.
+% English exposition and typesetting revised from the first public edition,
+% steiner-tree/group-rounding/v1, maintained by Chang Xu (LamKappa).
+% https://github.com/LamKappa/research-results/tree/steiner-tree/group-rounding/v1/results/steiner-tree/group-rounding
+% Text and illustrations CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+% Version 1 credited the series design of Witness Exchanges for Steiner
+% Forests with Component or Facility Budgets (CC BY 4.0):
 % https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
-% Witness Exchanges for Steiner Forests with Component or Facility Budgets.
-% New title, headings, theorem environments, diagrams, links and metadata.
-% See https://creativecommons.org/licenses/by/4.0/
-% Three passes of pdfLaTeX, with shell escape disabled. txexs mappings adapted for these glyphs from LamKappa, offline-rtsp/three-windows/v1 (CC BY 4.0), https://github.com/LamKappa/research-results/blob/offline-rtsp/three-windows/v1/results/offline-rtsp/three-windows/paper.tex#L37-L70
+% The diagrams retain the conventions of version 1. The PDF glyph mappings
+% derive via version 1 from LamKappa, offline-rtsp/three-windows/v1 (CC BY 4.0):
+% https://github.com/LamKappa/research-results/blob/offline-rtsp/three-windows/v1/results/offline-rtsp/three-windows/paper.tex#L37-L70
+% Compile four times with pdflatex -no-shell-escape paper.tex.
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
-            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm}
-% All figures are native TikZ. No external conversion is needed.
 \newcommand{\DoNotLoadEpstopdf}{}
-\usepackage{newpxtext,newpxmath}
-\usepackage{microtype}
-\linespread{1.025}
-\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[headheight=14pt,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,booktabs,array,longtable}
+\usepackage{needspace,fancyhdr,xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{titlesec}
-\definecolor{ink}{HTML}{153F54}
-\definecolor{sea}{HTML}{00695F}
-\definecolor{rust}{HTML}{A33A27}
-\definecolor{slate}{HTML}{485761}
-\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
-            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={A 23/18-Approximation for Steiner Tree},
-  pdfauthor={AI-generated research manuscript},
-  pdfsubject={AI research candidate. Deterministic polynomial bit time, group rounding and tree connection costs.},
-  pdfkeywords={Steiner Tree, Steiner problem in graphs, approximation algorithms, set partitioning, exponential clocks, deterministic rounding}}
-\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
-\ifdefined\pdftrailerid \pdftrailerid{} \fi
-\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\colorlet{ink}{black}
+\colorlet{sea}{black}
+\colorlet{rust}{black}
+\colorlet{slate}{black}
+\usepackage[unicode]{hyperref}
+\hypersetup{hidelinks}
+\hypersetup{bookmarksnumbered,pdfdisplaydoctitle,allbordercolors=black}
+\hypersetup{
+ pdftitle={A 23/18-Approximation for Steiner Tree},
+ pdfauthor={AI-generated research manuscript},
+ pdfsubject={AI research candidate. Version 2, 1 January 2027. Deterministic polynomial bit time and group rounding.},
+ pdfkeywords={Steiner Tree, Steiner problem in graphs, approximation algorithms, set partitioning, exponential clocks, deterministic rounding}}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
 \input{glyphtounicode}\pdfglyphtounicode{parenleftbig}{0028}\pdfglyphtounicode{parenrightbig}{0029}\pdfglyphtounicode{parenleftBig}{0028}\pdfglyphtounicode{parenrightBig}{0029}\pdfglyphtounicode{bracketleftbig}{005B}\pdfglyphtounicode{bracketrightbig}{005D}\pdfglyphtounicode{angbracketleftbig}{27E8}\pdfglyphtounicode{angbracketrightbig}{27E9}\pdfglyphtounicode{braceleftBigg}{007B}\pdfglyphtounicode{bracerightBigg}{007D}
-\pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}\pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}\pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}\pdfglyphtounicode{bracerightbt}{23AD}\pdfglyphtounicode{barex}{23D0}\pdfglyphtounicode{hatwide}{02C6}\pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}\pdfglyphtounicode{producttext}{220F}\pdfglyphtounicode{productdisplay}{220F}\pdfgentounicode=1
+\pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}\pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}\pdfglyphtounicode{bracerighttp}{23AB}\pdfglyphtounicode{bracerightmid}{23AC}\pdfglyphtounicode{bracerightbt}{23AD}\pdfglyphtounicode{barex}{23D0}\pdfglyphtounicode{hatwide}{02C6}\pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}\pdfglyphtounicode{producttext}{220F}\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{vextendsingle}{23D0}
+\pdfgentounicode=1
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Group rounding for Steiner Tree}
-\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\renewcommand{\subsectionmark}[1]{}
-\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
-\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
-  justification=justified,singlelinecheck=false,skip=6pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .2pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{4pt}
-\emergencystretch=1em
-\widowpenalty=10000
-\clubpenalty=10000
-\displaywidowpenalty=10000
-\raggedbottom
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
+\newcommand{\runningtitle}{Group rounding for Steiner Tree}
+\fancyhead[L]{\small\runningtitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\eps}{\varepsilon}
 \newcommand{\OPT}{\mathrm{OPT}}
 \newcommand{\E}{\mathbb E}
@@ -92,39 +97,44 @@
   rededge/.style={draw=rust,line width=1.35pt},
   emphline/.style={draw=sea,line width=1.35pt}
 }
-\begin{document}
 
-\thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries A 23/18-Approximation for Steiner Tree\par}
-\vspace{10pt}
-{\large AI-generated research manuscript\par}
-\vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 1
- \enspace$\cdot$\enspace 31 December 2026\par}
-\end{center}
+\title{A 23/18-Approximation for Steiner Tree}
+\author{AI-generated research manuscript\\[3pt]
+        \normalsize AI research candidate}
+\date{Version 2, text revised 1 January 2027\\
+      \normalsize Version 1 first made public 31 December 2026}
+\begin{document}
+\maketitle
 \begin{abstract}
 We give a deterministic polynomial bit-time algorithm for Steiner Tree
 in finite undirected graphs with nonnegative rational edge costs.
-Its cost is strictly below \(23/18\) times optimum when the optimum
-is positive. We use the rooted groups and exponential clocks of
-Li, Zeng, Zhang and Zhang. The improvement is in the cost of
-connecting one group. A descent can stop at any of several already
-connected vertices, but common clocks can make the alternatives
-disappear together. We charge this loss to simultaneous marks in
-an earlier part of the same experiment. The remaining near-equalities
-occur along chains. A single rerouting in a block of ten forks gives
-the slack needed for a uniform bound. The proof includes a finite
-certificate for piecewise linear inequalities and a separate proof
-that the inequalities suffice at all depths.
+It reports infeasibility exactly. On feasible inputs it returns
+original edge IDs, each charged once. For positive optimum the
+returned tree costs strictly less than \(23/18\) times the minimum
+cost of a connecting edge set. At zero optimum the output costs zero.
+
+The algorithm rounds the rooted groups of Li, Zeng, Zhang and Zhang.
+We bound the cost of reconnecting one group as exponential clocks
+mark its members. A path can stop wherever it meets a connection to
+a mark. A shared clock can make several such stops unavailable at once,
+but it can also mark several leaves together earlier in the process.
+We use the early saving to pay for the later loss. A finite certificate
+bounds the resulting charges at individual forks. On chains where
+those bounds approach equality, a single rerouting in a block of ten
+forks supplies the slack needed to prove the bound at every depth.
 \end{abstract}
 
-\section{The result}\label{s:intro}
-In the Steiner problem in graphs~\cite{DW}, we must connect a set of
-terminals \(T\) in an undirected graph \(G=(V,E)\). Other vertices
-are available for free. We pay \(c(F)=\sum_{e\in F}c_e\) for the set
-of edges \(F\) used. Write \(\OPT\) for the minimum over all connecting
-edge sets. A zero-length path connects a vertex to itself.
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Introduction}\label{s:intro}
+In Steiner Tree, also known as the Steiner problem in graphs~\cite{DW},
+the input specifies an undirected graph \(G=(V,E)\) and a set \(T\)
+of terminals. We may use any vertex at no charge. We seek a set \(F\)
+of edges connecting all terminals and pay \(c(F)=\sum_{e\in F}c_e\),
+counting each edge once. A path of length zero connects a vertex to
+itself. Write \(\OPT\) for the minimum cost of a connecting edge set.
 
 \begin{theorem}\label{t:main}
 There is a deterministic polynomial bit-time algorithm for all finite
@@ -139,43 +149,59 @@ For \(T=\varnothing\) the answer is empty. For a single terminal it is
 that vertex alone.
 \end{theorem}
 
-The input gives the vertex count, a list of endpoint pairs with binary
-numerators and positive binary denominators, and a terminal list.
-The fractions need not be reduced. Edge positions distinguish parallel
-edges. Loops, repeated terminal names, isolated vertices and disconnected
-graphs are allowed. The machine and its polynomial degree are fixed before
-the input. The degree is enormous, as the group bound in Section~\ref{s:local} will show.
+The input lists a vertex count, endpoint pairs with costs given by
+binary numerators and positive binary denominators, and terminal names.
+Fractions may be unreduced. Positions in the edge list distinguish
+parallel edges. The graph may contain loops and isolated vertices
+or be disconnected, and terminal names may repeat. One fixed machine
+and one polynomial degree work for every valid input. The degree is
+enormous because of the group size in Section~\ref{s:local}.
 
-\subsection{Where the saving comes from}
-Imagine a tree with one exit and some of its leaves already marked.
-Each unmarked leaf needs a path to a mark or to the exit. The marks
-are generated by independent clocks, each of which can mark several
-leaves. At time \(t\) every leaf is still unmarked with probability
-\(p=e^{-t}\). The cost to control is the integral of the expected
-minimum connection cost against \(dp/p\).
+\subsection{Why a single group matters}
+Fix a terminal as root. A group purchase connects the members still
+missing from that group to the root or to its already marked members.
+The price depends on \emph{which} members are missing. In the rounding
+analysis, independent exponential clocks mark whole groups. Members
+of a group can therefore acquire marks together. The rates of the
+groups containing each member sum to one, so that member is still
+missing at time \(t\) with probability \(p=e^{-t}\).
+
+To estimate one purchase, fix a comparison tree with the root as its
+outlet and group members at its leaves. Each missing leaf needs a path
+to a mark or to the outlet. Integrating the expected minimum cost
+on this tree against \(dp/p\) and multiplying by the group weight
+bounds the group's contribution to the initial potential in
+Section~\ref{s:round}.
 
 Consider a long path with a leaf edge of cost two at each
-vertex and successive path edges of cost one. With independent unit
-clocks, a local rule that buys each missing leaf edge and charges a
-unit unless three given leaves are all marked would charge, per position,
+vertex and successive path edges of cost one. A local accounting
+rule charges for each missing leaf edge and adds one unit unless
+three specified leaves are all marked. With independent unit
+clocks the charge per position is
 \[
  2+\int_0^1\frac{1-(1-p)^3}{p}\,dp
    =2+1+\tfrac12+\tfrac13=\tfrac{23}{18}\cdot3.
 \]
-Even equality here would leave no room for converting a bounded-scale
-algorithm into one for arbitrary costs. The example concerns the
-accounting rule. A connection can use a mark in the middle of a longer
-interval and omit several edges at once.
+The equality concerns a local charge. A path to a mark in the
+interior of a longer interval can save several edges at once.
+We need some such saving even to reach \(23/18\) on arbitrary
+instances, since passing from bounded to arbitrary scales incurs a loss.
 
-We distinguish two difficulties. First, the same clock can spoil
-several attempts to stop a path early. We use the extra probability
-of simultaneous marks to pay for this dependence. The group LP gives
-a second way to find common marks when many leaves remain unmarked
-together. Second, a profitable change on the displayed path need not
-save anything for unrelated edge lengths. We pass the gap in distances
-at a fork to its child. A finite family of prices then either pays for
-a deviation from the path geometry or forces a whole block into a
-range where the interval change is profitable.
+Two obstacles arise. A descent can meet several paths that already
+lead to marks, yet a shared clock can eliminate several opportunities
+to stop at once. We account for that dependence with savings from
+simultaneous marks earlier in the same clock experiment. If the clocks
+meeting a nonempty subset of the group have total rate below two,
+an LP constraint forces a positive rate of clocks that mark the
+entire subset at once.
+
+The other obstacle is geometric. A change that saves an edge on the
+unit path may cost more on a tree with unequal lengths. At certain
+forks the price of a child depends on the gap between the nearest
+leaf distances through the two children.
+The resulting prices either give slack for deviating from the path
+geometry or force a block of forks close enough to that geometry
+for a single change to pay.
 
 \subsection{Relation to earlier work}
 Byrka, Grandoni, Rothvo\ss{} and Sanit\`a~\cite{BGRS} obtained
@@ -186,10 +212,10 @@ proved a deterministic \(\ln4-3\cdot10^{-6}\) guarantee by witness
 exchanges. A previous AI research manuscript in this series
 \cite[Theorem~1]{old} gives a factor below \(1.385\) against the
 \emph{hypergraphic partition LP}. That comparison remains useful because it
-applies directly to feasible vectors of that relaxation. Our
-\(23/18\) is relative to the integer optimum.
-The fractional comparison below concerns a different, rooted
-set-partitioning formulation.
+applies directly to feasible vectors of that relaxation. Theorem~\ref{t:main}
+compares with the integer optimum. The fractional bound in
+Section~\ref{s:round} uses a different LP, a rooted set-partitioning
+formulation.
 
 Our starting point is Li, Zeng, Zhang and Zhang~\cite{LZZZ}, abbreviated
 LZZZ. Their Theorem~1.1 gives \(1.288\). Their Proposition~A.1 gives
@@ -197,27 +223,36 @@ LZZZ. Their Theorem~1.1 gives \(1.288\). Their Proposition~A.1 gives
 footnote~2 reports a \(1.27913+\varepsilon\) analysis by GPT-6.3 Astra,
 without its proof in that version. We use the groups, the LP rows,
 the purchase rule and the conditional-expectation principle of their
-Sections~4--6. We also use their scale-reduction idea (Section~3), and the two
-time ranges, open and closed forests, shortened descents and changes
-of direction in their Appendix~A. In particular, stopping on
-another path is already central to LZZZ. Our one-tree estimate uses the nonsingleton rows already in their
-LP, multiple stopping points and a joint calculation at each fork.
+Sections~4--6, and their scale-reduction idea from Section~3. Their
+Appendix~A supplies the two time ranges, open and closed forests,
+shortened descents and changes of direction. In particular, LZZZ
+already use stops on other paths. Our estimate for one tree combines
+multiple stopping points with the nonsingleton rows of their LP and
+accounts for the resulting savings jointly at each fork.
 We make no claim about priority or the best coefficient obtainable
 from that algorithm.
 
-\step{Proof plan}
-Section~\ref{s:round} reduces rounding to a one-group inequality.
-Sections~\ref{s:local} and~\ref{s:scale} give a complete implementation
-and derive Theorem~\ref{t:main} from that inequality. The rest of the
-proof establishes it. The algorithm computes group prices. It does not test the geometry
-of an optimal tree or search for a good rerouting.
+\step{Proof structure}
+Theorem~\ref{t:one} bounds the integrated cost for one group.
+Section~\ref{s:round} turns this bound into a deterministic purchase
+rule. Sections~\ref{s:local} and~\ref{s:scale} implement the rule and
+deduce Theorem~\ref{t:main}. Only the analysis uses a comparison tree.
+
+To prove Theorem~\ref{t:one}, Sections~\ref{s:ports}--\ref{s:cross}
+construct the early and late connections and account for shared marks.
+Sections~\ref{s:prices}--\ref{s:balances} express the resulting bound
+as inequalities at individual forks. Section~\ref{s:finite} verifies
+those inequalities for real lengths. Section~\ref{s:blocks} deals
+with chains of near-equalities and completes the proof.
 
 \section{Rounding a family of groups}\label{s:round}
-Fix a root \(r\), let \(U\) be the other terminals, and fix an integer
-\(k\ge1\). For now assume feasibility. Write \(\J\) for the nonempty
-subsets of \(U\) of size at most \(k\), and \(c_J\) for the minimum
-cost of connecting \(J\cup\{r\}\). Give each group a weight \(x_J\ge0\).
-For a set \(B\) of labels put
+Choose a root terminal \(r\) and write \(U\) for the remaining
+terminals. Assume for now that the instance is feasible. For an integer
+\(k\ge1\), let \(\J\) consist of all nonempty subsets of \(U\) of size
+at most \(k\). The column for \(J\in\J\) has cost \(c_J\), the minimum
+cost of connecting \(J\cup\{r\}\), and weight \(x_J\ge0\).
+For a set \(B\) of labels we need two rates, one for groups that
+meet \(B\) and one for groups that contain it. Put
 \[
  \mu(B)=\sum_{J:J\cap B\ne\varnothing}x_J,\qquad
  \sigma(B)=\sum_{J:B\subseteq J}x_J.
@@ -227,16 +262,17 @@ The group LP of LZZZ minimizes \(\sum_J x_Jc_J\) under
  \mu(\{u\})=1\quad(u\in U),\qquad
  \mu(B)+\sigma(B)\ge2\quad(B\in\J).
 \end{equation}
-A partition into groups satisfies these rows. A set \(B\) either
-lies inside one part or meets at least two. Limiting the group size
-can increase the benchmark. We will bound this cost explicitly.
+A partition into groups satisfies these rows because each \(B\)
+lies in one part or meets at least two. The group size limit can
+raise the cost of a partition. Section~\ref{s:local} bounds this loss.
 
 \subsection{One tree and one clock law}
-For the following test let a finite family of nonnegative-rate clocks
-act on a set of labels. Use the same definitions of \(\mu,\sigma\)
-with the clock sets and rates in place of \(J,x_J\). Each positive-rate
-clock rings at an independent exponential time of that rate and marks
-all its labels. A zero-rate clock never rings. At time \(-\log p\)
+Give each group an independent exponential clock of rate \(x_J\).
+We will also use the same experiment with any finite family of label
+sets and nonnegative rates, using the clock sets and rates in place
+of \(J,x_J\) in the definitions of \(\mu,\sigma\).
+Each clock marks all its labels when it rings. A clock of rate zero
+never rings. At time \(-\log p\)
 write \(S_p\) for the unmarked labels. Then
 \begin{equation}\label{e:survive}
  \Pr[B\subseteq S_p]=p^{\mu(B)}.
@@ -262,10 +298,10 @@ graph is just the comparison tree.
 \end{theorem}
 
 It suffices to prove the tree case. Prune \(F\) to a tree connecting
-the prescribed vertices. Restricting a purchase to this tree can only
-increase its price. We prove the tree estimate starting in
-Section~\ref{s:ports}. The same argument allows an outside charge
-specified there.
+the prescribed vertices. Restricting the purchase to the pruned tree
+can only increase its price, while pruning can only decrease \(c(F)\).
+We prove this case, including an optional outside charge, in
+Sections~\ref{s:ports}--\ref{s:blocks}. First we derive the rounding rule.
 
 \begin{theorem}[Group rounding]\label{t:group}
 For every feasible real vector of~\eqref{e:row}, there is a deterministic
@@ -274,12 +310,13 @@ choice of at most \(|U|\) group purchases yielding a tree of cost at most
 chosen group. The support may pass through other terminals.
 \end{theorem}
 
-\subsection{A finite potential}
-Here and below, statements about deterministic choice for arbitrary real
-data are mathematical selection statements. We give the bit algorithm
-for graph input separately. We implement the conditional expectations
-of LZZZ, Lemmas~6.1--6.2, by finite differences. For any cost function
-\(f\) on subsets with \(f(\varnothing)=0\), put
+\subsection{Choosing the next purchase}
+For arbitrary real data, deterministic choice means a mathematical
+selection rule. The graph algorithm will compute its own rational
+weights. To implement the conditional expectations of LZZZ,
+Lemmas~6.1--6.2, we evaluate the integral for a set of requests
+by finite differences. For any cost function \(f\) on subsets with
+\(f(\varnothing)=0\), put
 \[
  \widehat f(B)=\sum_{D\subseteq B}(-1)^{|B\setminus D|} f(D),
  \qquad V_f(A)=\sum_{\varnothing\ne B\subseteq A}
@@ -293,40 +330,44 @@ Its integral against \(dp/p\) is \(V_f(A)\), by a finite sum with
 zero constant term.
 
 \begin{proof}[Proof of Theorem~\ref{t:group}]
-Let \(D\) be the terminals still missing. Initially \(D=U\).
-Use the potential
+Let \(D\) be the set of terminals still missing. Initially \(D=U\).
+We will pay for each purchase out of the decrease in
 \[
  \Phi(D)=\sum_{J\in\J}x_J V_{q_J}(D\cap J).
 \]
 Each \(J\) is eligible since all its nonempty subsets are LP rows.
 Theorem~\ref{t:one} gives \(\Phi(U)\le\beta\sum_J x_Jc_J\).
-For each summand, deleting \(J'\) removes just the terms with
-\(B\cap J'\ne\varnothing\). Weighting that loss by \(x_{J'}\)
-and summing cancels \(\mu(B)\). Thus
+Fix a summand of \(\Phi\). Deleting \(J'\) removes the term indexed
+by \(B\) exactly when \(B\cap J'\ne\varnothing\). The sum of
+\(x_{J'}\) over these deletions is \(\mu(B)\), cancelling the
+denominator in \(V_{q_J}\). Inverting the finite differences gives
 \begin{equation}\label{e:drift}
  \sum_{J'}x_{J'}\bigl(\Phi(D)-\Phi(D\setminus J')\bigr)
        =\sum_{J'}x_{J'}q_{J'}(D\cap J').
 \end{equation}
-If \(D\ne\varnothing\), some positive-weight group meets it. Terms
-of groups missing \(D\) vanish on both sides. In a fixed list take the
-first positive-weight \(J'\) meeting \(D\) with
+When \(D\ne\varnothing\), unit coverage supplies a positive-weight
+group meeting \(D\). Groups disjoint from \(D\) contribute zero to
+both sides. Thus in a fixed order we can take the first positive-weight
+\(J'\) meeting \(D\) for which
 \[
  q_{J'}(D\cap J')+\Phi(D\setminus J')\le\Phi(D).
 \]
-Buy the corresponding minimum support and remove \(J'\) from \(D\).
-Only group membership causes marking. Every previously marked member of
-\(J'\) is already joined to \(r\), so the same invariant holds after
-the purchase. The costs telescope to at most \(\Phi(U)\), since
-\(\Phi(\varnothing)=0\). The union costs no more. Delete unnecessary
-edges. The bounded enumerations and bit estimates follow in
-Sections~\ref{s:local}--\ref{s:scale}.
+Buy a minimum support for these requests and delete \(J'\) from \(D\).
+Mark only members of the chosen group, even if the support passes
+through other terminals. Every previously marked member of \(J'\)
+already has a path to \(r\), so each newly marked member acquires
+one as well. Each step removes at least one terminal. The payments telescope
+to at most \(\Phi(U)\) since \(\Phi(\varnothing)=0\). Taking the union
+and deleting unnecessary edges can only reduce the cost.
+Sections~\ref{s:local}--\ref{s:scale} give the enumerations and bit bounds.
 \end{proof}
 
 \section{A bounded-scale subroutine}\label{s:local}
-For a parameter \(\rho\ge1\) and a number \(a>0\), suppose distinct
-terminals have distance at least \(a\), and every vertex is within
-distance \(\rho a\) of the root. In this section \(\rho\) is an integer.
-Use
+To use Theorem~\ref{t:group} we must both limit the group size and
+find suitable weights. We first do this at one scale. Fix an integer
+\(\rho\ge1\). Suppose that for some \(a>0\) distinct terminals are
+at distance at least \(a\) and every vertex is within distance
+\(\rho a\) of the root. Set
 \begin{equation}\label{e:par}
  \eta=10^{-12},\qquad \ell=3\cdot10^{12}\rho,\qquad k=2\ell-2 .
 \end{equation}
@@ -338,34 +379,41 @@ cost at most \((\beta+\eta)c(F)\) for every feasible support \(F\).
 It takes the graph and the terminal names as input, with \(\rho\) fixed.
 \end{lemma}
 
-\step{A comparison partition}
-Put \(n=|U|\). A twice-traversed spanning tree of a pruned \(F\),
-shortcut at first visits to the terminals, shows \(na/2\le c(F)\).
+\step{What a partition can cost}
+For the analysis fix any feasible \(F\) and put \(n=|U|\).
+Prune \(F\) to a tree, traverse each edge twice and shortcut at first
+visits to the terminals. The separation by \(a\) gives \(na/2\le c(F)\).
 For \(n=1\) the two directions of the walk count separately.
-Following LZZZ, Lemmas~4.1--4.2, orient a comparison tree away from
-the root. Put terminals at leaves and resolve multiple children with
+
+Following LZZZ, Lemmas~4.1--4.2, orient the comparison tree away from
+the root. Put nonroot terminals at leaves and resolve multiple children with
 zero-cost edges. These copies are for the proof only. At each fork
 merge the two sets of unfinished leaves. If their union has at least
 \(\ell\) members, close it as one group and pass up the empty set.
-Otherwise pass up the union. Charge each path edge only while carrying
-an unfinished set. When a group closes it can connect its top to the
-root for at most \(\rho a\). Contract all zero-length copies before this
-connection. The last unfinished group, if any, reaches the root itself.
-Every group has at most \(2\ell-2\) members. The internal connecting
-edges for different groups are disjoint in the comparison tree.
-Consequently a feasible vector \(z\) with coordinates zero or one satisfies
+Otherwise pass up the union. A set passed up has at most \(\ell-1\)
+leaves, so each group has size at most \(2\ell-2\). Charge a path edge
+only while it carries an unfinished set. The groups then use disjoint
+internal edges in the comparison tree.
+
+For each closed group, contract the zero-length copies before
+connecting its top to the root for at most \(\rho a\). There are at most \(n/\ell\)
+such charges. The final unfinished group, if any, reaches the root
+itself. The partition thus gives a feasible zero-one vector \(z\) with
 \begin{equation}\label{e:part}
  c\cdot z\le c(F)+n\rho a/\ell \le (1+2\eta/3)c(F),
 \end{equation}
 where the cost vector in a dot product is the vector of group costs.
 
-\step{Exact local costs}
-For each pair of vertices choose one shortest path if it exists,
-using fixed tie breaking. Enumerate unions of at most \(2k\) such paths,
-including the empty union. Test the required connections in the union
-and minimize its actual cost. This computes \(q_J(D)\), including
-\(c_J=q_J(J)\). Indeed, take a cheapest support. In each component
-containing a request choose a single allowed exit and prune to a tree
+\step{Computing a purchase and its price}
+Choose one shortest path for each connected pair of vertices, breaking
+ties in a fixed order. Enumerate unions of at most \(2k\) chosen paths,
+including the empty union. For each \(J\) and \(D\subseteq J\), test
+which unions supply the required connections and keep one of minimum
+edge-set cost. This gives \(q_J(D)\) and in particular \(c_J=q_J(J)\).
+
+To see why the enumeration suffices, take a cheapest support.
+In each component with a request, choose one allowed exit and prune
+to a tree
 on the requests and that exit. With \(h\ge1\) requests there are at
 most \(2h-1\) paths between consecutive distinguished vertices after
 retaining the branch vertices. Replacing the paths separately by the
@@ -374,9 +422,11 @@ cost of their union cannot exceed the old sum. This is a direct
 enumeration implementation of the small terminal-set primitive
 for which LZZZ use Dreyfus and Wagner~\cite{DW}.
 
-\step{A weak minimization with exact repair}
-We specify the optimization step because an algorithm supplied with
-a cheap fractional solution would not suffice. Let \(m=|\J|\),
+\Needspace{9\baselineskip}
+\step{Finding the weights}
+The vector \(z\) depends on the comparison tree. The algorithm finds
+a vector nearly as cheap by weak minimization followed by exact repair.
+Let \(m=|\J|\),
 \(N=10^{14}(m+6n+1)\), \(u=1/N\), and \(d=u/(4m+1)\).
 Write the equalities of~\eqref{e:row} as two inequalities each, and
 the group rows as given, all in the form \(a'\cdot y\ge b'\).
@@ -388,14 +438,20 @@ Set \(C_0=\sum_J c_J\) and \(c'=c/C_0\), using the zero vector if
 first such row. Otherwise record \(y\) and take \(v=-c'\).
 \item Replace \(y\) by the coordinatewise positive part of \(y+dv\).
 \end{enumerate}
-Some record has \(c'\cdot y\le c'\cdot z+u\). Otherwise
-\(v\cdot(z-y)>u\) on every step. Projection onto the nonnegative
-orthant does not increase distance to \(z\). Since \(|v_i|\le2\),
-squared distance falls by at least \(2du-4md^2\ge du\). The total
-decrease would exceed \(m\), the upper bound at initialization.
+To bound the cost of the records, suppose none satisfies
+\(c'\cdot y\le c'\cdot z+u\). On a step with a violated row,
+feasibility of \(z\) gives \(v\cdot(z-y)>u\). The supposition gives
+the same inequality on every recording step. Projection onto the
+nonnegative orthant cannot increase the distance to \(z\). Since
+\(|v_i|\le2\), each step therefore reduces the squared distance by
+at least \(2du-4md^2\ge du\). Over all steps this exceeds \(m\),
+an upper bound on the initial squared distance. Hence a record exists
+with the claimed cost.
 
-Take a cheapest record, multiply it by \(1-5u\), and fill each
-vertex deficit on its singleton column. The deficit at each vertex
+Take a cheapest record. To repair it, multiply it by \(1-5u\) and
+fill the remaining coverage deficit at each vertex on its singleton
+column. Since the recorded coverage lies between \(1-u\) and \(1+u\),
+the deficit after scaling
 is between \(4u\) and \(6u\). Rows of size one and two are identities
 under exact cover. A row of size at least three now has value at least
 \((1-5u)(2-u)+12u\ge2\). Thus the repaired \(x\) is feasible, and
@@ -408,29 +464,31 @@ The last step uses \(c_J\le c(F)\) for every column, including when
 \(c(F)=0\).
 
 \begin{proof}[Conclusion of Lemma~\ref{l:band}]
-Run the selection rule of Section~\ref{s:round} on \(x\) and keep
-the union. By~\eqref{e:part} its cost is at most
+Run the selection rule in the proof of Theorem~\ref{t:group} on
+the repaired \(x\) and keep the union of the purchases.
+By~\eqref{e:part} the union costs at most
 \(\beta(1+2\eta/3+\eta/20)c(F)\le(\beta+\eta)c(F)\).
-The comparison vector and the support used to define it have not
-entered the computation.
+Only the comparison used \(F\) and \(z\).
 \end{proof}
 
 \section{Scales and the bit algorithm}\label{s:scale}
-We now remove the hypotheses of Lemma~\ref{l:band}. We use the
-shifted scales of LZZZ, Lemma~1.2 and Section~3. We give the details
-for a realization with actual paths and temporary root edges. This
-realization avoids rounding the input costs and does not need an
-optimal basis of a linear program.
+We enforce the two hypotheses of Lemma~\ref{l:band} separately.
+Zero-cost links identify terminals already connected at a smaller
+scale. Temporary edges to the root bound the radius. We use the
+shifted scales of LZZZ, Lemma~1.2 and Section~3, and show how to
+replace every temporary connection by original edges. The procedure
+uses exact input costs and needs no optimal LP basis.
 
 \subsection{One band of distances}
 Consider a feasible instance with \(T\ne\varnothing\). Let \(P_a\)
 be the partition of \(T\) into components of the graph on terminals
-in which a pair is adjacent at distance at most \(a\). Thus one class
-can have diameter greater than \(a\). Choose one terminal representative
-of each class and let \(f_a\) take a terminal to its representative,
-fixing all other vertices. Suppose a support already connects every
-class of \(P_a\) internally. For \(b=\rho a>a\) and each class
-\(B\) of \(P_b\), do the following.
+in which two terminals are adjacent if their distance is at most \(a\).
+This bounds the length of an adjacency, so a class can still have
+diameter greater than \(a\). Choose one terminal representative per
+class. The map \(f_a\) sends each terminal to its representative and
+fixes all other vertices. Suppose the edges bought so far connect
+each class of \(P_a\) internally. We extend this invariant to
+\(b=\rho a>a\) by treating each class \(B\) of \(P_b\) as follows.
 \begin{enumerate}
 \item Keep the entire graph. Add zero-price links \(v f_a(v)\)
 for all vertices. Make \(f_a(B)\) the terminals, take one of them
@@ -442,21 +500,24 @@ still available, scan all pairs in \(B\) at original distance at most
 Discard the zero links, using the already purchased support in their
 place.
 \end{enumerate}
-The spokes guarantee the radius bound. A path of cost less than \(a\)
-cannot use a spoke. Between visits to the identification links, its
-original subpaths between terminals preserve the \(P_a\) class.
-Thus different representatives are at least \(a\) apart. Removing
-\(h\) purchased spokes leaves at most \(h+1\) components that meet
-\(B\), when all zero links are present. Each added path reduces this
-count and costs at most \(b\). All members of \(B\) are joined after
-the scan, and the cost of new original edges does not exceed the
-augmented purchase price. All comparisons ignore any savings from
-overlap between different large classes.
+The spokes enforce the radius bound. A path of cost less than \(a\)
+uses no spoke. Each original subpath between terminal visits has
+length less than \(a\), and a zero link between terminals stays
+inside a class of \(P_a\). Thus distinct representatives are at
+least \(a\) apart, as required by Lemma~\ref{l:band}.
+
+With all zero links present, removing \(h\) purchased spokes leaves
+at most \(h+1\) components meeting \(B\). Each added path costs at
+most \(b\) and reduces this count. The scanned pairs connect \(B\)
+by definition of \(P_b\), so at most \(h\) paths replace the spokes.
+The new original edges cost at most the augmented purchase price,
+even if we ignore savings from overlap across classes.
 
 \subsection{Charging old edges}
-Fix any one connecting support \(F\) in the input graph. Use \(Q_a\)
-for the counterpart of \(P_a\) using distances inside \(F\).
-It refines \(P_a\). For each \(P_a\) class, set aside all edges of
+For all bands and offsets, fix the \emph{same} connecting support
+\(F\) in the input graph. Let \(Q_a\) be the partition obtained like
+\(P_a\) but with distances measured inside \(F\). It refines \(P_a\).
+For each class of \(P_a\), set aside all edges of
 \(F\) whose two endpoints are each within \(F\)-distance \(a/2\)
 of a terminal of that class, possibly different terminals. These sets
 are vertex-disjoint across classes, since a common vertex would give
@@ -475,26 +536,30 @@ suitable augmented comparison supports is at most
 \end{lemma}
 
 \begin{proof}
-Within one \(B\), start with its small classes identified. While two
-current classes admit a path in \(F\) of length at most \(b\) between
-their terminals, buy a shortest such crossing path and merge. All
-edges used lie in the pool reserved for \(B\) at \(b\), since each
+Within one \(B\), start with each small class identified. Consider
+all pairs of terminals in \(B\) that lie in different current classes.
+If none has distance at most \(b\) in \(F\), stop. Otherwise buy a
+shortest crossing path in \(F\) over all these pairs, merge its two
+classes and repeat. All edges used lie in the pool reserved for \(B\)
+at \(b\), since each
 point of the path is within \(b/2\) of an endpoint terminal.
 
 Consider an edge of length \(c\) on such a path from \(x\) to \(y\),
 with prefix and suffix lengths \(p,q\), so \(p+c+q\le b\). If it was
 already set aside at \(a\), both endpoints have witnesses within
 \(a/2\) in one small class. That class belongs to \(B\), since
-\((a+b)/2\le b\). If it differs from the current class of \(x\),
+\((a+b)/2\le b\). If the witnesses lie outside the current class of \(x\),
 the prefix followed by the first witness gives a crossing of length
 at most \(p+a/2\). Minimality gives \(c+q\le a/2\). Otherwise the
-other witness and the suffix give \(p+c\le a/2\). Old edges therefore
-cost at most \(a\) per merge, even if one counts every occurrence.
-New edges cost at most their union in the newly set-aside region.
+other witness and the suffix give \(p+c\le a/2\).
+Thus each old edge lies in the first or last \(a/2\) units of the
+path. Together the old edges cost at most \(a\) per merge, even
+when counted with multiplicity across merges. Charge new edges
+once, to the union of edges newly set aside.
 
-At termination all \(Q_b\) classes in \(B\) are internally joined.
+At termination every \(Q_b\) class in \(B\) is internally joined.
 One spoke per remaining class other than the root class suffices.
-Summing the three payments gives at most
+Summed over \(B\), the new edges, old edges and spokes cost at most
 \[
  H_b-H_a+a(|P_a|-|P_b|)+b(|Q_b|-|P_b|).
 \]
@@ -511,9 +576,10 @@ zero-price edges. At the top, the threshold is at least \(2^{2L_0}\),
 an upper bound on the sum of all edge prices, so there is only one
 class. Use the preceding construction in each band and take unions.
 
-For a fixed offset sum Lemma~\ref{l:old}. At the top \(K_a\le c(F)\),
-and at the bottom \(-K_a\le a(|Q_a|-1)\). The total cost for the
-offset is therefore at most
+For a fixed offset, sum Lemma~\ref{l:old} over consecutive thresholds.
+The \(K\) terms telescope. At the top \(K_a\le c(F)\) and at the
+bottom \(-K_a\le a(|Q_a|-1)\). Lemma~\ref{l:band} and the path
+replacement bound the cost for this offset by
 \begin{equation}\label{e:offset}
  (\beta+\eta)\Big(c(F)+\sum_{a\text{ in the sequence}}a(|Q_a|-1)\Big).
 \end{equation}
@@ -521,38 +587,45 @@ All offsets together use each index at most once. To bound the extra
 sum, traverse a spanning tree of the terminal component of \(F\)
 twice and list the terminals at their first visits. Distances in
 \(F\) between consecutive listed terminals sum to at most \(2c(F)\).
-For each threshold \(a\), at least \(|Q_a|-1\) of those distances
-exceed \(a\). A distance \(d'\) is charged at most
-\(\sum_{i:a_i<d'}a_i\le2d'\). This gives total exposure at most
-\(4c(F)\). Equivalently one can join nearest representatives at
-each binary fork, as in the formal proof. Indeed the sum of their
+For a threshold \(a\) the list visits every class of \(Q_a\), so
+at least \(|Q_a|-1\) of the distances between successive terminals
+exceed \(a\). Each such distance \(d'\) pays at most
+\(\sum_{i:a_i<d'}a_i\le2d'\) over \emph{all} offsets. Thus the
+extra sum over all offsets is at most \(4c(F)\).
+
+Equivalently one can join nearest representatives at each binary
+fork, as in the formal proof. The sum of their
 joining lengths plus twice the nearest remaining distance is at most
 twice the tree cost. For the induction, write \(x,y\) for the
 nearest distances through the two children. The new joining length
 is \(x+y\), and \(2\min(x,y)\le x+y\).
 
-\subsection{One execution}\label{s:bits}
-Use only vertex names that occur as terminals or endpoints. No edge
-is lost. The vertex count itself can be exponential in its bit length.
-Check feasibility by connectivity, then choose the cheapest of the
-\(W\) restored supports by original cost. Greedily remove an edge if
-the remaining set still connects \(T\). Once removal fails it will
-continue to fail. A minimal support has no cycle, including a loop
-or a parallel pair, and no extraneous component. It is empty if
-\(|T|\le1\).
+\subsection{Output and bit complexity}\label{s:bits}
+The vertex count can be exponential in its bit length. Retain only
+names appearing as terminals or edge endpoints, which keeps every
+edge. First test feasibility by connectivity. For a feasible nonempty
+terminal set, compare the \(W\) restored supports by original cost and
+take a cheapest one. Scan its edges, deleting an edge whenever the
+remaining set connects \(T\). Once a deletion fails it will continue
+to fail. The resulting minimal support contains no cycle, even a loop
+or a parallel pair, and no extraneous component. For \(|T|\le1\)
+the edge list is empty.
 
-All lists and tie choices have a fixed order. The number of levels
-and the bit lengths of their thresholds are polynomial in \(L_0\)
-for fixed \(W\). Shortest paths can be computed by repeated edge
+\step{Enumeration}
+Fix the order of every list and tie choice. For fixed \(W\) both
+the number of levels and the bit lengths of their thresholds are
+polynomial in \(L_0\). Shortest paths can be computed by repeated edge
 relaxations with witnesses. A simple path suffices whenever a pair
 is connected. The augmented graph can use a uniform list of parallel
 copies indexed by the original ID, a bit and a vertex. Projection
 uses each original ID only once. Group enumeration uses lists of
-length at most \(k\), with sets used for counting and summation.
-Even a table of all possible column indices uses only sets of size
-at most \(k\). The subsets in \(V_f\) are subsets of a single such
-column. There is no enumeration of arbitrary terminal masks.
+length at most \(k\) and sets for counting and summation. Even a table
+of all column indices needs only sets of size at most \(k\).
+Enumerating at most \(2k\) paths per union is polynomial for fixed \(k\).
+The subsets in \(V_f\) all lie in one column, so evaluating the
+potential never calls for arbitrary terminal masks.
 
+\step{Exact arithmetic}
 Each candidate price sums polynomially many original edge prices
 and dyadic spoke prices.
 The number of iterations of the weak minimization is polynomial
@@ -569,30 +642,39 @@ increasing numerical depth. Ordinary binary arithmetic, list scans,
 connectivity tests and writing the selected IDs all take polynomial
 bit time.
 
+\Needspace{12\baselineskip}
 \begin{proof}[Proof of Theorem~\ref{t:main} assuming Theorem~\ref{t:one}]
-Average~\eqref{e:offset} and take an optimal \(F\). The tree from the
-same execution has cost at most
+Fix an optimal \(F\). The cheapest restored support costs at most
+the average over the \(W\) offsets, and pruning can only decrease
+its cost. Hence by~\eqref{e:offset} the tree returned by the same
+execution has cost at most
 \[
  (\beta+\eta)(1+4/W)\OPT,\qquad
  \tfrac{23}{18}-(\beta+\eta)(1+4/W)
    =\frac{191000000000081}{22500000000000000000000000}>0 .
 \]
-Nonnegativity handles zero optimum. The empty terminal list needs
-no scale computation. On infeasible inputs the initial test rejects.
+The positive margin gives the strict inequality when \(\OPT>0\).
+At zero optimum the bound and nonnegativity force cost zero.
+The empty terminal list needs no scale computation. On infeasible
+inputs the initial test rejects.
 \end{proof}
 
 \section{Tree comparisons and reductions}\label{s:ports}
-We turn to Theorem~\ref{t:one}. Costs in the comparison can be arbitrary
-nonnegative reals. View the root as an outlet. Prune to the paths to
-it, put internal terminal labels on zero-length leaf edges, resolve
+We return to the one-group estimate, Theorem~\ref{t:one}. Throughout
+the comparison, costs may be arbitrary nonnegative reals. View the
+root as an outlet. Prune the tree to the paths to this outlet. Move
+labels at internal vertices onto zero-length leaf edges, resolve
 multiple children into binary forks with zero-length edges, and
-suppress other degree-two vertices. The outlet has just one child
-when there are requests. Expanding paths, contracting zero edges and
-taking unions preserve the required connections and do not increase
-the charge. These conventions, the outside-leaf induction with a single
-charge for the outlet, and the two reductions below follow
-LZZZ, Appendix~A.2. We change the numerical parameters and use
-the group rows on the internal leaves.
+suppress other degree-two vertices. When there are requests, give
+the outlet just one child. To recover connections in the original
+tree, expand paths, contract the added zero edges and take unions.
+These operations preserve connectivity without increasing cost.
+
+We will cut off subtrees and need to remember how they can reach an
+outside mark. A single fee for using the outlet suffices. We follow
+LZZZ, Appendix~A.2, for these conventions, the outside-leaf induction
+and the two reductions below. We change the numerical parameters
+and use the group rows on the internal leaves.
 
 \step{Notation}
 A branch \(X\) begins with a stem of length \(w_X\) and includes all
@@ -625,19 +707,25 @@ is at most \(\beta\) times the total tree length. No row involving a
 new outside label is required. With no requests the cost is zero.
 \end{theorem}
 
-Taking \(b=0\) gives the ordinary case. One can use any internal
-representative for the zero fee. The additional label is useful when
-cutting off a subtree and retaining the option of using its old outlet.
+The case \(b=0\) gives the ordinary estimate. For this choice any
+internal representative can supply the outside label. With a positive
+fee the same statement lets us detach a subtree while retaining its
+old outlet as an option.
 
-\subsection{Three feasible prices}
-For each fixed unmarked set we maintain prices
-\((\mathsf o,\mathsf c,\mathsf a)\) at a top vertex. Open service
-allows a missing leaf to end at the top or at an internal mark.
-Closed service requires internal marks. Access service also requires
-the top itself to reach an internal mark. Price means an attainable
-upper bound whenever the mode is available. For an impossible mode
-use \(+\infty\), or a sentinel \(R\) greater than the total tree length
-plus \(b\). In the latter case decode only prices below \(R\).
+\subsection{Three ways to connect a branch}
+Fix the unmarked set. To combine branches, we need to know both where
+a path can end and whether the other branch can use the resulting
+connection. At the top vertex keep three prices
+\((\mathsf o,\mathsf c,\mathsf a)\). In the \emph{open} mode each
+missing leaf may reach the top or an internal mark. In the
+\emph{closed} mode every missing leaf must reach an internal mark.
+In the \emph{access} mode the top itself must also reach an internal
+mark.
+
+Each price is an attainable upper bound whenever the mode is
+available. For an impossible mode use \(+\infty\), or a sentinel
+\(R\) greater than the total tree length plus \(b\). With a sentinel
+decode only prices below \(R\).
 At a leaf vertex use \((0,0,0)\) for a mark and
 \((0,\infty,\infty)\) for a missing leaf. The two operations are
 \begin{align}
@@ -646,13 +734,14 @@ At a leaf vertex use \((0,0,0)\) for a mark and
  \mathop{\rm join}(i,j)&=(o_i+o_j,\min(c_i+c_j,a_*),a_*).
  \label{e:join}
 \end{align}
-At a fork join the two child branches and then apply the incoming edge.
-For the access term, one child provides the mark to which the other
-can connect at the common vertex. The sums pay for the union even
-when paths overlap after expansion. The comparison price at the outlet is the minimum of the closed
-price and the open price plus the applicable fee. Either alternative
-below the sentinel supplies a real solution. The open alternative
-plus the fee is always below the sentinel.
+At a fork first join the two children and then apply the incoming
+edge. The access term \(a_*\) buys access on one side and open
+service on the other. The common vertex now leads to a mark, so
+this choice also closes the fork. The sums cover the union even
+if paths overlap after expansion. At the outlet take the smaller
+of the closed price and the open price plus the applicable fee.
+The latter is always below the sentinel, and either alternative
+below it yields a solution.
 
 For finite entries let \(P=c-o\) and \(D=a-c\), the closing premium
 and the further cost of giving access. Both are nonnegative.
@@ -669,21 +758,27 @@ mark then its \(D\) is at most its nearest distance. The recursions
 also show that an open price never exceeds the total branch length.
 
 \subsection{Reducing the number of leaves}
-For a single leaf at distance \(t\) the integral is at most
-\(t+b(1-1/\mu(\{\text{leaf},\text{outside}\}))\le t+b/2\).
-In particular this is at most \(\beta t\) in Theorem~\ref{t:outside}.
+We induct on the number of internal leaves. For one leaf at
+distance \(t\), the fee is needed only if that leaf is missing
+and the outside label is marked. The integral is therefore at most
+\(t+b(1-1/\mu(\{\text{leaf},\text{outside}\}))\le t+b/2\),
+which is at most \(\beta t\) under Theorem~\ref{t:outside}.
 
+\step{Removing a twig}
 If a cherry has joint meeting rate \(\lambda=\mu(\{i,j\})\le69/50\),
-remove its longer twig of length \(y\). If missing, buy it back, and
-pay the short length \(x\) only if the retained leaf is marked.
-Otherwise follow that leaf's connection. By~\eqref{e:survive} the
+remove its longer twig of length \(y\). If the removed leaf is
+missing, buy its twig back and pay \(x\) to reach the retained leaf
+if that leaf is marked. If both leaves are missing, follow the
+retained leaf's connection. By~\eqref{e:survive} the
 integrated increment is \(y+x(1-1/\lambda)\le(2-1/\lambda)y\le\beta y\).
-If one child is a twig of length \(x\) and the other is internal with
-nearest distance \(y>10x/3\), detach that branch. Treat the short
-twig as its outside label with fee \(x\). If missing, this twig is
-available through its path in the upper solution. If marked, the
-fee pays to reach it. The detached branch satisfies the outside
-condition and has fewer leaves.
+
+\step{Detaching a branch}
+If one child is a twig of length \(x\) and the other is internal
+with nearest distance \(y>10x/3\), detach the internal branch.
+Give it the short twig as outside label and charge a fee \(x\).
+If the twig is missing, its path in the upper solution serves
+the detached branch. If marked, the fee pays to reach it.
+The detached branch has fewer leaves and satisfies \(10x\le3y\).
 
 Both changes preserve the nearest distance above the cut. Neither
 requires a new use of the upper outlet. For the price recursion the
@@ -697,17 +792,22 @@ sum below \(R\) in~\eqref{e:edge}--\eqref{e:join} uses only entries
 below \(R\), so the conditional bound propagates. It also passes to
 the minimum with the same outside charge. The comparison can therefore be made at arbitrary depth.
 
-In the induction, project the full unmarked set onto the retained
-labels. The law is unchanged there, as is seen by intersecting with
-the retained labels after each clock update. The charge on the upper
-outlet still uses its actual outside indicator. This distinction
-prevents the induction from needing a mixed LP row with that label.
-It remains to handle a reduced tree. Every internal branch then has
-meeting rate greater than \(69/50\), since it contains a cherry, and
-at a fork with a nearer twig and an internal child we have \(3y\le10x\).
+For the induction, project the unmarked set onto the retained labels.
+Intersecting with those labels after each clock update gives the same
+law there. Keep the actual outside indicator for the upper fee. Thus
+no step of the induction needs an LP row mixing that outside label
+with the internal leaves.
 
-\subsection{Time ranges and a common threshold}
-Put \(\alpha=23/18\), \(\epsilon=10^{-11}\), and
+We may now work on a reduced tree. Every internal branch contains a
+cherry and hence has meeting rate greater than \(69/50\). At a fork
+with a nearer twig and an internal child, \(3y\le10x\).
+
+\subsection{One threshold for the whole tree}
+As \(p\) decreases, marks become more plentiful. Early in the process
+we price paths to the outlet and look for opportunities to close them.
+Later we price descents to marks and look for opportunities to stop
+short. To combine the estimates put \(\alpha=23/18\),
+\(\epsilon=10^{-11}\), and
 \[
 \begin{gathered}
  s=43/250,\quad h=1-s,\quad q=1-p,\quad \delta=s^2/2,\quad d_3=s^3/3,\\
@@ -722,12 +822,15 @@ indicators. Call the two ranges early and late. Define
  \Delta_X=(I_X-\delta)_+,\qquad
  \theta_X=\min\{1,(I_X-d_3)_+/e\}.
 \]
-The late mass of the event that \(X\) is entirely missing is \(I_X\).
-Twigs have mass \(s\), internal branches have \(I_X\le h_0=.064\).
-For internal branches use a \emph{single} threshold \(\xi\in(0,1]\)
-for the entire tree. The branch is high if \(\xi\le\theta_X\) and low
-otherwise. Every internal child of a high branch is high. A cherry
-is always high. Assign each branch mass
+By~\eqref{e:survive}, \(I_X\) is the late mass of the event that
+every leaf in \(X\) is missing. A twig has mass \(s\). For an internal
+branch \(I_X\le h_0=.064\). We represent these masses by a finite
+average so that the estimates at adjacent forks use consistent cases.
+Choose \emph{one} threshold \(\xi\in(0,1]\) for the entire tree.
+An internal branch is high if \(\xi\le\theta_X\) and low otherwise.
+Every internal child of a high branch is high, since passing to a
+child can only decrease the meeting rate. A cherry is always high.
+Assign each branch mass
 \begin{equation}\label{e:phase}
  m_X(\xi)=
  \begin{cases}
@@ -736,10 +839,11 @@ is always high. Assign each branch mass
    a_X=\min(I_X,d_3) & \text{low}.
  \end{cases}
 \end{equation}
-Their averages are exactly \(I_X\). Adjoin zero and one to all the
-\(\theta_X\)'s. Average over the right endpoints of consecutive
-distinct values, with the corresponding interval lengths as weights. This common choice
-preserves the implications between parent and child states.
+To average, adjoin zero and one to all the \(\theta_X\)'s. Give the
+right endpoint of each interval between consecutive distinct values
+weight equal to its length. The high case for \(X\) then has weight
+\(\theta_X\), so the average of \(m_X\) is exactly \(I_X\).
+The parent and child implications hold at every endpoint used.
 
 \step{Association}
 At fixed \(p\), increasing functions of the indicators that clocks
@@ -751,24 +855,29 @@ use it also after specifying that all clocks meeting a set are silent.
 The other clocks remain independent.
 
 \section{Early connections}\label{s:early}
-The following version of the opening and closing calculation of LZZZ,
-Appendix~A.3, keeps track of which portions of a saving can be spent
-together. We disaggregate each saving into height intervals. For instance,
-a nonnegative random saving \(D\) has mean
-\(\int_0^\infty\Pr[D\ge l]\,dl\). We can therefore reserve
-disjoint height intervals for different uses.
+We first estimate the price of reaching the outlet while keeping open
+the option of closing at a mark. The calculation follows LZZZ,
+Appendix~A.3. Several later bounds will draw on the same saving,
+so we divide it into height intervals. For instance, the mean of a
+nonnegative random saving \(D\) is
+\(\int_0^\infty\Pr[D\ge l]\,dl\). Disjoint intervals in \(l\) can
+therefore pay for different steps of the argument.
 
+\Needspace{9\baselineskip}
 \subsection{The price passed through a stem}
-Let \(F_X\) be an open quote and \(Y_X\) an additional amount for
-closing. If the representative is marked we require
+For a branch \(X\), let \(F_X\) be the quoted open price and \(Y_X\)
+the extra amount allowed for closing. Write \(a_X^{\rm port}\) for
+the access price in~\eqref{e:edge}, distinct from the low mass
+\(a_X\) in~\eqref{e:phase}. We require \(o_X\le F_X\)
+and \(0\le Y_X\le r_X\) on every outcome. When the representative
+is marked the full requirements are
 \begin{equation}\label{e:early}
  o_X\le F_X,\qquad c_X\le F_X+Y_X,\qquad
  a_X^{\rm port}\le F_X+t_X,\qquad
  Y_X>0\ \Longrightarrow\ a_X^{\rm port}\le F_X+H_X .
 \end{equation}
-Here \(a_X^{\rm port}\) denotes the access price in~\eqref{e:edge}.
-The open inequality always holds and \(0\le Y_X\le r_X\).
-On a twig pay its length if missing and set \(Y_X=0\).
+On a twig
+pay its length if missing and zero otherwise, and set \(Y_X=0\).
 At a fork let
 \begin{align}
  S&=Y_i+Y_j,\quad
@@ -787,11 +896,13 @@ an additional \(S\). When \(S>\max(u,v)\) both remainders are positive,
 so either child can give access for its quote plus \(H_i\) or \(H_j\),
 respectively. These alternatives give the cap \(\kappa\).
 Applying~\eqref{e:edge} proves the assertion, including the last
-inequality since \(Y_X>0\) implies that \(w\) was paid. Call the
-far representative the \emph{trigger} of \(X\). Its being missing
-forces \(Y_X=r_X\). The recurrence deliberately does not test
-the near representative in defining \(Y_X\). Each \(Y_X\) is then
-nondecreasing in the unmarked set.
+inequality since \(Y_X>0\) implies that \(w\) was paid.
+
+Call the far representative the \emph{trigger} of \(X\). If it is
+missing, we say it triggers. Then \(Y_X=r_X\). In defining \(Y_X\)
+we deliberately ignore whether the near representative is marked.
+This makes \(Y_X\) nondecreasing in the unmarked set, as required
+for the covariance estimates below.
 
 \subsection{An exact difference of charges}
 Define the constants
@@ -799,12 +910,14 @@ Define the constants
  L=h^4/4,\quad \tau=h^3/3-L,\quad B=h+h^2/2+\tau,\quad
  E_j=\int_s^1 p^j q^3\,dp,\quad E=E_1=L-h^5/5.
 \]
-Charge a branch its total early open quote plus the integral against
-\(dp/p\) of the potential
+To compare a fork with its children, charge each branch its integrated
+early open quote plus the integral against \(dp/p\) of
 \[
  \Psi_X=pq^3t_X+q^2\E Y_X-p^2q^2r_X.
 \]
-Only the top potential remains after telescoping. Define
+The child potentials cancel when we sum the differences, leaving
+only the top potential. To separate the geometric terms from the
+effect of dependence, put
 \begin{align*}
  \phi(l)&=p(l-d)_++q(l-\kappa)_+,\qquad
  A_\phi=p^2\phi(u+v)+pq\bigl(\phi(u)+\phi(v)\bigr),\\
@@ -826,21 +939,25 @@ At a fork the increase over the two child charges is exactly
  &+E\big[(\kappa-z)_+-(\min(\kappa,u)-z)_+
                       -(\min(\kappa,v)-z)_+\big].\label{e:earlybill}
 \end{align}
-Indeed the expected increment in open price is
+To verify the identity, the expected increment in open price is
 \(z-\E[MD_o]+p(w-z)\), and \(\E Y_X=pr+\E[M_jD_r]\).
-Use \(\phi(S)=S-z+D_o-qD_r\). After removing the three credits,
-the integrand before division by \(p\) is
+Substitute \(\phi(S)=S-z+D_o-qD_r\). After adding back the three
+credits to the charge increase, the integrand before division
+by \(p\) is
 \[
  p(1+q)z+p(1+q^3)(w-z)-pq^3g+p^2q^2(u+v)-q^2 A_\phi .
 \]
 Expanding \(A_\phi\) and integrating gives~\eqref{e:earlybill}.
 
-All three credits are nonnegative. For \(O_X\) use association and
-\(\E M\ge q^2\). For \(J_X\), \(D_r\) and \(M_j\) have opposite
-monotonicities. For \(K_X\), first keep only the full remainders on
-trigger events. Their intersection has probability at least \(p^2\)
-and the mixed difference of \(\phi\) is nonnegative by convexity.
-A zero remainder can use a dummy trigger of probability \(p\).
+Each credit is nonnegative. For \(O_X\), the mark indicator \(M\)
+and \(D_o\) vary in the same direction and \(\E M\ge q^2\). For
+\(J_X\), \(D_r\) and \(M_j\) vary in opposite directions. Both
+claims follow by association. For \(K_X\), retain only the full
+remainders when the corresponding triggers are missing. The trigger
+events intersect with probability at least \(p^2\). Convexity makes
+the mixed difference of \(\phi\) nonnegative, so the independent
+value \(A_\phi\) is a lower bound. A zero remainder can use a dummy
+trigger of probability \(p\).
 
 \step{The outside fee}
 At the root one may pay \(b\) when the outside label is marked,
@@ -859,8 +976,9 @@ by the same amount without changing \(Y_X\) also reduces the final
 quote by that amount.
 
 \subsection{Passing a credit to a child}
-A useful feature of \(J_X\) is that it can remove the conditioning
-on a trigger. For a child \(i\) with a fork put
+The term \(J_X\) measures the cost of replacing a conditional
+expectation by an unconditional one. We will use it at the parent
+of \(X\). For an internal child \(i\) put
 \[
  W_i=(\min(\kappa_i,S_i)-w_i)_+,\quad
  U_i'=(\kappa_i-z_i)_+,\quad
@@ -875,12 +993,13 @@ For nondecreasing \(f\) with \(f(0)=0\),
  \E f(W_i)\ \ge\ p f(V_i)+p^2(f(U'_i)-f(V_i)).
 \end{equation}
 The inequality also covers a zero child remainder. If \(f\) is
-piecewise linear with slopes between zero and one, replacing
-\(\E[M_{j(i)} f(W_i)]\) by \(q\E f(W_i)\), with multiplier at most
-\(q^2\), costs at most the corresponding part of \(J_i\).
-Indeed write \(f(W_i)=\int_0^{W_i}f'(l)\,dl\). The difference
-is nonnegative at every height by association. This identifies the
-exact interval of \(J_i\) used.
+piecewise linear with slopes between zero and one, consider replacing
+\(\E[M_{j(i)} f(W_i)]\) by \(q\E f(W_i)\), where \(j(i)\) denotes
+the far child at the fork of \(i\). With multiplier at most \(q^2\)
+the replacement costs at most the corresponding part of \(J_i\).
+Indeed, write \(f(W_i)=\int_0^{W_i}f'(l)\,dl\). Association gives
+a nonnegative difference at each height. We can thus identify the
+interval of \(J_i\) used in each replacement.
 
 Suppose both children are internal. The expectation of
 \(\phi(Y_i+Y_j)\) dominates the expectation for independent copies
@@ -898,11 +1017,13 @@ Using the previous paragraph on \(i\), with
  \Pi_i=E_2 V_i+E_3(U'_i-V_i)
  \quad\text{to \(i\), debiting \(E_2(d-v)_+\) at \(X\)}.
 \end{equation}
-In detail, the coefficient on \(\E f(W_i)\) after removing the
-conditioning is \(p^2q^3\) before division by \(p\). In~\eqref{e:child}
-it yields \(E_2,E_3\), respectively. The lost first height is at most
-\(E_2(d-v)_+\). The opposite direction uses a disjoint trigger case.
-One can use a fraction of either transfer. A cherry has \(\Pi_i=0\).
+The two factors \(p\), the factor \(q^2\) in \(K_X\), and the
+factor \(q\) from removing the conditioning give \(p^2q^3\) on
+\(\E f(W_i)\) before division by \(p\). Inequality~\eqref{e:child}
+then gives \(E_2,E_3\), respectively. The initial interval lost
+costs at most \(E_2(d-v)_+\). The reverse transfer uses the disjoint
+case in which only \(i\) triggers. We may use a fraction of either
+transfer. A cherry has \(\Pi_i=0\).
 
 With only one internal child \(j\), no independent copy is needed.
 The nontriggering contribution of \(\phi(Y_j)\) is at least
@@ -916,10 +1037,10 @@ using only heights above \(b'v\) in \(J_j\). If \(z\ge v\) the
 amount is zero. The remaining lower heights will be useful later.
 
 \section{Simultaneous marks}\label{s:coincidence}
-A common clock makes a second stopping point less useful late in the
-process. It can also make it cheaper to close several paths early.
-We quantify the latter effect here. All terminating decimals in the
-proof denote rationals.
+We bound \(O_X\) height by height, first using clocks common to
+the whole branch. A sharper bound applies when the event at a given
+height is exactly that one or two specified additional leaves are
+marked. All terminating decimals in the proof denote rationals.
 
 \subsection{Credit per unit of height}
 Express \(D_o\) as the length of heights \(0<l<z\) at which
@@ -928,9 +1049,9 @@ Express \(D_o\) as the length of heights \(0<l<z\) at which
  A(H)=\Pr(MH)-q^2\Pr(H),\qquad
  c_{ab}=p^{2-\sigma(\{a,b\})}-p^2
 \]
-for the opening gain and the excess probability of a pair. We use
-distinct leaves in the pair formula. Suppress braces on sets of
-subscripts. For every such height,
+for the opening gain and the pair excess. For distinct \(a,b\),
+the latter equals the probability of two marks minus \(q^2\).
+Suppress braces on sets of subscripts. For every such height,
 \begin{equation}\label{e:common}
  \int_s^1 A(H)\,\frac{dp}{p}\ \ge\ \tfrac43\Delta_X .
 \end{equation}
@@ -942,10 +1063,11 @@ probability \(a=1-p^{\sigma(X)}\). Such a ring forces both \(M\) and
          +\frac{a}{1-a}(1-\Pr(M))(1-\Pr(H)).
 \]
 Use \(1-\Pr(M)\ge p\) and
-\(\Pr(M)-q^2\ge p^2a/(1-a)\). The gain is at least
-\(\sigma(X)p^2(-\log p)\). The group row gives
-\(\sigma(X)\ge(2-\mu(X))_+\). Convexity of \(I\) on
-\([1.38,2]\) gives \(\Delta_X\le .08(2-\mu(X))_+\), whereas
+\(\Pr(M)-q^2\ge p^2a/(1-a)\). Combining the terms in \(\Pr(H)\)
+and \(1-\Pr(H)\) gives a gain of at least \(\sigma(X)p^2(-\log p)\).
+The nonsingleton LP row gives \(\sigma(X)\ge(2-\mu(X))_+\).
+Convexity of \(I\) on \([1.38,2]\) gives
+\(\Delta_X\le .08(2-\mu(X))_+\), while
 \(\int_s^1 p(-\log p)\,dp>.2165\).
 
 \begin{lemma}[Extra marks]\label{l:marks}
@@ -972,9 +1094,10 @@ Put
  G_k=\int_s^1 p^{k-1}(-\log p)\,dp,\qquad
  J_k=\int_s^1 p^{k-1}\log^2 p\,dp .
 \]
-Let \(m'\) be the meeting rate on the three or four specified leaves.
-Since \(m'\le\mu(X)\), convexity and \(I(2.5)\le d_3+e/4\)
-give, for \(m'\ge2\),
+In both parts we first express the required gain in terms of \(m'\),
+the meeting rate on the three or four specified leaves. Since
+\(m'\le\mu(X)\), convexity and \(I(2.5)\le d_3+e/4\) give,
+for \(m'\ge2\),
 \[
  \theta_X\le
  \begin{cases}
@@ -986,10 +1109,11 @@ give, for \(m'\ge2\),
 For \(m'<2\) use \(\theta_X\le1\), \(\Delta_X\le .08(2-m')\).
 
 \step{Three leaves}
-Counting incidences beyond the first gives
+Counting incidences beyond the first and applying the triple row give
 \(S_3=3-m'+\sigma(\text{triple})\ge3-m'+(2-m')_+\).
-By inclusion-exclusion the gain is the excess over \(q^3\).
-The integrated excess is at least
+Here \(\Pr(H)=q\), so \(A(H)\) is the excess of the probability
+of three marks over \(q^3\). By inclusion-exclusion its
+integral is at least
 \[
  .2165 S_3+.0284 S_3^2-F_0(m')+F_0(3).
 \]
@@ -1004,10 +1128,12 @@ in \(\theta_X\). Substitute the preceding bounds on the intervals
 \([1,2],[2,2.5],[2.5,3]\). The resulting quadratics are nonnegative.
 
 \step{Four leaves}
-Let \(D_j\) be the integral of the excess over \(q^4\), weighted by
-\(p^j\,dp/p\). The left side of~\eqref{e:fourstrong} is \(D_0\).
-The left side of~\eqref{e:fourweak} is at least \(D_1\), since the
-unaugmented gain is nonnegative at each \(p\).
+Let \(D_j\) be the integral of the excess over \(q^4\) in the
+probability of four marks, with weight \(p^j\,dp/p\). The correction
+\(q^2c_{ab}\) in~\eqref{e:fourstrong} restores precisely the
+difference between \(q^2\Pr(H)\) and \(q^4\). Thus the left side
+is \(D_0\). The left side of~\eqref{e:fourweak} is at least \(D_1\)
+because the unaugmented gain is nonnegative for each \(p\).
 Let \(m_i\) be the meeting rate after dropping leaf \(i\), \(t_j\)
 the total clock rate hitting exactly \(j\) of the four, and \(S_4\)
 the sum of the six pair rates. Then
@@ -1022,10 +1148,11 @@ We use
  \sum_i(3-m_i)\le4-2D+4R+L',\qquad
  \sum_i(2-m_i)_+\le4R+L'.
 \end{equation}
-The first is substitution. For the second, if \(m'\le2\) the sum
-is \(4R+t_1\). If \(m'\ge2\) and at least two terms are positive,
-the sum is at most \(t_1-2D\). For just one positive term use the
-row on that triple to bound it by \(t_3+t_4\).
+Substitution gives the first inequality. For the second, when
+\(m'\le2\) the sum is \(4R+t_1\). When \(m'\ge2\), each positive
+term subtracts \(D\) from \(m'-m_i\). Two or more such terms give
+a sum at most \(t_1-2D\). For a single positive term the row on
+the corresponding triple bounds it by \(t_3+t_4\).
 
 First let every \(m_i\ge1.6\). Use the two secants of \(F_j\)
 on \([1.6,2]\) and \([2,3]\), with absolute slopes bounded by
@@ -1043,9 +1170,10 @@ coefficient of \(\theta_X\).
 \bottomrule
 \end{tabular}
 \end{center}
-The six pair terms in inclusion-exclusion have the same Taylor bound
-as above. For the four negative triple terms apply~\eqref{e:mtriple},
-using the steeper secant only on the excess below two. Thus
+Apply the same Taylor bound as for three leaves to all six
+positive pair terms in inclusion-exclusion. For the four negative
+triple terms use~\eqref{e:mtriple}, charging the steeper secant
+only on the excess below two. This gives
 \[
  D_j\ge cS_4+b'S_4^2-k(4-2D)-a(4R+L')+F_j(m')-F_j(4).
 \]
@@ -1057,10 +1185,12 @@ After subtracting \(z_j(1-1.5D)+4(.08)R/3\), the resulting
 polynomial is nonnegative on \(R=0,\ 0\le D\le.5\) and
 \(D=0,\ 0\le R\le.4\).
 
-If \(.5<D<1\), apply association to the two pair events in each of
-the three perfect matchings. The excess in each product is at least
-\(q^2\) times the sum of its two pair excesses. Averaging and taking
-the linear Taylor term gives
+For \(.5<D<1\) we use pairs directly. Each of the three perfect
+matchings splits the four leaves into two pairs. Association bounds
+the probability of four marks below by the product of the two pair
+probabilities. Its excess over \(q^4\) is at least \(q^2\) times the
+sum of the two pair excesses. Average the matchings and keep the
+linear Taylor term to obtain
 \[
  D_j\ge (G_{2+j}-2G_{3+j}+G_{4+j})S_4/3 .
 \]
@@ -1103,18 +1233,23 @@ in the accompanying source.
 \end{proof}
 
 \section{Late connections on the same tree}\label{s:late}
-A branch is \emph{wet} if it contains a mark, and dry otherwise.
-A twig costs its length when missing. At a fork pay \(w\) when both
-children are dry, zero when both are wet, and the nearest distance in
-the wet child when exactly one is wet. The last payment connects the
-dry child to a mark, possibly via a missing leaf already served
-in the wet child. The integrated baseline at \(X\) is
+Call a branch \emph{wet} if it contains a mark and \emph{dry} otherwise.
+In the late range we start with a connection that closes each wet
+branch. Pay for a twig when it is missing. At a fork pay \(w\) if
+both children are dry and zero if both are wet. If exactly one child
+is wet, pay its nearest distance. This last payment takes the dry side
+to a mark, possibly through a missing leaf already served on the wet
+side. The late mass on which \(i\) alone is dry is \(I_i-I_X\),
+and similarly for \(j\). The integrated baseline at \(X\) is
 \begin{equation}\label{e:baseline}
  R_X=(I_i-I_X)y+(I_j-I_X)x+I_Xw .
 \end{equation}
-Figure~\ref{fig:contact} illustrates one refinement. A choice that saves the access payment here may
-be incompatible with sending one of the children up to its sibling.
-We account for this conflict before integrating.
+
+A descent into a wet branch can stop as soon as it reaches a path to
+a mark, as in Figure~\ref{fig:contact}. A second option is to turn
+upward and use a sibling. These choices may conflict. We first show
+which deductions are valid together for a fixed set of marks. Only
+then do we integrate.
 
 \begin{figure}[ht]
 \centering
@@ -1133,18 +1268,18 @@ We account for this conflict before integrating.
  \node[chosen,label=above:{\(b\) marked}] at (b) {};
  \node[term,label=below:{\(c\) missing}] at (c) {};
  \draw[rust,thick,densely dashed,-{Stealth[length=2mm]}] (.34,-.38)--(1.86,-.78);
- \draw[slate!50,line width=.45pt] (5.7,.88)--(5.7,-1.80);
+ \draw[slate,line width=.45pt] (5.7,.88)--(5.7,-1.80);
  \node[anchor=west,text width=5.75cm,align=left,inner sep=0] at (6.15,-.35)
    {The two right edges cost \(5\).\\[4pt]
     A descent from \(P\) to \(b\) quotes \(3\).\\
     It costs just \(1\) to stop at \(X\).\\[4pt]
     The new cost is \(5+2+1=8\).};
 \end{tikzpicture}
-\caption{A stop at a connected fork. The lower solution already
-links \(c\) to \(b\), so a descent from \(a\) can use that path.
-Edge labels are costs. The dashed arrow indicates the descent.
-The saving of two is measured against the quoted sum.
-The union of the original paths already costs eight.}
+\caption{Stopping at a connected fork. The path from \(c\) to \(b\)
+already passes through \(X\), so a descent from \(a\) can stop there.
+The labels give edge costs and the dashed arrow shows the descent.
+Stopping saves two in the sum of the quoted prices. The union of the
+original paths already costs eight.}
 \label{fig:contact}
 \end{figure}
 
@@ -1155,8 +1290,9 @@ one twig and its internal child has nearest distance \(t'\), define
 \[
  T_X=\min\{H_X,(t'-w_X-\lambda_X)_+\}.
 \]
-Else put \(T_X=0\). This is the possible saving from turning
-up. From the three prices of each child compute the capped gain
+Otherwise put \(T_X=0\). This quantity limits the saving we can
+claim for a turn upward. The children's three prices also give a
+capped gain
 \begin{equation}\label{e:gain}
  G_X=\min\{y,g_X\},\qquad
  g_X=\begin{cases}
@@ -1178,15 +1314,20 @@ branch is dry.
 \end{lemma}
 
 \begin{proof}
-Write \(B_X\) for the resulting subtree price. We maintain a number
-\(0\le d_X\le T_X\) with
+Write \(B_X\) for the resulting subtree price. Turning upward can
+leave part of the cost of closing unpaid. We track that amount by
+a number \(0\le d_X\le T_X\) satisfying
 \begin{equation}\label{e:lateinv}
 \begin{aligned}
  o_X&\le B_X, & d_X>0&\ \Longrightarrow\ o_X+\lambda_X\le B_X,\\
  c_X&\le B_X+d_X, &a_X^{\rm port}&\le B_X+t_X \quad\text{when wet}.
 \end{aligned}
 \end{equation}
-Both bounds on the second line are required only when wet.
+Both bounds on the second line apply only when wet. The first
+line ensures that if a closing payment is outstanding, the open
+solution can afford the distance \(\lambda_X\) to the sibling or
+the fee at the root.
+
 A twig takes \(d_X=0\). At a wet join the access price exceeds the
 closed price by at most \(H_X\) before adding the stem. This follows
 from~\eqref{e:pd} if both sides are wet. With just one wet side,
@@ -1194,9 +1335,10 @@ the closed price of the dry side is at least the sentinel and
 the joined access price is at most the sum of the child lengths,
 so the two joined prices coincide.
 
-If both children are dry, use the open prices and the stem.
-If both are wet the join closes for \(B_i+B_j\). Indeed if \(d_i>0\)
-use \(o_i+a_j^{\rm port}\), since \(\lambda_i=t_j\), and likewise
+With two dry children use the open prices and the stem.
+With two wet children the join closes for at most \(B_i+B_j\).
+Indeed, if \(d_i>0\) use \(o_i+a_j^{\rm port}\), since
+\(\lambda_i=t_j\), and likewise
 for \(j\). If both penalties vanish use the two closed prices.
 One may alternatively close for
 \(B_i+B_j+T_i+T_j-G_X\) by the minimum in~\eqref{e:join}.
@@ -1215,8 +1357,10 @@ induction. At the top use the closed price if wet with \(d_X=0\),
 otherwise the open price and the applicable fee.
 \end{proof}
 
-\subsection{A cap on the mass of savings}
-Let
+\subsection{Capping the mass at each height}
+To deduct the turns in Lemma~\ref{l:joint}, we must allow for their
+effect on \(G_X\) both here and one level up. We cap the late mass
+that can be claimed at any given height. Let
 \[
  R_* = s-(1-h^6)/6,\qquad B_*=s^2-s^3+s^4/4,\qquad
  F_X^*=\max\{0,R_*-I_X,B_*-\Delta_X/3\}.
@@ -1227,8 +1371,9 @@ elsewhere. Define the integrated saving
  {\cal B}_X=\int_0^\infty
    \min\{f_X,\langle\one_{\{G_X\ge l\}}\rangle_L\}\,dl .
 \]
-The value at \(l=0\) is immaterial. This integral needs only finitely
-many heights, since the set of masks is finite. For any \(d\ge0\),
+Only finitely many masks occur, so the integrand is constant
+between consecutive gain values. Its value at zero is immaterial.
+For any \(d\ge0\),
 \[
  \langle(G_X-d)_+\rangle_L\ge {\cal B}_X-f_Xd
 \]
@@ -1240,9 +1385,11 @@ by retaining just the heights above \(d\). A turn is paid on mass
 \]
 For the first case use \(\delta+B_*\le R_*\), for the second
 \(I_X+F_X^*\le\max(h_0,R_*,h_0+B_*-(h_0-\delta)/3)\).
-Applying Lemma~\ref{l:joint} with \(d=T_X+T_i+T_j\), each turn is
-debited once here and at most once at its parent. The sum of the
-late costs, apart from a possible \(bI_{\rm top}\), is at most
+Apply the height bound with \(d=T_X+T_i+T_j\) in
+Lemma~\ref{l:joint}. Each positive turn loses at most \(F_X^*T_X\)
+at its own fork and at most \(R_*T_X\) at its parent.
+The sum of the late costs, apart from a possible \(bI_{\rm top}\),
+is therefore at most
 \begin{equation}\label{e:late}
  \sum_{\text{twigs }i}s t_i+
  \sum_{\text{forks }X}(R_X-\lambda'_XT_X-{\cal B}_X).
@@ -1251,12 +1398,12 @@ The cap is applied to the best available saving on each mask.
 Adding the probabilities of incompatible reroutings would not
 justify this inequality.
 
-\subsection{How far can a path stop?}\label{s:short}
-A \emph{contact} is the fork incident to a leaf. Both leaves of
-a cherry have a contact at its fork. For a path from a fork down
-to a contact apply the following rule at every eligible step. Count all
-other internal stems at their true lengths. When entering an internal child \(Y\) of a
-fork with a direct leaf of length \(d_0\), use
+\subsection{Stopping at a contact}\label{s:short}
+A \emph{contact} is the fork incident to a leaf. The two leaves of
+a cherry have the same contact. We measure a descent to a contact
+by summing stem lengths, with the following adjustment at every
+eligible step. When the current fork has a direct leaf of length
+\(d_0\) and the descent enters an internal child \(Y\), use
 \begin{equation}\label{e:short}
  \widehat w_Y=w_Y-\min\{w_Y,(b_Y-d_0)_+\},
 \end{equation}
@@ -1273,12 +1420,14 @@ stem of \(X\) is at most \(d'\). In particular, on a descent from a dry sibling 
 \end{lemma}
 
 \begin{proof}
-At a wet fork with a dry child the access difference is zero, as in
-Lemma~\ref{l:joint}. This includes the contact itself if wet.
-Otherwise follow the path while the next child is wet. For true
-lengths the result follows by \(D_*\le D_i\) or \(D_*\le D_j\),
-and the edge rule. For a shortened step the direct leaf must be
-marked, or the access difference is already zero. Before the child
+At a wet fork with a dry child, the access difference is zero by the
+argument of Lemma~\ref{l:joint}. This includes the contact itself
+when wet. Follow the path as long as the next child is wet. For
+ordinary lengths we can pass the bound back up one edge at a time
+using \(D_*\le D_i\) or \(D_*\le D_j\) and the edge rule.
+
+At a shortened step the direct leaf must be marked, or the access
+difference is already zero. Before the child
 stem let \(P,D\) be the two differences there. Then \(P+D\ge b_Y\).
 Indeed the total difference is the minimum at a join, does not
 decrease across an edge, and at a pendant edge is at least its
@@ -1292,18 +1441,22 @@ Together they give the bound \(D+\widehat w_Y\). The statement
 about saving now follows from~\eqref{e:gain}.
 \end{proof}
 
-The same computation gives a useful distance convention. On passing
-from the fork of \(X\) into \(Y\), the remaining height \(l\) for
-a saving inside \(Y\) is shifted by
+When we count savings by height, this distance calculation tells us
+which heights to compare at successive forks. Going from the fork of
+\(X\) into \(Y\) shifts height \(l\) by
 \(\Delta d=H_Y+\widehat w_Y-H_X\ge0\).
 Indeed \(H_X\le w_Y+H_Y\) and in the shortened case
 \(H_X\le d_0<b_Y\le H_Y\). Thus a contact usable for saving \(l\)
 at \(X\) is tested for saving \(l+\Delta d\) at \(Y\).
 
+\addtocontents{toc}{\protect\newpage}
 \section{Paying for several contacts}\label{s:contact}
-We now give lower bounds on the capped savings in~\eqref{e:late}.
-All distances here are actual distances with the permitted
-shortening~\eqref{e:short}. All clock sets are fixed before seeing
+A lower bound on \({\cal B}_X\) needs the probability that \emph{some}
+usable contact gives the required saving. Adding the individual
+probabilities could count one outcome several times. We therefore
+work with the full set of reachable contacts at a given height.
+All distances in this section include the permitted
+shortening~\eqref{e:short}. We fix the clock sets before observing
 which clocks ring.
 
 \subsection{Resources at a fork}
@@ -1313,13 +1466,12 @@ from~\eqref{e:common}. Supplement \({\cal B}_X\) for late estimates by
  L_X^*=\Delta_X H_X/3+
        \tfrac23(\Delta_i u+\Delta_j v).
 \end{equation}
-These are internal transfers. In the balance below we add the
-set-aside amount and subtract \(L_X^*\) at \(X\). There is no outside
-source of money. In fact the cancellation will follow from
-\(H_X=z_X+r_X\).
+These transfers redistribute credits within the tree. At \(X\)
+the balance includes the amount set aside and deducts \(L_X^*\).
+The cancellation uses \(H_X=z_X+r_X\) and will be explicit
+in~\eqref{e:driftprice}.
 
-Here is the simpler case of two internal children. When both are
-cherries put
+First consider two internal children. If both are cherries, put
 \[
  M_0=\min\{u,v,\max(0,v-w_i,u-w_j)\}.
 \]
@@ -1373,11 +1525,13 @@ For a set \(B\) and \(k\ge1\) put
        \frac{f_k(B)}{\Pr[B\cap S_p\ne\varnothing]},\\
  A_k(a,B)&=\E[\one_{\{a\in S_p\}}Z_k(B)]-p f_k(B).
 \end{align*}
-Use zero for a zero denominator. By association,
-\(0\le A_k\le p(1-f_k)\). This fractional indicator allows the same
-set to be used for several comparisons. The purchased support for
-a fixed mask is the same at all heights. Define the excess after the first
-contact by
+Take zero when the denominator vanishes. The fractional indicator
+\(Z_k(B)\) has mean \(f_k(B)\), and \(A_k\) is its covariance with
+the event that \(a\) is missing. Association gives the lower bound in
+\(0\le A_k\le p(1-f_k)\). The upper bound follows from \(Z_k\le1\).
+This lets us compare several caps using the same set \(B\). On a
+fixed mask the purchased support stays the same at all heights.
+Define the excess beyond the first contact by
 \[
  E_k^*(B)=\int_0^s\big(f_k(B)-p\one_{\{B\ne\varnothing\}}\big)\,dp .
 \]
@@ -1390,9 +1544,10 @@ otherwise. For \(B=B_X(l)\), use
  \omega_3=p+pq,\qquad\omega_4=p,\qquad
  Z(l)=\int_0^s\omega_k A_k(a,B)\,\frac{dp}{p}.
 \]
-The part of this integral with multiplier \(p\) pays a first covariance
-loss. The part with \(pq\), when present, pays a second one.
-The point of these caps is the identity
+We reserve the part with multiplier \(p\) for a first covariance
+loss and the part with \(pq\), when present, for a second.
+Both the contact and the covariance payments fit within one
+quota because
 \begin{equation}\label{e:reserve}
  p f_k+\omega_k A_k
  \le pR_k+\omega_k p(1-R_k)=p(1-q^5).
@@ -1410,9 +1565,10 @@ For a nonempty \(B_X(l)\) the capped mass of \(G_P\ge l\) pays at least
 \end{lemma}
 
 \begin{proof}
-The missing twig and a missing reachable contact suffice unless
-\(P\) is entirely missing. Lemma~\ref{l:stop} therefore gives the
-uncapped lower bound
+If the twig and a leaf in \(B\) are missing, the contact gives
+the required gain by Lemma~\ref{l:stop} unless all of \(P\) is
+missing. Weighting this event by the fractional indicator and
+subtracting the entire missing mass gives the uncapped lower bound
 \(\delta-I_P+E_k^*(B)+\int_0^s A_k\,dp/p\).
 For \(I_P\le\delta\), replace the last integral by \(Z(l)\) and
 use~\eqref{e:reserve}. For \(I_P>\delta\), if the third term in
@@ -1424,12 +1580,12 @@ positive part of the uncapped lower bound and by the second quota
 \(B_*-\Delta_P/3\) when positive.
 \end{proof}
 
-Set \(d=H_X+\widehat w_X-H_P\) for this step only.
-Further up the tree the covariance terms are needed only at child
-heights \(l>d\). Their total width is at most \(H_P\).
-Thus \(\Delta_P H_P/3\) in~\eqref{e:levy} restores the full \(Z(l)\)
-over this range. For a noncherry \(X\), the additional amounts
-beyond the covariance payments are
+For this step write \(d=H_X+\widehat w_X-H_P\). A covariance
+payment requested from above uses only child heights \(l>d\), of
+total width at most \(H_P\). Thus the term \(\Delta_P H_P/3\)
+in~\eqref{e:levy} restores the full \(Z(l)\) on those heights.
+For a noncherry \(X\), the additional amounts available after
+paying the covariances are
 \begin{equation}\label{e:descend}
 \begin{array}{ll}
  P\text{ low}:&
@@ -1446,15 +1602,17 @@ is at most \(.65r_X\Delta_P\le(2/3)r_X\Delta_X\), available
 in~\eqref{e:levy}.
 
 \subsection{Why two covariance terms suffice}
-Suppose a signal for a set \(C\) includes a leaf \(a\) and every leaf
-of a further set \(B\). For \(n\le k,\ j\ge n+1\),
+Suppose \(\{a\}\cup B\subseteq C\). To count \(a\) first and then look in \(B\), we use the
+following inequality for \(n\le k\) and \(j\ge n+1\).
 \begin{equation}\label{e:insert}
  f_j(C)\ \ge\ p+q f_n(B)-A_k(a,B).
 \end{equation}
-The union of the missing-\(a\) event and the fractional indicator
-\(Z_k(B)\) has mean \(p+q f_k(B)-A_k(a,B)\). The right side of
-\eqref{e:insert} is also at most \(R_j\). These two inequalities prove
-the claim. Apply it at a direct leaf with \(B\) the entire accessible
+Count one when \(a\) is missing and \(Z_k(B)\) otherwise. This
+quantity is at most the indicator of a missing leaf in \(C\), and
+has mean \(p+q f_k(B)-A_k(a,B)\). Also \(p+q f_n(B)\le R_j\).
+Since \(f_n\le f_k\), both arguments of the minimum defining
+\(f_j\) dominate the right side of~\eqref{e:insert}.
+Apply the inequality at a direct leaf with \(B\) the entire accessible
 set of the internal child at the shifted height. Thus the same
 \(A_k\) occurs in~\eqref{e:reserve} and~\eqref{e:insert}.
 The shift has slope one. Restrictions to smaller height intervals
@@ -1476,13 +1634,13 @@ The covariance at this step is the pair excess, with integral
 \(\Delta_C H_C/3\) across the possible heights. This is why a cherry
 retains the first term of~\eqref{e:levy}.
 
-For clarity, a request can cross a string of forks with two internal
-children by restricting to one child, or taking the average of the two
-restrictions. There is just one predecessor at each cut of the tree.
-When a direct leaf is reached it consumes the first position in the
-request. A new descent from that leaf can itself request a second
-position. Hence one payment comes from the immediately preceding
-direct leaf and the other from the one before it. Each
+To track the two payments through successive forks with two internal
+children, restrict a request to one child or average its two
+restrictions. Each cut has just one predecessor. At a direct leaf
+we use the first position of the request. A new descent starting
+there can itself request a second position. Hence one payment comes
+from the immediately preceding direct leaf and the other from
+the one before it. Each
 passes through the cut with weight at most one. In the rules below a
 third position is used only when the first direct leaf is followed by
 a cherry, or when the second direct leaf is followed by a cherry.
@@ -1492,15 +1650,16 @@ leaf whose next branch has two internal children. This justifies
 arms are priced together below, without further expansion.
 
 \subsection{A cherry as receiver}\label{s:cherry}
-For \(P\) with direct leaf \(a\) and cherry \(C\) on leaves \(b,c\),
-the gain covers the full height \(H_C\) precisely as needed on the
-event that \(a\) and exactly one cherry leaf are missing. Its mass is
+Suppose \(P\) has a direct leaf \(a\) and its other child is a cherry
+\(C\) on leaves \(b,c\). If \(a\) and exactly one cherry leaf are
+missing, the gain covers the full height \(H_C\). This event has mass
 \[
  A=I_{ab}+I_{ac}-2I_P,\qquad I_{ij}=I(\mu(\{i,j\})).
 \]
 For this receiver replace the low line of~\eqref{e:descend} by
 \((\delta-a_P+e)H_C\) and the high line by \(.019r_C\).
-Here is a check including the covariance payments. Put
+We check that the cap accommodates these amounts together with the
+covariance payments. Put
 \(J=I_{ab}+I_{ac}-2\delta\). The integral of \(A_3(a,\{b,c\})\)
 against \(dp/p\) is
 \(J-I_P+I(1+\mu(C))\le J\), since \(\mu(P)\le1+\mu(C)\).
@@ -1536,22 +1695,24 @@ With only the covariance use Lemma~\ref{l:profiles}. This accounts
 for all positive requests even after capping.
 
 \section{Combining early and late gains}\label{s:cross}
-We specify how much of the early gain in Section~\ref{s:early} is still
-available when the late comparison asks for contacts in both arms.
-All the intervals used below are fixed by the geometry. Endpoints
-of height intervals do not affect a payment.
+To count contacts in both arms, we must identify the early credits
+left after the transfers of Section~\ref{s:early}. We first find the
+intervals on which closing needs specific extra marks. Then we compare the excess probability of
+those marks with the loss from dependence in the late range.
+The geometry fixes every interval below. Its endpoints do not
+affect the payment.
 
 \subsection{Three and four designated marks}
-Set \(U'_i=0\) on a twig. A cherry also has \(U'_i=0\).
-For a child \(i\) with a fork, the test \(H\) of
-Section~\ref{s:coincidence} is exactly that its trigger is marked on
-the interval
+Recall that \(H\) is the event \(\min(\kappa,S)<l\) at a height
+\(0<l<z\). Put \(U'_i=0\) on a twig. A cherry also has \(U'_i=0\).
+For an internal child \(i\), the event \(H\) coincides with the
+marking of its trigger throughout the interval
 \[
  U'_i+v<l<\min(z,u).
 \]
-Indeed \(Y_i\) is \(u\) on a trigger and otherwise at most \(U'_i\).
-Here \(l<\kappa\), or the interval is empty. The analogous interval
-for \(j\) is disjoint. Put
+Indeed, if the trigger is missing, \(Y_i=u\). If it is marked,
+\(Y_i\le U'_i\) and \(Y_j\le v\). Throughout this interval
+\(l<\kappa\). The analogous interval for \(j\) is disjoint. Put
 \[
  o=\min(u,d)+\min(v,d)-d
    =\min\{u,v,d,u+v-d\}\ge0.
@@ -1580,18 +1741,20 @@ The interval for this last term lies below \(U'_j\). On it, opening
 at the parent requires the two representatives and two more marks,
 namely the trigger of \(j\) and that of the cherry. On the remainder
 layer of \(j\) at \(w_j+l\), the latter two marks give precisely
-the correction \(q^2c_{ab}\) of~\eqref{e:fourstrong}, with \(a,b\)
-here denoting these two leaves. To see the sign, the child's raw
-remainder exceeds \(w_j+l\) exactly when the cherry triggers.
-Thus the correction in \(J_j\) is the covariance of the two
-mark indicators times \(q^2\). It uses heights below \(av\),
-while~\eqref{e:single} uses heights above \(b'v\). At most one
-choice of cherry in~\eqref{e:patch} has positive width.
-These combined gains are lower bounds on the unconditioned price
-before assigning them to the high phase.
+the correction \(q^2c_{ab}\) of~\eqref{e:fourstrong}, where \(a,b\)
+now name these two leaves. To check the sign, observe that the raw
+remainder of \(j\) exceeds \(w_j+l\) exactly when the cherry
+triggers. Hence \(J_j\) supplies \(q^2\) times the covariance of
+the two mark indicators. This uses heights below \(av\), whereas
+\eqref{e:single} uses heights above \(b'v\). At most one choice of
+cherry in~\eqref{e:patch} gives positive width.
+We bound the combined gains before assigning them to the high phase.
 
 \subsection{From late coincidences to early marks}
-Write \(L_{ab}=\int_0^s c_{ab}\,dp\) for distinct leaves. We use
+For distinct leaves put \(L_{ab}=\int_0^s c_{ab}\,dp\).
+The first inequality below bounds the loss from common clocks
+when counting late contacts. The next two convert that loss to
+units of early credit. We use
 \begin{align}
  \Pr[\text{all of \(B\) marked}]&\le q^{|B|}
                    +\sum_{\{a,b\}\subseteq B} c_{ab},\label{e:all}\\
@@ -1603,7 +1766,9 @@ indicator that all of \(B\) are marked is increasing in the missing
 set. Apply association to this function and the missing indicator
 of a new leaf \(a\). The probability that all of \(B\cup\{a\}\)
 are marked is at most \(q\) times the old probability plus
-\(\sum_{b\in B} c_{ab}\). Induct. For~\eqref{e:ratio},
+\(\sum_{b\in B} c_{ab}\), proving the claim by induction.
+
+For~\eqref{e:ratio},
 \(c_{ab}/(pq)=(p^{1-\sigma(ab)}-p)/(1-p)\) is nondecreasing by
 concavity and a chord to \(1\). Compare it with its value at \(s\)
 on the two sides. For \(c_{ab}=pq\) the comparisons become
@@ -1633,13 +1798,13 @@ on that smaller length. There is no transfer~\eqref{e:pressure}
 to a cherry.
 
 All four leaves are reachable up to height \(l_0\).
-Put \(R=\sum L_{ab}\) over their six pairs.
-By~\eqref{e:all}, \(E_4^*\ge e+e_3+e_4-R\) there.
-The charge for two contacts is \(e\) after the first.
-It can use the pair covariance payment of the chosen cherry
-outside this interval, so the extra saving on the interval is at
-least \((e_3+e_4-R)_+\).
-We claim the combined amounts
+Let \(R=\sum L_{ab}\) over the six pairs. By~\eqref{e:all},
+\(E_4^*\ge e+e_3+e_4-R\) on this interval.
+The chosen arm already claims \(e\) for a second contact. Outside
+the interval it can use the chosen cherry's pair covariance payment.
+Inside it we may claim at least \((e_3+e_4-R)_+\) in addition,
+using the better of the two- and four-contact estimates.
+Combining the early and late terms gives the following amounts.
 \begin{equation}\label{e:twoc}
  \begin{array}{ll}
  \text{high}:&.015o+.045\min(o,u+v-\kappa),\\
@@ -1663,13 +1828,12 @@ For the strong gain use
 This proves~\eqref{e:twoc} without spending an early credit twice.
 
 \step{One cherry}
-Suppose the chosen arm is a cherry \(C\). Let \(Y\) be the other
-arm, \(v'=r_Y\). When \(l_0\ge v'/2\) we may add
-\(.0115v'/2\), subject to the following debit at \(Y\).
-If \(Y\) has a nearest direct leaf, debit
-\(.0115\min(v'/2,U'_Y)\), and restrict the transfer
-\eqref{e:pressure} to \(Y\) to one third. Otherwise debit the whole
-amount and there is no such restriction.
+Let the chosen arm be a cherry \(C\), and write \(Y\) for the other
+arm and \(v'=r_Y\). If \(l_0\ge v'/2\), credit \(.0115v'/2\)
+here and make a corresponding debit at \(Y\). If \(Y\) has a
+nearest direct leaf, debit \(.0115\min(v'/2,U'_Y)\) and restrict
+the transfer~\eqref{e:pressure} to \(Y\) to one third. Otherwise
+debit the full amount and leave the transfer unrestricted.
 
 For the positive width \(U'_Y<l<v'/2\), the cherry's two leaves
 \(a,b\) and the nearest direct leaf \(c\) of \(Y\) are available.
@@ -1712,9 +1876,10 @@ increment over the pure trigger bound is at least
 \]
 For the single-trigger contributions use
 \(\phi(u+B)-\phi(u)\ge p(B-(d-u)_+)_+\) and its reflection.
-Integrate and use \(.60\) of this comparison and \(.40\) of the
-two transfers~\eqref{e:pressure}. Together with the late gain
-this gives
+After integration take \(.60\) of this comparison and \(.40\)
+of the two transfers~\eqref{e:pressure}. The early term then
+carries a factor \(\sigma\) and the late term a factor \(1-\sigma\).
+Together they give at least
 \begin{equation}\label{e:two}
  \min\{.013a,.60Eo\}.
 \end{equation}
@@ -1723,11 +1888,13 @@ arms accept the reduced transfers, including the reduced debits.
 Where a required contact is unavailable we take no such credit.
 The widths and eligibility of this option are specified below.
 
-\section{What passes through a fork}\label{s:prices}
-We now assemble the estimates. The statements in this section give
-a small real-variable interface to the certificate. Section~\ref{s:rows}
-specifies every term in its target inequality, and
-Section~\ref{s:finite} explains the finite proof.
+\section{Prices and transfers at a fork}\label{s:prices}
+We now turn bounds on random events into inequalities in lengths.
+At a fork we charge the two baseline costs, count the savings that
+can be used together and pass any unfinished claims to the children.
+A state records which claims arrive at the fork. Section~\ref{s:rows}
+gives the resulting inequalities and Section~\ref{s:finite} verifies
+them by a finite certificate.
 
 \subsection{The local balance}
 Use \(\TT\) for a twig, \(\CC\) for a cherry, and \(\NN,\ZZ\)
@@ -1738,9 +1905,10 @@ These names count internal children only. In what follows put
  D_0=\delta+e,\qquad m=5/18-s-L,\qquad
  c_*=(\alpha-B+\tau-\delta)/2,\qquad \nu=1/250000.
 \]
-A branch has a price \(P_X\) specified below. We no longer need the
-letter \(P\) for a closing premium. An internal branch with nonnegative
-distance coefficient \(\lambda_D\) supplied by its state has allowance
+From here on \(P_X\) denotes a branch price, defined below.
+The closing premium of Section~\ref{s:ports} is no longer needed.
+For an internal branch the state gives a nonnegative distance
+coefficient \(\lambda_D\). Define the allowance
 \begin{align}
  {\cal A}_X={}&m_X(t_X+r_X)-\Delta_X r_X/3
       +P_X+.10\chi_X+\lambda_D d_X^*\nonumber\\
@@ -1753,23 +1921,25 @@ For a twig take \({\cal A}_X=(s+m)t_X\), \(P_X=mt_X\).
 For a cherry \(P_X=m(t_X+r_X)+c_*(t_X-r_X)\) and \(\lambda_D=0\).
 The analysis alone uses the states and the contact distances.
 
-Give each stem a budget \(\alpha w_X\). A twig exactly pays its
-early and late charges and its allowance. At an internal fork take
-the stem budget and the two child allowances, subtract the parent
-allowance and the two baseline charges \(U_X\) and \(R_X\), using
-\(m_i,m_j,m_X\) from~\eqref{e:phase} in \(R_X\). Include the turn
-saving, add \(4\Delta_X z/3\), and subtract \(L_X^*\).
-The remaining early and late credits are assigned locally according
-to Sections~\ref{s:contact}--\ref{s:cross}. More explicitly the total
-amount assignable at this fork, in threshold average, is
+Each stem contributes a budget \(\alpha w_X\). For a twig this
+exactly covers the early charge, the late charge and the allowance.
+At an internal fork add the two child allowances to the stem budget
+and subtract the parent allowance. Deduct the early and late
+baselines \(U_X,R_X\), evaluating \(R_X\) with the phase masses
+\(m_i,m_j,m_X\) of~\eqref{e:phase}. Include the turn saving, add
+\(4\Delta_X z/3\) and subtract \(L_X^*\).
+
+We still have to assign the other credits of
+Sections~\ref{s:contact}--\ref{s:cross}. The total available
+at this fork, averaged over the common threshold, is
 \begin{equation}\label{e:assets}
  O_X+K_X+J_i+J_j-\tfrac43\Delta_X z+{\cal B}_X+L_X^* .
 \end{equation}
-The child's remainder credit \(J_i\) goes only to its parent.
-Discard \(J_{\rm top}\). A transfer to a child is subtracted where
-it is made and added at the child, and likewise for a contact claim
-passed down to be valued there. This convention will let us give
-formulas with no clock events left in them.
+A child's remainder credit \(J_i\) goes only to its parent.
+Discard \(J_{\rm top}\). For every transfer, debit the sending fork
+and credit the receiving child by the same amount. This applies also
+when the child must value a contact request passed down to it. The
+resulting rows will involve lengths and states alone.
 
 For example, with \(w=z\) the mass terms in the balance, after the
 two explicit adjustments but before the low correction in the
@@ -1788,14 +1958,14 @@ The amount \(\Delta_X H_X/3\) is still available in~\eqref{e:assets}
 for the two-leaf covariance payment.
 
 \subsection{States and prices}\label{s:states}
-For \(\NN,\ZZ\) start at state \(0\) at the root and assign states
-downwards. Each state has a coefficient \(\lambda_D\) for distance,
-a fraction \(b'\) of an earlier contact request still to be valued,
-and a fraction of the credit \(\Pi_X\) in~\eqref{e:pressure}.
-In a paired entry of Table~\ref{tab:states}, the second state activates
-the indicated transfer. The first state makes no such transfer.
-An incoming contact fraction is spent when a direct leaf is reached.
-A descent starting at that leaf has a new, full request.
+At the root start \(\NN\) or \(\ZZ\) in state \(0\) and assign states
+downward. Each state specifies a distance coefficient \(\lambda_D\),
+the fraction \(b'\) of a previous contact request still to be valued,
+and a fraction of the credit \(\Pi_X\) from~\eqref{e:pressure}.
+In each pair in Table~\ref{tab:states} the first state leaves the
+transfer inactive and the second activates it. Reaching a direct
+leaf uses up the incoming contact fraction. A descent starting at
+that leaf has a new, full request.
 
 \begin{table}[ht]
 \centering\small
@@ -1830,11 +2000,11 @@ and \(Z\)-bands. At a tie any choice verified on the common boundary
 can be used.
 
 \step{Price data}
-Each row of the companion table has seven integers divided by
-\(10^{12}\), giving \(P_X(1,j/6)\), \(0\le j\le6\).
-Interpolate linearly in \(r_X/t_X\) and multiply by \(t_X\).
-Use zero at the origin. For a \(Z\)-band the full price also
-depends on \(G\). Use
+For each state and type the price data in Section~\ref{s:finite}
+give seven integers. Dividing by \(10^{12}\) gives the values
+\(P_X(1,j/6)\), \(0\le j\le6\). Interpolate linearly in \(r_X/t_X\)
+and multiply by \(t_X\), taking zero at the origin. A \(Z\)-band
+also records the gap \(G\). Its endpoints are given by
 \[
  (c_0,\ldots,c_6)=(0,1/4,3/8,1/2,29/50,16/25,7/10).
 \]
@@ -1849,8 +2019,8 @@ the same denominator. Put \(A=3r_X-t_X,\ B'=3G-t_X\). The term is
  (|B'|,|B'-A|,|5A+4B'|,|A+2B'|,|5A+B'|,|2A+B'|).
 \end{equation}
 
-There is a geometric reason to keep \(G\). In the tight unary
-transition \(v=z,\ g-2z+G=0,\ w=z\), the next triple is
+To see why the price retains \(G\), consider the tight unary
+transition \(v=z,\ g-2z+G=0,\ w=z\). The next triple is
 \[
  (y,v,g)=((3t-r)/2-G,(t-r)/2,t-r-G).
 \]
@@ -1871,11 +2041,13 @@ The finite test uses
 \end{gathered}
 \]
 For an internal child \(i\), \(w_i=w_i^0+\chi_i\) and
-\(H_i=H_i^0-\chi_i\). For a unary row always put the twig first,
-\(u=0\), and set \(x\) to the shorter distance, \(y\) to the
-internal child's distance, even if the twig was farther. In the
-latter case the row has \(x=y\) and the excess twig length is
-accounted for separately. A unary row has \(3y\le10x\).
+\(H_i=H_i^0-\chi_i\), and similarly for \(j\).
+
+The unary row always lists the twig first and sets \(u=0\). Use
+the shorter distance for \(x\) and the internal child's distance
+for \(y\). When the twig is farther this makes \(x=y\).
+Section~\ref{s:balances} accounts separately for its excess length.
+A unary row has \(3y\le10x\).
 In a nominal row set \(w=z\), \(t=x+z\), \(r=x-z\).
 For the incoming \(Z\)-band multiply the actual ratio \(G/t_X\)
 by this nominal \(t\), calling the result \(G\) within that row.
@@ -1884,13 +2056,15 @@ Formula~\eqref{e:kappa} is unchanged. A changed height has
 zero corresponding remainder, and the maximum in the cap already
 includes the other remainder.
 
-\section{The inequalities to be certified}\label{s:rows}
-We specify the real inequality for one fork. A number credited to a
-child below appears with a plus sign in the child's row. The associated
-debit, when needed, is in the parent's row. In particular no price
-is chosen by optimizing over the considered tree.
+\section{Local inequalities for the certificate}\label{s:rows}
+For each noncherry fork we form a single row by starting with a
+common expression and adding terms determined by the incoming state
+and the two children. An amount credited to a child enters its row
+with a plus sign. The corresponding debit, when needed, occurs in
+the parent's row. No optimization over the comparison tree is
+involved.
 
-Use nominal geometry and evaluate \(\kappa,d,o,U',V\) with it.
+Evaluate \(\kappa,d,o,U',V\) in the nominal geometry.
 For a type \(i\) put \(\ell_i=\delta\) for \(\CC,\NN\) and zero
 otherwise. Let \(h_i=s,h_0,h_0,d_3\) for
 \(\TT,\CC,\NN,\ZZ\), respectively. The common part of the row is
@@ -1899,11 +2073,12 @@ otherwise. Let \(h_i=s,h_0,h_0,d_3\) for
       +(\ell_j+\ell_X-h_i)g+\ell_i u+\ell_j v-\ell_X z
       +P_i+P_j-P_X .\label{e:base}
 \end{align}
-The child prices here are those selected below. Use \(H_X=x\) and
+Use the child prices selected below. Set \(H_X=x\) and take
 \(G=0\) except for the incoming angle of a \(Z\)-band.
-In addition include the fraction of \(\Pi_X\) in Table~\ref{tab:states}.
-In state 10 or 11 take zero or one copy of \(\Pi_X\), respectively,
-and make the following adjustment. If \(X\) has a nearest direct leaf,
+
+First add the fraction of \(\Pi_X\) specified by
+Table~\ref{tab:states}. In states 10 and 11 start with zero and
+one copy of \(\Pi_X\), respectively. If \(X\) has a nearest direct leaf,
 reduce that copy to one third and debit
 \(.0115\min(r/2,U'_X)\). Otherwise debit \(.0115r/2\).
 This implements the one-cherry exchange of Section~\ref{s:cross}.
@@ -1927,8 +2102,8 @@ Section~\ref{s:cherry}. For any \(\ZZ\) add
  (\delta+e\one_{\{j=\CC\}})H_j^0
  -d_3\big[\tfrac34(2z-g-G)+\one_{\{j\ne\ZZ\}}(v/2+g/4)\big]_+ .
 \end{equation}
-The types in indicator subscripts refer to branch types.
-For a noncherry child choose its state as follows.
+The indicator subscripts refer to branch types. A noncherry child
+also needs a state, which determines its price in~\eqref{e:base}.
 \begin{itemize}
 \item A high parent has a high child. Send the first applicable \(N\)-band, testing
 \(4z\le v\), \(2z\le v\), \(5z\le4v\) in that order and taking the
@@ -1942,12 +2117,12 @@ Hereafter write \(b_{\rm in}\) for the request fraction in the table
 to avoid confusion with an interval endpoint.
 
 \step{Low correction}
-For a low child \(a_j\ge a_X\).
-The low first-contact amount is
-\((\delta-a_X)(H_j^0-d_j^*)\) before the long-stem correction.
-Set aside the distance term. In~\eqref{e:driftprice} and the last
-line of~\eqref{e:allow}, collecting the coefficient of the common
-mass \(a_X\) gives
+To obtain~\eqref{e:lowone}, start with the low first-contact amount
+\((\delta-a_X)(H_j^0-d_j^*)\) before correcting for long stems.
+Handle the distance term separately. When the child is low we have
+\(a_j\ge a_X\), so we can isolate the common part \(a_X\).
+Combining~\eqref{e:driftprice} with the last line of~\eqref{e:allow}
+and the first-contact amount gives the following coefficient of \(a_X\).
 \[
  v+2g-z-H_j^0-v/2-3g/4+r/2+3G/4
      =\tfrac34(g-2z+G).
@@ -1973,11 +2148,12 @@ Add
 \end{equation}
 For an \(N\)-band also add \(e\min(.65r,K_1)\) if \(j=\CC\),
 and \(e\min(.65r,K_0)\) otherwise.
-For a noncherry the first contact in \(j\) is at extra distance
-\(d_j^*\). Equation~\eqref{e:insert} with the shifted heights gives
-the second-contact payment \(e(K_0-d_j^*)_+\) before weighting.
-The missing \(e d_j^*\) per unit request is covered by the distance
-coefficient on the child. More precisely the needed coefficient
+To justify these amounts, first take a noncherry child. Its first
+contact is at extra distance \(d_j^*\). Inserting the direct leaf
+by~\eqref{e:insert} at the shifted heights gives
+\(e(K_0-d_j^*)_+\) for the second contact before weighting.
+The child's distance coefficient covers up to \(e d_j^*\) per
+unit request. More precisely the needed coefficient
 is at most \(\delta+b_{\rm in}e\) for a low parent, and at most
 \(e\) for a high one. A high parent has no low first-contact
 charge. A full, half or clipped inherited request needs at most
@@ -2002,10 +2178,11 @@ The current branch has all pendant lengths at least
 \(\min(x,H_j)\). In going from the previous direct leaf to the
 present one and then to the cherry,~\eqref{e:short} gives available
 widths \(K(d')\) and \((K(d')-w_j^0)_+\) in nominal lengths.
-The first width has already contributed \((d'-z)_+\).
-The difference in parentheses is smallest at an endpoint, by
-splitting at \(z\) and \(\min(x,H_j^0)\), and \(K\) is nondecreasing.
-This explains both the subtraction and the restriction on the state.
+We must deduct \((d'-z)_+\) because the first width has already
+contributed this amount. Splitting at \(z\) and \(\min(x,H_j^0)\)
+shows that the difference in parentheses takes its minimum at an
+endpoint. Since \(K\) is nondecreasing, the second term can use
+\(A\). This accounts for both terms of~\eqref{e:arrears}.
 
 \step{Turning}
 Finally add
@@ -2028,12 +2205,13 @@ in a \(Z\)-band. If \(X\) is low add
       -\one_{\{i=\ZZ\}}(u/2-g)_+
       -\one_{\{j=\ZZ\}}(v/2+g)\right]_+ .\label{e:lowtwo}
 \end{align}
-To obtain this formula take the common low mass \(a_X\) out of
-each low child. On the near side the coefficient of \(a_i\)
-is \(u/2-g\), so use \(d_3\) when it is negative and \(a_X\)
-otherwise, remembering the \(d_3g\) already debited
-in~\eqref{e:base}. On the far side the coefficient is \(v/2+g\).
-Minimize the resulting affine expression for \(a_X\) over \([0,d_3]\).
+To derive the correction, take the common mass \(a_X\) out of each
+low child. On the near side \(a_i\) has coefficient \(u/2-g\).
+Use the upper bound \(d_3\) if this coefficient is negative and
+the lower bound \(a_X\) otherwise, accounting for the \(d_3g\)
+already debited in~\eqref{e:base}. On the far side the coefficient
+is \(v/2+g\). Minimize the resulting affine function of \(a_X\)
+over \([0,d_3]\).
 
 For two cherry children add \(.029 M_0\) for a high parent or
 \(.050 M_0\) for a low one. Also add the high line
@@ -2075,22 +2253,21 @@ This uses the estimate for \(M_1\) with the distance loss transferred
 to \(Y\). In a \(Z\)-band with \(l_0\ge r_Y/2\), also add
 \(.0115r_Y/2\) and give \(Y\) the pair \(10,11\).
 
-To see the distance debits, the first contact distance is at most
-\(w_c+d_c^*\). Subsequent contacts lose no height on descent to
-the nearer arm and at most \(g\) on descent to the farther one.
-A chosen cherry terminates the request with two contacts.
-The opposite arm, if used for \(M_1\), can pay its distance loss
-because \(2e\le D_0\). Taking the average of two directional bounds
-uses half a request on each side. It does not require buying two
-alternative forests.
+For the first contact we use \(d_X^*\le w_c+d_c^*\).
+Subsequent contacts lose no height on descent into the nearer arm
+and at most \(g\) on descent into the farther arm. A chosen cherry
+ends the request with two contacts. If the opposite arm supplies
+\(M_1\), its distance coefficient covers the loss since \(2e\le D_0\).
+A split averages two bounds on the same saving. Each direction
+receives half a request, and a single forest still suffices.
 
 \step{Sending states}
-Subject to the special pair \(10,11\), the unactivated state of a
-noncherry child is 4 for an entire request and 6 for half.
-A selected child with a distance coefficient to pass on but no
-request gets 1. So does a noncherry opposite a selected cherry.
-Otherwise use 0. A child of a split receives half. A half request
-is never split again.
+First choose a pair for each noncherry child, subject to the special
+pair \(10,11\). The inactive state is 4 for an entire request
+and 6 for half. Use 1 for a selected child that receives a distance
+coefficient but no request, and also for a noncherry opposite a
+selected cherry. Otherwise use 0. Each child of a split receives
+half, and we never split a half request again.
 
 When the split occurs in a \(Z\)-band, replace the two pairs starting
 at 6 by the following pairs, chosen separately by actual shape.
@@ -2111,14 +2288,14 @@ In the third case a backup representative is accessible at distance
 at most \(H/10\). In the farther-twig case this follows from
 \(W'\le H/10\) and \(t_{\rm cherry}=H\), so the stem is not long.
 
-For a noncherry child \(i\) put \(l_i=d-v\), and put \(l_j=d-u\)
-for the other direction. Activate the transfer when
-\(10l_i\le u\) if a request is passed, \(2l_i\le u\) otherwise.
-Use the reflected test for \(j\). Activation switches to the other
-state in the chosen pair. Debit \(E_2(l_i)_+\) times the transfer
-fraction, charging the full debit for state 11 even if the recipient
-uses only a third. This gives exactly the choice needed
-in~\eqref{e:pressure}.
+Finally decide whether to activate the transfer. For a noncherry
+child \(i\) put \(l_i=d-v\) and for the other direction put
+\(l_j=d-u\). Activate for \(i\) if \(10l_i\le u\) when passing a
+request, or if \(2l_i\le u\) otherwise. Use the reflected test for
+\(j\). Activation selects the second state in the chosen pair.
+Debit \(E_2(l_i)_+\) times the transfer fraction, charging the full
+debit for state 11 even if the recipient uses only a third.
+This implements~\eqref{e:pressure}.
 
 \step{Width for the two noncherry arms}
 In a \(Z\)-band split where neither arm is in the fourth category,
@@ -2139,6 +2316,12 @@ so neither incoming child stem was truncated. In the fourth
 category the credit is zero in both directions.
 
 \section{From a row to an entire tree}\label{s:balances}
+The local estimates need to leave enough slack to reduce \(\alpha\)
+to \(\beta\). Most rows give slack proportional to the farther
+distance \(y\). For one family of unary rows we can only charge
+deviations from a particular ratio of lengths. This distinction
+determines which chains require the extra argument of
+Section~\ref{s:blocks}.
 
 \begin{lemma}[Nominal inequalities]\label{l:nominal}
 For every admissible nominal row, the total in
@@ -2154,9 +2337,10 @@ Section~\ref{s:rows}, including~\eqref{e:base}, is at least
 \end{equation}
 Here \(D_X^*\) measures deviation. The contact distance is \(d_X^*\).
 \end{lemma}
-The finite proof is in Section~\ref{s:finite}. We first explain
-precisely how the rows are used, in particular when their prices
-are signed.
+Section~\ref{s:finite} proves the lemma. To see how a collection of
+such rows controls one tree, we first identify what cancels at each
+cut. We then account for the difference between nominal and actual
+lengths. Some of the prices can be negative.
 
 \subsection{Cancellation across cuts}\label{s:cancel}
 For fixed \(\xi\) let \(F_X^{\rm add}\) be the following allocation
@@ -2180,15 +2364,15 @@ With one cherry keep \(K_X+J_i+J_j\), the opening gain beyond
 three-mark payment. With no cherries keep \(K_X+J_i+J_j\) and
 the opening gain beyond~\eqref{e:common}.
 \end{itemize}
-Sections~\ref{s:early}--\ref{s:cross} prove that the average of this
-allocation is bounded by~\eqref{e:assets}. In particular the raw
-four-mark supplement is combined with the opening before making
-a phase assignment. Within a phase the assignment can be used for
-any of the certified choices. This order of the two comparisons is
-essential when the same variable controls several levels.
+The order of the comparisons matters. Sections~\ref{s:early}--\ref{s:cross}
+first combine the raw four-mark supplement with the opening gain
+and then allocate the result to phases. They bound the \emph{average}
+of \(F_X^{\rm add}\) by~\eqref{e:assets}. Within a phase the allocation
+works for any of the certified choices. This lets the same threshold
+control the choices at several levels.
 
-For clarity we give the exact signs of the transfers omitted from
-the geometric allowance~\eqref{e:allow}. Replace it by
+To track the signs at a cut, include the transfers in the geometric
+allowance~\eqref{e:allow}. The resulting allowance is
 \begin{equation}\label{e:net}
  \overline{\cal A}_X={\cal A}_X+
  C_X^{\rm up}-C_X^{\rm in}-P_X^{\rm in}-J_X^{\rm in}
@@ -2219,30 +2403,33 @@ difference \(K(d')-(d'-w_X)_+\) and the full third-contact width.
 \item \(T_X^{\rm err}\) is \(b_T(\lambda_X-t_X)_+\) on a
 noncherry internal branch, zero elsewhere.
 \end{enumerate}
-In items with a specified setting use zero elsewhere. Subtracting
-an incoming term in~\eqref{e:net} makes it available at the recipient
-and debits its parent by exactly the same amount.
+Each term is zero outside its specified setting. In the balance of
+\(X\) we subtract its allowance, whereas in its parent's balance
+we add it. Thus a minus sign on an incoming payment in~\eqref{e:net}
+credits \(X\) and debits its parent by exactly the same amount.
 
-Write \(R_X(m)\) for~\eqref{e:baseline} with the phase masses.
-We must now bound the balance at each fork given by
+Write \(R_X(m)\) for~\eqref{e:baseline} evaluated with the phase
+masses. The balance to be bounded at each fork is
 \begin{align}
  B_X^{\rm net}={}&\alpha w-U_X-R_X(m)+\lambda'_XT_X
        +\tfrac43\Delta_X z-L_X^*+F_X^{\rm add}\nonumber\\
  &+\overline{\cal A}_i+\overline{\cal A}_j-\overline{\cal A}_X .
  \label{e:netfork}
 \end{align}
-Averaging its sum over the tree and using
-\eqref{e:credits}, \eqref{e:late} and \eqref{e:assets} is valid
-even when some individual balances or prices are negative.
+When we sum over the tree, each internal transfer cancels before
+we take the threshold average. We may therefore apply
+\eqref{e:credits}, \eqref{e:late} and \eqref{e:assets} to the sum
+even if some individual balances or prices are negative.
 
 \step{Where the debits go}
-For a unary fork, the first term of the low request was used
-in~\eqref{e:lowone}. The remaining excess integral in
-\eqref{e:descend} is exactly the full amount passed to the child in
-the corresponding band or state 4. In the latter case the child
-requires at most the supplied integral, since the cap there is 3.
-The high-band payments enter with the opposite sign at the child.
-To cash an older request here, insert the direct leaf by
+At a unary fork the first part of the low request has already
+entered~\eqref{e:lowone}. Pass the remaining excess integral
+of~\eqref{e:descend} to the child in the corresponding band or
+state 4. In state 4 the cap is 3, so the child needs at most the
+integral supplied. The high-band payments enter with the opposite
+sign at the child.
+
+To evaluate an older request here, insert the direct leaf by
 \eqref{e:insert}. The \(p\) part of \(Z(l)\) cancels the first
 covariance. The second insertion uses the child's \(C^{\rm up}\).
 It is needed only for a cherry or for~\eqref{e:arrears}.
@@ -2277,9 +2464,12 @@ Section~\ref{s:rows} from~\eqref{e:netfork} when the lengths are
 nominal, with~\eqref{e:noise} still left on each low unary fork.
 
 \subsection{Restoring the lengths}
-We give the error accounting explicitly. Write
-\(h'=w_X-z\) and let \(d'\) be the extra length of a farther direct
-twig in the unary row, zero in the other cases.
+The nominal row can differ from the actual fork in three places.
+Child stems may be longer than their nominal values, a direct twig
+may have been shortened to the distance of the other child, and the
+incoming stem may exceed \(z\). Write \(h'=w_X-z\). Let \(d'\)
+be the extra length of a farther direct twig in a unary row, taking
+\(d'=0\) otherwise.
 
 \step{Child stems}
 Increasing a nominal child stem by \(\chi_i\) while decreasing its
@@ -2303,13 +2493,14 @@ reduces \(K\) by at most one per unit. Charge \(e\) for the
 second-contact difference and \(2e_3\) for the third, since the
 cherry stem also increases.
 \end{itemize}
-The three possible losses at a unary fork can occur together. The
-bound used is
+The three losses at a unary fork can occur together. Even their
+sum fits within the allowance of \(.10\) per unit since
 \begin{equation}\label{e:stack}
  D_0+(e+e_3)+(e+2e_3)=.088935065792<.10 .
 \end{equation}
-For a farther direct twig the equal-distance row preserves the
-turn formula and gives its internal child angle zero. In the original
+\step{A farther direct twig}
+The equal-distance row preserves the turn formula and gives the
+internal child angle zero. In the original
 order the opening calculation is symmetric in the two remainders,
 one of which is zero. The extra distance gives at least
 \((L+m+s-h_0-.045)d'\ge d'/20\), including the possible loss on
@@ -2325,9 +2516,10 @@ The low corrections do not get worse. The turn loses at most
 \(2(.045)\) per unit by the positive part and the cap.
 In~\eqref{e:arrears} the minimum height inside the maximum is
 at most \(x\le w_X\), so the additional second-contact difference
-vanishes and the third loses at most \(e_3\). The two mass costs
-are the late stem charge and the increase of \(m_Xt_X\).
-Thus
+vanishes and the third loses at most \(e_3\). Charge twice for
+mass, once for the late stem and once for the increase in \(m_Xt_X\).
+Including the early stem price and the increase in \(.10\chi_X\)
+gives
 \[
  h+L+2h_0+1/20+.10/2+2(.045)+e_3+.001<\alpha .
 \]
@@ -2342,13 +2534,18 @@ premise and then deal with the possibility of zero deviation.
 
 \section{A finite certificate for real lengths}\label{s:finite}
 \begin{proof}[Proof of Lemma~\ref{l:nominal}]
-We describe the certificate as nonnegative linear combinations.
-The exact price data are part of the proof. They appear both as
-integers in \code{certificates/prices.json} and in
-\code{formal/DD/Tile/Data.lean}. In the order \(\NN0,\ldots,\NN21\),
-\(\ZZ0,\ldots,\ZZ35\), there are \(58\) rows of seven entries,
-followed by the two lists of six coefficients in~\eqref{e:hinges}.
-The test does not round any geometric variable to a grid.
+For each admissible choice of types and states we must prove a
+piecewise linear inequality for \emph{all} real lengths. The finite
+part of the proof enumerates the discrete choices. For each choice
+a tree of linear comparisons covers the continuous domain, with
+a nonnegative linear combination at every leaf.
+
+The exact price data are part of the proof. They occur both in
+\code{certificates/prices.json} and in \code{formal/DD/Tile/Data.lean}.
+In the order \(\NN0,\ldots,\NN21\), \(\ZZ0,\ldots,\ZZ35\), there
+are \(58\) rows of seven integers followed by the two lists of six
+coefficients in~\eqref{e:hinges}. No geometric variable is rounded
+to a grid.
 
 \step{Discrete coverage}
 A task specifies the ordered child types, parent type and state,
@@ -2367,11 +2564,12 @@ request when it can be made. Keep the inequalities of the decision
 on each task. This gives 2,300 tasks.
 
 \step{Interpolation}
-Use coordinates \(R=r/t,\ Q=G/t\) on the unit slice of a band.
-Cut the rectangle \(0\le R\le1,\ c_i\le Q\le c_{i+1}\) at
-\(6R=1,\ldots,5\) and on the six lines where the absolute values
+First locate the regions where the price is linear. Use coordinates
+\(R=r/t,\ Q=G/t\) on the unit slice of a band. Cut the rectangle
+\(0\le R\le1,\ c_i\le Q\le c_{i+1}\) at \(6R=1,\ldots,5\)
+and along the six lines where the absolute values
 in~\eqref{e:hinges} change sign. Without a band use the segment
-\(Q=0\) and the six equal subintervals. Every point in a closed
+\(Q=0\) and its six equal subintervals. Every point in a closed
 cell is a convex combination of its vertices. To see this directly,
 move in opposite directions preserving the tight equalities until
 another boundary is hit. Express the point between the two endpoints
@@ -2380,12 +2578,13 @@ All vertices therefore occur among intersections of nonparallel
 lines, including rectangle sides. The seven lists have
 \(24,30,23,22,22,24,7\) points, respectively.
 
-Assign a variable to each vertex weight, scaled to sum to \(t\).
-The weighted coordinates sum to \(r,G\). For each cutting line
-impose the disjunction that the sum of weights strictly on one
-side or the sum strictly on the other is zero. Since weights are
-nonnegative, all positive weights lie in a common closed cell.
-Each price and absolute value is reproduced by linear interpolation.
+Use a nonnegative weight for each vertex, scaling the weights to
+sum to \(t\). The weighted coordinates sum to \(r,G\). Interpolation
+must use vertices of a \emph{single} closed cell. For each cutting
+line require that the weights strictly on one side sum to zero or
+that those strictly on the other side sum to zero. Nonnegativity
+then puts all positive weights in a common closed cell, so linear
+interpolation reproduces every price and absolute value.
 For \(t=0\) use zero weights. A task needs the parent list and either
 one child list or two seven-point child lists. There are 64 positions
 reserved for these weights.
@@ -2426,23 +2625,27 @@ when activated.
 \end{itemize}
 
 \step{Proof objects}
-For each task form the target row \(T\) by subtracting
-\(\nu D_X^*\) from the claimed balance. There is an initial list
-of valid rows and a list of disjunctions of at most four options,
-each giving up to two additional rows. Rows express nonnegative
-linear forms. The proof is a tree. At a split recurse on all the
-options of the indicated disjunction, enabling only their respective
-rows on the paths below. At a leaf the certificate supplies a positive
-integer \(f\) and at most 48 nonnegative integer multipliers on
-enabled rows \(R_i\), with positive denominators cleared.
+Subtract \(\nu D_X^*\) from the claimed balance to obtain the target
+row \(T\). A task starts with valid rows and a list of disjunctions.
+Each disjunction has at most four options, each enabling up to two
+additional rows. A row asserts nonnegativity of a linear form.
+
+The proof tree splits on a disjunction by taking every option as
+a child. Only the rows of the chosen option become available on
+that path. At a leaf, clear positive denominators. The certificate
+supplies a positive integer \(f\) and at most 48 nonnegative integer
+multipliers \(n_i\) on enabled rows \(R_i\).
 For the residual \(D'=fT-\sum_i n_iR_i\) the test is
 \begin{equation}\label{e:farkas}
  D'_j=0\quad(0\le j<48),\qquad D'_j\ge0\quad(48\le j<112).
 \end{equation}
-Every admissible point follows some child at each split.
-At a leaf, its scalar product with \(D'\) is nonnegative by
-\eqref{e:farkas}, so the target holds there. This includes degenerate
-cells and points on several boundaries.
+Every admissible point follows at least one child at each split.
+At a leaf, the first 48 coordinates are free, which explains the
+equalities in~\eqref{e:farkas}. The remaining 64 are nonnegative
+weights. Thus the scalar product with \(D'\) is nonnegative.
+The enabled rows also evaluate to nonnegative values and \(f>0\),
+so the target holds. The argument includes degenerate cells and
+points on several boundaries.
 
 The 176 batch files in \code{formal/DD/Fan/} contain the proof
 objects. Their ordered concatenation is checked against the entire
@@ -2466,7 +2669,9 @@ table entries. This four-length test uses the same 112 coordinates
 as a two-arm test.
 
 \section{Closing a chain of near-equalities}\label{s:blocks}
-Fix a threshold for the whole tree. A noncherry internal position is
+Lemma~\ref{l:nominal} allows the deviation to vanish. We now show
+how to recover slack from the very geometry that makes it small.
+Fix a threshold for the whole tree. Call a noncherry internal position
 \emph{regular} if \(D_X^*<y/600\). Only the first case
 of~\eqref{e:error} can be regular. Then the twig really is nearer,
 \(0<w=z<x<y\), and \(v>0\). Indeed each absolute difference in
@@ -2502,11 +2707,13 @@ For each \(a=-8,\ldots,-2\), the three specified leaves of
 The width there is at least \(W_0/2\). In fact
 \(\min(w_a,r_{a+1})\ge.87W_0\) and
 \(U'_{a+1}\le(r_{a+2}-w_{a+1})_+\le.23W_0\).
-A common rate of at least \(.01\) in any such triple therefore
-suffices. Assume all these pairs have common rate at most \(.01\).
+If any pair in these triples has common rate at least \(.01\),
+the credit in~\eqref{e:noise} on this width already suffices.
+Assume henceforth that every such pair has common rate at most
+\(.01\). We will save by closing at a mark inside the block.
 
-Write M for a marked direct leaf and U for a missing one. Using only
-the rates we choose among
+Write M for a marked direct leaf and U for a missing one.
+Before observing the clocks, use their rates to choose among
 \[
  \mathrm{MMUMU},\qquad
  \mathrm{MMU}{*}\mathrm{MU},\qquad
@@ -2535,10 +2742,10 @@ from \(s_{-4,0}>1/2\).
 \end{itemize}
 
 The required U's occur together with probability at least \(p^3\).
-Conditional on this, each required M has probability at least
-\(1-p^{1/5}\ge q/5\) and association gives at least \((q/5)^3\)
-for all three. The early mass of the selected pattern is therefore
-at least \(E_2/125>10^{-4}\).
+This event requires silence from every clock that meets a required U. The remaining clocks are independent, so each required
+M has probability at least \(1-p^{1/5}\ge q/5\), and association
+gives at least \((q/5)^3\) for all three. The chosen pattern thus
+has early mass at least \(E_2/125>10^{-4}\).
 
 \begin{figure}[t]
 \centering
@@ -2569,25 +2776,26 @@ at least \(E_2/125>10^{-4}\).
  \end{scope}
 }
 \end{tikzpicture}
-\caption{A five-position change on the unit-stem chain. Thick solid
-edges are paid, filled circles are marks. Three dashed stems can
-be omitted by buying the edge to the mark at \(-1\). On the exact
-chain this exchanges three units for two. The subtree below position
-0 keeps its original open connection.}
+\caption{The five-position change on the unit-stem chain.
+Thick solid edges are paid and filled circles are marks.
+Buying the edge to the mark at \(-1\) lets us omit the three
+dashed stems. On the exact chain the new edge costs two and the
+omitted stems cost three. The subtree below position 0 retains
+its original open connection.}
 \label{fig:change}
 \end{figure}
 
 \step{Making the change}
 Renumber the last U as 0 and the first U as \(i\).
-We show a saving of \(.01W_0\) whenever the pattern occurs.
-Use the open solution at 0 including any earlier discount.
-Reach the mark at \(-1\) by buying its direct edge. Carry access
-up the chain to \(i\), attaching every intervening missing twig.
-Above \(i\) the two prescribed M's need no access from above.
+On the selected event we claim a saving of \(.01W_0\).
+Keep the open solution at 0 with any discount already obtained.
+Buy the direct edge to the mark at \(-1\). Extend access up the
+chain to \(i\), attaching each missing twig along the way.
+The two prescribed M's above \(i\) need no access from above.
 Figure~\ref{fig:change} shows the shortest pattern.
 
-Here is the cost comparison in the three modes, so it also applies
-if the open solution at 0 already used a different arrangement.
+We compare the three modes so that the calculation still applies
+if the open solution at 0 used a different arrangement.
 At \(-1\) the next leaf is missing, so the old stem payment is
 \(w_{-1}\) and the old carry is \(r_{-1}\).
 Access now costs at most the old quote, less the earlier discount,
@@ -2611,20 +2819,21 @@ shifted pattern. It has a nearest direct leaf. If that leaf is
 marked it alone can supply access, and closing can use the cheaper
 of its length and the child's old closing remainder when the child
 representative is marked. If missing, only the open bound is required.
-Thus the full invariant~\eqref{e:early} is restored at the predecessor.
-It propagates normally above. Thus the shortcut for two positive remainders never uses a changed
-access price.
+This restores the full invariant~\eqref{e:early} at the predecessor.
+It propagates normally above, so the shortcut for two positive
+remainders never uses a changed access price.
 
-We can choose the better contribution of the unspent three-mark
-credits and the change. The latter supplies at least
-\(.01W_0\cdot10^{-4}\). The pattern is fixed for the block before
-taking expectations. Outside the event use the old quote.
+Outside the chosen event keep the old quote. Since the choice
+of pattern preceded the expectation, the change supplies at least
+\(.01W_0\cdot10^{-4}\). We can take the better of this saving
+and the unspent three-mark credits.
 \end{proof}
 
 \subsection{An induction with a bounded unfinished part}
-Reserve \(\epsilon=10^{-11}\) per unit of length.
-At a branch with an unfinished run of \(j<10\) regular positions
-at its top, allow a deficit of
+To replace \(\alpha\) by \(\beta\) we must reserve
+\(\epsilon=10^{-11}\) per unit of length. The only part of a regular
+chain still awaiting a block payment is its unfinished top run.
+For a run of \(j<10\) positions at the top of \(X\), allow a deficit of
 \[
  (3j+2)\epsilon t_X.
 \]
@@ -2651,16 +2860,18 @@ by \(30\epsilon(x+y+d')\). With the stem, the needed sum is at most
 \]
 Use \(x\le y\), \(w\le x+h'\). Equation~\eqref{e:netgain}
 therefore clears the deficit and no unfinished run is passed up.
-Combining children adds their discounts, since each keeps the
-original closing remainder and all access bounds. This proves the
-induction at any height, including zero lengths. The threshold need
-not select the same early change for different values of \(\xi\).
-Each comparison bounds the same minimum cost, so their average does too.
+When we combine two children their discounts add because both
+retain the original closing remainder and all access bounds. This
+proves the induction at arbitrary depth, including zero lengths.
+Different values of \(\xi\) may select different early changes.
+Each comparison bounds the same minimum cost, so the average
+bounds it as well.
 
 \subsection{The last allowance}
 The top has state 0 and hence no unfinished regular run.
-There is no incoming payment in~\eqref{e:net}. The retained
-covariance term is nonnegative. The late exterior cost \(bI_X\)
+There is no incoming payment in~\eqref{e:net}, and the retained
+covariance term is nonnegative. Since the average of \(m_X\) is
+\(I_X\), the late exterior cost \(bI_X\)
 can be assigned as \(bm_X\) in each phase. After this assignment
 and~\eqref{e:exit}, the top allowance leaves at least
 \begin{equation}\label{e:top}
@@ -2675,29 +2886,35 @@ For a cherry omit the low correction and the expression is at least
 \(.01t\), covering its possible deficit. At \(t=0\) use homogeneity.
 
 \begin{proof}[Conclusion of Theorems~\ref{t:outside} and~\ref{t:one}]
-For each threshold sum~\eqref{e:netfork} together with the twig
-identities, adding each actual early discount once. The child
-allowances cancel except for the negative top allowance. The induction
-just proved pays \(\epsilon\) times the total length, with at most
-the stated cherry deficit at the root. The last allowance covers
-that deficit and both outside costs. Averaging recovers the true
-masses by~\eqref{e:phase}. The average allocation is bounded
-by~\eqref{e:assets}, so replacing those allocations by actual gains
-only improves the balance. In particular, even for the modified early
-solutions the remainder credits in~\eqref{e:credits} are evaluated
-on the original quotes. The modification is a further reduction
-of that same bound. Together with~\eqref{e:late} this leaves a cost
-of at most \((\alpha-\epsilon)c(X)\). The reductions of
-Section~\ref{s:ports} and restriction to a comparison tree complete
-the proofs. This also discharges the premise used in
+Fix the threshold and sum~\eqref{e:netfork} and the twig identities,
+adding each actual early discount once. All allowances cancel except
+the negative top allowance. The induction reserves \(\epsilon\) times
+the total length, up to the possible cherry deficit at the root.
+The top allowance covers this deficit and both outside costs.
+
+Now average over the threshold. Equation~\eqref{e:phase} restores
+the true masses, and~\eqref{e:assets} bounds the average allocation.
+Replacing the allocations by actual gains can only improve the
+balance. In particular we evaluate the remainder credits
+in~\eqref{e:credits} on the original quotes. Each early change
+reduces that same bound further. Together with~\eqref{e:late}
+this gives a cost of at most \((\alpha-\epsilon)c(X)\).
+The reductions of Section~\ref{s:ports} prove the outside-leaf
+estimate. Taking zero fee and restricting to the comparison tree
+gives Theorem~\ref{t:one}, completing the proof of
 Theorem~\ref{t:main}.
 \end{proof}
 
-\section{Reading and checking the proof}\label{s:verify}
-The proofs and machine-readable witnesses accompany this paper in the
-\href{https://github.com/LamKappa/research-results/tree/steiner-tree/group-rounding/v1/results/steiner-tree/group-rounding}{versioned source package}.
-The key step in checking Lemma~\ref{l:nominal} is to pass from
-the finite proof objects to inequalities for arbitrary real variables.
+\section{Proof data and verification}\label{s:verify}
+The \href{https://github.com/LamKappa/research-results/tree/steiner-tree/group-rounding/v1/results/steiner-tree/group-rounding}{source package for the first public edition}
+contains the proofs and machine-readable witnesses used here.
+Version 2 revises the exposition and typesetting. The verification
+records below concern the proof inputs of Version 1.
+
+The finite checks establish the comparisons used in
+Lemma~\ref{l:nominal}. The passage from those comparisons to real
+lengths is in Section~\ref{s:finite}. The argument for arbitrary
+depth is in Section~\ref{s:blocks}.
 
 \step{Finite checks}
 The program \code{check\_certificate.py} reconstructs the task list,
@@ -2726,11 +2943,13 @@ account for about 119 MiB of source. They are needed for replay,
 but reading their integer streams is unnecessary for following
 the mathematics.
 
+\Needspace{12\baselineskip}
 \step{Formal statements}
-The following names use the namespace \code{DD}. The graph and time statements
-share the same program. The bounds for supplied real group
-vectors are separate statements. The graph algorithm uses exact
-rational calculations to obtain the rates it needs.
+The names below lie in the namespace \code{DD}.
+Theorem~\ref{t:main} concerns a single program whose output satisfies
+the cost bound within the stated time. It computes the rates by exact
+rational arithmetic. The bounds for supplied real group vectors
+are separate statements.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
@@ -2760,17 +2979,18 @@ The graph and machine infrastructure is shared with
 of~\cite{forest} checks compatibility. No approximation guarantee
 from a forest problem is an input.
 
-\step{Verification scope}
-The main project was rebuilt independently from source, including
-all project libraries. The outside-leaf supplement was separately
-compiled and reviewed against that same base. Both replays were local
-AI checks on the same host, with pinned third-party dependencies.
-The source team separately used Nanoda to check named proof exports.
-The instructions in the package distinguish these checks, their
-shared dependencies and their precise scope. Formal verification
-of the indicated statements does not certify every sentence,
-the Python implementation or priority.
+\step{Scope of the original checks}
+For Version 1, an independent rebuild from source covered the main
+project and all its project libraries. The outside-leaf supplement
+was compiled and reviewed separately against the same base.
+Both replays were local AI checks on the same host with pinned
+third-party dependencies. The source team also used Nanoda to check
+named proof exports. The package documents the scope of each check
+and the dependencies they share. Formal verification of the indicated
+statements does not certify every sentence, the Python implementation
+or priority.
 
+\clearpage
 \step{Disclosure}
 This is an AI research candidate. Chang Xu (LamKappa) set the research
 goal, suggested examining techniques from Steiner Forest, requested
@@ -2788,7 +3008,7 @@ to the extent applicable rights are held. Original code is under
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache-2.0}.
 See the source notices for third-party terms.
 
-\markright{References}
+
 \begingroup
 \small
 \renewcommand{\refname}{References}

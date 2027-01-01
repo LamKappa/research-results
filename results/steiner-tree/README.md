@@ -4,7 +4,7 @@ The [Steiner problem in graphs](https://doi.org/10.1002/net.3230010302) asks for
 
 ## Against the integer optimum
 
-**[A 23/18-Approximation for Steiner Tree](group-rounding/README.md)** · v1 · AI research candidate
+**[A 23/18-Approximation for Steiner Tree](group-rounding/README.md)** · v2 · Paper v2 · AI research candidate
 
 [Paper (PDF)](group-rounding/paper.pdf) · [LaTeX](group-rounding/paper.tex) · [Lean theorem](group-rounding/formal/DD/Finish.lean#L49) · [Verification](group-rounding/verification.md) · [Build](group-rounding/formal/README.md) · [History](group-rounding/CHANGELOG.md) · [Diagram](#path-group-rounding)
 
