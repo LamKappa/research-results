@@ -1,105 +1,129 @@
-% CC BY 4.0. AI research candidate, offline-rtsp/three-windows/v1.
-% Compile three times with pdfLaTeX. Figures are drawn in this file.
-% Layout adapted from Witness Exchanges for Steiner Forests with Component or
-% Facility Budgets, steiner-forests/paper/v1, maintained by LamKappa.
+% A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations
+% Version 2, 1 January 2027. Exposition and typesetting revised from Version 1.
+% AI research candidate. Maintainer: Chang Xu (LamKappa).
+% Original paper, figures and data: CC BY 4.0 where applicable.
+% https://creativecommons.org/licenses/by/4.0/
+% Source for Version 1 (27 December 2026), including historical layout credits:
+% https://github.com/LamKappa/research-results/tree/6d11ad377063202e50942a83130b8ed049f39c09/results/offline-rtsp/three-windows
+% The first edition credited Witness Exchanges for Steiner Forests with Component
+% or Facility Budgets, steiner-forests/paper/v1, maintained by LamKappa.
 % https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
-% https://creativecommons.org/licenses/by/4.0/ . Text, mathematics, diagrams,
-% commands, metadata and running heads have been replaced or adapted.
+% Run pdflatex -no-shell-escape four times on this file.
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
-            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm}
-% All figures are native TikZ. No external conversion is needed.
 \newcommand{\DoNotLoadEpstopdf}{}
-\usepackage{newpxtext,newpxmath}
-\usepackage{microtype}
-\linespread{1.025}
-\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[headheight=14pt,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,booktabs,array,longtable}
+\usepackage{needspace,fancyhdr,xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{titlesec}
-\definecolor{ink}{HTML}{153F54}
-\definecolor{sea}{HTML}{00695F}
-\definecolor{rust}{HTML}{A33A27}
-\definecolor{slate}{HTML}{485761}
-\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
-            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations},
+\usepackage[unicode]{hyperref}
+\hypersetup{hidelinks}
+\hypersetup{allbordercolors=black,pdfborder={0 0 0},bookmarksnumbered,pdfdisplaydoctitle}
+\hypersetup{
+  pdftitle={A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations},
   pdfauthor={AI-generated research manuscript},
-  pdfsubject={AI research candidate. Deterministic approximation with three early windows.},
-  pdfkeywords={single vehicle scheduling problem on graphs, release times, release dates, service times, traveling salesman problem, metric TSP}}
-\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
-\ifdefined\pdftrailerid \pdftrailerid{} \fi
-\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
-\input{glyphtounicode}
-% Unicode text for the large operators and extensible delimiters in txexs.
+  pdfsubject={AI research candidate. Version 2, 1 January 2027. Deterministic approximation on symmetric metrics.},
+  pdfkeywords={closed offline traveling salesman problem, release times, service durations, single vehicle scheduling problem on graphs, RTSP, VSP}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+% Unicode text for large operators and extensible delimiters.
 \pdfglyphtounicode{parenleftbig}{0028}
-\pdfglyphtounicode{parenrightbig}{0029}
-\pdfglyphtounicode{bracketleftbig}{005B}
-\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{parenleftBig}{0028}
 \pdfglyphtounicode{parenleftbigg}{0028}
-\pdfglyphtounicode{parenrightbigg}{0029}
 \pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
 \pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorleftBig}{230A}
+\pdfglyphtounicode{floorleftbigg}{230A}
 \pdfglyphtounicode{floorleftBigg}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{floorrightBig}{230B}
+\pdfglyphtounicode{floorrightbigg}{230B}
 \pdfglyphtounicode{floorrightBigg}{230B}
-\pdfglyphtounicode{braceleftBigg}{007B}
-\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{braceleftbig}{007B}
 \pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
 \pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
 \pdfglyphtounicode{bracelefttp}{23A7}
 \pdfglyphtounicode{braceleftmid}{23A8}
 \pdfglyphtounicode{braceleftbt}{23A9}
-\pdfglyphtounicode{braceex}{23AA}
 \pdfglyphtounicode{bracerighttp}{23AB}
 \pdfglyphtounicode{bracerightmid}{23AC}
 \pdfglyphtounicode{bracerightbt}{23AD}
-\pdfglyphtounicode{parenlefttpA}{239B}
-\pdfglyphtounicode{parenleftexA}{239C}
-\pdfglyphtounicode{parenleftbtA}{239D}
-\pdfglyphtounicode{parenrighttpA}{239E}
-\pdfglyphtounicode{parenrightexA}{239F}
-\pdfglyphtounicode{parenrightbtA}{23A0}
-\pdfglyphtounicode{hatwide}{02C6}
-\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{braceex}{23AA}
 \pdfglyphtounicode{summationtext}{2211}
 \pdfglyphtounicode{summationdisplay}{2211}
-\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{producttext}{220F}
 \pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
 \pdfgentounicode=1
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Closed offline TSP with release times}
-\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\renewcommand{\subsectionmark}[1]{}
-\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
-\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
-  justification=justified,singlelinecheck=false,skip=6pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .2pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{4pt}
-\emergencystretch=1em
+\newcommand{\runningtitle}{Closed offline TSP with release times and service durations}
+\fancyhead[L]{\small\runningtitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
 \widowpenalty=10000
 \clubpenalty=10000
-\displaywidowpenalty=10000
-\raggedbottom
-\newtheorem{thm}{Theorem}
-\renewcommand{\thethm}{T\arabic{thm}}
-\newtheorem{lemma}{Lemma}
-\newtheorem{prop}{Proposition}
-\newcommand{\shortsec}[2]{\section{#2}\markright{#1}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Retain the theorem names T1--T3 from the first edition.
+\newcounter{stableT}
+\newenvironment{thm}[1][]{%
+  \stepcounter{stableT}%
+  \begin{theorem}[T\arabic{stableT}\if\relax\detokenize{#1}\relax\else, #1\fi]%
+}{\end{theorem}}
+\newenvironment{prop}[1][]{\begin{proposition}[#1]}{\end{proposition}}
+\newcommand{\shortsec}[2]{\section{#2}}
+\colorlet{ink}{black}
+\colorlet{sea}{black}
+\colorlet{rust}{black}
+\colorlet{slate}{black}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\OPT}{\mathrm{OPT}}
 \newcommand{\E}{\mathbb E}
@@ -117,7 +141,8 @@
 \newcommand{\pos}[1]{[#1]_+}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Q}{\mathbb Q}
-\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\step}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\firstedition}[2]{\href{https://github.com/LamKappa/research-results/blob/6d11ad377063202e50942a83130b8ed049f39c09/results/offline-rtsp/three-windows/#1}{#2}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\projectref}[3]{\href{https://github.com/LamKappa/research-results/blob/#1/results/#2/paper.pdf}{#3}}
@@ -126,52 +151,57 @@
   term/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.8pt,line width=.85pt},
   fork/.style={circle,fill=slate,inner sep=0pt,minimum size=3.8pt},
   chosen/.style={circle,fill=ink,draw=ink,inner sep=0pt,minimum size=5.8pt},
-  guide/.style={draw=slate,densely dashed,line width=.6pt},
-  rededge/.style={draw=rust,line width=1.35pt},
+  guide/.style={preaction={draw=white,solid,line width=1pt},draw=black,densely dashed,line width=.6pt},
+  rededge/.style={preaction={draw=white,solid,line width=1.6pt},draw=black,line width=1.35pt},
   emphline/.style={draw=sea,line width=1.35pt}
 }
+
+\title{A 2.087-Approximation for Closed Offline TSP\\
+with Release Times and Service Durations}
+\author{AI-generated research manuscript\\[3pt]
+\normalsize AI research candidate}
+\date{\normalsize Version 2\enspace$\cdot$\enspace Exposition revised 1 January 2027\\
+\firstedition{paper.pdf}{Version 1} first released 27 December 2026}
 \begin{document}
-
-\thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries A 2.087-Approximation for Closed Offline TSP\\[3pt]
-with Release Times and Service Durations\par}
-\vspace{10pt}
-{\large AI-generated research manuscript\par}
-\vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 1
- \enspace$\cdot$\enspace 27 December 2026\par}
-\end{center}
-
+\maketitle
 \begin{abstract}
-In closed offline TSP with release times, a single vehicle knows the
-entire customer calendar before it leaves the depot. We give a deterministic
-$16695661739/8000000000=2.086957717375$ approximation in a symmetric
-metric with nonnegative nonpreemptive service durations. The running time
-is polynomial in the total binary input length, with very large fixed
-constants. The number of release times is unrestricted.
+In the closed offline traveling salesman problem with release times,
+one vehicle must serve every customer and return to the depot as early
+as possible. All data are known in advance. For symmetric rational
+metrics with nonnegative rational release times and service durations,
+where service is nonpreemptive, we give a deterministic
+$16695661739/8000000000=2.086957717375$ approximation.
+The algorithm runs in time polynomial in the total binary input length,
+with very large fixed constants and no bound on the number of distinct releases.
 
-An early visit can remove a later trip to a subtree if the vehicle can
-already serve the entire subtree there. Cutting the parent edge also
-changes two degree parities. We price both effects together and reserve
-three intervals of an early tour for walks that collect these savings.
-A second tour supplies actual attachment points for any remaining
-services. A table of coloured graphs preserves all the suffix bounds
-needed to turn these walks into one schedule. The accompanying Lean
-development proves the exact bound for the original scheduling problem.
+A short tour can still leave a long trip after the last wait.
+We bound the work remaining at every possible wait on a single route.
+When a group's static tour is long, we reserve three intervals for walks that
+can take over entire subtrees of later work. We value a visit by the
+parent edge it saves and the effect of deleting that edge on the final
+matching. Each walk seeks the reward still available after earlier
+visits. We use a second tour to reach the roots of a recovery forest for
+customers whose service is still due. The Lean development for the first edition proves the exact
+bound for the original scheduling problem.
 \end{abstract}
 
+\clearpage
+\tableofcontents
+\clearpage
+
 \shortsec{The offline guarantee}{The offline guarantee}\label{sec:intro}
-A depot $o$ and $n$ customer labels lie in a finite symmetric metric $d$.
-Different labels may occupy the same site. Each customer $v$ has a release
-time $r_v$ and a service duration $s_v$. All distances, releases and
-durations are known in advance and are nonnegative rationals. At time
-zero one vehicle starts at $o$. It can wait and can travel from $v$ to $w$
-in time $d(v,w)$. It may pass a customer before release, revisit a site
-and defer service. Formal service of $v$ must start there at or after
-$r_v$ and occupy the vehicle continuously for $s_v$ units. Every customer
-must be served once. Write $\OPT$ for the earliest return to $o$ after
-all services, allowing real waiting times.
+A single vehicle starts at a depot $o$ at time zero. The input gives $n$ customer labels, a
+complete symmetric metric distance matrix $d$ on their sites and the
+depot, and a release time $r_v$ and service duration $s_v$ for each
+customer $v$. All data are known in advance. Distances, releases and
+durations are nonnegative rationals. Different labels may share a site,
+including the depot.
+
+Travel from $v$ to $w$ takes time $d(v,w)$. The vehicle may wait,
+revisit a site or pass a customer before release. It must serve each
+label exactly once, starting at its site at or after $r_v$ and continuing
+without interruption for $s_v$ units of time. Write $\OPT$ for the earliest
+return to $o$ after all services, allowing real waiting times.
 
 \begin{thm}\label{thm:main}
 One deterministic algorithm outputs a service permutation, feasible
@@ -184,38 +214,50 @@ instance, including all numerators and denominators. This holds for
 arbitrarily many distinct releases, the empty instance and $\OPT=0$.
 \end{thm}
 
-Consider a line with depot $0$, zero-duration jobs at $-1$ and $10$,
-and releases $0$ and $100$, respectively. Both orders cost $22$ in
-travel. Going first to $10$ gives completion $112$. Going first to $-1$
-gives $110$. The difference comes entirely from the distance still owed
-after the late release. This is why our algorithm keeps a vector of
-suffix costs for a single route.
+Consider two jobs of duration zero on the line, at $-1$ and $10$,
+released at $0$ and $100$, respectively. Start at $0$. Both orders
+require $22$ units of travel. At time $100$ the vehicle can be at $10$
+in either order, yet the remaining distances differ. If $-1$ is still
+unserved, the vehicle finishes at $112$. If it has already served
+$-1$, it returns at $110$. Thus even for a fixed travel cost we need
+to know which legs follow a wait.
 
-\subsection{Three decisions that interact}
-Suppose a short piece of a static tour will be travelled early. What
-should it visit? We first build potential return paths \emph{backwards}
-through the release classes, growing a forest from places where the
-vehicle will actually be. The later a root occurs, the more customers
-it can support. This gives a price to an early visit. If the visit is
-late enough, we can hand an entire subtree to it, saving a parent edge.
-However, a cheap remaining forest can still be expensive to turn into a
-tour. We must allow for the odd vertices exposed by all cuts together.
+\subsection{One route for all possible last waits}
+For a given service order, a wait erases the benefit of arriving early
+at the customer who causes it. After the last wait, every remaining
+leg contributes its full length to the return time. We group legs by
+departure time in an optimal schedule, using this schedule only for
+comparison. The algorithm enumerates possible endpoints of the groups
+of legs and builds a table of graphs. For the correct endpoints,
+\emph{one row} must bound the cost of every suffix. Minimizing the
+suffixes separately could give incompatible routes.
 
-Three consecutive windows in the early piece can be rerouted. For each
-window we compute a reward on vertices from the edge costs, the
-parity allowance and the other windows. A single walk collects its
-quota of distinct rewards. A common rotation of the rest of the piece
-makes the prices for the two travel directions depend on the same
-endpoint separation. Keeping that dependence is useful even after
-averaging over rotations.
+Inside a region of points, marked vertices connect the route to the
+exterior. The main difficulty is deciding what to visit early.
+We first work backwards through the time classes, growing forests
+from points where the vehicle can pick up later work. An early visit
+to a vertex can save its parent edge if the visit comes late enough
+to serve the entire subtree. The saving depends on two choices that
+interact. The forest determines which visits are useful, and each
+deletion changes the degree parity at both ends of the edge.
 
-Finally we buy one parity correction. Some resulting components can
-be performed at the early visits. The others supply a new tour, along
-which we compute a second forest for customers missed on that tour.
-A longer first part can shorten this last forest. We therefore keep
-both the elapsed time and the actual work that remains. The three
-windows are algorithmic choices. They impose no restriction on the
-number of releases.
+We reserve three consecutive windows in an early part of a static tour.
+The two pieces outside the windows use a common rotation of the tour, preserving the separation
+of the endpoints along it. For each rotation we price whole forests,
+accounting for the parity correction after all cuts. In the analysis
+we combine the bounds for the two orientations of an edge.
+Once we have selected a forest, each window buys a walk with a quota
+on the total reward of distinct vertices. Only actual visits authorize
+cuts. We update the rewards after each walk so a later walk can
+concentrate on the work still outstanding.
+
+One matching corrects the remaining odd degrees. We can insert some
+components at early visits and use the main component as a second
+tour. From that tour we serve any customers we missed by doubling
+a recovery forest. Moving a component forward lengthens the early
+part by exactly the amount it removes from the main circuit. This
+balance lets us bound the cost of recovery even though the matching
+determines which components move.
 
 \subsection{Scope and comparisons}\label{sec:comparison}
 This is the closed symmetric \emph{single vehicle scheduling problem on
@@ -234,46 +276,46 @@ release-date model of Archetti et al.~\cite{depot}, goods become
 available \emph{at the depot}, which constrains departures. Here
 the time constraint applies at the customer's service.
 
-Another distinction concerns information. In online TSP with known
-locations~\cite{bampis}, future dates are hidden. Two public AI
-research manuscripts on the known-location model with service durations
-give useful comparisons. The deterministic policy in~\cite[Theorem T1]{det}
-has competitive ratio $2.19$ and can be simulated offline. The randomized
-policy in~\cite[Theorem T1]{rand} gives expected ratio $2.13$ for
-each fixed calendar. Its written proof implies a deterministic offline
-$2.13$ bound. Pad each random tape to $256$ bits, simulate all
-$2^{256}$ tapes on the given calendar and take the earliest return.
-Every tape is feasible and has a uniform polynomial bit bound. The
-minimum is at most the average. This selection uses advance knowledge
-and gives no deterministic online guarantee. This comparison follows from that manuscript's written proof. Its
-online result is outside the scope of the present formalization.
+The information available to the vehicle matters even when the
+objective and the metric stay the same. In online TSP with known
+locations~\cite{bampis}, the vehicle learns each date only at release.
+Two public AI research manuscripts address that setting with service
+durations. The deterministic policy of~\cite[Theorem T1]{det} has
+competitive ratio $2.19$ and can be simulated offline. For each fixed
+calendar the randomized policy of~\cite[Theorem T1]{rand} has expected
+ratio $2.13$. Its written proof implies a deterministic offline
+$2.13$ bound. Pad the tapes to $256$ bits and simulate all
+$2^{256}$ tapes on the known calendar. Every run is feasible and obeys
+a uniform polynomial bit bound. The earliest return is at most the mean.
+Selecting that run requires advance information and gives no
+deterministic online guarantee. The online result lies outside the
+present formalization.
 
-Our construction uses neither online ratio. It combines a coloured
-interface for simultaneous suffixes, a forest that retains its previous
-choices as it grows, and an odd-cut charge for the three walks. We
-specify the auxiliary results we use below. The static tour bound
-throughout is $3/2$~\cite{christ}. We make no claim of priority,
+Our proof uses the static $3/2$ tour bound~\cite{christ} and is
+independent of both competitive ratios. We make no claim of priority,
 optimality or a best-known ratio.
 
-\step{Reading the proof}
-Section~\ref{sec:clock} reduces schedules to a table guarantee.
-Sections~\ref{sec:unit}--\ref{sec:prices} prove the key estimate for one
-group. Section~\ref{sec:glue} absorbs its boundary costs, and
-Section~\ref{sec:end} assembles the bit algorithm. The appendices prove
-the forest and quota-walk routines, give the exact price certificate and
-describe two variants. All averaging in the construction leads to
-finite deterministic choices.
+Section~\ref{sec:clock} reduces the scheduling guarantee to the
+simultaneous suffix bound. Sections~\ref{sec:unit}--\ref{sec:prices}
+prove it locally up to the cost of connecting to the rest of the route.
+Section~\ref{sec:glue} absorbs that cost by grouping, and
+Section~\ref{sec:end} assembles the deterministic bit algorithm.
+The appendices prove the forest and walk routines, certify the price
+inequalities and give two variants. All averages used to choose
+solutions lead to finite deterministic searches.
 
 \shortsec{Clocks and coloured graphs}{From service clocks to coloured graphs}\label{sec:clock}
-\subsection{Removing service durations without losing time}
-For a fixed order, replace each leg between services by a direct leg.
-At each arrival start service as soon as the release permits. Adding
-travel, taking the maximum with a release and adding a service duration
-are all monotone operations. Induction shows that every start and the
-final return are no later. Thus a minimum over finitely many orders
-attains $\OPT$, even against schedules with real waits. Travel and the
-\emph{sum} of travel and waiting cannot increase, since total service
-is fixed. Waiting alone may increase.
+\subsection{Replacing each service by its midpoint}
+Fix a service order. Travel directly between successive services and
+start each one as soon as its release permits. No service starts later
+under this rule. Indeed, each step adds a distance, takes a maximum
+with the next release time and adds a duration. All three operations
+are monotone, and the triangle inequality bounds the direct distance
+by the length of the old leg. The same argument applies on the return
+to the depot. A minimum over finitely many orders therefore attains
+$\OPT$, even against schedules with real waits. Travel cannot increase.
+Since total service time is fixed, travel \emph{plus} waiting cannot
+increase either. Waiting alone can increase.
 
 For example take $o=0$, $x=1$, $y=-1/2$, releases $100,0$ and zero
 service durations. Serve $x$ and then $y$. The walk $o,y,x,y,x,o$,
@@ -281,22 +323,28 @@ serving at the first $x$ and the second $y$, travels $6$, waits $98$
 and finishes at $104$. Direct travel in the same service order costs
 $3$, requires $99$ of waiting and finishes at $102$.
 
-Set $s_o=r_o=0$. Replace a service by its midpoint and define
+We can now incorporate both halves of each service into travel.
+Set $s_o=r_o=0$ and use the midpoint of a service as its visit time. Put
 \[
  d'(v,w)=d(v,w)+(s_v+s_w)/2\quad(v\ne w),\qquad
  d'(v,v)=0,\qquad r'_v=r_v+s_v/2 .
 \]
-These are metric travel times between midpoints. A feasible order gives
-midpoint times separated by at least the corresponding $d'$. Conversely,
-subtracting the respective half durations gives legal service starts,
-including the first leg and the final trip to the depot. Merge labels at
-zero $d'$-distance, taking the latest release. A nontrivial class has
-zero durations and can be served together at its last service. Retain
-any such requests at the depot as a lower bound $R_o$ on the return
-time, serving them on return. In particular positive durations at the
-same site are retained separately. If $C=\OPT$, then $C$ is the maximum
-of $R_o$ and the optimum for the remaining zero-duration instance.
-With no remaining customers the value is $R_o$.
+The midpoint distances satisfy the triangle inequality. In the
+forward direction consecutive midpoint times are separated by
+at least $d'$, and each midpoint is at or after $r'_v$. Conversely, from
+such a sequence subtract $s_v/2$ at each $v$. This gives feasible
+service starts, since the separation pays for the second half of one
+service and the first half of the next, as well as the intervening
+travel. The depot convention covers the first and last legs.
+
+Merge points at zero $d'$-distance and keep the latest release in each
+class. All labels in a nonsingleton class have zero duration, so we
+can serve them together at the last of their services. Positive
+durations remain separate even at coincident sites. For the class
+of $o$, record the latest release as a lower bound $R_o$ on return
+and serve its requests on return. Thus $C=\OPT$ is the maximum of
+$R_o$ and the optimum for the remaining zero-duration instance.
+If no customers remain, return at $R_o$.
 
 Compute a Christofides tour of the remaining points and the depot.
 Waiting for their last release and then following this tour, with a final
@@ -315,28 +363,33 @@ then the earliest end time, starting at time $t$, is
   \max\left\{t+\sum_i A_i,\ \max_i\left(T_i+\sum_{j\ge i} A_j\right)\right\}.
 \end{equation}
 This follows by expanding the recurrence $t\gets\max(t,T_i)+A_i$.
-We use the same identity twice. The first clock records real release
-times. The second records how much a comparison graph has already spent.
+The first term covers a run without waiting. Each other term tests
+one possible last wait. We apply this identity first with physical
+times and later with a clock that advances by the price of a comparison
+graph. The two clocks will use the same ordering of stages.
 
 Let $N$ be the remaining number of customers. Fix
 \[
  m_0=10^6,\quad \Gamma=41739/20000=2.08695,\quad
  \delta=U_0/m_0,\quad T_i=i\delta,\quad \Delta=\delta/(N+1).
 \]
-Round $d'$ up to multiples of $\Delta$. The triangle inequality survives
-and every edge costs at most $m_0(N+1)$ units, since the tour of length at
-most $U_0$ visits both endpoints. Call the indices $1,\ldots,m_0$
-\emph{colours}. A point is eligible from
-$b_v=\min\{i:r'_v\le T_i\}$ onwards, with $b_o=1$.
-The right endpoint $T_i$ is the earliest planned entry into colour $i$.
+Round $d'$ up to multiples of $\Delta$. Rounding up preserves the
+triangle inequality. Since the tour used for $U_0$ visits both ends
+of every edge, each rounded edge costs at most $m_0(N+1)$ units of
+$\Delta$. Call the stages $1,\ldots,m_0$ \emph{colours}. The schedule
+can enter colour $i$ only at or after its right endpoint $T_i$. Hence
+$v$ is eligible from colour $b_v=\min\{i:r'_v\le T_i\}$ onwards.
+Set $b_o=1$.
 
-\step{Comparison only}
-In a direct optimal midpoint order, colour each leg according to its
-departure, using $[T_{i-1},T_i)$ and closing the last interval on the
+\step{A comparison by departure time}
+In a direct optimal midpoint order, colour each leg by the bin
+$[T_{i-1},T_i)$ containing its departure, closing the last bin on the
 right. Use time zero at the depot and the formal visit time at each
-customer. A long leg keeps its whole price in one colour. A release at
-a grid boundary may qualify in the preceding colour even when departure
-is in the next one. Each point qualifies in its departure colour.
+customer. Charge a long leg entirely to its departure bin. A point
+qualifies in its departure colour, possibly earlier. In particular a
+release at a boundary can qualify in the preceding colour even when
+departure falls in the next bin.
+
 Keep the nonempty colours with their actual first and last points.
 They form consecutive trails from $o$ back to $o$. If $f$ is their
 total rounded price and $p_i$ the rounded price strictly before $i$,
@@ -348,24 +401,29 @@ then
 There are at most $N+1$ rounding errors and all legs in the suffix
 depart at or after $T_{i-1}$. The algorithm has no access to this order.
 
-\subsection{The table interface}
-A region is a subset of points. A \emph{port} is a marked point of a
-specified colour, used for joining the region to its exterior. Write
-$I_i$ for the colour-$i$ ports and $I=\bigcup_i I_i$. Colour $i$ is
-active if $I_i\ne\varnothing$. A row consists of one undirected
-multigraph per colour. Its vertices are the ports of that colour and
-the endpoints of its edges. A port may be isolated. A row is legal if
+\subsection{A table of coloured graphs}
+We will replace pieces of the comparison independently inside regions.
+A region is a subset of points. To specify how it meets the rest of
+the route, mark certain points with colours. A marked point is a
+\emph{port} in each colour in which it is marked. Let $I_i$ be the
+set of ports of colour $i$ and let $I=\bigcup_i I_i$. Colour $i$ is
+active if $I_i\ne\varnothing$.
+
+A row contains one undirected multigraph for each colour. Its vertices
+are the ports of that colour, including any isolated ports, and the
+endpoints of its edges. A row is legal if
 \begin{itemize}
 \item all edges and ports lie in the region, every component touches a
 port of its colour, and all odd vertices are ports of that colour,
 \item every point in the region occurs in at least one graph of a
 colour $i\ge b_v$.
 \end{itemize}
-In particular an inactive colour has no edges. A point used early
-as a connector still owes an eligible occurrence. A replacement must be
-legal, preserve the odd set in each colour and keep connected any two
-same-colour ports that were connected in that colour. It may create
-extra connections and move a service to a different eligible colour.
+An inactive colour therefore has no edges. A vertex used too early
+as a connector still needs an eligible occurrence. A \emph{replacement}
+is a legal row on the same marked region that preserves the odd set
+of each colour and keeps each previously connected pair of ports
+connected in that colour. It can connect more ports and can reassign
+a service to any eligible colour in which the point occurs.
 
 \begin{thm}[Simultaneous suffix table]\label{thm:table}
 For a nonempty ordered list of at most $m_0$ colours, take integer
@@ -381,31 +439,40 @@ such that
                          \qquad(1\le i\le m_0).
 \end{equation}
 \end{thm}
-Only the instance and port marks are needed. Prices in this theorem can
-be measured in units of $\Delta$ and scaled back afterwards. Its proof
-will occupy the central part of the paper.
+The algorithm receives the instance and port marks. It constructs
+the list before any comparison row is specified. Once a comparison
+is fixed, the same replacement must satisfy every inequality
+in~\eqref{eq:table}. In these sums an unused colour has price zero.
+For a shorter list, indices beyond the list contribute zero, with
+$p_i$ still the sum strictly before $i$. We may measure prices in
+units of $\Delta$ and scale back afterwards.
 
-\step{Using the table}
-Enumerate increasing lists of used colours and their endpoints with
-consecutive ends joined and the two outside ends at $o$. Mark the two
-ends for each used colour. At the root retain rows in which they are
-connected and the odd set is the pair of ends if distinct, empty
-otherwise. Every component meets one of these ends. Thus there is an
-Euler trail from the designated start to the designated end, including
-a possible stationary trail. Take the first eligible occurrence of
-each customer in the concatenated trails. Starting each used colour
-no earlier than $T_i$ suffices for all its services. There is a correct
-guess with $2m_0$ or fewer marks. For its row, \eqref{eq:cmp} and
-\eqref{eq:table} give, in physical units,
+\step{From a row to a schedule}
+At the root, enumerate increasing lists of used colours with a start
+and end for each. Require consecutive endpoints to agree and the
+outside endpoints to be $o$. Mark both ends of each used colour.
+Keep rows that connect the two ends in their colour and have precisely
+these odd vertices when the ends differ, or no odd vertices when
+they coincide. Every component meets an end. We can therefore take an
+Euler trail between the designated ends, possibly a stationary trail.
+Concatenate these trails and serve each customer at its first eligible
+occurrence. Starting each used colour no earlier than $T_i$ suffices.
+
+The comparison supplies one correct guess with at most $2m_0$ marks.
+For its replacement, write the bound in~\eqref{eq:table} as a multiple
+of the total price plus the original suffix. In physical units,
+\eqref{eq:cmp} then gives
 \begin{align}
  T_i+\sum_{j\ge i} A_j
  &\le T_i+(\Gamma-1)f+(f-p_i)
  \le \Gamma C+(\Gamma+1)\delta .\label{eq:finish}
 \end{align}
-This also bounds total travel by taking the first used colour.
-Apply~\eqref{eq:clock}, restore the depot lower bound $R_o\le C$,
-unmerge, and execute the order directly with the original durations.
-Taking the best feasible order, including the fallback, gives
+Here the difference $T_i-T_{i-1}$ costs one $\delta$ and rounding
+costs at most $\Gamma\delta$. Taking the first used colour also bounds
+the total travel. Apply~\eqref{eq:clock}, restore $R_o\le C$, expand
+the merged classes and execute the order directly with the original
+durations. Using $\delta=U_0/m_0\le5C/(2m_0)$, the best feasible
+order, including the fallback, satisfies
 \begin{equation}\label{eq:rounding}
  A\le \left(\Gamma+\frac{5(\Gamma+1)}{2m_0}\right)C
    =\frac{16695661739}{8000000000}C .
@@ -416,24 +483,30 @@ and rescore them from scratch. Such extra candidates cannot invalidate
 the guarantee.
 
 \shortsec{One group}{One group and its two tours}\label{sec:unit}
-We start with the part of the table construction that uses the metric.
-Fix a nonempty region and the port marks of a legal comparison. The
-algorithm guesses the price of each colour, the odd ports and the
-connectivity relation on the ports. The justification of the finite
-guess ranges is in Section~\ref{sec:glue}. For now suppose the guesses
-are correct and $f>0$. Divide all prices by $f$, obtaining a metric
-$c$ and colour budgets $x_i$. Let $D$ bound the region's diameter.
-Take a physical tree of cost $P$ within the region spanning all ports,
-possibly including other points. We use the same symbol for the tree and its cost when
-there is no ambiguity. Define
+The construction has two tasks. Inside a region it must cover the
+points cheaply. At the boundary it must realize the required port
+connections and parities. We first allow an additive charge for this
+second task. Section~\ref{sec:glue} explains how to absorb it.
+
+Fix a nonempty region with the marks of a legal comparison. Guess
+each colour's price, odd ports and port connectivity relation, using
+the finite ranges justified in Section~\ref{sec:glue}. Assume for now
+that these guesses are correct and $f>0$. Divide prices by $f$.
+Write $c$ for the resulting metric, $x_i$ for the budget of colour $i$
+and $D$ for a bound on the region's diameter. Let $P$ denote both
+a physical tree in the region spanning the ports, possibly through
+other points, and its cost. Define
 \begin{equation}\label{eq:virtual}
  \sum_i x_i=1,\qquad u_i=\sum_{\ell<i}x_\ell,\qquad
  k(w)=\max\{i:\ I_i\ne\varnothing,\ u_i\le w\}\quad(w\ge0).
 \end{equation}
-An inactive colour has budget zero. The first active colour starts at
-zero, and ties go to the last qualifying active colour. These starts
-are a virtual clock for pricing work. They do not prescribe actual
-service times.
+On this virtual clock colour $i$ starts at $u_i=p_i/f$. An inactive
+colour has zero budget. The first active colour starts at zero, and
+$k(w)$ selects the last active colour whose start is at most $w$,
+including ties. These starts measure comparison costs. The actual
+schedule still uses $T_i$. In particular, adding $u_i$ to each
+normalized suffix puts all the inequalities of~\eqref{eq:table}
+on the same scale.
 
 \begin{prop}[Local estimate]\label{prop:unit}
 Given the guesses above, one can compute a replacement with
@@ -445,17 +518,19 @@ in normalized prices. The construction is deterministic and runs in
 polynomial bit time. A legal comparison is used only in the proof.
 \end{prop}
 
-\step{Paying for connections}
-For each active colour use the port tree once. Duplicate exactly the
-edges that leave an even number of required odd ports on one side.
-Indeed, the number of crossing copies on each tree cut then has the
-desired parity. Taking differences of the cuts at a vertex gives its
-required degree parity. This spans all the ports of that colour for
-at most $2P$, and realizes the required odd set even if there are extra
-connections. Points on this tree acquire no automatic service
-eligibility. Further pieces will be closed walks attached to the
-resulting graph. A piece from its first actual visit to its last can
-be attached to a specified port and closed for at most $2D$ extra.
+\step{Port connections and parity}
+For each active colour take one copy of the port tree. Duplicate
+exactly those edges whose deletion leaves an even number of required
+odd ports on one side. The number of copies on each tree cut now
+has the required parity. Taking differences of these cuts at a vertex
+gives its required degree parity. At cost at most $2P$ per colour we
+have connected all its ports and realized its odd set. A point on
+the tree must still meet the service eligibility rule.
+
+We can add closed walks to this graph without changing any degree
+parity. To use a piece of a walk, join a specified port to its first
+actual visit and return from its last visit to that port. These two
+connections cost at most $2D$ together.
 
 Conversely, the comparison for each colour decomposes into port-to-port
 trails. Pair odd vertices within each component by temporary edges,
@@ -463,11 +538,11 @@ take an Euler circuit and cut at those edges. Open an already even
 component at a port, including a zero-length trail at an isolated port.
 The temporary edges serve only to prove the decomposition.
 
-\subsection{One fractional solution for all the uses}
-For each nonport $v$ let $y_v^i$ denote its fractional assignment to
-colour $i$. Use nonnegative undirected edge capacities $X^i$.
-For a vertex set $S$, $\cut S$ denotes its crossing edges, counted
-with their names if there are parallel copies. Solve
+\subsection{One fractional solution for the tour, forests and matching}
+Each nonport $v$ needs one eligible occurrence. Let $y_v^i$ be the
+fraction assigned to colour $i$, and let $X^i$ be nonnegative
+undirected edge capacities. Write $\cut S$ for the edges crossing
+a vertex set $S$, distinguishing parallel copies by name. Solve
 \begin{equation}\label{eq:flow}
 \begin{aligned}
  &y_v^i\ge0,\quad \sum_i y_v^i=1,\qquad y_v^i=0
@@ -483,13 +558,14 @@ containing such an occurrence in its colour must be crossed, and
 its cut is even. Repeated identical edge names can first be reduced
 to one or two copies according to parity.
 
-Contract the ports for cut testing while retaining the actual edge
-endpoints. For each $(i,v)$ separately one can send $y^i_v$ units
-from the contracted source to $v$ with capacity $X^i_e/2$ in each
-direction. These flows test the same vector and do not consume one
-another's capacity. This gives a polynomial linear formulation.
-Equivalently one may use exact minimum-cut separation. All subsequent
-uses of~\eqref{eq:flow} in this group refer to the same feasible point.
+To implement the cut constraints, contract all ports to a source
+for testing, retaining the original endpoints for construction.
+For each $(i,v)$ separately test whether $y_v^i$ units can flow
+from this source to $v$ with capacity $X^i_e/2$ in each direction.
+These tests share the capacity vector. They consume no capacity
+from one another. This gives a polynomial linear formulation, or we
+can separate by exact minimum cuts. Fix one feasible point
+of~\eqref{eq:flow} for every subsequent use in this group.
 
 Put $X=\sum_i X^i$. Each nonempty shore missing the contracted
 source has $X$-cut at least two. In any partition into $b$ classes,
@@ -504,18 +580,20 @@ where $M$ is the contracted minimum spanning tree cost. In fact the
 integral of the number of components minus one is $M$, and an edge
 is charged for a set of thresholds of length at most its price.
 
-Uncontracting and adding $P$ gives a spanning tree of cost at most
-$M+P$. Also $X/2$ plus one port tree covers every nontrivial cut by
-one. If a side misses all ports use $X$, and if both sides have ports
-use the tree. Thus any even set has a perfect matching of price at most
-$1/2+P$, by the following standard fact. A Christofides tour on the
-uncontracted metric therefore has length
+Uncontract the ports and add $P$ to obtain a spanning tree of cost
+at most $M+P$. For the matching, $X/2$ plus one port tree covers
+every nontrivial cut by one. The half-capacities suffice when a side
+misses all ports, and the tree suffices when both sides contain ports.
+The odd-cut argument below therefore bounds the price of a perfect
+matching on any even set by $1/2+P$. For a Christofides tour on the
+uncontracted metric, write $h_0$ for its length and $h$ for the
+circumference we use to time visits. We have
 \begin{equation}\label{eq:h}
              h_0\le M+1/2+2P,\qquad h=\min\{h_0,M+1/2\}.
 \end{equation}
-Use circumference $h$ for timing, scaling edge durations proportionally
-if $h_0>0$. All disjoint pieces used from it together cost at most
-$2P$ extra in the actual metric.
+If $h_0>0$, scale durations proportionally around this tour. Across
+all disjoint pieces we use, the excess of physical cost over timing
+length is at most $h_0-h\le2P$.
 
 \step{Odd cuts}
 For an even set $T$, a $T$-join is an edge multiset whose odd vertices
@@ -530,12 +608,15 @@ in the formal development. Later we will use a cheaper vector specific
 to the forest left by the early visits.
 
 \subsection{How the last tour pays for missed customers}\label{sec:recovery}
-We first explain the end of the local algorithm. For a point, the
-latest colour of an available occurrence is its \emph{qualification}.
-A tree can be doubled from such a point if all its vertices have
-$b_v$ at most that qualification. Here and below, a walk in a colour
-is attached to an actual occurrence in the graph of that colour.
+We analyze the end of the local construction first. A circuit can
+reach a customer before its release. To serve such a customer later,
+we can make a detour from some other visit. Call the latest colour
+available at a point its \emph{qualification}. We may double a tree
+from that point if every vertex of the tree has $b_v$ at most that
+qualification. We always attach the walk to an actual occurrence
+in the chosen colour.
 
+\Needspace{10\baselineskip}
 \begin{lemma}[Recovery from a circuit]\label{lem:roll}
 Let a closed walk through a set containing all ports have timing
 length $L$ and let $0\le s<1$, $L\ge 1-s$. Suppose previous work covers
@@ -548,36 +629,39 @@ apart from previous overhead, any difference between travel and timing
 length, the port graphs and at most $2m_0D$ for closing pieces.
 \end{lemma}
 \begin{proof}
-Rotate the entrance along the circuit. An occurrence at offset
-$w\in[0,L)$ receives colour $k(s+w)$. Within each colour keep only
-the stretch from first to last actual occurrence, joined to a port at
-both ends. A single occurrence can also be joined. We never need to
-stop inside an edge. For suffix $i$ the retained timing length is at
-most $L-\pos{u_i-s}$. Adding $u_i$ and the previous work gives at most
-$s+L$. For each circuit point $v$ use the latest of its new occurrence
-colours and its genuine port colours as $\alpha_v$.
+Choose an entrance on the circuit and measure offsets from it.
+Give an occurrence at $w\in[0,L)$ colour $k(s+w)$. In each colour
+keep the stretch from the first actual occurrence to the last and
+join both ends to a port. This includes stretches consisting of a
+single occurrence. No leg needs to stop inside an edge. A stretch
+in suffix $i$ starts at offset at least $\pos{u_i-s}$, so the
+retained timing length in this suffix is at most $L-\pos{u_i-s}$.
+Adding $u_i$ and the previous work gives at most $s+L$.
 
-An auxiliary algorithm proved in Appendix~\ref{app:forest} takes
-qualifications $\alpha_v$, demands $b_v$ and a budget. It finds an
-out-forest whose roots qualify for all vertices in their trees whenever
-that budget can pay for a family of directed paths with the following
-property. Each vertex occurs on some path starting at a root qualified
-for that vertex. Intermediates can have separate witnesses and paths
-of length zero are allowed. A port of the last active colour is
-available as a highest root. Every tree of the resulting forest is
-doubled and executed at its actual root occurrence.
+\step{Roots for recovery}
+For a circuit point $v$ let $\alpha_v$ be the latest among its new
+occurrence colours and its genuine port colours. We use
+Proposition~\ref{prop:priority} of Appendix~\ref{app:forest} with these
+qualifications and demands $b_v$. A port of the last active colour
+serves as a highest root. For a prescribed budget the procedure finds
+an out-forest within budget whose roots qualify for their entire trees
+whenever the following comparison is affordable. Each vertex must
+lie on a directed path whose start qualifies for that vertex. An
+intermediate vertex may have a different witnessing path, and paths
+of length zero are allowed. Double each tree of the resulting forest
+at its actual root occurrence.
 
-To see an affordable budget, shortcut the comparison trails to circuit
-points, retaining all ports. In colour $i$ cut each resulting trail
-at every point with $\alpha_v\ge i$. Both ends qualify. Between
-consecutive such points, start at the \emph{last} point and go backwards
-as far as the first interior point. The first forward step is saved.
-If the two points are adjacent, save the entire step. Qualified ends
-can use singleton paths. Each required service on the shortened trails
-has a witness. Thus only steps whose forward tails have
-$\alpha_v<i$ need be charged.
+\step{A budget from the comparison}
+Shortcut the comparison trails to the circuit points, keeping all
+ports. Cut a colour-$i$ trail at each point with $\alpha_v\ge i$.
+Both ends qualify. Between consecutive cuts, traverse the segment
+backwards from its last point to its first interior point. This saves
+the first forward step, or the whole segment if the two cuts are
+adjacent. Qualified endpoints can use singleton paths. Every service
+required on the shortened trails now has a witness, and we pay only
+for steps whose \emph{forward tails} have $\alpha_v<i$.
 
-For the analysis rotate uniformly and fix one occurrence of each
+For the analysis choose the entrance uniformly and fix one occurrence of each
 point. It is too early for active $i$ with probability at most
 $\pos{u_i-s}/L$. The expected path charge is bounded by
 \[
@@ -585,13 +669,15 @@ $\pos{u_i-s}/L$. The expected path charge is bounded by
  \ \le\ \frac1L\int_0^1\pos{w-s}\df w
  \ =\ \frac{(1-s)^2}{2L}.
 \]
-The inequality uses the left endpoints of the budget intervals.
-Enumerate the open phase cells cut by wraparounds of occurrences and
-by their crossings of colour starts. Each has constant qualification
-data and a rational midpoint. Test the displayed budget and take the
-first successful cell. The averaging proves success on at least one
-cell. All forest edges can be charged twice to every suffix, giving
-\eqref{eq:roll}.
+The left sum on the budget intervals is at most the integral because
+the integrand is nondecreasing. For the algorithm, partition the
+entrance positions at wraparounds of occurrences and crossings of
+colour starts. The qualification data are constant on each open cell.
+Test the displayed budget at rational midpoints and take the first
+successful cell. The boundaries have measure zero, so the average
+ensures success on at least one open cell. Charging every forest
+edge twice to every suffix adds at most $(1-s)^2/L$ to $s+L$,
+as claimed in~\eqref{eq:roll}.
 \end{proof}
 
 \step{Short static tour}
@@ -604,12 +690,14 @@ The remaining case is
                         1.44<h\le M+1/2\le1.5 .
 \end{equation}
 
-\subsection{One matching and two possible places to serve a tree}
-Fix $a=.515$. The early walks to be constructed have suffix costs
-at most $\pos{a-u_i}$ before overhead, using only colours through
-$k(a)$. They yield a spanning out-forest $F'$ rooted at either ports,
-temporarily allowed any demand, or actual early occurrences qualified
-for the whole tree. Isolated vertices count as trees. Define
+\subsection{One matching and two places to serve a tree}
+In the long-tour case we will spend $a=.515$ on early walks. Before
+overhead their cost in suffix $i$ is at most $\pos{a-u_i}$ and they
+use only colours through $k(a)$. Section~\ref{sec:windows} constructs
+these walks together with a spanning out-forest $F'$. Each tree,
+possibly a singleton, is rooted either at a port provisionally allowed
+any demand or at an actual early occurrence qualified for the entire
+tree. To turn this forest into circuits we pay for one matching. Put
 \[
  H=c(F')+\tau(F'),\qquad G=H+2P,\qquad
  Q_a(x)=a+\max(1-a,x)+\frac{(1-a)^2}{\max(1-a,x)},
@@ -620,15 +708,18 @@ These data yield $V_*\le Q_a(H)$ plus early overhead, port graphs,
 $2P$ and at most $2m_0D$ for circuit pieces.
 \end{lemma}
 \begin{proof}
-Add the matching and two copies of the port tree. All degrees are even.
-The component containing all ports is the main component. Insert each
-other component as a closed walk at its latest actual early root.
-This root qualifies for the union of the constituent trees. Write
-$e_0$ for the total cost inserted. Previous work now costs at most
-$\pos{s-u_i}$ in suffix $i$ for $s=a+e_0$, apart from overhead.
-Indeed a suffix containing an insertion has $u_i\le a$.
-The main circuit has length $L=G-e_0$. Reassign all its points,
-discarding any provisional qualifications.
+Add the matching and two copies of the port tree. All degrees are
+even. Call the component containing all ports the main component.
+Every other component consists of trees with actual early roots
+joined by matching edges. Its latest such root qualifies for all
+these trees. Insert the component there as a closed walk.
+
+Let $e_0$ be the total cost of the insertions and put $s=a+e_0$.
+A suffix containing an insertion has $u_i\le a$, so previous work
+now costs at most $\pos{s-u_i}$ in suffix $i$, apart from overhead.
+The main circuit has length $L=G-e_0$. In particular $s+L=a+G$
+regardless of which components the matching joined. Reassign all
+points of the main circuit, discarding provisional qualifications.
 
 If $s\ge1$ place this circuit in the last active colour. The bound is
 $s+L=a+G$. If $s<1$ and $L<1-s$ do the same, giving $1+L<2-a$.
@@ -641,15 +732,20 @@ All cases give $Q_a(G)$ before overhead. This function is constant
 below $z$ and has derivative between zero and one above $z$.
 Consequently $Q_a(G)\le Q_a(H)+2P$.
 \end{proof}
-The same insertion is subtracted from the circuit and added to elapsed
-work. This identity is important when the matching changes the
-components. It remains to make $H$ small.
+Thus it suffices to bound the single quantity $H$. We can price a
+forest and its matching together before we know the cost $e_0$ of
+the components that will move forward.
 
 \shortsec{The three windows}{Three windows and a forest with time labels}\label{sec:windows}
-Assume~\eqref{eq:long}. In this and the next two sections use
-$\ell$ for a colour or one of its pieces, $j=0,1,2$ for a window and
-$i=0,1,2,3$ for a time band. All decimal constants are exact.
-Put
+Assume~\eqref{eq:long}. We now specify which early visits can replace
+a parent edge and how to obtain them. The construction first fixes
+the pieces of the static tour outside the windows. It then grows a
+family of forests backwards in time. Once we choose a forest, we
+fill the windows in forward order.
+
+In this and the next two sections $\ell$ indexes a colour or a piece
+of one, $j=0,1,2$ indexes a window and $i=0,1,2,3$ indexes a time
+band. All decimal constants are exact. Put
 \begin{equation}\label{eq:window}
 \begin{gathered}
  a=.515,\quad g=.175,\quad q=.36,\quad p=.025,\quad t_0=.03,\\
@@ -657,14 +753,15 @@ Put
  d_*=(1+2q)t_2+2pt_0=.15415344 .
 \end{gathered}
 \end{equation}
-The early schedule has windows $[t_0,t_1)$, $[t_1,t_2)$,
-$[t_2,d_*)$ and two outside intervals
-$O=[0,t_0)\cup[d_*,a)$. Figure~\ref{fig:window} shows the schedule. Rotate the tour of length
-$h$ by a common phase. Fix one representative occurrence of each
-vertex before rotating. On the outside intervals keep the visits of
-the rotated tour, placing each at virtual offset $w$ in colour $k(w)$.
-Keep only the steps between actual visits within the same interval
-and colour. Connect each nonempty stretch to an actual port and back.
+On the virtual clock reserve $[t_0,t_1)$, $[t_1,t_2)$ and
+$[t_2,d_*)$ for the three walks. The rest of $[0,a)$ consists of
+the two outside intervals $O=[0,t_0)\cup[d_*,a)$
+(Figure~\ref{fig:window}). Fix one representative occurrence of each
+vertex on the tour of timing length $h$. Rotate the tour by one phase
+for both intervals. Keep its visits in $O$, assigning a visit at
+offset $w$ to colour $k(w)$. Keep the steps between actual visits
+within a single interval and colour. Connect each nonempty stretch
+to an actual port and back.
 
 \begin{figure}[htbp]
 \centering
@@ -697,16 +794,21 @@ the next colour start. The two outside pieces have a common phase.}
 \label{fig:window}
 \end{figure}
 
-\step{Pieces of the comparison budget}
-Split each $[u_\ell,u_\ell+x_\ell]$ at the three window starts,
-clamping each split point to the interval. Retain four ordered pieces
-per colour, including zero widths. Split $X^\ell,y^\ell$ proportionally
-to width, putting all mass on the first piece of a zero budget.
-Use the original colour for eligibility. Call a piece a \emph{layer},
-write $\sigma_\ell$ for its left endpoint when indexing by layer, and
-use bands $0,1,2,3$ according as this endpoint is in
-$[0,t_0),[t_0,t_1),[t_1,t_2),[t_2,1]$. A layer's right endpoint
-does not exceed its band's right endpoint.
+\Needspace{6\baselineskip}
+\step{Layers and bands}
+A window can start strictly inside a colour's budget. Split
+$[u_\ell,u_\ell+x_\ell]$ at $t_0,t_1,t_2$, clamping each cut to
+the interval. Keep all four pieces in order, including those of
+width zero. Divide $X^\ell,y^\ell$ in proportion to width, placing
+all mass on the first piece when the budget is zero. Every piece
+retains its original colour for eligibility.
+
+Call each piece a \emph{layer} and, when indexing by layer, let
+$\sigma_\ell$ be its left endpoint. Assign it to band $0,1,2,3$
+according as $\sigma_\ell$ lies in $[0,t_0),[t_0,t_1),[t_1,t_2)$
+or $[t_2,1]$. Its right endpoint cannot exceed the band's right
+endpoint. The bands classify the comparison budget, whereas a
+window specifies when we may replace part of the static tour.
 
 For a nonport, a representative qualifies at a layer if its offset
 $w$ lies in $O$ and $w\ge\sigma_\ell$. This supplies a real occurrence
@@ -715,13 +817,15 @@ Its probability of failing, over a uniform phase, is
 \begin{equation}\label{eq:fail}
         f(\sigma)=1-\frac{|O\cap[\sigma,\infty)|}{h}.
 \end{equation}
-Here $f(\cdot)$ is a function of a virtual time, distinct from the
-unnormalized price $f$. The calculation uses the same phase for every
-layer. Enumerate rational midpoints between the wraparounds and
-all crossings of outside endpoints, colour starts and layer starts.
-Give each open cell its length divided by $h$ in the analysis. The
-tests determining visits and qualifications are constant there.
+The function $f(\cdot)$ measures failure at a virtual time, as
+distinct from the unnormalized price $f$. Enumerate the open phase
+cells between wraparounds and crossings of outside endpoints,
+colour starts and layer starts. Visits and qualifications are
+constant within a cell, so the algorithm can use its rational
+midpoint. For averaging, give the cell weight equal to its length
+divided by $h$. All layers use the same phase.
 
+\step{Coverage available to a window}
 Let $X^{[j]}$ and $Y_{jv}$ be capacities and assignments summed over
 layers with $\sigma_\ell<t_j$. Thus $c(X^{[j]})\le t_j$. Set
 $Y_{jv}=0$ at ports. Positive $Y_{jv}$ implies $b_v\le k(t_j)$.
@@ -731,33 +835,39 @@ $X\in[0,1]^3$ define
  z_j(X)=qX_j+\one_{\{j=2\}}pX_0,\qquad
  R_k(X)=\prod_{j=k}^2(1-z_j(X)),\qquad R_3(X)=1.
 \end{equation}
-The same letter $X$ is used for a scalar triple only where its three
-coordinates are specified.
+Here $X$ denotes a scalar triple. The target for $v$ in window $j$
+will be $z_j(Y_v)$. We use $R_k(Y_v)$ to value the opportunity to
+visit $v$ in windows $k$ through $2$. The product will enter an
+aggregate reward bound, without any assumption of independent visits.
 
 \subsection{A table of actual forests}
-Fix a phase. Initially every port is a provisional root with highest
-qualification. Start with a single empty forest of weight one. Process
-layers in reverse order. Before layer $\ell$, add as roots all still
-absent vertices whose outside representatives qualify there. Extend
-the current forests, keeping all old edges, to meet coverage targets
+Fix a phase. Give every port the highest qualification provisionally.
+Start with one row of weight one, consisting of these roots and no
+edges. Process the layers in reverse order. Just before layer $\ell$,
+in each row add as roots the still absent vertices whose outside
+representatives qualify there. Keeping all old edges, extend the
+forests to meet the targets
 \[
                   h_v^\ell=\sum_{b\ \text{at or after }\ell} y^b_v
                      \qquad (v\notin I).
 \]
-Coverage means the total weight of rows containing the vertex.
-The shortfall is at most $y^\ell_v$. Use half of every undirected
-capacity in each direction in the extension lemma of
-Appendix~\ref{app:forest}. The two directions are balanced, and
-\eqref{eq:flow} supplies the required entering capacities with common
-sources $I$. A new arc enters a vertex absent from that row, can grow
-from an old vertex, and receives the layer label $\ell$.
+Coverage of a vertex is the weight of all rows containing it.
+The preceding layers in this reverse traversal already cover the
+sum over layers strictly after $\ell$. The shortfall is therefore
+at most $y^\ell_v$. Apply Lemma~\ref{lem:extension} in
+Appendix~\ref{app:forest} with common sources $I$ and half of each
+undirected capacity in each direction. This gives balance, and
+\eqref{eq:flow} gives the required entering capacities. Label each
+new arc by $\ell$. It may grow from an old vertex but must enter a
+vertex still absent from that row.
 
-Every positive row finally spans the group. Labels are nonincreasing
-down each tree. A child first added at $\ell$ cannot require a later
-colour, since such a vertex already had coverage one. Hence each root
-qualifies for its whole tree, subject to the provisional port rule.
-The extension splits rows without changing the total weight of any
-old history. For each edge name $uv$ and each direction it gives
+At the end every positive row spans the region. Labels are
+nonincreasing down a tree. A child added at $\ell$ cannot require
+a later colour, since then it would already have coverage one.
+Each root therefore qualifies for the whole tree, subject to the
+provisional port rule. Splitting a row preserves the total weight
+of its old history. For each edge name $uv$ and each direction,
+the resulting distribution satisfies
 \begin{equation}\label{eq:marg}
  \Prob\{u\to v\text{ at }\ell\mid\text{phase}\}
  \le \tfrac12 X^\ell_{uv}
@@ -776,24 +886,29 @@ For a late arc, $j<i$, put
        m_j(e)=\min\{Y_{jw}: w=v\ \text{or is reached from }v
                                      \text{ using only late arcs}\}.
 \]
-When this number is positive the whole original subtree at $v$
-qualifies as well. On late paths use positive assignment, and after
-the first early arc use its label. The minimum is nondecreasing through
-the late windows, since the set shrinks and individual assignments
-increase. Define $k_e$ to be the first $j<i$ with $m_j(e)>0$,
-or $i$ if none exists. Three bottom-up passes suffice to compute
-the minima.
+If $m_j(e)>0$, then every vertex in the original subtree of $v$
+qualifies in colour $k(t_j)$. To see this, follow a path down the
+subtree. Positive assignment suffices along the late arcs up to
+the first early arc. From that arc onwards the labels suffice.
+As $j$ increases while $e$ remains late, the set in the minimum
+shrinks and individual assignments can only increase. Thus the
+first $j<i$ with $m_j(e)>0$ opens the subtree for this and all
+later windows. Write $k_e$ for this first index, or $i$ if there
+is none. Three bottom-up passes compute the minima.
 
-If $k_e<3$ and the child's representative lies on $[d_*,a)$, cut $e$.
-Otherwise cut it only if an actual walk in a window $j\ge k_e$ visits
-$v$. Each new root has a genuine occurrence qualified for its
-original subtree. Simultaneous cuts only reduce those subtrees.
-This gives exactly the type of $F'$ needed by Lemma~\ref{lem:handover}.
-An edge with $k_e=3$ receives no deletion credit.
+\step{Deletion rule}
+If $k_e<3$ and the child's representative lies in $[d_*,a)$, cut
+$e$. Otherwise cut it only when a walk in a window $j\ge k_e$
+actually visits $v$. The new root has an occurrence qualified for
+the original subtree. Other simultaneous cuts only shrink that
+subtree. This gives the forest $F'$ required by
+Lemma~\ref{lem:handover}. An arc with $k_e=3$ earns no deletion credit.
 
 \subsection{Buying a total reward with concrete visits}
-We will assign nonnegative rewards $w_e$ to eligible deletions.
-The next result is proved in Appendix~\ref{app:quota}.
+For a fixed forest, let $w_e\ge0$ be the reward for deleting arc $e$.
+We derive the prices in Section~\ref{sec:parity}. The next theorem,
+proved in Appendix~\ref{app:quota}, converts fractional coverage into
+a quota on the total reward of distinct vertices.
 \begin{thm}[One rooted walk]\label{thm:quota}
 Let a rational finite metric of diameter at most $D$ have root $r$,
 nonnegative rational rewards $\pi_v$ with $\pi_r=0$, and nonnegative
@@ -804,7 +919,9 @@ walk from $r$ of length at most $2c(x)+14D$ whose distinct vertices
 earn at least $\sum_v\pi_v y_v$.
 \end{thm}
 
-For window $j$ take a true port of $k(t_j)$ as root. Use
+
+\step{Paying for a window}
+Root the walk for window $j$ at a true port of $k(t_j)$ and use capacities
 \[
  q X^{[j]}+\one_{\{j=2\}}p X^{[0]}
                    + 2(q+\one_{\{j=2\}}p)\,\one_P ,
@@ -820,34 +937,42 @@ use the whole window width. The outside stretches and the three
 windows together therefore cost at most $\pos{a-u_\ell}$ per suffix
 before overhead.
 
-For the fixed row, bank deletions already earned on the rear outside
-interval. In window $j$ give vertex $v$ the sum, over outstanding
-eligible arcs entering it, of
+\step{Updating rewards}
+Credit the deletions already secured on $[d_*,a)$ in full. At the
+start of window $j$, give $v$ the sum, over still outstanding eligible
+arcs $e$ entering it, of
 \[
                          w_e R_{j+1}(Y_v).
 \]
-Update the bank using the actual distinct vertices of the walk.
-For an outstanding arc consider the predicted eventual credit
-$w_e(1-R_{\max(k_e,j)}(Y_v))$ before window $j$. If eligible now,
-a hit increases its credit over the no-hit continuation by
-$w_e R_{j+1}(Y_v)$. The target pays exactly the fractional sum of
-these increases needed to keep the total prediction from falling,
-since $R_j=(1-z_j)R_{j+1}$. Ineligible predictions are unchanged.
-Induction proves total credit at least
-$\sum_e w_e(1-R_{k_e}(Y_v))$, with full credit instead for the banked
-outside hits. No particular vertex is promised. For example, two
-unit rewards with half coverage each can be satisfied by visiting
-only the first. Only that visit can authorize its corresponding cut.
+After the walk, credit exactly the eligible deletions witnessed by
+its distinct visits. For instance, two unit rewards at half coverage
+each require total reward one. Visiting just the first vertex earns
+that amount and authorizes only its own cut.
+
+To see why the weights work, add to the credit already earned the
+prediction $w_e(1-R_{\max(k_e,j)}(Y_v))$ for each outstanding arc
+before window $j$. Ineligible arcs keep the same prediction. For
+an eligible arc the prediction after a miss is
+$w_e(1-R_{j+1}(Y_v))$. A hit improves on this by exactly
+$w_e R_{j+1}(Y_v)$. Since $R_j=(1-z_j)R_{j+1}$, the quota in
+Theorem~\ref{thm:quota} covers the aggregate drop that missing all
+these arcs would cause. The sum of earned and predicted credit
+therefore never decreases. At the end $R_3=1$, so only earned
+credit remains. It is at least $\sum_e w_e(1-R_{k_e}(Y_v))$,
+with full credit instead for the outside hits.
 
 \shortsec{The parity charge}{A price for cutting a parent edge}\label{sec:parity}
-A cut changes the parity at both ends. The accounting below covers
-the \emph{final} odd set for all three windows at once. Its distance
-potential uses the idea of growing a core towards points with little
-early responsibility, related to the auxiliary-edge construction
-of Hong Li~\cite[Section~3]{hl}. We need a separate term for
-a deleted edge that still belongs to the core.
+Deleting a parent edge saves its length and toggles two degree
+parities. To use the quota guarantee we need to express the benefit
+of all deletions as a sum of rewards, even though we compute just
+one matching on the \emph{final} odd set. We construct a vector
+covering its odd cuts. The distance potential for growing a core
+towards vertices with little early responsibility is related to the
+auxiliary edges of Hong Li~\cite[Section~3]{hl}. Here an edge can
+belong to the core even after we delete it from the forest. We will
+price that case separately.
 
-\subsection{One odd-cut vector}
+\subsection{One vector for the final odd cuts}
 For $0<r\le1$ define
 \[
  U_{jr}=I\cup\{v:Y_{jv}<r\},\qquad
@@ -860,10 +985,12 @@ The unscaled difference vanishes on a zero-price edge. Put
  \delta_{je}(m)=\int_0^m (1+D_{je}(r))\df r,\qquad
  \phi_e=g\sum_{j<i}\int_0^1 D_{je}(r)\df r .
 \end{equation}
-These are sums on rational intervals separated by the $Y_{jw}$.
-Metric distance to a set is 1-Lipschitz, so $\delta$ is nondecreasing
-and $0\le\delta_{je}(m)\le2m$. For the reverse direction $\bar e$
-the differences cancel on the common interval. Consequently
+The $Y_{jw}$ divide each integral into rational intervals on which
+the integrand is constant. Distance to a set is 1-Lipschitz, so
+$\delta_{je}$ is nondecreasing and $0\le\delta_{je}(m)\le2m$.
+Most importantly, reversing $e$ negates the distance difference
+at each $r$. The two integrals therefore sum to twice the length of
+their common interval plus a nonnegative remainder, giving
 \begin{equation}\label{eq:both}
              \delta_{je}(m)+\delta_{j\bar e}(n)\ge2\min(m,n).
 \end{equation}
@@ -884,7 +1011,7 @@ For $F'=F-J$, the remaining edges and a single minimum matching satisfy
 \end{equation}
 \end{lemma}
 \begin{proof}
-Start with the nonnegative vector
+To bound the shortfall, start with the nonnegative vector
 \[
  \tfrac12\left(X^{\rm all}-g\sum_j X^{[j]}\right)+\one_P,\qquad
                          X^{\rm all}=\sum_\ell X^\ell .
@@ -898,24 +1025,28 @@ The $j$th suffix covers at least $1-\min_{v\in S}Y_{jv}$ before
 the factor $g$. The possible shortfall is therefore at most
 $g\sum_j\min_{v\in S}Y_{jv}$.
 
-Fix $j,r$. The \emph{core} consists of the late arcs of the original
-forest with $m_j(e)<r$. A vertex outside $U_{jr}$ with an incoming
-core arc has an outgoing core arc, since a late path from it must
-reach a point of value below $r$. Thus outside $U_{jr}$ the core
-outdegree minus indegree is nonnegative, and at least one at an odd
-vertex. Add an auxiliary edge from each such odd vertex to a nearest
-point in $U_{jr}$. Their total cost is at most
+\step{The core and its auxiliary edges}
+Fix $j,r$. In the original forest, take as the \emph{core} the late
+arcs with $m_j(e)<r$. If an arc of the core enters a vertex outside
+$U_{jr}$, the minimum comes from a late path continuing to a vertex
+of value below $r$. The first arc of this continuation also belongs
+to the core. Since indegree is at most one, the core outdegree minus
+indegree outside $U_{jr}$ is nonnegative and is at least one wherever
+the core degree is odd. From each such odd vertex add an auxiliary
+edge to a nearest point of $U_{jr}$. Their total cost is at most
 \[
  \sum_{v}F_{jr}(v)(\deg^+_{\rm core}(v)-\deg^-_{\rm core}(v))
        =\sum_{e\in{\rm core}}c_e D_{je}(r).
 \]
 The first sum has zero contribution on $U_{jr}$.
 
-Suppose $S$ is an odd cut for $F'$ and $r\le\min_{v\in S}Y_{jv}$.
-Then $S$ misses $U_{jr}$. If the core crosses oddly, an auxiliary
-edge crosses. Otherwise a crossing edge is in the symmetric difference
-of the core and $F'$. Buy one unit of each of the following types,
-for the indicated range of $r$.
+\step{Reconciling the two parities}
+Let $S$ be a port-free shore crossed oddly by $F'$ and suppose
+$r\le\min_{v\in S}Y_{jv}$. Then $S$ misses $U_{jr}$. If the core
+crosses oddly, $S$ contains an odd vertex of the core and an auxiliary
+edge crosses. If the core crosses evenly, some crossing edge belongs
+to the symmetric difference of the core and $F'$. For this case buy
+one unit of each of the following types over the indicated range.
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -926,16 +1057,19 @@ Deleted late arc in the core & $m_j(e)<r\le\kappa_j$\\
 \bottomrule
 \end{tabular}
 \end{center}
-This covers the difference because a crossing edge has
-$\kappa_j\ge r$. Integrate the auxiliary edges and these purchases
-over $r$, and multiply by $g$. Together they fill every possible
-odd-cut shortfall. For a late edge the potential is integrated on
-$(m_j,1]$. Relative to the full integral in $\phi_e$, its correction
-in units of $g c_e$ is $m_j-\delta_{je}(m_j)$. Adding the corresponding
-purchased width gives $2m_j-\delta_{je}(m_j)$ if retained and
-$\kappa_j-\delta_{je}(m_j)$ if deleted. Early edges add $\kappa_j$
-only if retained. Including the price of $F'$ gives~\eqref{eq:odd}
-by the odd-cut fact in Section~\ref{sec:unit}.
+A crossing edge has $\kappa_j\ge r$, so the list covers every such
+difference. Integrating these purchases and the auxiliary edges over
+$r$ and multiplying by $g$ fills the odd-cut shortfall.
+
+To compute the cost for a late edge, observe that the core uses its
+potential only on $(m_j,1]$. Relative to the full integral in $\phi_e$,
+the correction in units of $g c_e$ is $m_j-\delta_{je}(m_j)$.
+The purchase adds width $m_j$ if retained and $\kappa_j-m_j$ if
+deleted. The resulting terms are $2m_j-\delta_{je}(m_j)$ and
+$\kappa_j-\delta_{je}(m_j)$, respectively. An early edge adds
+$\kappa_j$ only if retained. Apply the odd-cut fact of
+Section~\ref{sec:unit} to this vector and add the price of $F'$.
+Collecting the terms gives~\eqref{eq:odd}.
 \end{proof}
 
 \step{Why the last purchase matters}
@@ -958,29 +1092,33 @@ $1+1/8-g$ and retained-edge contribution $g/4$, totalling
 $1+1/8-3g/4<1$. The missing width $3/4$ restores coverage.
 This example concerns the odd-cut argument only.
 
-\subsection{Selecting a whole forest before buying the walks}
-Use reward $w_e=c_e(1+B-C_e+s_e)$, nonnegative since $C_e\le3g$.
-Let $R_e=0$ for a deletion secured by the rear outside interval and
-$R_e=R_{k_e}(Y_v)$ otherwise. Define the surcharge and the row price by
+\subsection{Choosing the forest before the walks}
+In~\eqref{eq:odd} the entire coefficient of a witnessed deletion
+is known as soon as we have the forest. Use the reward
+$w_e=c_e(1+B-C_e+s_e)$, nonnegative since $C_e\le3g$.
+For a deletion secured on the rear outside interval set $R_e=0$.
+Otherwise set $R_e=R_{k_e}(Y_v)$. Deducting the predicted reward
+$w_e(1-R_e)$ gives the surcharge $b_e$ and the row price
 \begin{equation}\label{eq:row}
  b_e=B+s_e R_e-\Delta_e-(1+B-C_e)(1-R_e),\qquad
              \mathcal P(F)=\sum_{e\in F} c_e(1+\phi_e+b_e).
 \end{equation}
-Take the least priced row among all phase cells and their forest
-tables. Run the three walks of Section~\ref{sec:windows} for that
-row and make only the witnessed deletions. Their aggregate reward
-and Lemma~\ref{lem:odd} give
+Minimize this price over whole rows in the forest tables for all
+phase cells. Only now run the three walks of Section~\ref{sec:windows}
+for the selected row. Delete only the arcs with witnessing visits.
+The total reward covers the deduction, so Lemma~\ref{lem:odd} gives
 \begin{equation}\label{eq:selected}
               H\le 1/2-U+P+\min\mathcal P(F).
 \end{equation}
-We will use marginal upper bounds only for a nonnegative \emph{full}
-price. In fact
+To average over phase cells and forest rows we will multiply marginal
+\emph{upper} bounds by edge prices. The surcharge $b_e$ may have
+either sign. The full coefficient, however, satisfies
 \begin{equation}\label{eq:nonneg}
  1+\phi_e+b_e=C_e+\phi_e-\Delta_e+R_e(1+B-C_e+s_e)\ge0 .
 \end{equation}
 For $r>\kappa_j$ both distances vanish, so
 $C_e+\phi_e=g\sum_{j<i}\delta_{je}(\kappa_j)\ge\Delta_e$.
-The surcharge $b_e$ itself can be negative.
+This is the sign needed for~\eqref{eq:marg}.
 
 \subsection{Combining the two orientations}
 For two endpoint triples $X,Y$ form $B,C_e$ from their coordinatewise
@@ -994,19 +1132,21 @@ $e_X=R_k(X)$, $e_Y=R_l(Y)$. Define
  &-\tfrac12(1+B-C_e)(2-e_X-e_Y)\Big\}.
 \end{split}
 \end{equation}
-In each orientation take the largest surcharge in~\eqref{eq:row}
-using the ordinary miss product, over possible descendant profiles.
-Include also the profile with all late minima zero and opening $i$.
-The two maximizers need not occur together. For minima $m,n$ at the
-same late window,~\eqref{eq:both} bounds their average contribution by
+We explain why we can use a function of just the two endpoint
+triples. In each direction maximize the surcharge in~\eqref{eq:row}
+over the possible descendant profiles, using the ordinary miss
+product. Include the profile with all late minima zero and opening
+$i$. The maximizing profiles in opposite directions need never
+occur together. For their minima $m,n$ in a common late window,
+\eqref{eq:both} bounds the mean contribution by
 \[
       g(e_Xm+e_Yn-\min(m,n))\le g\max(e_Xm,e_Yn).
 \]
-A minimum is zero before its opening, and otherwise at most the
-child coordinate. Thus~\eqref{eq:pair} bounds the mean of the two
-directional maxima. The argument only combines \emph{upper bounds}.
-The selected forest and the two orientations' common distance
-function are unchanged.
+Before opening, the minimum is zero. Afterwards it is at most the
+child coordinate. Substitution gives~\eqref{eq:pair} as an upper
+bound on the mean of the directional maxima. We have combined two
+estimates using the same distance function, without changing the
+chosen forest.
 
 \step{Phase discounts with signed surcharges}
 For $i<3$ the rear outside interval always qualifies for the layer.
@@ -1016,15 +1156,15 @@ A port has no incoming arc and may be overestimated the same way.
 Both orientations have capacity factor $X^\ell_{uv}/2$, and
 $\phi_e+\phi_{\bar e}=0$.
 
-In band 3 the rear interval can be too early for the layer.
-Nevertheless, at such a rear occurrence $b_e=C_e-1-\Delta_e\le0$
-if $k_e<3$, and $b_e=0$ if $k_e=3$. Away from the rear interval
-the directional maximum is nonnegative by the zero profile.
-The basic part $1+\phi_e\ge1-3g$ can still receive $f(\sigma_\ell)$.
-The extra part can be bounded using only the probability
-$f_h=1-(a-d_*)/h$ of missing the rear interval. This splits
-the two events before applying a marginal bound. In particular
-$\mathcal B_3\ge0$.
+In band 3 a rear occurrence can be too early for the layer.
+It can still secure a deletion. At such an occurrence
+$b_e=C_e-1-\Delta_e\le0$ if $k_e<3$, and $b_e=0$ if $k_e=3$.
+Away from the rear interval the directional maximum is nonnegative
+by the zero profile. Split the price before applying the marginal
+bound. The basic part $1+\phi_e\ge1-3g$ receives $f(\sigma_\ell)$
+as before. For the extra part it suffices to charge the nonnegative
+maximum on the event of missing the rear interval, of probability
+$f_h=1-(a-d_*)/h$. In particular $\mathcal B_3\ge0$.
 
 Let $f_-=.728578$, $f_+=.759437$ and $\lambda_h=f_h/f_+$. Put
 \begin{equation}\label{eq:disc}
@@ -1041,10 +1181,11 @@ In bands 1 and 2 we have $f(\sigma_\ell)=f_h$ exactly. Thus every
 averaged surcharge is at most $\lambda_h b_i^*$. Using $f_+$ alone
 on a negative term in those bands would have the wrong sign.
 
-Finally, for each $w\in O$ the sum of layer widths whose start is at
-most $w$ is at least $w$. Integrate over $O$ to bound the basic part
-by $1-A_0/h$, where $A_0=(a^2-d_*^2+t_0^2)/2$. The minimum in
-\eqref{eq:selected} is at most the phase and row average. Therefore
+It remains to sum the basic prices. For $w\in O$, the layers with
+start at most $w$ have total width at least $w$. Integrating over $O$
+in~\eqref{eq:fail} thus saves at least $A_0/h$ from the unit budget,
+where $A_0=(a^2-d_*^2+t_0^2)/2$. The minimum in~\eqref{eq:selected}
+is at most the average over the phase cells and their rows. Hence
 \begin{equation}\label{eq:edge-sum}
  H\le 1.5-A_0/h-U+P+
         \lambda_h\sum_{\ell,uv} c_{uv}X^\ell_{uv}
@@ -1054,10 +1195,12 @@ An undirected capacity is counted once after combining
 its two directions.
 
 \shortsec{From edge prices to a bound}{From edge prices to a uniform bound}\label{sec:prices}
-The price certificate in Appendix~\ref{app:table} has six columns.
-They assign separate prices to the endpoints of a capacitated edge.
-The purpose is to charge one common spanning-tree value, even if the
-endpoints that are most expensive to serve early and late are different.
+The endpoints of an expensive edge can have very different early
+assignments. Even within a single component the largest early and
+late charges may occur at different vertices. The six columns in
+Appendix~\ref{app:table} let us separate the endpoints in
+\eqref{eq:edge-sum}. We will sum their contributions using the same
+contracted spanning tree of cost $M$ for every layer.
 
 \begin{lemma}[Endpoint prices]\label{lem:price}
 Take the continuous piecewise affine functions $E_j,L_j$ with knots
@@ -1079,19 +1222,21 @@ continuum in Appendix~\ref{app:table}. The latter is essential because
 the LP does not restrict assignments to the grid.
 
 \subsection{One tree charge for all layers}
-In \eqref{eq:edge-sum}, split the endpoint term in~\eqref{eq:joint}
-between the two ends and write $c_{uv}$ as the integral of
-$\one_{\{r<c_{uv}\}}$ over $r\ge0$. Contract all ports and take
-components of edges priced at most $r$. Fix a component $S$ missing
-the contracted root. For a window $j$, the early and late incoming
-half-capacities satisfy
+Apply~\eqref{eq:joint} in~\eqref{eq:edge-sum}, giving each end of
+$uv$ its half of the endpoint term. To sum this term write $c_{uv}$
+as the integral of $\one_{\{r<c_{uv}\}}$ over $r\ge0$. At threshold
+$r$ contract the ports and form the components of edges of price
+at most $r$. Fix one component $S$ missing the contracted root.
+For window $j$, sum the cuts in~\eqref{eq:flow} separately before
+and after the split at $t_j$. The incoming half-capacities satisfy
 \[
  q_E=\tfrac12 X^{[j]}(\cut S)\ge\max_{v\in S}Y_{jv},\qquad
  q_L=\tfrac12(X^{\rm all}-X^{[j]})(\cut S)\ge 1-\min_{v\in S}Y_{jv}.
 \]
-Let $x$ and $y$ be values of $Y_{jv}$ in $S$ maximizing $E_j$ and
-$L_j$, respectively. Every crossing edge has price above $r$.
-The share of the $j$th term for ends in $S$ is bounded above by
+Among the $Y_{jv}$ in $S$ choose $x$ maximizing $E_j$ and $y$
+maximizing $L_j$. Every crossing edge costs more than $r$.
+Because both columns are nonpositive, the lower bounds on capacity
+give an \emph{upper} bound on the contribution at the ends in $S$,
 \[
  q_E E_j(x)+q_L L_j(y)
  \le\max(x,y)E_j(x)+(1-\min(x,y))L_j(y)\le c_j .
@@ -1108,8 +1253,9 @@ capacity price at most $\beta_i$. Hence~\eqref{eq:edge-sum} gives
       H\le1.5-A_0/h-U+P+\lambda_h(R+\eta-TM).
 \end{equation}
 The table gives $R+\eta-T=1265200384907/30000000000000000>0$.
-Since $M\le1$, the parenthesis is nonnegative. Only at this point
-do we replace $\lambda_h$ by one in the total upper bound.
+Since $M\le1$, the total $R+\eta-TM$ is nonnegative. We can now
+replace $\lambda_h$ by one. Doing so separately for each signed
+surcharge could decrease the proposed upper bound.
 
 \subsection{Closing the group estimate}
 By $h\le M+1/2$ and the arithmetic-geometric mean inequality,
@@ -1134,14 +1280,20 @@ the principal cost
                   =\frac{11723062185121}{5617522000000}<2.0869 .
 \]
 \begin{proof}[Proof of Proposition~\ref{prop:unit}]
-We collect the extra charges, each usable as an upper bound for any
-suffix. The port graphs cost at most $2m_0P$. Cutting the two outside
-intervals at colour boundaries produces at most $m_0+1$ nonempty
-stretches and costs at most $2(m_0+1)D$ in connections. Timing
-rescaling adds at most $2P$. The windows add
-$4(3q+p)P+42D$. The port tree in~\eqref{eq:gain} and the doubled tree
-in Lemma~\ref{lem:handover} add $3P$. The main circuit costs at most
-$2m_0D$ extra to connect. The sum is
+It remains to add the costs excluded from the principal estimate.
+Each of the following totals bounds its contribution to any suffix.
+\begin{itemize}
+\item The parity graphs on the ports cost at most $2m_0P$.
+Timing the static tour on the shorter circumference adds at most $2P$.
+\item Cutting the two outside intervals at colour starts leaves at most
+$m_0+1$ nonempty stretches. Their connections cost at most $2(m_0+1)D$.
+The three walk bounds add $4(3q+p)P+42D$.
+\item The port tree in~\eqref{eq:gain} costs $P$, which passes through
+$Q_a$ at cost at most $P$. Its doubled copy in Lemma~\ref{lem:handover}
+costs $2P$. Connecting the pieces of the main circuit adds at most
+$2m_0D$.
+\end{itemize}
+The sum is
 \begin{equation}\label{eq:boundary}
         (4m_0+44)D+(2m_0+5+4(3q+p))P .
 \end{equation}
@@ -1154,12 +1306,16 @@ and the appendices.
 \end{proof}
 
 \shortsec{Removing boundary costs}{Absorbing boundary costs by grouping}\label{sec:glue}
-We now prove Theorem~\ref{thm:table}. The interface idea is related
-to the recursive use of bounded interfaces in path TSP
-by Traub, Vygen and Zenklusen~\cite[Section~5]{tvz}. Here we control
-every colour suffix, track genuine crossing endpoints and allow service
-colours to change. We describe the version with a single family of
-nested cuts, including cuts crossed by no comparison edge.
+Proposition~\ref{prop:unit} gives the desired factor when the tree
+connecting the boundary is cheap. When it is expensive, we will find
+enough comparison edges that can be restored at their original prices.
+That saving pays for applying the construction recursively to smaller
+pieces. The use of bounded interfaces is related to the recursion for
+path TSP of Traub, Vygen and Zenklusen~\cite[Section~5]{tvz}.
+Here we preserve all suffix bounds together, use actual endpoints of
+crossing copies and allow services to change colour. The proof of
+Theorem~\ref{thm:table} uses one family of nested or disjoint shores,
+including shores crossed by no comparison edge.
 
 \subsection{Finite states and a substitution rule}
 Work in integer price units. Edge names are colour and ordered endpoint
@@ -1175,15 +1331,17 @@ can only decrease under trimming. It suffices to cover comparisons of
 at most $B_0$ copies, with colour prices in $[0,B_0L_0]$. Individual
 subcomparisons need no larger copy bound.
 
-For any fixed mark bound $K$ enumerate lists of at most $K$ marks.
-For each list keep the first trimmed legal row for each key consisting
-of its port parity bits, same-colour port connectivity matrix and entire
-integer price vector. Equivalently store all the suffix prices. These
-objects and their actual rows have polynomial total size for fixed
-$K,m_0$. A retained row with this key can replace the original row
-without increasing any suffix. Tests of validity include eligibility
-even for points that also serve as marks. An empty domain needs only the
-empty row. With no marks a nonempty domain cannot support a legal row.
+For a fixed mark bound $K$, enumerate lists of at most $K$ marks.
+For each list, compress the rows generated by the algorithm as
+follows. Trim them, test legality and keep the first legal row
+for each key. A key records the parity bits at the ports, the
+same-colour port connectivity matrix and the entire integer vector
+of colour prices (equivalently, all suffix prices). For fixed $K,m_0$
+there are polynomially many keys and we can store the actual graph
+of each retained row. Within a key, substitution preserves the
+same-colour port connections and all suffix prices. Test eligibility even at
+marked points. The empty domain needs just the empty row, and a
+nonempty domain with no marks admits no legal row.
 
 \begin{lemma}[Substitution]\label{lem:sub}
 Partition a region into disjoint parts. In each part retain the original
@@ -1237,13 +1395,14 @@ is computable without the comparison. One can enumerate all allowed
 terminal lists, interval events and component choices, including the
 whole region as a separate table index.
 
-\step{No crossing}
-If a positive shore has no crossing comparison edge, each side must
-contain a port. Otherwise a required point on a side without ports
-could not connect to one. Recurse on the two sides in the same round
-with mark bound $K-1$ and take the union. The two right sides of
-\eqref{eq:table} add for every suffix. The algorithm tries this for
-every candidate shore, without a test on unknown edges.
+\step{A shore with no crossing}
+Fix a positive-weight shore crossed by no comparison edge. Both
+sides then contain a port, since otherwise a required vertex could
+not connect to one. Recurse on each side in the same round with
+bound $K-1$ and unite the results. The two bounds in~\eqref{eq:table}
+add for every suffix. The algorithm tries this split for every
+candidate shore. Only the analysis needs to know which shores have
+no crossing.
 
 \step{Direct cases}
 In the remaining analysis every positive shore is crossed.
@@ -1264,13 +1423,13 @@ The algorithm tries the direct constructions for the enumerated
 marks, odd sets and budget vectors. It can discard any failed attempt.
 
 \subsection{Paying a separated copy once}
-Suppose $P>2\eps f$ with no zero crossing. Discard shores crossed by
-more than $q_0=4/\eps$ edge copies. By summing \eqref{eq:rent} over
-copies the discarded weight is at most $f/q_0$. The remaining shores
-have weight at least $\eps f/2$. Let $Z$ be the total price of
-comparison edge copies separated by any remaining shore, counting a
-copy only once. Every remaining shore is crossed. Applying
-\eqref{eq:rent} just to these copies yields $Z\ge\eps f/2$.
+Suppose $P>2\eps f$ and every positive-weight shore is crossed.
+For the analysis discard shores crossed by more than $q_0=4/\eps$
+copies. Sum~\eqref{eq:rent} over copies. The discarded weight is
+at most $f/q_0$, leaving weight at least $\eps f/2$. An edge can
+cross several of the remaining shores. Let $Z$ count its price only
+once per separated copy. Each remaining shore has a crossing, so
+\eqref{eq:rent} applied to just these copies gives $Z\ge\eps f/2$.
 
 Take the inclusion hierarchy of the remaining shores with the whole
 region at its top. At a node, take its maximal proper children and
@@ -1291,14 +1450,18 @@ be the part of $Z$ before $i$. The result costs at most
  &\le(\gamma-\eps/2)f-p_i
                          \quad\text{in suffix }i.\label{eq:induct}
 \end{align}
-This saving comes from actual copies restored to the same row.
+The restored copies before $i$ cancel from the calculation. The
+saving is therefore simultaneous in every suffix of this one row.
 
 \subsection{Computing the table without the hierarchy}
-There can be many possible hierarchies. For one region and mark
-bound $K$, form pages for all candidate shores and the region itself.
-Begin with all pages empty. Repeat the following sweep one more time
-than the number of points in the region, reading only the preceding
-sweep when using child pages.
+The hierarchy depends on the unknown comparison. We can still
+construct the rows by distinguishing two kinds of recursion.
+A \emph{round} improves the factor on residual sets. Within a round,
+a \emph{sweep} propagates rows from children to parents. For a region
+and mark bound $K$ prepare one initially empty page of rows for
+each candidate shore and for the whole region. Perform the following
+sweep one more time than the number of points in the region, reading
+child pages only from the preceding sweep.
 \begin{enumerate}
 \item For each page $T$, try lists of at most $K+1$ disjoint proper
 candidate subshores of $T$ and one previous-sweep row for each.
@@ -1338,109 +1501,123 @@ multiplicity.
 \end{proof}
 
 \shortsec{The complete algorithm}{The complete algorithm and its bit cost}\label{sec:end}
-The following description uses first-in-list tie breaking throughout,
-with input labels ordering all elementary lists. Enumeration limits
-and the stopping rules are part of the algorithm.
+We give the executable steps together to specify which choices
+require a search. Order elementary lists by input labels and break
+ties by the first entry. Use the enumeration limits and stopping
+rules below on every attempt.
 
-\step{Schedule}
-Compute midpoint data, reduce zero distances and register the
-expanded static fallback. Return directly in the trivial cases of
-Section~\ref{sec:clock}. Otherwise compute the grid and round travel
-prices up. For each root port guess of Section~\ref{sec:clock} run
-the table algorithm with $K=2m_0$ and the round count of
-Theorem~\ref{thm:table}. For each admissible root row read the
-Euler trails, take first eligible occurrences, expand and check a
-full permutation. For each such order and the fallback compute the
-original earliest starts by
+\step{Schedules and final selection}
+Compute the midpoint instance, merge zero distances and save the
+expanded static fallback. Handle the trivial cases as in
+Section~\ref{sec:clock}. Otherwise form the grid and round travel
+prices up. For every root port guess of Section~\ref{sec:clock},
+call the table algorithm with $K=2m_0$ and the round count in the
+proof of Theorem~\ref{thm:table}. For each admissible root row,
+follow its Euler trails, take first eligible occurrences and expand
+the order. Check that it is a full permutation.
+
+Evaluate all these permutations and the fallback on the original
+data. For each permutation, initialize $(t,u)$ once and apply the
+last two assignments below for each successive customer $v$.
 \[
  t\gets0,\quad u\gets o,\qquad
  t_v\gets\max\{t+d(u,v),r_v\},\qquad
  (t,u)\gets(t_v+s_v,v)
 \]
-in order. Return the order, its $t_v$ and the final record
-$(t+d(u,o),o)$ for the earliest return.
+Then compute the return time $t+d(u,o)$. Output the minimizing
+order, its $t_v$ and the final record $(t+d(u,o),o)$.
 
-\step{Table}
-Use the mark and cost ranges of Section~\ref{sec:glue}. Try empty,
-coarse and direct local rows, the same-round two-part splits, and
-when a previous round exists the bounded sweeps over candidate shores.
-Keep complete rows under the stated keys. All marks, including landing
-points of reinserted copies, are drawn from actual points.
+\step{Table construction}
+Use the marks and price ranges in Section~\ref{sec:glue}. Try the
+empty and coarse cases and the same-round two-part splits. If there
+is a previous round, also try the direct local construction and the
+bounded sweeps over candidate shores. Keep whole rows under the
+specified keys. All marks, including the landing points of restored
+copies, are actual points.
 
-\step{Local row}
-For each guessed price vector with positive total solve
-\eqref{eq:flow}, compute the static tour and try the short branch if
-applicable. Otherwise split the budgets, enumerate the outside phase
-cells and extend forests layer by layer in reverse. Select by
-\eqref{eq:row}. Compute the three quota walks in chronological order
-and cut only on eligible visits. Match once, insert the nonmain
-components and apply Lemmas~\ref{lem:roll} and~\ref{lem:handover} to
-the main component. Add the port graphs and check the row.
-A missing eligible root, infeasible LP, failed budget or failed
-legality test causes that attempt to be dropped. No test asks
-whether a comparison exists.
+\step{Local construction}
+For each guessed price vector with positive total solve~\eqref{eq:flow}
+and compute the static tour. Use the short-tour branch when applicable.
+In the long-tour case split the budgets, enumerate the outside phase
+cells and grow forests in reverse layer order. Select one row
+by~\eqref{eq:row}. Compute the three quota walks in chronological
+order and cut only at eligible visits. Match once. Insert the
+components away from the ports at their early roots and treat
+the main circuit as in Lemmas~\ref{lem:roll} and~\ref{lem:handover}.
+Add the port graphs and check the row. Drop an attempt if it lacks
+an eligible root, its LP is infeasible, a budget fails or the row
+fails a legality test. The existence of a comparison is never tested.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The preceding steps construct a list from the input. By
-Theorem~\ref{thm:table} the comparison in~\eqref{eq:cmp} has a
-replacement under its correct root guess. Its trails are joined,
-eligible, covering and closed. Equations~\eqref{eq:finish}
-and~\eqref{eq:rounding} prove~\eqref{eq:main}. Earliest execution
-checks the actual output of the minimization. If $\OPT=0$ it returns
-zero, and for $\OPT>0$ the factor is strictly below $2.087$.
+For the root guess supplied by the optimal order,
+Theorem~\ref{thm:table} gives a replacement for the comparison
+of~\eqref{eq:cmp}. Its trails join to a closed walk with an eligible
+occurrence of every customer. Equations~\eqref{eq:finish}
+and~\eqref{eq:rounding} give~\eqref{eq:main} for the corresponding
+order. Rescoring all full orders by earliest execution on the original
+data can only improve that return time. Thus the actual output has
+$A=0$ if $\OPT=0$ and $A<2.087\,\OPT$ if $\OPT>0$.
 
-Here are details of uniformity. Clearing a list of rational
-denominators takes a product with bit length at most their total bit
-length plus a constant. The grid indices are polynomial in $N$.
-Every stored table row uses integer prices and at most $B_0$ edges
-after trimming. None of the real-valued estimates is a price in that
-table. The table sweeps have fixed-dimensional keys. With a fixed
-number of rounds, even the largest call bounds for $K$ and the
-exponents of the list products are constants. The dependence on
-these constants makes this a theoretical polynomial-time result.
+\step{Enumeration and storage}
+A product clearing rational denominators has bit length at most the
+sum of their bit lengths plus a constant. The grid indices are
+polynomial in $N$. After trimming, each stored row has at most
+$B_0$ edges with integer prices. The real estimates used in the
+analysis never enter a table key. The sweeps use fixed-dimensional
+keys. Since the number of rounds is fixed, the largest mark bound
+and the exponents in the products of lists are constants. Their
+size makes the polynomial bound theoretical.
 
-Each local call starts with the integer metric and a bounded integer
-price guess. Exact rational LP with the displayed flow constraints
+\step{Local computation and output}
+A local call starts with the integer metric and a bounded integer
+price guess. Exact rational linear programming with the flow formulation
 or cut separation has polynomial bit complexity~\cite{gls}. The
 variables can be bounded as in Section~\ref{sec:glue} and
 Appendix~\ref{app:forest}. Minimum weight matching is polynomial in
 the binary edge weights, for example via the matching polytope and
-minimum odd-cut separation~\cite{ej,pr,gls}. All forest splitting is
-in rational batches. Phase boundaries are differences of visit
-positions and prescribed clock boundaries. The list of positions,
-number of cells, sizes of forest supports and numbers of intervals
-in the distance integrals are polynomial. Appendix~\ref{app:quota}
-bounds the bit length of every parametric search and walk. There are
-only three successive window calls. These bounds hold with deterministic
-caps on all attempts, including wrong guesses. Consecutive rational
-service times and their output have polynomial bit length as well.
-The program and its polynomial are independent of the input.
+minimum odd-cut separation~\cite{ej,pr,gls}. Forests split in
+rational batches. A phase boundary is a difference between a visit
+position and a prescribed clock boundary. There are polynomially
+many positions and cells, polynomially many rows in the forest
+supports and polynomially many intervals in the distance integrals.
+Appendix~\ref{app:quota} gives the bit bounds for the parameter
+search and walk construction. Only three window calls are made
+in succession.
+
+These polynomial bounds give deterministic limits on every attempt,
+including failed guesses. Computing successive rational service
+times and writing the schedule also take polynomial bit time.
+One fixed program and one polynomial suffice for all inputs.
 \end{proof}
 
 \step{Relation to the formal construction}
-The formal program can enumerate a common list for many mark guesses
-and decode extra lists of actual entrances. It checks complete
-permutations before scoring them. The sweeps can include extra
-combinations and then filter by the whole region. Fixed-size arrays
-may keep positions outside the current domain by projecting them onto
-a real port, with zero-cost links there. Such positions create no
-independent service or free movement. The recovery LP can likewise
-project off-circuit positions to a last-colour port. It closes comparison trails with accounting
-arcs between qualified ports and charges unqualified heads. Reversing
-the trails in our symmetric metric gives exactly the unqualified-tail
-charge of Lemma~\ref{lem:roll}. The accounting arcs are never free
-physical legs. Appendix~\ref{app:forest} explains the priced arcs. These choices preserve
-the comparison and actual output requirements. They need not give
-the same intermediate lists or break ties the same way as an
-implementation of the exposition.
+The formal program can share a list among mark guesses, try extra
+entrance lists and filter additional sweep combinations on the whole
+region. It scores only complete permutations. In fixed-size arrays
+it may project positions outside the current domain onto a real
+port with zero-cost links there. Such positions supply neither a
+new service nor any physical displacement.
 
+The recovery LP may likewise project off-circuit positions to a
+last-colour port. It closes comparison trails by accounting arcs
+between qualified ports and charges arcs with unqualified heads.
+Reversing the trails in a symmetric metric gives exactly the charge
+on unqualified tails in Lemma~\ref{lem:roll}. Appendix~\ref{app:forest}
+explains why only priced arcs are used for physical movement. These
+choices preserve the comparison and output requirements even when
+intermediate lists or tie decisions differ.
+
+\addtocontents{toc}{\protect\newpage}
 \appendix
 
 \shortsec{Forest extension and recovery}{Extending old forests and recovering missed points}\label{app:forest}
-A rooted packing theorem such as Post and Swamy~\cite[Theorem~3.1]{ps}
-motivates the use of fractional reachability. Here the input includes a
-distribution of \emph{old} forests. Its previous decisions must survive
-every layer. We prove the needed extension and then use it for recovery.
+The backward construction in Section~\ref{sec:windows} must keep
+the edges and layer labels it has already chosen. A rooted packing
+theorem such as Post and Swamy~\cite[Theorem~3.1]{ps} motivates the
+use of fractional reachability. Here we start with a distribution
+of old forests. We first split capacities, then undo the splits
+while extending those forests. The same extension will convert the
+path comparison in Lemma~\ref{lem:roll} into a recovery procedure.
 
 \subsection{Eliminating one vertex from a balanced capacity}
 Let $z$ be nonnegative rational directed capacities with equal incoming
@@ -1457,10 +1634,11 @@ all remaining requirements. Loops may be discarded. A polynomial
 number of rational batches suffices.
 \end{lemma}
 \begin{proof}
-Use a common integer scale temporarily. Fix a positive $a\to v$.
-A unit split can only decrease cuts with $a,b$ on the same side away
-from $v$. If it fails, there is a tight such shore containing $a,b$.
-Tight shores containing $a$ and missing $v$ are closed under union.
+Temporarily use a common integer scale and fix a positive arc
+$a\to v$. A unit split with $v\to b$ can decrease only cuts with
+$a,b$ on the same side away from $v$. If the split fails, a tight
+shore containing $a,b$ and missing $v$ blocks it. We show that
+tight shores containing $a$ and missing $v$ are closed under union.
 For two such shores $S,T$, the cut function is submodular and
 \[
  d_z(S)+d_z(T)>d_z(S\setminus T)+d_z(T\setminus S),
@@ -1488,13 +1666,15 @@ $d_z(U\cup\{v\})<d_z(U)$, counting outgoing arcs, while the
 requirement stays the same. This contradicts tightness. Balance
 now allows splitting until $v$ is isolated.
 
-For a fixed ordered pair $(a,b)$ take the largest safe batch. It is
-the minimum of the two incident capacities and the slacks of all
-cuts separating $v$ from both $a,b$. To compute the latter minimum,
-enumerate a demand vertex and both ways it and $o$ can lie on
-opposite sides. Contract each set of fixed same-side vertices, discard
-conflicting constraints and compute the minimum cut value and subtract the demand.
-Taking the minimum works because the cut requirement is a maximum.
+\step{Batch size}
+For a fixed ordered pair $(a,b)$ take the largest safe batch.
+Its size is the minimum of the two incident capacities and all cut
+slacks separating $v$ from both $a,b$. To minimize the slack, enumerate
+a demand vertex and both ways it and $o$ can be placed on opposite
+sides. Discard conflicting specifications. Contract vertices fixed to
+each side, compute the minimum cut value and subtract the demand.
+Minimizing over the choices works because the cut requirement is
+itself a maximum.
 Each positive batch exhausts an incident arc or creates a tight cut
 blocking the pair. No split increases any cut or introduces a new
 neighbour of $v$. Hence each pair needs at most one maximal batch
@@ -1521,15 +1701,17 @@ in the number of rows is bounded by a polynomial in the number of
 vertices, and the algorithm runs in polynomial bit time.
 \end{lemma}
 \begin{proof}
-Choose one common source $o$. Adding unit capacity in both directions
-between common sources supplies the single-source cut conditions.
-No such arc can be a new discovery. Eliminate nonsource vertices in
-nondecreasing order of $h_v$, releasing only the current vertex's
-demand $\pos{h_v-a_v}$ and applying Lemma~\ref{lem:split}. This
-changes the capacity network only. Leave all old records untouched.
+Choose a common source $o$. Add unit capacity in both directions
+between common sources to meet the single-source cut conditions.
+Neither direction can discover a new vertex. Eliminate the nonsource
+vertices in nondecreasing order of $h_v$. At each elimination release
+only the current demand $\pos{h_v-a_v}$ and apply Lemma~\ref{lem:split}.
+This operation changes the capacity network and leaves the old
+records intact.
 
-Restore vertices in reverse order. Maintain auxiliary forests of
-new discoveries from the originally reached vertices. To undo a
+\step{Restore in reverse order}
+Maintain auxiliary forests of new discoveries from the originally
+reached vertices. To undo a
 split of amount $\theta$ into $a\to b$, leave as much use of $a\to b$
 as possible on its pre-split capacity. Reassign the excess, at most
 $\theta$, to the two original arcs via the restored vertex. Take
@@ -1540,15 +1722,18 @@ from \emph{all} originally reached vertices in each row. This loses no
 reachability and only reduces use. It also handles the case where
 the restored vertex was already reached in an old record.
 
-Let $\pi_v$ be coverage just after restoring $v$. Incoming use for
-new discoveries of $v$ is exactly $\pi_v-a_v$. If $\pi_v<h_v$, the
-singleton cut before elimination leaves unused entering capacity at
-least $h_v-\pi_v$. Any available tail $u$ is the source or already
-restored, with coverage at least $h_u\ge h_v$. Hence rows containing
-$u$ and missing $v$ have weight at least $h_v-\pi_v$. Use the arc
-on such rows up to the smaller of its spare capacity and the current
-deficit. Append $v$ as a leaf. Repeat with the updated coverage to
-reach the target. This requires no independence of the two events.
+\step{Completing the coverage}
+Write $\pi_v$ for the coverage just after restoring $v$. The incoming
+use for new discoveries of $v$ is $\pi_v-a_v$. If $\pi_v<h_v$,
+the singleton cut before elimination therefore leaves at least
+$h_v-\pi_v$ of unused entering capacity. The restoration order is
+important here. Every available tail $u$ is the source or has already
+been restored, so its coverage is at least $h_u\ge h_v$. Even if
+every row reaching $v$ also reaches $u$, the rows reaching $u$ but
+missing $v$ have weight at least $h_v-\pi_v$. On those rows append
+$v$ as a leaf up to the smaller of the arc's spare capacity and the
+current deficit. Repeat with the updated coverage until the target
+is met. No independence assumption enters this step.
 
 Each restored batch and each top-up on an incoming arc splits at
 most one boundary row. The additive support bound follows, and all
@@ -1574,8 +1759,9 @@ and itself. Its cost is at most the total price of any witness family.
 \begin{proof}
 Use the distinct qualification levels in increasing order. Demands
 can be rounded to the first sufficient level. One may break tied
-levels into consecutive ranks, placing a demand at the first
-sufficient rank. This keeps every qualifying witness available. In the scheduling
+levels into consecutive ranks, keeping $r$ highest and placing a
+demand at the first sufficient rank. This keeps every qualifying
+witness available. In the scheduling
 application one may equivalently keep all active colours with their
 available roots. Write $A_i=\{v:\alpha_v\ge i\}$. For $v\ne r$ choose
 nonnegative variables $y^i_v$ summing to one, supported on $i\ge b_v$.
@@ -1584,15 +1770,18 @@ In each layer take a nonnegative directed circulation $z^i$, requiring
  z^i(\cut^-(S))\ge y^i_v\quad(v\in S,\ r\notin S),\qquad
         \sum_i\sum_{uv:\,v\notin A_i} c_{uv}z^i_{uv}\le B .
 \]
-The second condition is one common budget. Balanced flow makes the
-first condition an undirected crossing test with right side $2y_v^i$.
+There is just one budget across the layers. By balance the entering
+cut test is equivalent to an undirected crossing test with right
+side $2y_v^i$. The budget charges an arc precisely when its head
+does not belong to $A_i$.
 
-A witness pays this LP. Assign vertices to witnessing walks and
-put each walk in its start's qualification layer. Join $r$ to the
-start, close the walk to its start, and return from the start to $r$.
-All added arcs enter $A_i$ and have zero charge. The resulting
-circulations give the assignments and cuts. In particular the reversed
-pieces in Lemma~\ref{lem:roll} may simply use their original active
+\step{From witnesses to a feasible point}
+Assign each vertex to a witnessing walk. Put the walk in the layer
+of its start's qualification. Join $r$ to the start, close the walk
+back to its start and return from there to $r$. The added arcs all
+enter $A_i$ and incur zero charge. The resulting circulations give
+the required assignments and cuts. In Lemma~\ref{lem:roll} the
+reversed pieces may simply use their original active
 colour. To bound variables for arbitrary walk families, keep at most
 one witnessing walk per required vertex, retaining shared walks only
 once. Order its assigned occurrences and remove cycles \emph{between}
@@ -1601,8 +1790,9 @@ after its last assigned occurrence. Each segment can be simple and
 the total number of arcs, including closures, is polynomial. This
 uses no metric shortcut for directed prices.
 
-Given any feasible point, go from high levels to low. Before extending
-at $i$, include all absent vertices of $A_i$ as available roots.
+\step{From the LP to a physical forest}
+Process the levels from high to low. Before extending at $i$, include
+all absent vertices of $A_i$ as available roots.
 Apply Lemma~\ref{lem:extension} with common source $r$ and coverage
 targets $\sum_{j\ge i} y_v^j$ for $v\ne r$. The old coverage makes
 the remaining demand at most $y_v^i$. An added arc never enters
@@ -1623,12 +1813,15 @@ exact optimizer for the eligible forest problem.
 \end{proof}
 
 \shortsec{A walk that meets a quota}{From fractional root cuts to a single closed walk}\label{app:quota}
-We prove Theorem~\ref{thm:quota}. The parameter search and pruning
-are related to Garg's primal-dual algorithm for $k$-MST~\cite{garg}
-and the analysis of Breen et al.~\cite[Sections~3, 5--7]{breen}.
-We require a rooted, weighted guarantee against fractional cuts.
-The point of the argument is to price the union of two pruned trees
-and then walk only a suitable part of the additional edges.
+We prove Theorem~\ref{thm:quota}. The difficulty is that a fractional
+combination of two trees can meet the quota without specifying a
+single affordable walk. We will grow and prune two trees on opposite
+sides of the quota. A common limiting history bounds the price of
+their \emph{union}. This lets us keep the smaller-reward tree and
+traverse only part of the extra edges. The parameter search and
+pruning are related to Garg's primal-dual algorithm for
+$k$-MST~\cite{garg} and the analysis of Breen et al.~\cite[Sections~3, 5--7]{breen}. Here the quota is weighted and the
+comparison is with fractional root cuts.
 
 Write $o$ for the root, $n$ for the number of vertices and
 $p(S)=\sum_{v\in S}\pi_v$. For a graph or walk use its distinct
@@ -1659,14 +1852,17 @@ the parts. A merged nonroot balance is the sum of the two remaining
 balances. For ordinary parameters used by the algorithm no edge event
 ties with another event. Simultaneous expirations are allowed.
 
-At each step the candidate delays are the positive active nonroot
-balances and the remaining edge prices divided by their positive load
-rates, one or two. Until connected an edge out of the root part can
-grow. There are at most $n-1$ mergers and $2n-1$ expirations, counting
-each part created. The purchased edges form a tree and stay tight.
-Every load is at most its price. Write $Z_o=\sum_{C\ni o}z_C$ and
-$Z=\sum_{C\not\ni o}z_C$. A vertex outside the root part just before the
-last merger has its edge to $o$ loaded by all root growth, so $Z_o\le D'$.
+For each active nonroot part the candidate delay is its balance.
+For each edge with positive load rate it is the remaining price
+divided by that rate, either one or two. Until the parts are
+connected, an edge leaving the root part can grow. There are at
+most $n-1$ mergers and $2n-1$ expirations, counting every part
+created. Purchased edges form a tree and stay tight. No load exceeds
+its price.
+
+Write $Z_o=\sum_{C\ni o}z_C$ and $Z=\sum_{C\not\ni o}z_C$.
+Choose a vertex outside the root part just before the last merger.
+Its edge to $o$ has received all the root growth. Hence $Z_o\le D'$.
 
 For any $S$ missing $o$,
 \begin{equation}\label{eq:sat}
@@ -1680,10 +1876,13 @@ sets are saturated. The cut assumption of Theorem~\ref{thm:quota} gives
 \begin{equation}\label{eq:dual}
                     Z\le c'(x)/2+\lambda(p(V)-Q).
 \end{equation}
-To see this, multiply each nonroot growth by $\max_{v\in U}y_v$
-and bound the sum by $c'(x)/2$ using the edge loads. For the
-complementary weights integrate~\eqref{eq:sat} over the sets
-$\{v\ne o:y_v\le t\}$ for $0\le t\le1$.
+Indeed, weight $z_U$ first by $\max_{v\in U}y_v$. The root cut
+for $U$ has at least twice this maximum in capacity. Summing over
+$U$ and using the edge loads bounds this part by $c'(x)/2$.
+For the complementary weight integrate~\eqref{eq:sat} on
+$\{v\ne o:y_v\le t\}$ for $0\le t\le1$. A set $U$ contributes for
+a length $1-\max_{v\in U}y_v$, and the integrated right side is
+$\lambda(p(V)-Q)$.
 
 \step{Pruning}
 Repeatedly choose the first recorded sleeping part that meets the
@@ -1697,6 +1896,10 @@ partition a sleeping part still touched by $A$ has at least two
 edges leaving it in $A$, since the root lies outside.
 
 \subsection{Ordinary samples and short comparisons}\label{app:short}
+We need two ordinary runs whose pruning decisions bracket the quota
+and persist up to a common critical parameter. We separate the edge
+prices first and then choose samples that avoid every nontrivial tie.
+
 Use the complete graph with fixed edge names. Ordered pairs can name
 parallel undirected copies, and loops have zero crossing rate.
 Write $m'$ for the number of names, let $L$ be a common denominator of
@@ -1753,23 +1956,26 @@ leaves the root. At $\lambda_J>2nD$ no positive-reward part can
 sleep, since total growth is at most $nZ_o\le nD'$ and positive
 rewards are at least one. The pruned tree retains all positive rewards.
 
-Bisect the index range, retaining a left sample below quota and a
-right sample at or above quota. No monotonicity is needed. Stop
-with two consecutive indices. Since $1/M'<1/F^2$, at most one rational
-of denominator at most $F$ lies between them. There must be one,
-$\lambda_*$, because the first different decision uses the same
-affine test on both sides. On each open side of $\lambda_*$ the
-corresponding sample's entire decision record persists by induction.
-If an optional comparison is made even for the root balance, it obeys
-the same height bound. All numbers used in the search have polynomial
-bit length, as do the number of bisections and the cost of each run.
+Bisect the index range. At each step keep a left sample below
+quota and a right sample at or above it. This invariant needs no
+monotonicity. Stop at consecutive indices. Their spacing $1/M'<1/F^2$
+leaves room for at most one rational of denominator at most $F$.
+There must be one. The first decision on which the two runs differ
+uses the same affine test on both sides, so its zero lies between
+the samples. Call that zero $\lambda_*$. On each open side of
+$\lambda_*$ the corresponding sample's entire record persists by
+induction. Even an optional root-balance comparison obeys the same
+height bound. All numbers have polynomial bit length. The number
+of bisections and the cost of each run are polynomial.
 
 \subsection{The common growth history}\label{app:agreement}
 Let $T^-,T^+$ be the purchased trees at the low and high samples
-and $A^-,A^+$ their actual prunings. Approach $\lambda_*$ within
-the two open sides. With fixed decisions every delay has a limit.
-Zero-duration events can change the partitions and sleeping records
-but contribute no growth.
+and $A^-,A^+$ their actual prunings. Approach $\lambda_*$ from
+the two open sides. Each delay has a limit because the decisions
+are fixed on its side. Events whose durations tend to zero can
+change the partition or the sleeping records, but contribute no
+growth. We need to know how far the two runs can diverge between
+these events.
 
 \begin{lemma}\label{lem:sync}
 The two limits have the same positive-duration intervals and active
@@ -1781,22 +1987,24 @@ and the two partitions differ by splitting a sleeping part into two
 sleeping parts.
 \end{lemma}
 \begin{proof}
-Up to a tie involving an edge, equal limiting states evolve by the
-same rates. Coincident expirations alone commute. A zero balance
-stops growth and cannot create a new tight edge with positive slack.
-We analyze the first simultaneous events involving a newly tight edge
-in a common state. An event comparison between two edge delays
-contains the two corresponding unused price coordinates. A comparison
-between an edge delay and an expiration contains just that new
-coordinate. The proportionality just proved excludes three new edges
-or two new edges together with an expiration. A nontrivial relation
-from this first conflict uses only previously bought edges and the
-edge or edges in the conflict. No later simultaneous event involving
-a fresh edge and a different event can create another relation with
-that fresh price coordinate. In applying this observation the delay
-to a tied event can be written using its other contender. This keeps
-the fresh coordinate absent from the elapsed time. We spell out the
-possible outstanding tight edge below.
+Until an edge ties with another event, equal limiting states evolve
+at the same rates. Coincident expirations commute. Reaching zero
+balance stops growth and cannot make an edge of positive slack tight.
+Consider the first simultaneous events involving a newly tight edge
+in a common state. Comparing two edge delays introduces both unused
+price coordinates. Comparing an edge delay with an expiration
+introduces only the edge's coordinate. By the proportionality proved
+in Section~\ref{app:short}, three new edges cannot tie, nor can two
+new edges tie with an expiration.
+
+The first conflict gives a nontrivial relation involving only prices
+of previously purchased edges and of the edge or edges in that
+conflict. A later tie between a fresh edge and a different event
+would give a relation with a fresh price coordinate, again violating
+proportionality. Here we express the delay to a tie using the other
+contender, so that the fresh coordinate is absent from the elapsed
+time. We must still account for an edge that was already tight at
+the first conflict.
 
 \step{Two edges}
 Both newly tight edges touch an active part and there is no expiration.
@@ -1845,10 +2053,10 @@ For each $B\in\{A^-,H_*\}$ we claim
 \begin{equation}\label{eq:prune}
  c'(B)\le 2\left[Z+Z_o-\lambda_*(p(V)-p(B))\right].
 \end{equation}
-For $A^-$ the omitted vertices are saturated. For $H_*$ they are
-the intersection of the two omitted sets, hence also saturated.
-We verify the degree bound that allows charging the same $z$ to
-the union.
+The vertices omitted by $A^-$ form a saturated set. Those omitted
+by $H_*$ form the intersection of two saturated sets and are also
+saturated. To charge the union to the same growth $z$, we need a
+bound on the sum of the degrees of active parts in each interval.
 
 For a positive interval contract the current parts touched by the
 pruned low tree. The quotient is a tree, and each touched sleeping
@@ -1869,12 +2077,14 @@ have degree at least two. Each exceptional piece touched has at
 least one edge out, since the root is elsewhere. The two units of
 slack in the tree degree sum pay for these exceptions.
 \end{itemize}
-Again active degree totals at most twice the number of touched active
-parts. Multiply by the interval duration and sum. Each edge is paid
-exactly its tight load. Growth on untouched parts is exactly the
-growth of sets contained in the omitted vertices, whose total is
-$\lambda_*(p(V)-p(B))$. This proves~\eqref{eq:prune}. Separate bounds
-on the two pruned trees alone would not provide this conclusion.
+Thus in both cases the active degree sum is at most twice the
+number of touched active parts. Multiply by the interval duration
+and sum. On the degree side every edge receives its tight load.
+Growth on untouched parts is exactly the growth of sets contained
+in the omitted vertices. By saturation this amounts to
+$\lambda_*(p(V)-p(B))$. Subtract it from $Z+Z_o$ before multiplying
+by two to obtain~\eqref{eq:prune}. This is where we need the bound
+for the union itself.
 
 \subsection{A physical interpolation}\label{app:interpolation}
 Since $p(A^-)<Q\le p(H_*)$, set
@@ -1888,13 +2098,15 @@ The result is
  (1-\theta)c'(A^-)+\theta c'(H_*)\le c'(x)+2D'\le c(x)+5D .
 \end{equation}
 
-Double $A^-$ for the base trip. Double all extra edges
-$H_*\setminus A^-$ separately. Each nontrivial component of the latter
-meets the base because $H_*$ is connected. Traverse it as a closed
-block from one of its actual attachments. Concatenate the blocks
-on a sampling circle of length $\ell=2(c(H_*)-c(A^-))$, marking
-one occurrence of each new vertex. The circle is only a list of
-lengths. Its junctions are not free travel between different sites.
+We now realize the interpolation in the original metric $c$.
+Double $A^-$ for the base trip. Separately double the extra edges
+$H_*\setminus A^-$. Every nontrivial component of these extra
+edges meets the base, since $H_*$ is connected. Traverse each as a
+closed block from an actual attachment. List the blocks consecutively
+on a sampling circle of length $\ell=2(c(H_*)-c(A^-))$, marking one
+occurrence of each new vertex. Adjacency on the circle specifies
+which lengths to sample. Travel between attachments still takes
+place on the base trip.
 
 Take a circular interval of length $\theta\ell$ as in
 Figure~\ref{fig:walk}. Each marked occurrence
@@ -1946,15 +2158,19 @@ By~\eqref{eq:blend} the travel cost is at most
  \le 2\big((1-\theta)c'(A^-)+\theta c'(H_*)\big)+4D
  \le 2c(x)+14D .
 \]
-The search uses ordinary rational growths, deterministic pruning,
-Euler walks and a polynomial list of intervals. The common limiting history is used only for analysis.
-The two sampled trees determine an actual walk. Section~\ref{app:short} gives the bit bounds.
+The algorithm uses ordinary rational growths, deterministic pruning,
+Euler walks and a polynomial list of intervals. The two sampled trees
+suffice to construct the walk. The common limiting history enters
+only the proof. Section~\ref{app:short} gives the bit bounds.
 \end{proof}
 
 \shortsec{Exact price certificate}{An exact certificate on the whole cube}\label{app:table}
-We prove Lemma~\ref{lem:price}. Table~\ref{tab:prices} is data for
-the proof. Finding these prices is unnecessary for running the schedule
-algorithm. All entries below use their displayed signs.
+We prove Lemma~\ref{lem:price}. The two inequalities require
+different checks. For~\eqref{eq:cols} we check a quadratic on each
+triangle. For~\eqref{eq:joint} we check pairs of grid triples and
+then control the loss from rounding six coordinates together.
+Table~\ref{tab:prices} gives signed data for this proof. The schedule
+algorithm has no need to find these prices.
 
 \begin{table}[p]
 \centering
@@ -2008,6 +2224,7 @@ $k$ & $E_0$ & $L_0$ & $E_1$ & $L_1$ & $E_2$ & $L_2$\\
 \end{aligned}
 \]
 \end{table}
+\clearpage
 
 \subsection{Two finite checks}\label{sec:integer}
 For \eqref{eq:cols} nonpositivity follows from the knots.
@@ -2018,15 +2235,18 @@ at most two. Evaluate its three vertex values and, on each edge $uv$,
 \[
                  4s((u+v)/2)-s(u)-s(v).
 \]
-These are exactly the coefficients of the square and mixed monomials
-in the homogeneous barycentric expansion of $s$. With the common
-multiplier $30\cdot10^{10}$ the minimum of the $32400$ coefficients
-over the three column pairs is $1491$. Nonnegativity throughout follows.
+The vertex values are the coefficients of the squares in the
+homogeneous barycentric expansion of $s$. The three edge expressions
+are the mixed coefficients. With common multiplier $30\cdot10^{10}$
+the minimum of all $32400$ coefficients over the three column pairs
+is $1491$. Since all barycentric coordinates are nonnegative, this
+proves the inequality throughout each triangle.
 
-For \eqref{eq:joint} first omit $\eta$ and restrict all six
-coordinates to the grid. Here are full loop bounds and an integer
-test. Write $G_0=1200$, $P_0=6000^3$. A prime on a table value
-or discount means multiplication by $10^{10}$. For each of the
+\step{Ordered pairs of triples}
+For~\eqref{eq:joint} omit $\eta$ for now and restrict all six
+coordinates to the grid. Write $G_0=1200$, $P_0=6000^3$. A prime
+on a table value or discount means multiplication by $10^{10}$.
+For each of the
 $5456$ triples $0\le x_0\le x_1\le x_2\le30$ of integers put
 $X=x/30$. Compute $a_k(x)=P_0 R_k(X)$ by multiplying three
 integers. Start with $6000-72x_0,6000-72x_1,6000-72x_2-5x_0$
@@ -2045,27 +2265,29 @@ For $f'=7594370000$, and also $f'=7285780000$ when $i=0$, verify
 \begin{equation}\label{eq:grid}
  G_0P_0\big(2r'_i+D'_i(X)+D'_i(Y)\big)-f'N\ge0 .
 \end{equation}
-Using both factors in band zero takes their maximum and so covers
-the sign choice in~\eqref{eq:disc}. There are
-$5456^2(2+4+9+16)=922806016$ comparisons. The minimum numerator
-in~\eqref{eq:grid} is $20443015403827200000$, with common denominator
-$2G_0P_0\cdot10^{10}$. These are finite exhaustive inequalities.
-The accompanying integer checker reads this source table. The Lean
-proof checks the inequalities independently with natural-number
-arithmetic and proved bounds on packed columns.
+In band zero test both factors. Taking the larger product then
+implements the sign choice of~\eqref{eq:disc}. The comparison count is
+$5456^2(2+4+9+16)=922806016$. The minimum numerator
+in~\eqref{eq:grid} is $20443015403827200000$ with common denominator
+$2G_0P_0\cdot10^{10}$. The accompanying integer checker reads
+the signed table from the source. The Lean proof checks the finite
+inequalities independently using natural-number arithmetic and
+proved bounds on packed columns.
 
 \subsection{Why the grid suffices}
-Take any ordered-coordinate triples $X,Y$. Use one uniform
-$Z\in[0,1)$ and round all six coordinates by
-$\widehat x=\lfloor mx+Z\rfloor/m$. This preserves their order and
-each coordinate's expectation. Interpolation makes the expectation
-of the right side without $\eta$ exact.
+For arbitrary nondecreasing triples $X,Y$, take a single uniform
+$Z\in[0,1)$ and round every coordinate by
+$\widehat x=\lfloor mx+Z\rfloor/m$. This preserves order, including
+ties, and makes each rounded coordinate unbiased. Linear interpolation
+therefore gives exactly the original right side of~\eqref{eq:joint}
+without $\eta$ in expectation. We need a lower bound on the expected
+left side.
 
-At the continuous point fix a maximizing branch in~\eqref{eq:pair},
-including $k,l$, the endpoint supplying each $\kappa_j$ and each
-choice in a late-window maximum. Write $S_X$ for the sum of $gX_j$
+Fix a maximizing branch of~\eqref{eq:pair} at the continuous point.
+Keep $k,l$, the endpoint supplying each $\kappa_j$ and the choice
+in each late-window maximum. Write $S_X$ for the sum of $gX_j$
 over late windows assigned to $X$ with $k\le j$, and define $S_Y$
-likewise. Its value is
+likewise. The fixed branch has value
 \begin{equation}\label{eq:branch}
  C_e-1+\tfrac12\left[
  R_k(X)(1+B-C_e+2S_X)+R_l(Y)(1+B-C_e+2S_Y)\right].
@@ -2090,16 +2312,20 @@ coefficient two. The absolute covariance of two bounded variables
 is at most a quarter of the product of their ranges by the variance
 bound and Cauchy--Schwarz. Including the half in~\eqref{eq:branch},
 the possible loss is at most $(3g)(3q+p)/(4m^2)$.
-Multiplication by a discount at most $f_+$ gives $\eta$. Taking
-expectations in the grid inequality proves~\eqref{eq:joint} and
-completes Lemma~\ref{lem:price}.
+The discount is at most $f_+$, so the expected discounted branch
+can fall below its continuous value by at most $\eta$. The rounded
+maximum dominates that branch. Taking expectations in the grid
+inequality now gives~\eqref{eq:joint}, completing
+Lemma~\ref{lem:price}.
 
 \shortsec{Two variants}{Two separately justified variants}\label{app:variants}
 
 \subsection{Locating the critical comparison directly}\label{app:affine}
-This alternative to index bisection in Section~\ref{app:short} also
-returns the critical rational. It is a standalone search for the
-one-window theorem. The main schedule may simply use index bisection.
+In Section~\ref{app:short} we halve the interval of sample indices.
+For the standalone one-window theorem we can instead lengthen the
+common prefix of two decision records. This alternative also returns
+the critical rational. The main schedule can continue to use index
+bisection.
 
 Record the balance sign tests at each growth step and then the
 pairwise tests in a sequential minimum over event delays. Record the
@@ -2135,21 +2361,23 @@ samples. Their decisions persist on the respective open sides.
 Durations can still vary with the parameter. Lemma~\ref{lem:sync}
 and the union proof apply at this precise root.
 
-There are at most $T_0=(3n+1)(n^2+2n)$ tests per ordinary run.
-The search uses at most $2+2(T_0+1)$ ordinary evaluations, counting
-the two initial calls. Locating indices using a scalar test performs
-no additional growths. Reconstructing the two final trees can cost
-two more calls. These evaluation counts are separate from the total
-polynomial bit bound. The denominator bound $F$ concerns internal
-critical values, whereas the ordinary samples have denominator
-$(M')^2$. In the zero-quota or zero-metric cases the direct walk
-branches apply and no straddling certificate is required.
+Each ordinary run has at most $T_0=(3n+1)(n^2+2n)$ tests.
+Each continuing step lengthens the common prefix, and locating
+indices by a scalar test costs no ordinary growths. Including the
+initial pair, the search uses at most $2+2(T_0+1)$ ordinary
+evaluations. Reconstructing the final trees can cost two more
+calls. These counts concern evaluations in the search. The total
+bit bound is polynomial. The denominator bound $F$ applies to
+internal critical values, while the ordinary samples have denominator
+$(M')^2$. With zero quota or zero metric use the direct walk branches.
+Neither requires a straddling certificate.
 
 \subsection{Charging the descendants of the same row}\label{app:desc}
-There is a second complete schedule algorithm with the guarantee of
-Theorem~\ref{thm:main}. It uses the ordinary quota search and changes
-the choice of row and the last recovery. We give its justification
-since the final forest need not be built afresh.
+The main algorithm constructs a new forest to recover missed
+customers. A second complete algorithm can also reuse parts of
+the forest that earned the deletion rewards. It retains the ordinary
+quota search and the guarantee of Theorem~\ref{thm:main}, but changes
+the choice of forest row and compares two recovery plans.
 
 Write $\widehat b_w$ for the first active colour qualifying for $w$.
 In the original forest $F$, for $e=u\to v$ put
@@ -2171,10 +2399,12 @@ on the layer widths $x_\ell$ give, for $z=1-a$,
                            \le z^2 .
 \end{equation}
 
+\step{Pricing both uses of a row}
 Let $B_*=1.4043805$. Minimize $\mathcal P(F)+N(F)/B_*$ over the same
-whole rows. Carry out the three walks and matching on this chosen
-row as before. Equations~\eqref{eq:gain}, \eqref{eq:save} and
-\eqref{eq:desc} then give
+whole rows. Carry out the three walks and the matching on this
+chosen row. Since the minimum of the sum is at most its average
+over the same rows, the averaging argument of~\eqref{eq:gain},
+together with~\eqref{eq:save} and~\eqref{eq:desc}, gives
 \begin{equation}\label{eq:variant}
              H+N(F)/B_*\le B_*+P+z^2/B_* .
 \end{equation}
@@ -2203,46 +2433,52 @@ the average added cost excluding the extra port tree is at most
  \frac{2}{G-e_0}\sum_e c_e\pos{d_e-a-e_0}
        \le\frac{1-e_0/z}{G-e_0}N(F)\le\frac{N(F)}G .
 \]
-Compare the cheapest such cell with the ordinary recovery, using
-the full charge for each plan, including $2P$ on the reuse plan.
-For $G\le B_*$ use monotonicity of $Q_a$ and the ordinary bound.
-For $G>B_*$ use $N(F)/G\le N(F)/B_*$ and~\eqref{eq:variant}.
-The price including elapsed work is at most
-$a+B_*+z^2/B_*+5P$ before the other connections.
-In the two nonrotation cases use $1+L<2-a$ or
-$a+G$ with~\eqref{eq:variant}. The extra $2P$ fits in
-\eqref{eq:unit}, so the very same grouping proof applies.
-The algorithm compares two realizable plans. Savings chosen edge by
-edge from different rotations would not justify the bound.
+\step{Comparing complete plans}
+Compare the cheapest such cell with ordinary recovery. Include the
+full price of each plan, in particular $2P$ for the extra port tree
+in the reuse plan. For $G\le B_*$ use monotonicity of $Q_a$ and
+the ordinary bound. For $G>B_*$ use $N(F)/G\le N(F)/B_*$ and
+\eqref{eq:variant}. Including elapsed work, the price is at most
+$a+B_*+z^2/B_*+5P$ before the other connections. In the two
+nonrotation cases use $1+L<2-a$ or $a+G$ with~\eqref{eq:variant}.
+The extra $2P$ fits in~\eqref{eq:unit}, so the same grouping proof
+applies. The comparison chooses one realizable plan. Choosing
+savings edge by edge across rotations would lose this property.
 
+\clearpage
 \markright{Scope and sources}
 \phantomsection
 \addcontentsline{toc}{section}{Scope of verification and credits}
 \section*{Scope of verification and credits}
 
-\step{What is checked}
-In the namespace \texttt{Offline2087}, the declarations
-\texttt{three\_windows} and \texttt{descendant\_variant}
-prove \texttt{Delivers} for two fixed algorithms. They appear in
-\path{Candidate/Offline2087/Final.lean}. The statement connects
-a bit machine, decoded service starts, nonpreemptive execution,
-depot return, the attained optimum and comparison with arbitrary
-feasible real times. Both algorithms satisfy the exact fraction
-in~\eqref{eq:main}. The standalone affine search and its walk have
-separate declarations. Neither online competitive comparison is an
-assumption of these proofs.
+\step{Formal statements}
+The \firstedition{formal/Candidate/Offline2087/Final.lean}{formal statement}
+\texttt{Delivers} in the namespace \texttt{Offline2087} connects a
+bit machine to the decoded service starts, nonpreemptive execution,
+depot return, attained optimum and comparison with arbitrary feasible
+real times. The declarations \texttt{three\_windows} and
+\texttt{descendant\_variant} in
+\path{Candidate/Offline2087/Final.lean} prove this statement for
+two fixed algorithms, both with the fraction in~\eqref{eq:main}.
+The standalone affine search and its walk have separate declarations.
+Neither online competitive comparison is an assumption of these proofs.
 
-The evidence is a Lean~4.35.0 development with a separate clean
-rebuild on the same host and toolchain. The checked final statements
-use only propositional extensionality, classical choice and quotient
-soundness as reported axioms. The verification guide identifies
-the statements, inputs, checks and trusted base. The written exposition
-uses equivalent formulations where indicated. The formal claim does not cover this prose, the bibliography,
-auxiliary checkers or a line-by-line verification of any Python
-routing implementation. Separate AI readers checked the work.
-No human proof review or peer review is claimed.
+\step{Scope of verification}
+The \firstedition{verification.md}{verification record for Version~1}
+identifies the statements, inputs, checks and trusted base of the
+Lean~4.35.0 development. It records a separate clean rebuild on the
+same host and toolchain. The reported axioms for the checked final
+statements are propositional extensionality, classical choice and
+quotient soundness. This revision changes the exposition and layout
+and relies on those existing checks. The text uses equivalent
+formulations where indicated. Formal verification does not cover
+the prose, the bibliography, auxiliary checkers or a line-by-line
+verification of any Python routing implementation.
 
-\newpage
+\step{Review}
+Separate AI readers checked the work. No human proof review or
+peer review is claimed.
+
 \step{Attribution}
 Chang Xu (LamKappa) directed the research and maintains the release.
 OpenAI models in Codex developed the arguments, Lean proofs, figures
@@ -2251,7 +2487,9 @@ The known-location project supplies source and proofs for metric
 schedules, the comparator, static algorithms and bit costs~\cite{det}.
 The use of actual residual lengths in Appendix~\ref{app:interpolation}
 draws on an idea from that line of work~\cite[Section~10]{rand}.
-The companion research path distinguishes these roles.
+The \firstedition{research/route.md}{research path} and
+\firstedition{AI.md}{AI disclosure} for the first edition describe
+these roles.
 
 \step{Reuse}
 Original prose, figures and data are available under
@@ -2259,13 +2497,16 @@ Original prose, figures and data are available under
 to the extent applicable rights are held. Original code and Lean
 sources use \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache
 License 2.0}. Existing credits and licences continue to apply.
-The layout adapts the
+The \firstedition{LICENSE.md}{original credits} record that Version~1
+adapted its layout from the
 \href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{first
 edition of \emph{Witness Exchanges for Steiner Forests with Component
-or Facility Budgets}} maintained by LamKappa under CC BY 4.0.
+or Facility Budgets}}, maintained by LamKappa under CC BY 4.0.
 Text, mathematics, diagrams, headers and metadata are specific
-to this paper.
+to this paper. Version~2 revises the presentation of
+\firstedition{paper.tex}{Version~1} and uses a new layout.
 
+\clearpage
 \begingroup
 \small
 \markright{References}

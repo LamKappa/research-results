@@ -1,6 +1,6 @@
 # Offline release-time TSP
 
-**[A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations](three-windows/README.md)** · v1 · AI research candidate
+**[A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations](three-windows/README.md)** · v2 · Paper v2 · AI research candidate
 
 [Paper (PDF)](three-windows/paper.pdf) · [LaTeX](three-windows/paper.tex) · [Lean theorem](three-windows/formal/Candidate/Offline2087/Final.lean#L74) · [Verification](three-windows/verification.md) · [Certificate](three-windows/certificates/README.md) · [Model](three-windows/model.md) · [Contributions](three-windows/AI.md) · [History](three-windows/CHANGELOG.md)
 

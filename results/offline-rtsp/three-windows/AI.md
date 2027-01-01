@@ -7,7 +7,7 @@ Chang Xu (LamKappa) set the research direction and maintains this release. The r
 
 | Part | Role of AI |
 | --- | --- |
-| Research | Developed the coloured suffix calculation, methods for extending forests, the three-window construction and the proof of the closed-schedule guarantee. The [research path](research/route.md) and [bibliography](paper.tex#L2275) identify antecedents and reused ideas. |
+| Research | Developed the coloured suffix calculation, methods for extending forests, the three-window construction and the proof of the closed-schedule guarantee. The [research path](research/route.md) and [bibliography](https://github.com/LamKappa/research-results/blob/6d11ad377063202e50942a83130b8ed049f39c09/results/offline-rtsp/three-windows/paper.tex#L2275) identify antecedents and reused ideas. |
 | Computation | Explored candidates, checked small examples, constructed price data and wrote exact checking programs. The certificate check is independent of how the table was found. |
 | Formalization | Wrote the offline Lean definitions, algorithms and proofs using the [shared foundations](formal/README.md#reused-foundations). These include program and bit-cost statements, physical output, the continuous comparisons and independent auxiliary results. |
 | Writing | Prepared and revised the English text, native diagrams, release documentation and proof correspondence. Checked bibliographic details and the scopes of the cited work. |

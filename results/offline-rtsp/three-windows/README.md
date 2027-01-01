@@ -1,10 +1,12 @@
 # A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations
 
-**offline-rtsp/three-windows · v1 · AI research candidate**
+**AI research candidate · offline-rtsp/three-windows/v2 · Manuscript version 2 · 1 January 2027**
 
 We study the **closed offline traveling salesman problem with release times** (RTSP), also called the **single vehicle scheduling problem on graphs** (VSP) in its closed symmetric form. The vehicle knows every customer, distance, release date and service time in advance. Release dates constrain service at customers. Service is nonpreemptive and may take zero time. The goal is to serve everyone and return to the depot as early as possible. The approximation ratio in T1 is **2.086957717375** on every valid input.
 
-[Read the paper · 31 pages](paper.pdf) · [TeX source](paper.tex) · [Model](model.md) · [Verification](verification.md) · [Version history](CHANGELOG.md)
+This revision changes the exposition only. The [previous text](https://github.com/LamKappa/research-results/blob/6d11ad377063202e50942a83130b8ed049f39c09/results/offline-rtsp/three-windows/paper.pdf) and the [verification record](verification.md) distinguish the manuscript and evidence versions.
+
+[Read the paper · 36 pages](paper.pdf) · [TeX source](paper.tex) · [Model](model.md) · [Verification](verification.md) · [Version history](CHANGELOG.md)
 
 **Lean proof**  
 [Full statement](formal/Candidate/Offline2087/Final.lean#L10) · [T1](formal/Candidate/Offline2087/Final.lean#L74) · [Expanded rational statement](formal/Candidate/Offline2087/ThreeWindows.lean#L21) · [Build guide](formal/README.md) · [Check summary](evidence/checks.json)
@@ -25,14 +27,14 @@ A customer visited early can become an attachment point for later work. If the e
 
 The three windows are intervals reserved for walks in the early part of a local schedule. After each walk, the next one targets rewards that remain uncollected. The algorithm matches the remaining odd vertices once. Some components can then be completed immediately at a real attachment. A final circuit and a recovery forest serve the rest. A table retains one actual graph for all suffix bounds needed to control the last wait.
 
-| Result in version 1 | Where to read it | Where to check it |
+| Result | Where to read it | Where to check it |
 | --- | --- | --- |
-| T1, deterministic closed schedule | [Statement](paper.tex#L176) and [complete algorithm](paper.tex#L1340) | [Main program](formal/Candidate/Offline2087/Final.lean#L74) |
-| T2, simultaneous suffix table | [Section 2.3](paper.tex#L351) and [Section 7](paper.tex#L1156) | [All finite comparison rows](formal/Candidate/Offline2087/FullCatalogue.lean#L26) |
-| T3, one rooted walk with a weighted quota | [Section 4.3](paper.tex#L797) and [Appendix B](paper.tex#L1625) | [Output and bit cost](formal/Candidate/Offline2087/Plain.lean#L56) |
-| Continuous price inequalities | [Sections 5–6](paper.tex#L842) and [Appendix C](paper.tex#L1954) | [Real-valued bound](formal/Candidate/Offline2087/RBounds.lean#L55) and [integer replay](certificates/README.md) |
-| Alternative search for one walk | [Appendix D.1](paper.tex#L2099) | [Search](formal/Candidate/Offline2087/SlopeCertificate.lean#L36) and [walk](formal/Candidate/Offline2087/SlopeResult.lean#L74) |
-| Second full algorithm, same ratio | [Appendix D.2](paper.tex#L2148) | [Descendant variant](formal/Candidate/Offline2087/Final.lean#L77) |
+| T1, deterministic closed schedule | [Statement](paper.tex#L206) and [complete algorithm](paper.tex#L1503) | [Main program](formal/Candidate/Offline2087/Final.lean#L74) |
+| T2, simultaneous suffix table | [Section 2.3](paper.tex#L404) and [Section 7](paper.tex#L1308) | [All finite comparison rows](formal/Candidate/Offline2087/FullCatalogue.lean#L26) |
+| T3, one rooted walk with a weighted quota | [Section 4.3](paper.tex#L912) and [Appendix B](paper.tex#L1815) | [Output and bit cost](formal/Candidate/Offline2087/Plain.lean#L56) |
+| Continuous price inequalities | [Sections 5–6](paper.tex#L964) and [Appendix C](paper.tex#L2167) | [Real-valued bound](formal/Candidate/Offline2087/RBounds.lean#L55) and [integer replay](certificates/README.md) |
+| Alternative search for one walk | [Appendix D.1](paper.tex#L2323) | [Search](formal/Candidate/Offline2087/SlopeCertificate.lean#L36) and [walk](formal/Candidate/Offline2087/SlopeResult.lean#L74) |
+| Second full algorithm, same ratio | [Appendix D.2](paper.tex#L2375) | [Descendant variant](formal/Candidate/Offline2087/Final.lean#L77) |
 
 The [research path](research/route.md) records the transition from separate reward choices to a quota on distinct visits. The [shared source inventory](formal/README.md#reused-foundations) explains which static algorithms and proofs carry over from the known-location project.
 
@@ -46,7 +48,7 @@ The three-window algorithm uses the static $3/2$ tour guarantee. It proves its o
 
 ## Building and citing the paper
 
-Copy only `paper.tex` into a new directory. The two figures are native TikZ. The reference build used pdfTeX 1.40.29 in TeX Live 2026 with New PX, New TX, English Babel, AMS math and theorem support, geometry, microtype, enumitem, booktabs, caption, fancyhdr, titlesec and hyperref. Run
+The [TeX source](paper.tex) is self-contained. Use pdfLaTeX with Latin Modern and the packages listed in the preamble. Compile in a clean directory until the references are stable.
 
 ```sh
 for pass in 1 2 3
@@ -55,10 +57,10 @@ do
 done
 ```
 
-The reference output is 31 A4 pages. Fonts and TeX versions can affect line breaks and file hashes. The [verification record](verification.md) gives the exact inputs and the scope of the checks.
+The reference output is 36 A4 pages. Fonts and TeX versions can affect line breaks and file hashes. The [verification record](verification.md) gives the exact inputs and the scope of the checks.
 
 **Suggested citation**
 
-> *A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations*. AI research candidate, version 1, 27 December 2026. Tag `offline-rtsp/three-windows/v1`, Theorem T1.
+> *A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub offline-rtsp/three-windows/v2](https://github.com/LamKappa/research-results/tree/offline-rtsp/three-windows/v2/results/offline-rtsp/three-windows). Theorem T1.
 
 Chang Xu (LamKappa) maintains this release. [AI contribution and review](AI.md) · [Rights and attribution](LICENSE.md). Original text, figures and data use CC BY 4.0 where rights apply. Original Lean and supporting code use Apache-2.0. No human proof review is claimed. [Report errors or missing references](https://github.com/LamKappa/research-results/issues) with the tag, claim and first disputed step. Please keep private data out of reports.
