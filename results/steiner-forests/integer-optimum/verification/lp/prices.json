@@ -1,0 +1,49 @@
+{
+  "checker_sha256": {
+    "budget.py": "e7b8e1f6860338be1d9b852746932a20012e3f0fd04081fab6faac29db42f65b",
+    "prices.py": "6350e2683f21358124b1110c1ee78177aea7f43b450a4d6457b4676d72a77305",
+    "regenerate.py": "4a181e84254fbdfb5b3280127e093985aab4e5fda94a4c223b22809c061230e2"
+  },
+  "negative_controls": 6,
+  "printed": {
+    "leaves": 243,
+    "menu_hash": "166fc65bd28f755e289e5a6aa7b67ac5a82bc0fd04e837ce651d4b2702ff9ba0",
+    "menus": [
+      25,
+      26,
+      57
+    ],
+    "partitions": 230,
+    "pdf": "c7814a52425fe251e6ce3cca3c62d320b939539bddd7326a29216c48bab5bfe5",
+    "tree_hash": "6de264b544fcf546064962ad06775518b5b94e1afd692142cf76c6788a854c89",
+    "vertices": 69,
+    "word_lengths": [
+      59,
+      149,
+      19,
+      85,
+      153,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "results": [
+    "structural upper bound = 10831758455838730427/25600000000000000000000000",
+    "mean upper bound = 80030000000000001/100000000000000000000000",
+    "separate response loss = 983082791011/327680000000000000000",
+    "p beta + 5 eps = 180600026117560426589397/356941900000000000000000000000",
+    "decision slack using 0.462877 = 486215201275753247517/44617737500000000000000000"
+  ],
+  "scope": "The archived regeneration used the printed price data and the indicated programs. The input tables and trees in this edition were extracted independently and compared exactly. The solver was not rerun for this editorial conversion.",
+  "witness_sha256": {
+    "clock.txt": "96bd52a93ca5658ed89dd648bc1e622580f44cc35d58817e61b67688d99af337",
+    "parameters.json": "84c64c6d0f29804f70711222c5a24401c701da0a771663288e4683be87e54ce3",
+    "records.tsv": "b5cec98988e7e37c52285ebe6ab8cc92e484c4551722b40a1ce1d72720b67c93"
+  }
+}

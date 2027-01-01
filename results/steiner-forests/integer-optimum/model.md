@@ -14,7 +14,7 @@ The program must reject exactly the infeasible inputs. Otherwise it returns one 
 
 ## Computational model
 
-Fix the deterministic program and its polynomial exponents before quantifying over instances. The input contains no random string or additional witness. The arithmetic and bit programs have the same output. Section 26 of the [manuscript](paper.pdf) gives the complete encoding, including list headers and the code for an empty answer.
+Fix the deterministic program and its polynomial exponents before quantifying over instances. The input contains no random string or additional witness. The arithmetic and bit programs have the same output. The [manuscript](paper.pdf) gives the complete encoding, including list headers and the code for an empty answer.
 
 Let $s=m+d_0$, $w(q)=\lceil\log_2\max(1,q)\rceil$ and $B=s+w(n)+\sum_e(w(u_e)+w(v_e))$. Let $L$ be the actual input length in bits. The program can process the identifiers in the two lists without enumerating all isolated vertices.
 

@@ -6,8 +6,8 @@ Sixteen entries in fifteen papers. Each result is an AI research candidate with 
 
 | Problem | Main result | Paper | Evidence |
 | :--- | :--- | :---: | :---: |
-| **[Steiner Forest · integer optimum](#a-deterministic-16563-approximation-for-steiner-forest)** | **1.6563** for prescribed demand pairs | [PDF](results/steiner-forests/integer-optimum/paper.pdf) | [Lean · Main](results/steiner-forests/integer-optimum/formal/Candidate.lean#L15) |
-| **[Steiner Forest · LP and sampling](#a-167835-approximation-for-steiner-forest)** | **1.67835** against a cost-dependent LP | [PDF](results/steiner-forests/approximation/paper.pdf) | [Lean · A–C](results/steiner-forests/approximation/verification/theorems.md) |
+| **[Steiner Forest · deterministic](#a-cost-dependent-lp-bound-for-the-16563-approximation-to-steiner-forest)** | **1.6563** against a cost-dependent LP | [PDF](results/steiner-forests/integer-optimum/paper.pdf) | [Lean · 1.1](results/steiner-forests/integer-optimum/formal/RP/SF165LP/Result.lean#L44) |
+| **[Steiner Forest · single-path sampling](#a-167835-approximation-for-steiner-forest)** | **1.67835** in expectation against integer OPT | [PDF](results/steiner-forests/approximation/paper.pdf) | [Lean · B](results/steiner-forests/approximation/formal/RP/SF167/Ratio.lean#L30) |
 | **[Steiner Forest exchanges](#a-linear-lower-bound-on-improving-exchanges-in-steiner-forest)** | A cheaper solution can require **linearly many changes** | [PDF](results/steiner-forests/linear-exchanges/paper.pdf) | [Lean · A–D](results/steiner-forests/linear-exchanges/verification/theorems.md) |
 | **[k-Sum-of-Steiner](#k-sum-of-steiner)** | **ln 4 + ε** for exactly k terminal trees | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [Lean · K1](results/steiner-forests/paper/formal/Steiner.lean#L92) |
 | **[k-median Steiner forest](#k-median-steiner-forest)** | Total ≤ (ln 4 + ε)C<sup>∗</sup> + F<sup>∗</sup> | [Joint PDF](results/steiner-forests/paper/paper.pdf) | [Lean · F1](results/steiner-forests/paper/formal/Steiner.lean#L151) |
@@ -25,17 +25,15 @@ Sixteen entries in fifteen papers. Each result is an AI research candidate with 
 
 *The two budget problems share one paper. Each linked title below opens the full result and its version history.*
 
-## [A Deterministic 1.6563-Approximation for Steiner Forest](results/steiner-forests/integer-optimum/README.md)
+## [A Cost-Dependent LP Bound for the 1.6563-Approximation to Steiner Forest](results/steiner-forests/integer-optimum/README.md)
 
-**Prescribed pairs, measured against an optimal forest.** On a finite undirected multigraph with nonnegative rational costs, a deterministic algorithm connects every required pair and pays once for each edge it uses. The cost is at most **1.6563** times the integer optimum. The algorithm detects infeasibility and runs in polynomial bit time.
+**Prescribed pairs.** For the minimum-cost requirement join problem with unit requirements, a deterministic algorithm writes a cost-dependent LP and either returns a forest or reports infeasibility in polynomial bit time. The forest costs at most **1.6563** times the LP minimum, and hence at most 1.6563 times the integer optimum.
 
-[Paper (PDF)](results/steiner-forests/integer-optimum/paper.pdf) · [LaTeX](results/steiner-forests/integer-optimum/paper.tex) · [Lean theorem](results/steiner-forests/integer-optimum/formal/Candidate.lean#L15) · [Verification](results/steiner-forests/integer-optimum/verification.md) · [Research path](results/steiner-forests/README.md#path-integer-optimum) · [Compare results](results/steiner-forests/README.md)
+[Paper (PDF)](results/steiner-forests/integer-optimum/paper.pdf) · [LaTeX](results/steiner-forests/integer-optimum/paper.tex) · [Lean theorem](results/steiner-forests/integer-optimum/formal/RP/SF165LP/Result.lean#L44) · [Verification](results/steiner-forests/integer-optimum/verification.md) · [Research path](results/steiner-forests/README.md#path-integer-optimum) · [Compare results](results/steiner-forests/README.md)
 
 ## [A 1.67835-Approximation for Steiner Forest](results/steiner-forests/approximation/README.md)
 
-**Prescribed pairs.** Connect every specified pair in an undirected graph with nonnegative rational edge costs. Which pairs should share a tree is part of the solution. This is the minimum-cost requirement join problem.
-
-The deterministic algorithm costs at most **1.67835** times the optimum of the cost-dependent LP it constructs. The sampler attains the same factor in expectation against the integer optimum. The [version comparison](results/steiner-forests/approximation/README.md#resource-bounds-in-v3) gives the larger seed budget and recursion depth.
+**Single-path sampling.** On a feasible instance every seed returns a feasible forest. With a uniform seed, the expected cost is at most **1.67835** times the integer optimum. The earlier deterministic analysis uses a different cost-dependent LP. See [Theorem B](results/steiner-forests/approximation/verification/theorems.md#thm-random) for the seed bound.
 
 [Paper (PDF)](results/steiner-forests/approximation/paper.pdf) · [LaTeX](results/steiner-forests/approximation/paper.tex) · [Lean statement map](results/steiner-forests/approximation/verification/theorems.md) · [Verification](results/steiner-forests/approximation/verification.md) · [Research path](results/steiner-forests/README.md#path-approximation) · [Contributions](results/steiner-forests/approximation/AI.md)
 

@@ -1,0 +1,7502 @@
+{
+  "R65.Journal.Comparison": {
+    "begin": 15,
+    "end": 27,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "induct",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison.mk"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.all_edges": {
+    "begin": 64,
+    "end": 75,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.integral",
+      "R65.Journal.lift",
+      "R65.Journal.projection"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.amount": {
+    "begin": 20,
+    "end": 20,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.casesOn": {
+    "begin": 15,
+    "end": 27,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.mk",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.common": {
+    "begin": 25,
+    "end": 25,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.fits",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.decision": {
+    "begin": 78,
+    "end": 93,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.amount",
+      "R65.Journal.Comparison.listed",
+      "R65.Journal.Comparison.possible",
+      "R65.Journal.Comparison.same",
+      "R65.Journal.Comparison.valid",
+      "R65.Journal.all_slots",
+      "R65.Journal.balance",
+      "R65.Journal.drift",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.fractional": {
+    "begin": 74,
+    "end": 81,
+    "file": "RP/SF165LP/Layers.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Layers",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.levels",
+      "R65.Journal.Comparison.possible",
+      "R65.Journal.lift",
+      "R65.Journal.projection"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "e86acff24e29d80e0d13288337f27ea92292431a4e532dd8741083829ea18da4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.idle": {
+    "begin": 19,
+    "end": 19,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.integral": {
+    "begin": 51,
+    "end": 62,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.residuals",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.lift",
+      "R65.Journal.nextP",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.levels": {
+    "begin": 49,
+    "end": 72,
+    "file": "RP/SF165LP/Layers.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Layers",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.decision",
+      "R65.Journal.Comparison.idle",
+      "R65.Journal.Comparison.listed",
+      "R65.Journal.Comparison.possible",
+      "R65.Journal.Comparison.same",
+      "R65.Journal.drift",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.lift",
+      "R65.Journal.lift.eq_2",
+      "R65.Journal.nextP",
+      "R65.Journal.one_level",
+      "R65.Journal.pricesOK",
+      "R65.Journal.supported"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "e86acff24e29d80e0d13288337f27ea92292431a4e532dd8741083829ea18da4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.listed": {
+    "begin": 18,
+    "end": 18,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.mk": {
+    "begin": 15,
+    "end": 15,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "ctor",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.mk",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.possible": {
+    "begin": 17,
+    "end": 17,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.rec": {
+    "begin": 15,
+    "end": 27,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "rec",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.mk",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.recOn": {
+    "begin": 15,
+    "end": 27,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.casesOn",
+      "R65.Journal.Comparison.mk",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.residuals": {
+    "begin": 40,
+    "end": 49,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.common",
+      "R65.Journal.Comparison.valid",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.nextP",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.same": {
+    "begin": 21,
+    "end": 21,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.invoice"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Comparison.valid": {
+    "begin": 23,
+    "end": 23,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.Comparison"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.CutPoint": {
+    "begin": 15,
+    "end": 17,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Key": {
+    "begin": 14,
+    "end": 14,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.real_finite",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": []
+  },
+  "R65.Journal.Quality": {
+    "begin": 25,
+    "end": 37,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "induct",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality.mk"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Quality.casesOn": {
+    "begin": 25,
+    "end": 37,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Quality.mk",
+      "R65.Journal.cutBox"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Quality.demands": {
+    "begin": 27,
+    "end": 27,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Quality.forest": {
+    "begin": 28,
+    "end": 28,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Quality.fractional": {
+    "begin": 29,
+    "end": 29,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Quality.minima": {
+    "begin": 31,
+    "end": 31,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.cutBox"
+    ],
+    "reached_by": [
+      "R65.Journal.ratio"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Quality.mk": {
+    "begin": 25,
+    "end": 25,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "ctor",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Quality.mk",
+      "R65.Journal.cutBox"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Quality.rec": {
+    "begin": 25,
+    "end": 37,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "rec",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Quality.mk",
+      "R65.Journal.cutBox"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Quality.recOn": {
+    "begin": 25,
+    "end": 37,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Quality.casesOn",
+      "R65.Journal.Quality.mk",
+      "R65.Journal.cutBox"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation": {
+    "begin": 14,
+    "end": 23,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "induct",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Relaxation.mk"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation.binary": {
+    "begin": 19,
+    "end": 19,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Relaxation",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [
+      "R65.Journal.binary_projection"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation.casesOn": {
+    "begin": 14,
+    "end": 23,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.Key",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Relaxation.mk",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation.feasible": {
+    "begin": 15,
+    "end": 15,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Relaxation"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation.lift_integer": {
+    "begin": 22,
+    "end": 22,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Relaxation"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation.mk": {
+    "begin": 14,
+    "end": 14,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "ctor",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.Key",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Relaxation.mk",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation.original_cuts": {
+    "begin": 16,
+    "end": 16,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.Relaxation",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation.rec": {
+    "begin": 14,
+    "end": 23,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "rec",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.Key",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Relaxation.mk",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Relaxation.recOn": {
+    "begin": 14,
+    "end": 23,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.Key",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Relaxation.casesOn",
+      "R65.Journal.Relaxation.mk",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Report": {
+    "begin": 43,
+    "end": 44,
+    "file": "RP/SF165LP/Termination.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Termination",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2b77b595d37ff3576c9c17d389a967c00137ffb6b5d9e63730609b7ca54c859e",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.across_linear": {
+    "begin": 65,
+    "end": 72,
+    "file": "RP/SF165LP/SparLetters.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparLetters",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.across_linear._proof_1_1",
+      "R65.Journal.Spar.observed_linear",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_append",
+      "R65.Journal.Spar.size_cons",
+      "R65.Journal.Spar.size_edgeGate",
+      "R65.Journal.across",
+      "R65.Journal.edgeGate",
+      "R65.Journal.emb",
+      "R65.Journal.invoice"
+    ],
+    "reached_by": [
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fc1b12d8cd1b31d653916964d514efbbe073925ef350eb1e8cd89722e58bf547",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.at_most_two": {
+    "begin": 58,
+    "end": 70,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Spar.at_most_two._simp_1_1",
+      "R65.Journal.Spar.at_most_two._simp_1_2"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.blockMatrix": {
+    "begin": 26,
+    "end": 30,
+    "file": "RP/SF165LP/SparTree.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparTree",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockTree",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.edgeGate",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2f806db6cb223a144ea6bf43df5f7ab30b515ef619214544c9794dea7393bd7e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.blockMatrix_ready": {
+    "begin": 93,
+    "end": 100,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.blockTree",
+      "R65.Journal.Spar.blockTree_ready",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.Spar.supportRows_ready",
+      "R65.Journal.edgeGate",
+      "R65.Journal.edgeGate_ready",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.blockRows": {
+    "begin": 88,
+    "end": 92,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.incident"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.blockRows_ready": {
+    "begin": 55,
+    "end": 66,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockRows",
+      "R65.Journal.Spar.incident",
+      "R65.Journal.Spar.incident_ready"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.blockTree": {
+    "begin": 18,
+    "end": 24,
+    "file": "RP/SF165LP/SparTree.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparTree",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockTree._f"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2f806db6cb223a144ea6bf43df5f7ab30b515ef619214544c9794dea7393bd7e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.blockTree_ready": {
+    "begin": 74,
+    "end": 91,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockTree",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.Spar.supportRows_ready",
+      "R65.Journal.across",
+      "R65.Journal.across_ready",
+      "R65.Journal.caps",
+      "R65.Journal.caps_ready",
+      "R65.Journal.charges",
+      "R65.Journal.charges_ready",
+      "R65.Journal.emb",
+      "R65.Journal.nextP",
+      "R65.Journal.nextP_ready",
+      "Tempo.Joint.Ready.moveEmb"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.budget": {
+    "begin": 57,
+    "end": 57,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.terms"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.budget_le": {
+    "begin": 62,
+    "end": 68,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.budget",
+      "R65.Journal.Spar.budget_le._proof_1_4",
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.clean",
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.columns_le",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_strip",
+      "R65.Journal.Spar.strip",
+      "R65.Journal.Spar.terms",
+      "R65.Journal.Spar.terms_trim",
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.cells": {
+    "begin": 13,
+    "end": 14,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.real_finite",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": []
+  },
+  "R65.Journal.Spar.clean": {
+    "begin": 18,
+    "end": 19,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.strip",
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.clean_ready": {
+    "begin": 29,
+    "end": 33,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Spar.clean",
+      "R65.Journal.Spar.strip_ready",
+      "R65.Journal.Spar.trim",
+      "R65.Journal.Spar.trim_ready"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.coefficient": {
+    "begin": 18,
+    "end": 18,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.factor"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.columns": {
+    "begin": 56,
+    "end": 56,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.terms"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.real_finite"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.columns_determine": {
+    "begin": 13,
+    "end": 32,
+    "file": "RP/SF165LP/SparColumns.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparColumns",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.terms"
+    ],
+    "reached_by": [
+      "R65.Journal.Spar.real_finite"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6cc34d63af47c2ae814f9b8445ed1d851b6c0e583170e3711a57ba63b20b1a40",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.columns_le": {
+    "begin": 59,
+    "end": 60,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.terms"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.compact": {
+    "begin": 11,
+    "end": 14,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.avg",
+      "R65.Journal.ledger"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.compressed": {
+    "begin": 16,
+    "end": 16,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.compact"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.dimensions": {
+    "begin": 56,
+    "end": 64,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.budget",
+      "R65.Journal.Spar.budget.eq_1",
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.dimensions._proof_1_1",
+      "R65.Journal.Spar.factor",
+      "R65.Journal.Spar.quadratic",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.Spar.terms",
+      "R65.Journal.Spar.terms.eq_1",
+      "R65.Journal.Spar.terms_eq"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.eval_trim": {
+    "begin": 35,
+    "end": 37,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.real_trim",
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.factor": {
+    "begin": 11,
+    "end": 11,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.multiplier"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.fill": {
+    "begin": 34,
+    "end": 35,
+    "file": "RP/SF165LP/SparColumns.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparColumns",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.columns"
+    ],
+    "reached_by": [
+      "R65.Journal.Spar.real_finite"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6cc34d63af47c2ae814f9b8445ed1d851b6c0e583170e3711a57ba63b20b1a40",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.incident": {
+    "begin": 41,
+    "end": 42,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.incident_ready": {
+    "begin": 48,
+    "end": 52,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Spar.incident"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.instance_bound": {
+    "begin": 69,
+    "end": 81,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.budget",
+      "R65.Journal.Spar.factor",
+      "R65.Journal.Spar.instance_bound._proof_1_2",
+      "R65.Journal.Spar.quadratic",
+      "R65.Journal.Spar.sparse"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.local_linear": {
+    "begin": 53,
+    "end": 63,
+    "file": "RP/SF165LP/SparLetters.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparLetters",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.local_linear._proof_1_1",
+      "R65.Journal.Spar.observed_linear",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_append",
+      "R65.Journal.Spar.size_cons",
+      "R65.Journal.Spar.size_each_le",
+      "R65.Journal.caps",
+      "R65.Journal.charges"
+    ],
+    "reached_by": [
+      "R65.Journal.Spar.local_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fc1b12d8cd1b31d653916964d514efbbe073925ef350eb1e8cd89722e58bf547",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.multiplier": {
+    "begin": 10,
+    "end": 12,
+    "file": "RP/SF165LP/SparTree.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparTree",
+    "predecessors": [
+      "R65.Journal.Spar.multiplier._f"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2f806db6cb223a144ea6bf43df5f7ab30b515ef619214544c9794dea7393bd7e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.no_zero": {
+    "begin": 70,
+    "end": 77,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.clean",
+      "R65.Journal.Spar.no_zero._simp_1_4",
+      "R65.Journal.Spar.no_zero._simp_1_5",
+      "R65.Journal.Spar.no_zero._simp_1_6",
+      "R65.Journal.Spar.no_zero._simp_1_8",
+      "R65.Journal.Spar.terms"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.nonzero": {
+    "begin": 45,
+    "end": 46,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.no_zero",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.Spar.terms"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.observed_linear": {
+    "begin": 43,
+    "end": 49,
+    "file": "RP/SF165LP/SparLetters.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparLetters",
+    "predecessors": [
+      "R65.Journal.Spar.regions_linear"
+    ],
+    "reached_by": [
+      "R65.Journal.Spar.observed_linear",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fc1b12d8cd1b31d653916964d514efbbe073925ef350eb1e8cd89722e58bf547",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.original_mem": {
+    "begin": 56,
+    "end": 66,
+    "file": "RP/SF165LP/SparColumns.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparColumns",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.blockTree",
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.Spar.terms",
+      "R65.Journal.Spar.trim",
+      "R65.Journal.edgeGate",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6cc34d63af47c2ae814f9b8445ed1d851b6c0e583170e3711a57ba63b20b1a40",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.quadratic": {
+    "begin": 48,
+    "end": 52,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.budget",
+      "R65.Journal.Spar.budget_le",
+      "R65.Journal.Spar.clean",
+      "R65.Journal.Spar.factor",
+      "R65.Journal.Spar.factor.eq_1",
+      "R65.Journal.Spar.multiplier",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_blockMatrix",
+      "R65.Journal.Spar.sparse"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.rat_costs": {
+    "begin": 40,
+    "end": 43,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.rat_costs._simp_1_2",
+      "R65.Journal.Spar.rat_objective",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.rat_iff_real": {
+    "begin": 31,
+    "end": 33,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Spar.rat_iff_real._simp_1_2"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.rat_objective": {
+    "begin": 31,
+    "end": 33,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.eval_trim",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.rat_rows": {
+    "begin": 23,
+    "end": 25,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.rat_iff_real",
+      "R65.Journal.Spar.real_rows",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_blockMatrix": {
+    "begin": 42,
+    "end": 45,
+    "file": "RP/SF165LP/SparTree.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparTree",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.blockTree",
+      "R65.Journal.Spar.real_blockMatrix._simp_1_4",
+      "R65.Journal.Spar.real_blockMatrix._simp_1_5",
+      "R65.Journal.Spar.real_blockMatrix._simp_1_6",
+      "R65.Journal.Spar.real_blockMatrix._simp_1_7",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.edgeGate",
+      "R65.Journal.matrix",
+      "R65.Journal.tree",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2f806db6cb223a144ea6bf43df5f7ab30b515ef619214544c9794dea7393bd7e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_blockTree": {
+    "begin": 32,
+    "end": 40,
+    "file": "RP/SF165LP/SparTree.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparTree",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockTree",
+      "R65.Journal.Spar.blockTree.eq_2",
+      "R65.Journal.Spar.real_blockTree._simp_1_7",
+      "R65.Journal.Spar.real_blockTree._simp_1_8",
+      "R65.Journal.Spar.real_blockTree._simp_1_9",
+      "R65.Journal.Spar.real_both",
+      "R65.Journal.Spar.real_support",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.across",
+      "R65.Journal.caps",
+      "R65.Journal.charges",
+      "R65.Journal.emb",
+      "R65.Journal.nextP",
+      "R65.Journal.tree",
+      "R65.Journal.tree.eq_2"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2f806db6cb223a144ea6bf43df5f7ab30b515ef619214544c9794dea7393bd7e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_blocks": {
+    "begin": 94,
+    "end": 104,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockRows",
+      "R65.Journal.Spar.blockRows.eq_1",
+      "R65.Journal.Spar.incident",
+      "R65.Journal.Spar.real_blocks._simp_1_3",
+      "R65.Journal.Spar.real_blocks._simp_1_4",
+      "R65.Journal.Spar.real_blocks._simp_1_5",
+      "R65.Journal.Spar.real_blocks._simp_1_6",
+      "R65.Journal.Spar.real_each",
+      "R65.Journal.Spar.real_incident"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_both": {
+    "begin": 13,
+    "end": 17,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Spar.real_both._simp_1_2"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_costs": {
+    "begin": 35,
+    "end": 38,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.real_costs._simp_1_2",
+      "R65.Journal.Spar.real_objective",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_each": {
+    "begin": 19,
+    "end": 25,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Spar.real_each._simp_1_2",
+      "R65.Journal.Spar.real_each._simp_1_3"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_finite": {
+    "begin": 37,
+    "end": 49,
+    "file": "RP/SF165LP/SparColumns.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparColumns",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.columns_determine",
+      "R65.Journal.Spar.fill",
+      "R65.Journal.Spar.fill.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.Spar.real_finite"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6cc34d63af47c2ae814f9b8445ed1d851b6c0e583170e3711a57ba63b20b1a40",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_incident": {
+    "begin": 44,
+    "end": 54,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.incident",
+      "R65.Journal.Spar.real_sum"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_objective": {
+    "begin": 27,
+    "end": 29,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.real_trim",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_renamed": {
+    "begin": 27,
+    "end": 29,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_rows": {
+    "begin": 19,
+    "end": 21,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.real_blockMatrix",
+      "R65.Journal.Spar.real_strip",
+      "R65.Journal.Spar.sparse",
+      "R65.Journal.Spar.strip",
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_strip": {
+    "begin": 39,
+    "end": 41,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.real_trim",
+      "R65.Journal.Spar.strip",
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_sum": {
+    "begin": 35,
+    "end": 37,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_support": {
+    "begin": 111,
+    "end": 113,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockRows",
+      "R65.Journal.Spar.real_support._simp_1_2",
+      "R65.Journal.Spar.real_support._simp_1_3",
+      "R65.Journal.Spar.real_support._simp_1_4",
+      "R65.Journal.Spar.supportRows"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.real_trim": {
+    "begin": 21,
+    "end": 33,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.regions_linear": {
+    "begin": 16,
+    "end": 39,
+    "file": "RP/SF165LP/SparLetters.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparLetters",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.Spar.observed_linear",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fc1b12d8cd1b31d653916964d514efbbe073925ef350eb1e8cd89722e58bf547",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.scale": {
+    "begin": 53,
+    "end": 54,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.scale_ge": {
+    "begin": 57,
+    "end": 69,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Spar.scale",
+      "R65.Journal.Spar.scale_ge._proof_1_1",
+      "R65.Journal.Spar.scale_ge._proof_1_2",
+      "R65.Journal.Spar.scale_ge._proof_1_3"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_bound": {
+    "begin": 22,
+    "end": 24,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.budget",
+      "R65.Journal.Spar.coefficient",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.instance_bound",
+      "R65.Journal.avg",
+      "R65.Journal.ledger"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_dimensions": {
+    "begin": 55,
+    "end": 62,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.budget",
+      "R65.Journal.Spar.budget.eq_1",
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.coefficient",
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.sheet_bound",
+      "R65.Journal.Spar.terms",
+      "R65.Journal.Spar.terms.eq_1",
+      "R65.Journal.Spar.terms_eq"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_nonzero": {
+    "begin": 26,
+    "end": 27,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.nonzero",
+      "R65.Journal.Spar.terms",
+      "R65.Journal.avg",
+      "R65.Journal.ledger"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_original_mem": {
+    "begin": 70,
+    "end": 73,
+    "file": "RP/SF165LP/SparColumns.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparColumns",
+    "predecessors": [
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.original_mem",
+      "R65.Journal.avg",
+      "R65.Journal.ledger"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6cc34d63af47c2ae814f9b8445ed1d851b6c0e583170e3711a57ba63b20b1a40",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_rat_costs": {
+    "begin": 50,
+    "end": 51,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.rat_costs",
+      "R65.Journal.avg",
+      "R65.Journal.ledger",
+      "R65.Journal.system"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_rat_objective": {
+    "begin": 42,
+    "end": 45,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.rat_objective",
+      "R65.Journal.avg",
+      "R65.Journal.ledger",
+      "R65.Journal.system"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_rat_rows": {
+    "begin": 33,
+    "end": 35,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.rat_rows",
+      "R65.Journal.avg",
+      "R65.Journal.ledger",
+      "R65.Journal.system"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_real_costs": {
+    "begin": 47,
+    "end": 48,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.real_costs",
+      "R65.Journal.avg",
+      "R65.Journal.ledger",
+      "R65.Journal.system"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_real_objective": {
+    "begin": 37,
+    "end": 40,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.real_objective",
+      "R65.Journal.avg",
+      "R65.Journal.ledger",
+      "R65.Journal.system"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sheet_real_rows": {
+    "begin": 29,
+    "end": 31,
+    "file": "RP/SF165LP/SparSystem.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSystem",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.real_rows",
+      "R65.Journal.avg",
+      "R65.Journal.ledger",
+      "R65.Journal.system"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e05c58bae96fa32bb98695b5ac686941cee214cff708b33e2cd713e5d2301f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size": {
+    "begin": 16,
+    "end": 16,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Spar.cells"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": []
+  },
+  "R65.Journal.Spar.size_across": {
+    "begin": 43,
+    "end": 51,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_across._proof_1_4",
+      "R65.Journal.Spar.size_append",
+      "R65.Journal.Spar.size_cons",
+      "R65.Journal.Spar.size_edgeGate",
+      "R65.Journal.across",
+      "R65.Journal.edgeGate",
+      "R65.Journal.emb",
+      "R65.Journal.invoice"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_across_scale": {
+    "begin": 90,
+    "end": 94,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.scale",
+      "R65.Journal.Spar.scale_ge",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_across",
+      "R65.Journal.Spar.size_across_scale._proof_1_1",
+      "R65.Journal.across"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_append": {
+    "begin": 28,
+    "end": 30,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_append._proof_1_3"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_block": {
+    "begin": 52,
+    "end": 67,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockRows",
+      "R65.Journal.Spar.blockRows.eq_1",
+      "R65.Journal.Spar.incident",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_block._proof_1_1",
+      "R65.Journal.Spar.size_block._proof_1_2",
+      "R65.Journal.Spar.size_cons",
+      "R65.Journal.Spar.size_each",
+      "R65.Journal.Spar.sum_incident"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_blockMatrix": {
+    "begin": 68,
+    "end": 87,
+    "file": "RP/SF165LP/SparTree.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparTree",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.blockTree",
+      "R65.Journal.Spar.multiplier",
+      "R65.Journal.Spar.scale",
+      "R65.Journal.Spar.scale_ge",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_append",
+      "R65.Journal.Spar.size_blockMatrix._proof_1_3",
+      "R65.Journal.Spar.size_blockTree",
+      "R65.Journal.Spar.size_edgeGate",
+      "R65.Journal.Spar.size_rename",
+      "R65.Journal.Spar.size_root",
+      "R65.Journal.Spar.size_support_scale",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.edgeGate",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2f806db6cb223a144ea6bf43df5f7ab30b515ef619214544c9794dea7393bd7e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_blockTree": {
+    "begin": 47,
+    "end": 66,
+    "file": "RP/SF165LP/SparTree.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparTree",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockTree",
+      "R65.Journal.Spar.blockTree.eq_2",
+      "R65.Journal.Spar.multiplier",
+      "R65.Journal.Spar.multiplier.eq_2",
+      "R65.Journal.Spar.scale",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_across_scale",
+      "R65.Journal.Spar.size_append",
+      "R65.Journal.Spar.size_each_le",
+      "R65.Journal.Spar.size_local",
+      "R65.Journal.Spar.size_nil",
+      "R65.Journal.Spar.size_rename",
+      "R65.Journal.Spar.size_support_scale",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.across",
+      "R65.Journal.caps",
+      "R65.Journal.charges",
+      "R65.Journal.emb",
+      "R65.Journal.nextP"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2f806db6cb223a144ea6bf43df5f7ab30b515ef619214544c9794dea7393bd7e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_caps": {
+    "begin": 26,
+    "end": 30,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_each_le",
+      "R65.Journal.caps",
+      "R65.Journal.caps.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_charges": {
+    "begin": 33,
+    "end": 40,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_charges._proof_1_2",
+      "R65.Journal.Spar.size_cons",
+      "R65.Journal.charges"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_cons": {
+    "begin": 23,
+    "end": 26,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_cons._proof_1_3"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_each": {
+    "begin": 32,
+    "end": 35,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.size"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_each_le": {
+    "begin": 42,
+    "end": 45,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_each"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.local_linear",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_edgeGate": {
+    "begin": 20,
+    "end": 23,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_each_le",
+      "R65.Journal.edgeGate",
+      "R65.Journal.edgeGate.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_local": {
+    "begin": 81,
+    "end": 87,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.scale",
+      "R65.Journal.Spar.scale_ge",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_append",
+      "R65.Journal.Spar.size_caps",
+      "R65.Journal.Spar.size_charges",
+      "R65.Journal.Spar.size_local._proof_1_1",
+      "R65.Journal.caps",
+      "R65.Journal.charges"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_nil": {
+    "begin": 21,
+    "end": 21,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Spar.size"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": []
+  },
+  "R65.Journal.Spar.size_rename": {
+    "begin": 37,
+    "end": 40,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Spar.cells",
+      "R65.Journal.Spar.size"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_root": {
+    "begin": 15,
+    "end": 17,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_each_le"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_strip": {
+    "begin": 46,
+    "end": 53,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_cons",
+      "R65.Journal.Spar.strip",
+      "R65.Journal.Spar.terms_trim",
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_support": {
+    "begin": 71,
+    "end": 84,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockRows",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_append",
+      "R65.Journal.Spar.size_block",
+      "R65.Journal.Spar.size_each_le",
+      "R65.Journal.Spar.supportRows",
+      "R65.Journal.Spar.supportRows.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.size_support_scale": {
+    "begin": 71,
+    "end": 78,
+    "file": "RP/SF165LP/SparParts.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparParts",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.scale",
+      "R65.Journal.Spar.size",
+      "R65.Journal.Spar.size_support",
+      "R65.Journal.Spar.supportRows"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d033af4523841c34adaca9397418759ad1bc0b7783eb037bd77e2d5d28962010",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sparse": {
+    "begin": 17,
+    "end": 17,
+    "file": "RP/SF165LP/Sparse.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Sparse",
+    "predecessors": [
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.clean"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "6d62ceaf1cb954ab10c72e96ab864c7a4588687a455407065054afbce57febb0",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.strip": {
+    "begin": 15,
+    "end": 16,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.strip_ready": {
+    "begin": 25,
+    "end": 27,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Spar.strip",
+      "R65.Journal.Spar.trim",
+      "R65.Journal.Spar.trim_ready"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.sum_incident": {
+    "begin": 74,
+    "end": 84,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Spar.at_most_two",
+      "R65.Journal.Spar.incident"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.supportRows": {
+    "begin": 108,
+    "end": 109,
+    "file": "RP/SF165LP/SparFlow.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparFlow",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockRows"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "144c981c947aa8911f36b35ed858c2f1776b40016bfdd08a1a2793651bfd0eec",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.supportRows_ready": {
+    "begin": 69,
+    "end": 72,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Spar.blockRows",
+      "R65.Journal.Spar.blockRows_ready",
+      "R65.Journal.Spar.supportRows"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.terms": {
+    "begin": 55,
+    "end": 55,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.cells"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.Spar.real_finite"
+    ],
+    "reported": [],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": []
+  },
+  "R65.Journal.Spar.terms_eq": {
+    "begin": 18,
+    "end": 19,
+    "file": "RP/SF165LP/SparSize.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparSize",
+    "predecessors": [
+      "R65.Journal.Spar.cells"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "530d6905fc80bc7cf33cffb3ebad24d4d8c3e21ccc3fd3a09e7f3451c4ddb360",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.terms_trim": {
+    "begin": 43,
+    "end": 44,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.trim": {
+    "begin": 12,
+    "end": 13,
+    "file": "RP/SF165LP/SparClean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.SparClean",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "a4460e96de19188f437ec3e390e7b6aa631da9a0cf0e6d04eed34a119a043aab",
+    "transitive": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.Spar.trim_ready": {
+    "begin": 20,
+    "end": 23,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Spar.trim"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.across": {
+    "begin": 54,
+    "end": 56,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.claimForm",
+      "R65.Journal.edgeGate",
+      "R65.Journal.emb"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.across_eq": {
+    "begin": 55,
+    "end": 63,
+    "file": "RP/SF165LP/MatrixRows.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixRows",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.across",
+      "R65.Journal.across_eq._simp_1_1",
+      "R65.Journal.across_eq._simp_1_2",
+      "R65.Journal.claimForm",
+      "R65.Journal.claimForm_eq",
+      "R65.Journal.edgeGate",
+      "R65.Journal.edgeGate_eq",
+      "R65.Journal.emb",
+      "R65.Journal.invoice"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5abebe71abc35f9d13ce4d230f4dd8013a129853ab80c190b7fcc218f9c79f68",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.across_ready": {
+    "begin": 52,
+    "end": 57,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.across",
+      "R65.Journal.claimForm",
+      "R65.Journal.claimForm_ready",
+      "R65.Journal.edgeGate",
+      "R65.Journal.edgeGate_ready",
+      "R65.Journal.emb",
+      "Tempo.Joint.Ready.moveEmb"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.all_executions": {
+    "begin": 59,
+    "end": 77,
+    "file": "RP/SF165LP/Termination.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Termination",
+    "predecessors": [
+      "R65.Journal.Report",
+      "R65.Journal.answer_unique",
+      "R65.Journal.combined_time",
+      "R65.Journal.guarantee",
+      "R65.Journal.pair",
+      "R65.Journal.report",
+      "R65.Journal.valid"
+    ],
+    "reached_by": [
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2b77b595d37ff3576c9c17d389a967c00137ffb6b5d9e63730609b7ca54c859e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.all_slots": {
+    "begin": 46,
+    "end": 67,
+    "file": "RP/SF165LP/Pooling.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Pooling",
+    "predecessors": [
+      "R65.Journal.drift",
+      "R65.Journal.single_slot"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca850f1b0f7c196586de3ac397ac16e4ba0efdf0877683a4a4bbf72a5c27f36",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.answer_unique": {
+    "begin": 53,
+    "end": 55,
+    "file": "RP/SF165LP/Termination.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Termination",
+    "predecessors": [
+      "R65.Journal.Report"
+    ],
+    "reached_by": [
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2b77b595d37ff3576c9c17d389a967c00137ffb6b5d9e63730609b7ca54c859e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.as_tokens": {
+    "begin": 38,
+    "end": 43,
+    "file": "RP/SF165LP/Print.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Print",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.ready_sheet"
+    ],
+    "reached_by": [
+      "R65.Journal.write_matrix"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fb9f14293d05e2207c3475526951fc9afbb1bfa354da0dac3d28780d63181358",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.assemble": {
+    "begin": 47,
+    "end": 50,
+    "file": "RP/SF165LP/MatrixKeys.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixKeys",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.belowKey"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e719de18a2a0ab8c9ff7834a305c0a2360df6f242d86562902a85f0a5ea0b47",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.assemble_child": {
+    "begin": 52,
+    "end": 56,
+    "file": "RP/SF165LP/MatrixKeys.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixKeys",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.assemble",
+      "R65.Journal.belowKey",
+      "R65.Journal.belowKey_injective",
+      "R65.Journal.emb"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e719de18a2a0ab8c9ff7834a305c0a2360df6f242d86562902a85f0a5ea0b47",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.assemble_refund": {
+    "begin": 19,
+    "end": 29,
+    "file": "RP/SF165LP/Matrix.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Matrix",
+    "predecessors": [
+      "R65.Journal.assemble",
+      "R65.Journal.fits"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4243df1dd4f757a1d38db07eb52588d2a70fe6d159ce390724848c58c488abe6",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.avg": {
+    "begin": 22,
+    "end": 22,
+    "file": "RP/SF165LP/Inputs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Inputs",
+    "predecessors": [
+      "R65.Journal.mean"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2396628629016e6d60944bdb663453fb0bdbd15f512d80fc51c3b2b72d6c95d4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.balance": {
+    "begin": 69,
+    "end": 80,
+    "file": "RP/SF165LP/Pooling.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Pooling",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca850f1b0f7c196586de3ac397ac16e4ba0efdf0877683a4a4bbf72a5c27f36",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.belowKey": {
+    "begin": 30,
+    "end": 31,
+    "file": "RP/SF165LP/MatrixKeys.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixKeys",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.bits"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e719de18a2a0ab8c9ff7834a305c0a2360df6f242d86562902a85f0a5ea0b47",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.belowKey_injective": {
+    "begin": 33,
+    "end": 40,
+    "file": "RP/SF165LP/MatrixKeys.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixKeys",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.belowKey",
+      "R65.Journal.bitCode",
+      "R65.Journal.bits",
+      "R65.Journal.bits.eq_1",
+      "_private.RP.SF165LP.MatrixKeys.0.R65.Journal.same_tail",
+      "_private.RP.SF165LP.MatrixKeys.0.R65.Journal.trail",
+      "_private.RP.SF165LP.MatrixKeys.0.R65.Journal.trail_map"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e719de18a2a0ab8c9ff7834a305c0a2360df6f242d86562902a85f0a5ea0b47",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.binary_projection": {
+    "begin": 37,
+    "end": 40,
+    "file": "RP/SF165LP/Result.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Result",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.Quality",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Relaxation.binary",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.guarantee",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [
+      "R65.Journal.binary_projection"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d7ae36dfb7c9dd1d54a6e9a95ff668e4aa88512dbfd3556b3b8bc931c1d3504c",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.bitCode": {
+    "begin": 17,
+    "end": 19,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.bitCode._proof_1",
+      "R65.Journal.bitCode.match_1",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": []
+  },
+  "R65.Journal.bits": {
+    "begin": 21,
+    "end": 22,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.bitCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.bookCost_ready": {
+    "begin": 71,
+    "end": 76,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.bounded_cut_min": {
+    "begin": 57,
+    "end": 72,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.cast_cutPoint",
+      "R65.Journal.clip_covers",
+      "R65.Journal.cutBox",
+      "R65.Journal.cutBox_subset"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.capacities": {
+    "begin": 24,
+    "end": 25,
+    "file": "RP/SF165LP/Inputs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Inputs",
+    "predecessors": [
+      "R65.Journal.avg",
+      "R65.Journal.ledger",
+      "R65.Journal.projection"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2396628629016e6d60944bdb663453fb0bdbd15f512d80fc51c3b2b72d6c95d4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.caps": {
+    "begin": 36,
+    "end": 38,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.Key"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.local_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.caps_eq": {
+    "begin": 23,
+    "end": 36,
+    "file": "RP/SF165LP/MatrixRows.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixRows",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.caps",
+      "R65.Journal.caps.eq_1",
+      "R65.Journal.caps_eq._simp_1_3",
+      "R65.Journal.caps_eq._simp_1_4",
+      "R65.Journal.caps_eq._simp_1_5",
+      "R65.Journal.caps_eq._simp_1_6",
+      "R65.Journal.fits",
+      "R65.Journal.fits.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5abebe71abc35f9d13ce4d230f4dd8013a129853ab80c190b7fcc218f9c79f68",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.caps_ready": {
+    "begin": 60,
+    "end": 67,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.caps"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.cast_cutPoint": {
+    "begin": 26,
+    "end": 38,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [
+      "R65.Journal.CutPoint"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.charges": {
+    "begin": 40,
+    "end": 49,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.Key"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.local_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.charges_eq": {
+    "begin": 39,
+    "end": 45,
+    "file": "RP/SF165LP/MatrixRows.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixRows",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.charges",
+      "R65.Journal.charges_eq._simp_1_2",
+      "R65.Journal.charges_eq._simp_1_3",
+      "R65.Journal.charges_eq._simp_1_4",
+      "R65.Journal.charges_eq._simp_1_5",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5abebe71abc35f9d13ce4d230f4dd8013a129853ab80c190b7fcc218f9c79f68",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.charges_ready": {
+    "begin": 79,
+    "end": 97,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.bookCost_ready",
+      "R65.Journal.charges"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.claimForm": {
+    "begin": 51,
+    "end": 52,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.invoice"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.claimForm_eq": {
+    "begin": 48,
+    "end": 52,
+    "file": "RP/SF165LP/MatrixRows.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixRows",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.claimForm",
+      "R65.Journal.claimForm.eq_1",
+      "R65.Journal.invoice"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5abebe71abc35f9d13ce4d230f4dd8013a129853ab80c190b7fcc218f9c79f68",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.claimForm_ready": {
+    "begin": 37,
+    "end": 41,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.claimForm",
+      "R65.Journal.invoice",
+      "R65.Journal.invoice_ready"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.clip_covers": {
+    "begin": 40,
+    "end": 55,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.combined_time": {
+    "begin": 25,
+    "end": 33,
+    "file": "RP/SF165LP/Print.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Print",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.pair",
+      "R65.Journal.ready_sheet"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fb9f14293d05e2207c3475526951fc9afbb1bfa354da0dac3d28780d63181358",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.compare": {
+    "begin": 12,
+    "end": 31,
+    "file": "RP/SF165LP/Compare.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Compare",
+    "predecessors": [
+      "R65.Journal.Comparison",
+      "R65.Journal.Comparison.mk",
+      "R65.Journal.avg",
+      "R65.Journal.fits",
+      "R65.Journal.joint_terms",
+      "R65.Journal.ledger",
+      "R65.Journal.pricesOK",
+      "R65.Journal.same_slots"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "8bef5a50ac47f5a16a7d329e01b07ce0d48d5b0ec25fed967ddd718891e0babc",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.cutBox": {
+    "begin": 19,
+    "end": 20,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [
+      "R65.Journal.CutPoint"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.cutBox_subset": {
+    "begin": 22,
+    "end": 24,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.cutBox"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.drift": {
+    "begin": 18,
+    "end": 20,
+    "file": "RP/SF165LP/Pooling.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Pooling",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca850f1b0f7c196586de3ac397ac16e4ba0efdf0877683a4a4bbf72a5c27f36",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.edgeGate": {
+    "begin": 27,
+    "end": 29,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.Key"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.edgeGate_eq": {
+    "begin": 10,
+    "end": 14,
+    "file": "RP/SF165LP/MatrixRows.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixRows",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.edgeGate",
+      "R65.Journal.edgeGate.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5abebe71abc35f9d13ce4d230f4dd8013a129853ab80c190b7fcc218f9c79f68",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.edgeGate_ready": {
+    "begin": 44,
+    "end": 50,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.edgeGate"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.emb": {
+    "begin": 24,
+    "end": 25,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.bits",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.emb_injective": {
+    "begin": 42,
+    "end": 45,
+    "file": "RP/SF165LP/MatrixKeys.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixKeys",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.belowKey_injective",
+      "R65.Journal.bits",
+      "R65.Journal.emb",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3e719de18a2a0ab8c9ff7834a305c0a2360df6f242d86562902a85f0a5ea0b47",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.emit_ready": {
+    "begin": 121,
+    "end": 128,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.edgeGate",
+      "R65.Journal.edgeGate_ready",
+      "R65.Journal.matrix",
+      "R65.Journal.tree",
+      "R65.Journal.tree_ready",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.emit_sparse_ready": {
+    "begin": 105,
+    "end": 108,
+    "file": "RP/SF165LP/EmitSpar.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.EmitSpar",
+    "predecessors": [
+      "R65.Journal.Spar.blockMatrix",
+      "R65.Journal.Spar.blockMatrix_ready",
+      "R65.Journal.Spar.clean_ready",
+      "R65.Journal.Spar.sparse"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "45dc88dc560b9606f5b5fdd1a1bb7c84701af0ac1a0a9e653f7b881f112485eb",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.empty_cheapest": {
+    "begin": 11,
+    "end": 19,
+    "file": "RP/SF165LP/Termination.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Termination",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.served_node"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2b77b595d37ff3576c9c17d389a967c00137ffb6b5d9e63730609b7ca54c859e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.file": {
+    "begin": 36,
+    "end": 36,
+    "file": "RP/SF165LP/Print.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Print",
+    "predecessors": [
+      "R65.Journal.Spar.compressed"
+    ],
+    "reached_by": [
+      "R65.Journal.write_matrix"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fb9f14293d05e2207c3475526951fc9afbb1bfa354da0dac3d28780d63181358",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.fits": {
+    "begin": 28,
+    "end": 29,
+    "file": "RP/SF165LP/Base.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Base",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2ac492efd48bb9613749cf48d0d3641de7ba5a46dadc356ea53be148834cef8b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.guarantee": {
+    "begin": 17,
+    "end": 21,
+    "file": "RP/SF165LP/Result.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Result",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.projected",
+      "R65.Journal.solution"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d7ae36dfb7c9dd1d54a6e9a95ff668e4aa88512dbfd3556b3b8bc931c1d3504c",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.integers": {
+    "begin": 13,
+    "end": 16,
+    "file": "RP/SF165LP/Output.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Output",
+    "predecessors": [
+      "R65.Journal.Comparison.all_edges",
+      "R65.Journal.avg",
+      "R65.Journal.capacities",
+      "R65.Journal.compare",
+      "R65.Journal.ledger"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "aca9f8adb57c0589301545ec44ca98aaa3a29620fe80e457325292925bf68e37",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.invoice": {
+    "begin": 16,
+    "end": 17,
+    "file": "RP/SF165LP/Base.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Base",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2ac492efd48bb9613749cf48d0d3641de7ba5a46dadc356ea53be148834cef8b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.invoice_ready": {
+    "begin": 25,
+    "end": 30,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.invoice"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.joint_terms": {
+    "begin": 22,
+    "end": 50,
+    "file": "RP/SF165LP/Certified.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Certified",
+    "predecessors": [
+      "R65.Journal.avg",
+      "R65.Journal.fits",
+      "R65.Journal.ledger",
+      "R65.Journal.mean",
+      "R65.Journal.mean_bound",
+      "R65.Journal.nonneg_award",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "871e779805b9f8e0a8eb19d039a5771fcdd131341050253619c3da88044b7749",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.ledger": {
+    "begin": 17,
+    "end": 20,
+    "file": "RP/SF165LP/Inputs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Inputs",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2396628629016e6d60944bdb663453fb0bdbd15f512d80fc51c3b2b72d6c95d4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.ledger_ready": {
+    "begin": 18,
+    "end": 32,
+    "file": "RP/SF165LP/Produce.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Produce",
+    "predecessors": [
+      "R65.Journal.ledger",
+      "R65.Journal.ledger.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "e070f82973f2e284ccd9a5366dd24b1e813052ff57a2ea7bfc43f9195b9967bc",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.lift": {
+    "begin": 31,
+    "end": 37,
+    "file": "RP/SF165LP/Base.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Base",
+    "predecessors": [
+      "R65.Journal.lift._f"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2ac492efd48bb9613749cf48d0d3641de7ba5a46dadc356ea53be148834cef8b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.matrix": {
+    "begin": 66,
+    "end": 70,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.edgeGate",
+      "R65.Journal.tree",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.matrix_cost": {
+    "begin": 106,
+    "end": 115,
+    "file": "RP/SF165LP/Matrix.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Matrix",
+    "predecessors": [
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_eval",
+      "R65.Journal.matrix_spec",
+      "R65.Journal.projection"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4243df1dd4f757a1d38db07eb52588d2a70fe6d159ce390724848c58c488abe6",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.matrix_eval": {
+    "begin": 101,
+    "end": 103,
+    "file": "RP/SF165LP/Matrix.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Matrix",
+    "predecessors": [
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4243df1dd4f757a1d38db07eb52588d2a70fe6d159ce390724848c58c488abe6",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.matrix_objective": {
+    "begin": 97,
+    "end": 98,
+    "file": "RP/SF165LP/Matrix.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Matrix",
+    "predecessors": [
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4243df1dd4f757a1d38db07eb52588d2a70fe6d159ce390724848c58c488abe6",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.matrix_ready": {
+    "begin": 43,
+    "end": 45,
+    "file": "RP/SF165LP/Produce.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Produce",
+    "predecessors": [
+      "R65.Journal.avg",
+      "R65.Journal.emit_ready",
+      "R65.Journal.ledger",
+      "R65.Journal.program",
+      "R65.Journal.public_book",
+      "R65.Journal.public_mean"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "e070f82973f2e284ccd9a5366dd24b1e813052ff57a2ea7bfc43f9195b9967bc",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.matrix_rows": {
+    "begin": 83,
+    "end": 92,
+    "file": "RP/SF165LP/MatrixRows.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixRows",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.edgeGate",
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_rows._simp_1_1",
+      "R65.Journal.matrix_rows._simp_1_2",
+      "R65.Journal.matrix_rows._simp_1_3",
+      "R65.Journal.matrix_rows._simp_1_4",
+      "R65.Journal.matrix_rows._simp_1_5",
+      "R65.Journal.matrix_rows._simp_1_6",
+      "R65.Journal.tree",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5abebe71abc35f9d13ce4d230f4dd8013a129853ab80c190b7fcc218f9c79f68",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.matrix_spec": {
+    "begin": 73,
+    "end": 94,
+    "file": "RP/SF165LP/Matrix.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Matrix",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.lift",
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_rows",
+      "R65.Journal.projection",
+      "R65.Journal.tree",
+      "R65.Journal.tree_complete",
+      "R65.Journal.tree_sound",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4243df1dd4f757a1d38db07eb52588d2a70fe6d159ce390724848c58c488abe6",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.mean": {
+    "begin": 29,
+    "end": 31,
+    "file": "RP/SF165LP/Mean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Mean",
+    "predecessors": [
+      "R65.Journal.trialMean"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5dd5adf2d54bb1ae4647417ad7e5b94547d96eca0530a978196cde552ccfdf62",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.mean_bound": {
+    "begin": 79,
+    "end": 109,
+    "file": "RP/SF165LP/MeanBound.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MeanBound",
+    "predecessors": [
+      "R65.Journal.mean",
+      "R65.Journal.trialMean_bound"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "188d3dc835476ed603a14d83bf3d7b194bfaddec71c1d63205984214ac2672e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.mean_ready": {
+    "begin": 54,
+    "end": 60,
+    "file": "RP/SF165LP/MeanReady.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MeanReady",
+    "predecessors": [
+      "R65.Journal.mean",
+      "R65.Journal.trialMean_ready"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "190f922793ebeb8d1a5d9519be69c96d0016fd00f68e4afe94c15852e17f8487",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.nextP": {
+    "begin": 19,
+    "end": 19,
+    "file": "RP/SF165LP/Base.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Base",
+    "predecessors": [
+      "R65.Journal.invoice"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2ac492efd48bb9613749cf48d0d3641de7ba5a46dadc356ea53be148834cef8b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.nextP_ready": {
+    "begin": 32,
+    "end": 35,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.invoice",
+      "R65.Journal.invoice_ready",
+      "R65.Journal.nextP"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.nonneg_award": {
+    "begin": 12,
+    "end": 15,
+    "file": "RP/SF165LP/Certified.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Certified",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "871e779805b9f8e0a8eb19d039a5771fcdd131341050253619c3da88044b7749",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.one_level": {
+    "begin": 16,
+    "end": 43,
+    "file": "RP/SF165LP/Layers.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Layers",
+    "predecessors": [
+      "R65.Journal.drift"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "e86acff24e29d80e0d13288337f27ea92292431a4e532dd8741083829ea18da4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.optimal_value_in_matrix": {
+    "begin": 44,
+    "end": 50,
+    "file": "RP/SF165LP/Real.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Real",
+    "predecessors": [
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_cost",
+      "R65.Journal.projection"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "f381b07a9a164b66d6a8d5feb6f47cf5d98768d6011d0ad12ce859067d26837e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.paid_cut_iff": {
+    "begin": 74,
+    "end": 93,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.cast_cutPoint"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.pair": {
+    "begin": 22,
+    "end": 22,
+    "file": "RP/SF165LP/Print.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Print",
+    "predecessors": [
+      "R65.Journal.Spar.compressed"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fb9f14293d05e2207c3475526951fc9afbb1bfa354da0dac3d28780d63181358",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.pricesOK": {
+    "begin": 21,
+    "end": 26,
+    "file": "RP/SF165LP/Base.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Base",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2ac492efd48bb9613749cf48d0d3641de7ba5a46dadc356ea53be148834cef8b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.print_time": {
+    "begin": 45,
+    "end": 60,
+    "file": "RP/SF165LP/Print.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Print",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.as_tokens",
+      "R65.Journal.file",
+      "R65.Journal.print_time._proof_1_1",
+      "R65.Journal.print_time._proof_1_2"
+    ],
+    "reached_by": [
+      "R65.Journal.write_matrix"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fb9f14293d05e2207c3475526951fc9afbb1bfa354da0dac3d28780d63181358",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.program": {
+    "begin": 27,
+    "end": 28,
+    "file": "RP/SF165LP/Inputs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Inputs",
+    "predecessors": [
+      "R65.Journal.avg",
+      "R65.Journal.ledger",
+      "R65.Journal.matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2396628629016e6d60944bdb663453fb0bdbd15f512d80fc51c3b2b72d6c95d4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.projected": {
+    "begin": 41,
+    "end": 62,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.Key",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Relaxation.mk",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.sheet_rat_objective",
+      "R65.Journal.Spar.sheet_rat_rows",
+      "R65.Journal.Spar.sheet_real_costs",
+      "R65.Journal.Spar.sheet_real_objective",
+      "R65.Journal.Spar.sheet_real_rows",
+      "R65.Journal.avg",
+      "R65.Journal.capacities",
+      "R65.Journal.integers",
+      "R65.Journal.ledger",
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_eval",
+      "R65.Journal.matrix_spec",
+      "R65.Journal.projected._simp_1_1",
+      "R65.Journal.projection",
+      "R65.Journal.realOriginal",
+      "R65.Journal.real_binary",
+      "R65.Journal.real_feasible",
+      "R65.Journal.real_sound",
+      "R65.Journal.same_cutPoint",
+      "R65.Journal.system"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.projection": {
+    "begin": 41,
+    "end": 43,
+    "file": "RP/SF165LP/Base.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Base",
+    "predecessors": [
+      "R65.Journal.lift"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2ac492efd48bb9613749cf48d0d3641de7ba5a46dadc356ea53be148834cef8b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.public_book": {
+    "begin": 34,
+    "end": 36,
+    "file": "RP/SF165LP/Produce.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Produce",
+    "predecessors": [
+      "R65.Journal.ledger",
+      "R65.Journal.ledger_ready"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "e070f82973f2e284ccd9a5366dd24b1e813052ff57a2ea7bfc43f9195b9967bc",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.public_mean": {
+    "begin": 39,
+    "end": 41,
+    "file": "RP/SF165LP/Produce.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Produce",
+    "predecessors": [
+      "R65.Journal.avg",
+      "R65.Journal.mean_ready"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "e070f82973f2e284ccd9a5366dd24b1e813052ff57a2ea7bfc43f9195b9967bc",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.ratio": {
+    "begin": 25,
+    "end": 33,
+    "file": "RP/SF165LP/Result.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Result",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Quality.minima",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.cutBox",
+      "R65.Journal.guarantee"
+    ],
+    "reached_by": [
+      "R65.Journal.ratio"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d7ae36dfb7c9dd1d54a6e9a95ff668e4aa88512dbfd3556b3b8bc931c1d3504c",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.rational_sound": {
+    "begin": 17,
+    "end": 24,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.lift",
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_spec",
+      "R65.Journal.projection"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.ready_sheet": {
+    "begin": 17,
+    "end": 20,
+    "file": "RP/SF165LP/Print.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Print",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.avg",
+      "R65.Journal.emit_sparse_ready",
+      "R65.Journal.ledger",
+      "R65.Journal.public_book",
+      "R65.Journal.public_mean"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fb9f14293d05e2207c3475526951fc9afbb1bfa354da0dac3d28780d63181358",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.realOriginal": {
+    "begin": 11,
+    "end": 11,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.Key"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_binary": {
+    "begin": 75,
+    "end": 86,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.Key",
+      "R65.Journal.matrix",
+      "R65.Journal.paid_cut_iff",
+      "R65.Journal.projection",
+      "R65.Journal.realOriginal",
+      "R65.Journal.real_embed",
+      "R65.Journal.real_sound"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_binary_point": {
+    "begin": 25,
+    "end": 35,
+    "file": "RP/SF165LP/Real.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Real",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.matrix",
+      "R65.Journal.projection",
+      "R65.Journal.realOriginal",
+      "R65.Journal.real_binary"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "f381b07a9a164b66d6a8d5feb6f47cf5d98768d6011d0ad12ce859067d26837e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_bound": {
+    "begin": 98,
+    "end": 108,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_cost",
+      "R65.Journal.projection"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_embed": {
+    "begin": 47,
+    "end": 56,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_eval",
+      "R65.Journal.matrix_spec",
+      "R65.Journal.projection",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_empty": {
+    "begin": 68,
+    "end": 73,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.cutBox",
+      "R65.Journal.cutBox_subset",
+      "R65.Journal.matrix",
+      "R65.Journal.real_values_subset"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_empty_assignments": {
+    "begin": 17,
+    "end": 23,
+    "file": "RP/SF165LP/Real.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Real",
+    "predecessors": [
+      "R65.Journal.matrix",
+      "R65.Journal.real_empty"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "f381b07a9a164b66d6a8d5feb6f47cf5d98768d6011d0ad12ce859067d26837e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_feasible": {
+    "begin": 88,
+    "end": 96,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.cutBox",
+      "R65.Journal.cutBox_subset",
+      "R65.Journal.matrix",
+      "R65.Journal.projection",
+      "R65.Journal.realOriginal",
+      "R65.Journal.real_embed",
+      "R65.Journal.real_values_subset"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_minimizer": {
+    "begin": 37,
+    "end": 42,
+    "file": "RP/SF165LP/Real.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Real",
+    "predecessors": [
+      "R65.Journal.matrix",
+      "R65.Journal.projection",
+      "R65.Journal.real_feasible",
+      "R65.Journal.real_nonnegative"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "f381b07a9a164b66d6a8d5feb6f47cf5d98768d6011d0ad12ce859067d26837e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_nonnegative": {
+    "begin": 63,
+    "end": 66,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.cutBox",
+      "R65.Journal.matrix",
+      "R65.Journal.real_values_subset"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_optima": {
+    "begin": 52,
+    "end": 71,
+    "file": "RP/SF165LP/Real.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Real",
+    "predecessors": [
+      "R65.Journal.bounded_cut_min",
+      "R65.Journal.cutBox",
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_eval",
+      "R65.Journal.matrix_spec",
+      "R65.Journal.optimal_value_in_matrix",
+      "R65.Journal.projection",
+      "R65.Journal.real_minimizer",
+      "R65.Journal.real_values_subset"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "f381b07a9a164b66d6a8d5feb6f47cf5d98768d6011d0ad12ce859067d26837e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_sound": {
+    "begin": 26,
+    "end": 45,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.Key",
+      "R65.Journal.matrix",
+      "R65.Journal.matrix_objective",
+      "R65.Journal.rational_sound",
+      "R65.Journal.realOriginal"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.real_values_subset": {
+    "begin": 58,
+    "end": 61,
+    "file": "RP/SF165LP/RealProjection.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealProjection",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.cutBox",
+      "R65.Journal.matrix",
+      "R65.Journal.realOriginal",
+      "R65.Journal.real_sound"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5c007a635f3a6df787fc84e5ce27a37d28d64b279b399a38cc0101970901a868",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.report": {
+    "begin": 46,
+    "end": 46,
+    "file": "RP/SF165LP/Termination.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Termination",
+    "predecessors": [
+      "R65.Journal.Report",
+      "R65.Journal.Spar.compressed"
+    ],
+    "reached_by": [
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2b77b595d37ff3576c9c17d389a967c00137ffb6b5d9e63730609b7ca54c859e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.same_cutBox": {
+    "begin": 106,
+    "end": 112,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [
+      "R65.Journal.CutPoint",
+      "R65.Journal.cutBox",
+      "R65.Journal.same_cutPoint"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.same_cutPoint": {
+    "begin": 97,
+    "end": 104,
+    "file": "RP/SF165LP/RealCut.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.RealCut",
+    "predecessors": [
+      "R65.Journal.CutPoint"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "de9cbba3d57b5db793d2e197585a696c8f093e12c57faa1a6757924e4d7c70e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.same_slots": {
+    "begin": 22,
+    "end": 30,
+    "file": "RP/SF165LP/Orders.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Orders",
+    "predecessors": [
+      "R65.Journal.invoice",
+      "R65.Journal.invoice.eq_1",
+      "R65.Journal.ledger",
+      "R65.Journal.ledger.eq_1",
+      "R65.Journal.stop_irrelevant"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "1b7d50ba871d33a63d18829d7772dd10bdbf8156bfd59e9d7ccbae236f7672f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.separate_down": {
+    "begin": 10,
+    "end": 16,
+    "file": "RP/SF165LP/MatrixReady.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixReady",
+    "predecessors": [
+      "R65.Journal.Key"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "propext"
+    ],
+    "sha256": "ac6e3ea6fd894c2d274aaba1f448c581aff180725152e0a10fde62ea4d4335b4",
+    "transitive": [
+      "propext"
+    ]
+  },
+  "R65.Journal.separate_emb": {
+    "begin": 18,
+    "end": 20,
+    "file": "RP/SF165LP/MatrixReady.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixReady",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.bits",
+      "R65.Journal.emb",
+      "R65.Journal.emb.eq_1",
+      "R65.Journal.separate_down",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "ac6e3ea6fd894c2d274aaba1f448c581aff180725152e0a10fde62ea4d4335b4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.served_node": {
+    "begin": 23,
+    "end": 41,
+    "file": "RP/SF165LP/Termination.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Termination",
+    "predecessors": [
+      "R65.Journal.empty_cheapest"
+    ],
+    "reached_by": [
+      "R65.Journal.served_node"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2b77b595d37ff3576c9c17d389a967c00137ffb6b5d9e63730609b7ca54c859e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.sheet_point": {
+    "begin": 41,
+    "end": 45,
+    "file": "RP/SF165LP/Output.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Output",
+    "predecessors": [
+      "R65.Journal.capacities",
+      "R65.Journal.solve_point"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "aca9f8adb57c0589301545ec44ca98aaa3a29620fe80e457325292925bf68e37",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.single_slot": {
+    "begin": 24,
+    "end": 43,
+    "file": "RP/SF165LP/Pooling.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Pooling",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca850f1b0f7c196586de3ac397ac16e4ba0efdf0877683a4a4bbf72a5c27f36",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.solution": {
+    "begin": 64,
+    "end": 79,
+    "file": "RP/SF165LP/Quality.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Quality",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Quality.mk",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.sheet_rat_objective",
+      "R65.Journal.Spar.sheet_rat_rows",
+      "R65.Journal.Spar.sheet_real_costs",
+      "R65.Journal.Spar.sheet_real_objective",
+      "R65.Journal.Spar.sheet_real_rows",
+      "R65.Journal.avg",
+      "R65.Journal.cutBox",
+      "R65.Journal.ledger",
+      "R65.Journal.matrix",
+      "R65.Journal.real_bound",
+      "R65.Journal.sheet_point",
+      "R65.Journal.system",
+      "R65.Journal.underlying_minima"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4c44f2acfd6d167c33a84d9c33dfc231f9d6e6330bc73583e70ea9c647996a2b",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.solve_point": {
+    "begin": 18,
+    "end": 37,
+    "file": "RP/SF165LP/Output.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Output",
+    "predecessors": [
+      "R65.Journal.Comparison.fractional",
+      "R65.Journal.avg",
+      "R65.Journal.capacities",
+      "R65.Journal.compare",
+      "R65.Journal.ledger"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "aca9f8adb57c0589301545ec44ca98aaa3a29620fe80e457325292925bf68e37",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.steiner_forest": {
+    "begin": 44,
+    "end": 57,
+    "file": "RP/SF165LP/Result.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Result",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Spar.coefficient",
+      "R65.Journal.Spar.columns",
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.Spar.sheet_dimensions",
+      "R65.Journal.Spar.sheet_nonzero",
+      "R65.Journal.Spar.sheet_original_mem",
+      "R65.Journal.Spar.terms",
+      "R65.Journal.combined_time",
+      "R65.Journal.guarantee"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d7ae36dfb7c9dd1d54a6e9a95ff668e4aa88512dbfd3556b3b8bc931c1d3504c",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.stop_irrelevant": {
+    "begin": 9,
+    "end": 15,
+    "file": "RP/SF165LP/Orders.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Orders",
+    "predecessors": [
+      "R65.Sale.receipt.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "1b7d50ba871d33a63d18829d7772dd10bdbf8156bfd59e9d7ccbae236f7672f7",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.supported": {
+    "begin": 29,
+    "end": 32,
+    "file": "RP/SF165LP/Terms.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Terms",
+    "predecessors": [
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.lift",
+      "R65.Journal.nextP",
+      "R65.Journal.pricesOK"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "86e6e3235f8ecdb7287ea0486234a5fad96011d062e82f386e36aff93c936e5a",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.system": {
+    "begin": 30,
+    "end": 30,
+    "file": "RP/SF165LP/Inputs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Inputs",
+    "predecessors": [
+      "R65.Journal.program"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2396628629016e6d60944bdb663453fb0bdbd15f512d80fc51c3b2b72d6c95d4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.terminalCharge": {
+    "begin": 17,
+    "end": 18,
+    "file": "RP/SF165LP/Mean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Mean",
+    "predecessors": [],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5dd5adf2d54bb1ae4647417ad7e5b94547d96eca0530a978196cde552ccfdf62",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.terminal_eq": {
+    "begin": 32,
+    "end": 43,
+    "file": "RP/SF165LP/MeanBound.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MeanBound",
+    "predecessors": [
+      "R65.Journal.terminalCharge",
+      "R65.Journal.terminalCharge.eq_1",
+      "R65.Stop.Domain.balance.eq_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "188d3dc835476ed603a14d83bf3d7b194bfaddec71c1d63205984214ac2672e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.terminal_ready": {
+    "begin": 21,
+    "end": 36,
+    "file": "RP/SF165LP/MeanReady.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MeanReady",
+    "predecessors": [
+      "R65.Journal.terminalCharge"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "190f922793ebeb8d1a5d9519be69c96d0016fd00f68e4afe94c15852e17f8487",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.tree": {
+    "begin": 58,
+    "end": 64,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.tree._f"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.tree_complete": {
+    "begin": 48,
+    "end": 70,
+    "file": "RP/SF165LP/Matrix.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Matrix",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.assemble",
+      "R65.Journal.assemble_child",
+      "R65.Journal.assemble_refund",
+      "R65.Journal.emb",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.lift",
+      "R65.Journal.lift.eq_2",
+      "R65.Journal.nextP",
+      "R65.Journal.pricesOK",
+      "R65.Journal.tree",
+      "R65.Journal.tree_step"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4243df1dd4f757a1d38db07eb52588d2a70fe6d159ce390724848c58c488abe6",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.tree_ready": {
+    "begin": 101,
+    "end": 118,
+    "file": "RP/SF165LP/Emit.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Emit",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.across",
+      "R65.Journal.across_ready",
+      "R65.Journal.caps",
+      "R65.Journal.caps_ready",
+      "R65.Journal.charges",
+      "R65.Journal.charges_ready",
+      "R65.Journal.emb",
+      "R65.Journal.nextP",
+      "R65.Journal.nextP_ready",
+      "R65.Journal.tree",
+      "Tempo.Joint.Ready.moveEmb"
+    ],
+    "reached_by": [],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "3ca7ee6a7b5be51248bc5b92e33109f944d0e9c5d1886971531a86ddf6af5604",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.tree_sound": {
+    "begin": 32,
+    "end": 45,
+    "file": "RP/SF165LP/Matrix.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Matrix",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.emb",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.lift",
+      "R65.Journal.nextP",
+      "R65.Journal.pricesOK",
+      "R65.Journal.tree",
+      "R65.Journal.tree_step"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "4243df1dd4f757a1d38db07eb52588d2a70fe6d159ce390724848c58c488abe6",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.tree_step": {
+    "begin": 66,
+    "end": 80,
+    "file": "RP/SF165LP/MatrixRows.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixRows",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.across",
+      "R65.Journal.caps",
+      "R65.Journal.charges",
+      "R65.Journal.emb",
+      "R65.Journal.fits",
+      "R65.Journal.invoice",
+      "R65.Journal.nextP",
+      "R65.Journal.pricesOK",
+      "R65.Journal.tree",
+      "R65.Journal.tree.eq_2",
+      "R65.Journal.tree_step._simp_1_10",
+      "R65.Journal.tree_step._simp_1_11",
+      "R65.Journal.tree_step._simp_1_12",
+      "R65.Journal.tree_step._simp_1_13",
+      "R65.Journal.tree_step._simp_1_14",
+      "R65.Journal.tree_step._simp_1_15",
+      "R65.Journal.tree_step._simp_1_4",
+      "R65.Journal.tree_step._simp_1_8",
+      "R65.Journal.tree_step._simp_1_9"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5abebe71abc35f9d13ce4d230f4dd8013a129853ab80c190b7fcc218f9c79f68",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.trialMean": {
+    "begin": 21,
+    "end": 24,
+    "file": "RP/SF165LP/Mean.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Mean",
+    "predecessors": [
+      "R65.Journal.trialMean._f"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "5dd5adf2d54bb1ae4647417ad7e5b94547d96eca0530a978196cde552ccfdf62",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.trialMean_bound": {
+    "begin": 45,
+    "end": 70,
+    "file": "RP/SF165LP/MeanBound.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MeanBound",
+    "predecessors": [
+      "R65.Journal.terminal_eq",
+      "R65.Journal.trialMean",
+      "R65.Journal.trialMean_eval"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "188d3dc835476ed603a14d83bf3d7b194bfaddec71c1d63205984214ac2672e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.trialMean_eval": {
+    "begin": 19,
+    "end": 28,
+    "file": "RP/SF165LP/MeanBound.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MeanBound",
+    "predecessors": [
+      "R65.Journal.terminalCharge",
+      "R65.Journal.trialMean",
+      "R65.Journal.trialMean.eq_1",
+      "R65.Journal.trialMean.eq_2"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "188d3dc835476ed603a14d83bf3d7b194bfaddec71c1d63205984214ac2672e1",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.trialMean_ready": {
+    "begin": 38,
+    "end": 49,
+    "file": "RP/SF165LP/MeanReady.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MeanReady",
+    "predecessors": [
+      "R65.Journal.terminalCharge",
+      "R65.Journal.terminal_ready",
+      "R65.Journal.trialMean",
+      "R65.Journal.trialMean.eq_1",
+      "R65.Journal.trialMean.eq_2"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "190f922793ebeb8d1a5d9519be69c96d0016fd00f68e4afe94c15852e17f8487",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.underlying_minima": {
+    "begin": 47,
+    "end": 62,
+    "file": "RP/SF165LP/Output.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Output",
+    "predecessors": [
+      "R65.Journal.avg",
+      "R65.Journal.cutBox",
+      "R65.Journal.integers",
+      "R65.Journal.ledger",
+      "R65.Journal.matrix",
+      "R65.Journal.real_optima",
+      "R65.Journal.same_cutBox",
+      "R65.Journal.sheet_point",
+      "R65.Journal.system"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "aca9f8adb57c0589301545ec44ca98aaa3a29620fe80e457325292925bf68e37",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.unique_matrix": {
+    "begin": 62,
+    "end": 71,
+    "file": "RP/SF165LP/Print.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Print",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.file",
+      "R65.Journal.print_time"
+    ],
+    "reached_by": [
+      "R65.Journal.write_matrix"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "fb9f14293d05e2207c3475526951fc9afbb1bfa354da0dac3d28780d63181358",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.valid": {
+    "begin": 48,
+    "end": 51,
+    "file": "RP/SF165LP/Termination.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.Termination",
+    "predecessors": [
+      "R65.Journal.Quality",
+      "R65.Journal.Relaxation",
+      "R65.Journal.Report"
+    ],
+    "reached_by": [
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "2b77b595d37ff3576c9c17d389a967c00137ffb6b5d9e63730609b7ca54c859e",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.write_matrix": {
+    "begin": 60,
+    "end": 67,
+    "file": "RP/SF165LP/Result.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.Result",
+    "predecessors": [
+      "R65.Journal.Spar.compressed",
+      "R65.Journal.unique_matrix"
+    ],
+    "reached_by": [
+      "R65.Journal.write_matrix"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "d7ae36dfb7c9dd1d54a6e9a95ff668e4aa88512dbfd3556b3b8bc931c1d3504c",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "R65.Journal.zeroCode": {
+    "begin": 16,
+    "end": 16,
+    "file": "RP/SF165LP/MatrixDefs.lean",
+    "kind": "def",
+    "module": "RP.SF165LP.MatrixDefs",
+    "predecessors": [
+      "R65.Journal.zeroCode._proof_1"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.ratio",
+      "R65.Journal.binary_projection",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions",
+      "R65.Journal.Spar.across_linear"
+    ],
+    "reported": [],
+    "sha256": "57b57bb6a3c7bff1e6c9376e62cdfcfdd898d1852505f34d514754a762139b2f",
+    "transitive": []
+  },
+  "Tempo.Joint.Ready.embId": {
+    "begin": 31,
+    "end": 36,
+    "file": "RP/SF165LP/MatrixReady.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixReady",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.bits",
+      "R65.Journal.emb",
+      "R65.Journal.separate_emb",
+      "R65.Journal.zeroCode"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "ac6e3ea6fd894c2d274aaba1f448c581aff180725152e0a10fde62ea4d4335b4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Tempo.Joint.Ready.moveEmb": {
+    "begin": 38,
+    "end": 40,
+    "file": "RP/SF165LP/MatrixReady.lean",
+    "kind": "theorem",
+    "module": "RP.SF165LP.MatrixReady",
+    "predecessors": [
+      "R65.Journal.Key",
+      "R65.Journal.emb",
+      "Tempo.Joint.Ready.embId"
+    ],
+    "reached_by": [
+      "R65.Journal.steiner_forest",
+      "R65.Journal.write_matrix",
+      "R65.Journal.all_executions"
+    ],
+    "reported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sha256": "ac6e3ea6fd894c2d274aaba1f448c581aff180725152e0a10fde62ea4d4335b4",
+    "transitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

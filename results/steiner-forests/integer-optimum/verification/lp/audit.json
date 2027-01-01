@@ -1,0 +1,137 @@
+{
+  "active_new": 350,
+  "active_new_locations": 238,
+  "alias_names": 201,
+  "aliases": 228,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "base_locations": 17585,
+  "cached_differences": {},
+  "dataset": "3543a10ff56ae6196dbf6b4736a6d2bbbafb8efdbc241776ed0a967d29e21cd2",
+  "declarations": 49852,
+  "graph": "e021285ba48200e0095fbdac6f597214c3c025682d17fd71b4da60cbfafa35da",
+  "inputs": "a31bcfc35c8f2f23a616c411333d3ce5be190e9e3c1288b85800820902d4cf12",
+  "modules": 2506,
+  "name_projection": "45057934d4ddd41770be9759679749895b04dfd8f49acd9ddb27bf55233c2517",
+  "new_declarations": 466,
+  "new_locations": 263,
+  "outside": 22763,
+  "primary": {
+    "R65.Journal.Spar.across_linear": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 7656,
+      "new_locations": 19,
+      "project": 291
+    },
+    "R65.Journal.Spar.local_linear": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 7100,
+      "new_locations": 12,
+      "project": 250
+    },
+    "R65.Journal.Spar.observed_linear": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 6940,
+      "new_locations": 2,
+      "project": 135
+    },
+    "R65.Journal.Spar.real_finite": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 6343,
+      "new_locations": 7,
+      "project": 36
+    },
+    "R65.Journal.all_executions": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 22280,
+      "new_locations": 175,
+      "project": 23720
+    },
+    "R65.Journal.binary_projection": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 21878,
+      "new_locations": 142,
+      "project": 21099
+    },
+    "R65.Journal.ratio": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 21878,
+      "new_locations": 142,
+      "project": 21099
+    },
+    "R65.Journal.served_node": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 9688,
+      "new_locations": 2,
+      "project": 9994
+    },
+    "R65.Journal.steiner_forest": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 22285,
+      "new_locations": 215,
+      "project": 23765
+    },
+    "R65.Journal.write_matrix": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external": 12418,
+      "new_locations": 61,
+      "project": 13977
+    }
+  },
+  "project_used": 23929,
+  "reachable_unsafe_or_partial": [],
+  "unused": {
+    "R65.App.approved": true,
+    "R65.baseline": true,
+    "R65.c21_physical": true,
+    "R65.c21_ratio": true,
+    "R65.steiner_forest": true,
+    "R67.Price.Tables.certified": true,
+    "R67.Solver.deterministic": true,
+    "Tempo.Joint.deterministic": true
+  },
+  "verified_copies": 429
+}

@@ -1,24 +1,30 @@
 # Steiner forests
 
-## Prescribed pairs and the integer optimum
+## Prescribed pairs and the LP guarantee
 
-**[A Deterministic 1.6563-Approximation for Steiner Forest](integer-optimum/README.md)** · v1 · AI research candidate
+**[A Cost-Dependent LP Bound for the 1.6563-Approximation to Steiner Forest](integer-optimum/README.md)** · v2 · AI research candidate
 
-[Paper (PDF)](integer-optimum/paper.pdf) · [LaTeX](integer-optimum/paper.tex) · [Lean theorem](integer-optimum/formal/Candidate.lean#L15) · [Verification](integer-optimum/verification.md) · [Model](integer-optimum/model.md) · [Build](integer-optimum/formal/README.md) · [Contributions](integer-optimum/AI.md) · [History](integer-optimum/CHANGELOG.md) · [Diagram](#path-integer-optimum)
+[Paper (PDF)](integer-optimum/paper.pdf) · [LaTeX](integer-optimum/paper.tex) · [Lean theorem](integer-optimum/formal/RP/SF165LP/Result.lean#L44) · [Verification](integer-optimum/verification.md) · [Statement map](integer-optimum/verification/theorems.md) · [Model](integer-optimum/model.md) · [Build](integer-optimum/formal/README.md) · [Contributions](integer-optimum/AI.md) · [History](integer-optimum/CHANGELOG.md) · [Diagram](#path-integer-optimum)
 
-**Prescribed pairs, measured against an optimal forest.** On a finite undirected multigraph with nonnegative rational costs, a deterministic algorithm connects every required pair and pays once for each edge it uses. The cost is at most **1.6563** times the integer optimum. The algorithm detects infeasibility and runs in polynomial bit time.
+Given an undirected multigraph with nonnegative rational edge costs, connect every prescribed pair. Different pairs may share a tree and each edge is paid for once. This is the **minimum-cost requirement join** problem with unit requirements.
 
-The algorithm determines which demands share a component. Its input contains the graph and demand list alone. Parallel edges keep their identifiers, repeated demands remain separate and a feasible zero-cost instance yields a zero-cost forest. The output is acyclic.
+**What changed.** [Version 1](https://github.com/LamKappa/research-results/blob/03d4fbccdef1dbe5c5ece6f3e296a72478c46071/results/steiner-forests/integer-optimum/README.md) bounded the cost of a deterministic forest by **1.6563** times the integer optimum. The same forest now satisfies this bound against every real feasible point of an explicit cost-dependent LP. The program outputs the forest and the sparse LP in polynomial bit time. If a demand cannot be connected, it reports infeasibility and the LP is infeasible.
 
-The 1.67835 paper below retains a bound against a cost-dependent LP and a sampling guarantee. The **1.6563** factor applies to the deterministic output relative to the integer optimum.
+**Which LP?** The LP keeps the original edge coordinates. All branches of a recursive call use the same vector of savings, though each may remove different edges. A binary edge vector lifts exactly when its edges serve all the demands. On feasible inputs, the [ordered bounds](integer-optimum/formal/RP/SF165LP/Result.lean#L25) are
 
-## Cost-dependent LP and sampling for prescribed pairs
+$$
+L_{\mathrm{cut}} \le \mathrm{LP} \le \mathrm{OPT} \le c(H) \le 1.6563 \mathrm{LP}.
+$$
+
+Here $\mathrm{LP}$ denotes the new minimum. The factor does not extend to the ordinary cut minimum $L_{\mathrm{cut}}$. [Lu and An](https://arxiv.org/abs/2612.40262v1) and [Alimi, Byrka and Łukasiewicz](https://arxiv.org/abs/2612.47077v1) study another relaxation, Forest-BCR.
+
+The [scope note](integer-optimum/proof.md#scope-of-the-physical-comparison) clarifies the rate and distance conditions used in Proposition 21 and Lemma 22 of v1.
+
+## Single-path sampling for prescribed pairs
 
 **[A 1.67835-Approximation for Steiner Forest](approximation/README.md)** · v3 · AI research candidate
 
-Connect every prescribed pair and pay once per selected edge. No partition of the demands is given. For this minimum-cost requirement join problem, the deterministic algorithm returns a forest of cost at most **1.67835** times the optimum of the LP it generates. Its rows depend on the input costs. The sampler is feasible for every seed, with the same factor in expectation against the integer optimum.
-
-The algorithm now tests several demand labels together and uses a single refund vector for all later subsets of purchases. [Version 2](https://github.com/LamKappa/research-results/releases/tag/steiner-forests/approximation/v2) used a different LP, fewer random bits in its upper bound and a smaller fixed recursion depth. The [resource comparison](approximation/README.md#resource-bounds-in-v3) records both sets of parameters. No dominance relation between the two LPs is claimed.
+**Single-path sampling.** On a feasible instance every seed returns a feasible forest. With a uniform seed, the expected cost is at most **1.67835** times the integer optimum. The earlier deterministic analysis uses a different cost-dependent LP. The two LPs have no established dominance relation. The 1.6563 analysis gives no new bound for this sampler. See [Theorem B](approximation/verification/theorems.md#thm-random) for the sampling argument and the [resource comparison](approximation/README.md#resource-bounds-in-v3) for the seed budget and recursion depth.
 
 [Paper](approximation/paper.pdf) · [LaTeX](approximation/paper.tex) · [Model](approximation/model.md) · [Research path](#path-approximation) · [Contributions](approximation/AI.md) · [Lean entry](approximation/formal/README.md) · [Statement map](approximation/verification/theorems.md) · [Verification](approximation/verification.md) · [Versions](approximation/CHANGELOG.md)
 
@@ -72,13 +78,13 @@ Both the terminal set and $k$ are part of the input. The graph may have zero-cos
 
 ### Path integer-optimum
 
-**A Deterministic 1.6563-Approximation for Steiner Forest**
+**A Cost-Dependent LP Bound for the 1.6563-Approximation to Steiner Forest**
 
 [Research record and sources](integer-optimum/research/route.md) · [Paper](integer-optimum/paper.pdf) · [Verification](integer-optimum/verification.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/integer-optimum/128612cf59d5c4e9-dark.png">
-  <img src="../../assets/research/steiner-forests/integer-optimum/128612cf59d5c4e9-light.png" alt="Research path for A Deterministic 1.6563-Approximation for Steiner Forest">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/research/steiner-forests/integer-optimum/da1b21b24f51a25a-dark.png">
+  <img src="../../assets/research/steiner-forests/integer-optimum/da1b21b24f51a25a-light.png" alt="Research path for A Cost-Dependent LP Bound for the 1.6563-Approximation to Steiner Forest">
 </picture>
 
 ### Path linear-exchanges

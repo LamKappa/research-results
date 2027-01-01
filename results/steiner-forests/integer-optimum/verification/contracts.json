@@ -1,0 +1,278 @@
+{
+  "IndependentSFBoundaries.free_bridge": {
+    "article": "3.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "8a7fbf95d226d2ce9e1203406d74da83b3cdcb34c4b2632bfa9c7d4efcb34634",
+    "index": 19,
+    "line": 82,
+    "path": "formal/Audit/BoundaryReview.lean",
+    "review_location": 29,
+    "scope": "A single zero-price bridge with two opposite demands, a self-pair and an isolated vertex must have original coordinate one at every real feasible point."
+  },
+  "IndependentSFBoundaries.integer_real_lift": {
+    "article": "3.4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "8a7fbf95d226d2ce9e1203406d74da83b3cdcb34c4b2632bfa9c7d4efcb34634",
+    "index": 18,
+    "line": 68,
+    "path": "formal/Audit/BoundaryReview.lean",
+    "review_location": 28,
+    "scope": "A feasible original edge set lifts at its actual cost with rational coordinates that also satisfy the real rows."
+  },
+  "IndependentSFBoundaries.no_edges_cases": {
+    "article": "2.1, 3.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "8a7fbf95d226d2ce9e1203406d74da83b3cdcb34c4b2632bfa9c7d4efcb34634",
+    "index": 20,
+    "line": 103,
+    "path": "formal/Audit/BoundaryReview.lean",
+    "review_location": 30,
+    "scope": "Empty lists give a successful empty answer at any vertex count. A separated pair in a two-vertex graph with no edges gives rejection and an infeasible relaxation."
+  },
+  "IndependentSFBoundaries.real_input_support": {
+    "article": "3.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "8a7fbf95d226d2ce9e1203406d74da83b3cdcb34c4b2632bfa9c7d4efcb34634",
+    "index": 16,
+    "line": 50,
+    "path": "formal/Audit/BoundaryReview.lean",
+    "review_location": 26,
+    "scope": "The actual sparse matrix always includes support on the empty prefix, even on the rejection branch."
+  },
+  "IndependentSFBoundaries.real_signed_rows": {
+    "article": "3.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "8a7fbf95d226d2ce9e1203406d74da83b3cdcb34c4b2632bfa9c7d4efcb34634",
+    "index": 15,
+    "line": 11,
+    "path": "formal/Audit/BoundaryReview.lean",
+    "review_location": 25,
+    "scope": "On the sparse support rows at a prefix, every real point meets the coordinate bounds, the internal-edge rule and the signed balances for each demand."
+  },
+  "IndependentSFBoundaries.separate_slot_columns": {
+    "article": "3.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "8a7fbf95d226d2ce9e1203406d74da83b3cdcb34c4b2632bfa9c7d4efcb34634",
+    "index": 17,
+    "line": 60,
+    "path": "formal/Audit/BoundaryReview.lean",
+    "review_location": 27,
+    "scope": "Child addresses coincide exactly when both slot and inner key coincide. Different branches keep separate child variables."
+  },
+  "IndependentSFJournal.all_binary_vectors": {
+    "article": "1.1, 3.4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 4,
+    "line": 43,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 14,
+    "scope": "Both directions of the projection hold for every binary original vector, including one selecting redundant edges."
+  },
+  "IndependentSFJournal.exact_program": {
+    "article": "F.2, F.5, F.6",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 14,
+    "line": 191,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 24,
+    "scope": "A single trace carries both word accounts for the pair. The five-stack machine terminates and every completed run has that encoding within the bit bound. A separate machine prints the matrix for that input. The table is uniquely decodable at fixed dimensions."
+  },
+  "IndependentSFJournal.explicit_stop": {
+    "article": "2.2, 3.4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 11,
+    "line": 159,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 21,
+    "scope": "A prefix already serving the demands returns the empty additional edge set at every remaining depth."
+  },
+  "IndependentSFJournal.fractional_children": {
+    "article": "3.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 9,
+    "line": 141,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 19,
+    "scope": "For an active parent in the written rational system, each child has coordinatewise smaller or equal support and satisfies the cost decrease with the parent's refunds."
+  },
+  "IndependentSFJournal.full_graph_point": {
+    "article": "1.1, 3.4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 3,
+    "line": 23,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 13,
+    "scope": "At any real feasible assignment, the very same answer connects every original name, is acyclic, and satisfies the cost bound. The original capacities satisfy the box and all demand cuts."
+  },
+  "IndependentSFJournal.input_domain": {
+    "article": "2.1, F.1",
+    "axioms": [],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 1,
+    "line": 12,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 11,
+    "scope": "The sheet can have the given vertex count and both list lengths, with their sum as its count. See the input definition for the actual endpoints and cost fields."
+  },
+  "IndependentSFJournal.numerators_denominators": {
+    "article": "2.1, F.1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 2,
+    "line": 17,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 12,
+    "scope": "Every nonnegative rational has an encoding by a natural numerator and a positive denominator."
+  },
+  "IndependentSFJournal.optima_and_failure": {
+    "article": "1.1, 3.4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 5,
+    "line": 63,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 15,
+    "scope": "Rejection agrees with real infeasibility. On success, rational assignments attain the two real minima, with the cost chain and the zero case."
+  },
+  "IndependentSFJournal.preresampling": {
+    "article": "3.1, 5.4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 12,
+    "line": 166,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 22,
+    "scope": "The pre-replay charge uses the terminal bill, low maxima and untouched prizes, or one step of the full finite outcome sum with its weights."
+  },
+  "IndependentSFJournal.printed_matrix": {
+    "article": "1.1, 3.4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 6,
+    "line": 91,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 16,
+    "scope": "Only the printed columns are needed. The combined quadratic count, retention of all original columns and nonzero terms apply to the sparse matrix."
+  },
+  "IndependentSFJournal.rational_input_flows": {
+    "article": "3.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 7,
+    "line": 107,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 17,
+    "scope": "The rational support before any contraction has a signed flow for each demand separately with the required edge bounds and conservation."
+  },
+  "IndependentSFJournal.scalar_ledger": {
+    "article": "3.1, 5.6.4, 9.1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 13,
+    "line": 176,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 23,
+    "scope": "The exact constants include the depth, trial count, structural allowance of $141\\sigma_c T$ and the separate closure loss $(\\sigma_c+\\omega_c)Y$."
+  },
+  "IndependentSFJournal.single_ledger": {
+    "article": "3.1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 8,
+    "line": 124,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 18,
+    "scope": "For each minimal parent completion there is one charge and one refund vector for all slots. Each actual purchase admits its own residual subset."
+  },
+  "IndependentSFJournal.sparse_at_call": {
+    "article": "3.4",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "digest": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b",
+    "index": 10,
+    "line": 151,
+    "path": "formal/Audit/SpecReview.lean",
+    "review_location": 20,
+    "scope": "At a call, the number of observed rows and the sizes of the local and across-slot conditions have the stated linear bounds. The global quadratic bound also counts all flows."
+  }
+}

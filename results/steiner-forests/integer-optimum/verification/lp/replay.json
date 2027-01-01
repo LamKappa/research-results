@@ -1,0 +1,245 @@
+{
+  "baseline": {
+    "commit": "03d4fbccdef1dbe5c5ece6f3e296a72478c46071",
+    "compiled_modules": 2470,
+    "inputs": 2473,
+    "inputs_sha256": "14f2494acacd03001700aeebb3f3ca17ed32d581bc3590c79997d7c4442c6be3",
+    "method": "Earlier independent build from source. The extension builds used separate local copies of that base.",
+    "root_lines": "f34b2f13c60cb7c1f3d80e5b1d3bcd36a8ac43a032bd2598a5ed4550b793e2e9",
+    "with_downstream": 2479,
+    "with_downstream_sha256": "e00786f051748d6c33c44795c364469bbf4a874fa08b1e01b6abf27e216fd95a"
+  },
+  "extension": {
+    "added_modules": 36,
+    "inherited_artifacts_checked_per_run": 7410,
+    "joint_inputs": 2510,
+    "joint_manifest": "a31bcfc35c8f2f23a616c411333d3ce5be190e9e3c1288b85800820902d4cf12",
+    "joint_root_lines": "3543a10ff56ae6196dbf6b4736a6d2bbbafb8efdbc241776ed0a967d29e21cd2",
+    "piece_root_lines": "9356efa52d4635bd4ad394cdfe4b8dc0efad336b1f7fccef2c3664b8aff00e3d",
+    "pieces": 37,
+    "product_check": {
+      ".ilean": {
+        "count": 36,
+        "first": "c7c96ccf62ca24166de0fbbea289c52e21e67cc44e5ffb01d70efe354504a97f",
+        "identical": 36,
+        "second": "c7c96ccf62ca24166de0fbbea289c52e21e67cc44e5ffb01d70efe354504a97f"
+      },
+      ".olean": {
+        "count": 36,
+        "first": "e23363401221c76cabd83999b37c1d32253706bbaa0f4e18ee67ef7f720eeedd",
+        "identical": 36,
+        "second": "e23363401221c76cabd83999b37c1d32253706bbaa0f4e18ee67ef7f720eeedd"
+      }
+    },
+    "reader_file": "Journal.lean",
+    "replay_scope": "Two 36-module builds, including one by an AI reviewer outside the implementation team. Same machine and compiler. Prior dependencies reused. No new clean build of all 2506 modules is claimed.",
+    "trace_note": "All 36 local trace pairs differed. Traces and compiled objects are omitted. Only the compared artifact digests are supplied.",
+    "unchanged_in_both": true
+  },
+  "formal_release": {
+    "configuration_files": 3,
+    "inventory": "verification/inputs.json",
+    "module_count": 2506,
+    "platform": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "root_lines_sha256": "2dcdd8fd98c3c98733456ea71f6dc6662b9ae21f73ab00a7ee7b33ebcc1e494a",
+    "separate_readers": 14,
+    "sha256": "1e1683e9c4dadef67d0be91e3f24c400dc1b9046417970d61ac7620401866b7a",
+    "sources": 2520,
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "independent_checks": {
+    "assertion_sources": {
+      "BoundaryReview.lean": "8a7fbf95d226d2ce9e1203406d74da83b3cdcb34c4b2632bfa9c7d4efcb34634",
+      "SpecReview.lean": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b"
+    },
+    "contracts": {
+      "IndependentSFBoundaries.free_bridge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFBoundaries.integer_real_lift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFBoundaries.no_edges_cases": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFBoundaries.real_input_support": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFBoundaries.real_signed_rows": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFBoundaries.separate_slot_columns": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.all_binary_vectors": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.exact_program": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.explicit_stop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.fractional_children": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.full_graph_point": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.input_domain": [],
+      "IndependentSFJournal.numerators_denominators": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.optima_and_failure": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.preresampling": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.printed_matrix": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.rational_input_flows": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.scalar_ledger": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.single_ledger": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "IndependentSFJournal.sparse_at_call": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "primary": {
+      "R65.Journal.Spar.across_linear": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.Spar.local_linear": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.Spar.observed_linear": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.Spar.real_finite": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.all_executions": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.binary_projection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.ratio": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.served_node": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.steiner_forest": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "R65.Journal.write_matrix": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "scope": "The LP reviewer compiled the 36 additional modules and checked the joint entry and two independently written downstream files. The 466-declaration audit used separate drivers."
+  },
+  "packaged_checks": {
+    "results": {
+      "BoundaryReview.lean": {
+        "exit": 0,
+        "sha256": "8a7fbf95d226d2ce9e1203406d74da83b3cdcb34c4b2632bfa9c7d4efcb34634"
+      },
+      "Journal.lean": {
+        "exit": 0,
+        "sha256": "01fcca7efe2b5338841f11fae13b360fb1932caed397db74675669588539489d"
+      },
+      "JournalCopyBodies.lean": {
+        "exit": 0,
+        "sha256": "ac28ef4e79cabe141a7a62b2c641661fb05af5d8e29248f971066ad80d009846"
+      },
+      "JournalInventory.lean": {
+        "exit": 0,
+        "sha256": "12e23361cc53b8ab045fc88006293b4c019995731f48c1a9d170b1ead26c9c11"
+      },
+      "JournalModules.lean": {
+        "exit": 0,
+        "sha256": "a0e5fba89932ece66bfce2f5efcdc14ef6d5c45a8f29f349fc221713eb16d8b3"
+      },
+      "JournalNames.lean": {
+        "exit": 0,
+        "sha256": "b6840c4a070b58eddae9feb167ffa2902083d77d4f143def58265cb4b9b55686"
+      },
+      "JournalOuter.lean": {
+        "exit": 0,
+        "sha256": "e56a32375e73aa7c65f487c7de2fd88579a608349931e3c50e60431f80930b16"
+      },
+      "SpecReview.lean": {
+        "exit": 0,
+        "sha256": "929d593e6b0ce7beaa71ea66d4a01de798fc979ca0a5393f8be3d3cb865b270b"
+      }
+    },
+    "scope": "The eight supplementary inputs were checked with the compiled extension in the producer workspace. The five Journal audit programs are separate from the two independently written contracts. The earlier six audit files retain the version 1 evidence."
+  },
+  "trust": "Checks use Lean and the pinned dependencies. No separate kernel or line-by-line verification of English prose is claimed."
+}

@@ -1,5 +1,9 @@
-## v1 · initial · 31 December 2026
+## v2 · improvement · 1 January 2027
 
-First public edition of the 1.6563 guarantee against the integer optimum. The cost-dependent LP and sampling results remain in their original entry.
+The deterministic forest from [v1](https://github.com/LamKappa/research-results/blob/03d4fbccdef1dbe5c5ece6f3e296a72478c46071/results/steiner-forests/integer-optimum/README.md) now has a 1.6563 guarantee against the cost-dependent LP in Theorem 1.1. The program writes the forest and a sparse LP together. The proof gives the exact binary projection, the bound at every real feasible point and the polynomial bit cost of both outputs.
 
-[Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/Candidate.lean#L15) · [Verification](verification.md)
+The separate [single-path sampler](https://github.com/LamKappa/research-results/blob/468293b543ed45ec2a196833b34455ba27155cf0/results/steiner-forests/approximation/verification/theorems.md#thm-random) retains its 1.67835 expected bound against the integer optimum. Its paper constructs a different LP.
+
+**Clarification for readers of v1.** In Proposition 21 and Lemma 22 use one nonnegative rational rate per distinct vertex block and count every occurrence with its own duration. In the high-rate case with no required path crossing the block, compare a sole inside endpoint to both ends of the first demand on the current list. The [applications in v1](proof.md#scope-of-the-physical-comparison) satisfy these conditions. The original integer guarantee is unchanged.
+
+[Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Lean theorem](formal/RP/SF165LP/Result.lean#L44) · [Verification](verification.md)

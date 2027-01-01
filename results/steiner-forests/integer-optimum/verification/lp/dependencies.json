@@ -1,0 +1,144 @@
+{
+  "RP.SF165LP.Base": [
+    "RP.SF165.Sale.Fund",
+    "RP.SF167.WrittenLP"
+  ],
+  "RP.SF165LP.Certified": [
+    "RP.SF165LP.Inputs",
+    "RP.SF165LP.Layers",
+    "RP.SF165LP.MeanBound"
+  ],
+  "RP.SF165LP.Compare": [
+    "RP.SF165LP.Orders",
+    "RP.SF165LP.Certified"
+  ],
+  "RP.SF165LP.Emit": [
+    "RP.SF165LP.MatrixReady",
+    "RP.SF165.Sale.Dispatch"
+  ],
+  "RP.SF165LP.EmitSpar": [
+    "RP.SF165LP.Emit",
+    "RP.SF165LP.Sparse"
+  ],
+  "RP.SF165LP.Inputs": [
+    "RP.SF165LP.Base",
+    "RP.SF165LP.Mean",
+    "RP.SF165.App.Concrete",
+    "RP.SF165LP.MatrixDefs"
+  ],
+  "RP.SF165LP.Layers": [
+    "RP.SF165LP.Terms"
+  ],
+  "RP.SF165LP.Matrix": [
+    "RP.SF165LP.MatrixKeys",
+    "RP.SF165LP.MatrixRows"
+  ],
+  "RP.SF165LP.MatrixDefs": [
+    "RP.SF165LP.Base",
+    "RP.SF167.Binary"
+  ],
+  "RP.SF165LP.MatrixKeys": [
+    "RP.SF165LP.MatrixDefs"
+  ],
+  "RP.SF165LP.MatrixReady": [
+    "RP.SF165LP.MatrixDefs",
+    "RP.SF167.SyncFile"
+  ],
+  "RP.SF165LP.MatrixRows": [
+    "RP.SF165LP.MatrixDefs"
+  ],
+  "RP.SF165LP.Mean": [
+    "RP.SF165.Public.Frame",
+    "RP.SF165.Stop.Program"
+  ],
+  "RP.SF165LP.MeanBound": [
+    "RP.SF165LP.Mean",
+    "RP.SF165.App.Halt",
+    "RP.SF165.Stop.Complete"
+  ],
+  "RP.SF165LP.MeanReady": [
+    "RP.SF165LP.Mean",
+    "RP.SF165.Stop.FastProgram"
+  ],
+  "RP.SF165LP.Orders": [
+    "RP.SF165LP.Inputs"
+  ],
+  "RP.SF165LP.Output": [
+    "RP.SF165LP.Compare",
+    "RP.SF165LP.Real"
+  ],
+  "RP.SF165LP.Pooling": [
+    "RP.SF165LP.Base"
+  ],
+  "RP.SF165LP.Print": [
+    "RP.SF165LP.Produce",
+    "RP.SF165LP.SparSystem",
+    "RP.SF165LP.EmitSpar"
+  ],
+  "RP.SF165LP.Produce": [
+    "RP.SF165LP.Emit",
+    "RP.SF165LP.Inputs",
+    "RP.SF165LP.MeanReady"
+  ],
+  "RP.SF165LP.Quality": [
+    "RP.SF165LP.Output",
+    "RP.SF165LP.SparColumns"
+  ],
+  "RP.SF165LP.Real": [
+    "RP.SF165LP.RealProjection"
+  ],
+  "RP.SF165LP.RealCut": [
+    "RP.SF167.BothOpt",
+    "RP.SF167.Support"
+  ],
+  "RP.SF165LP.RealProjection": [
+    "RP.SF165LP.Matrix",
+    "RP.SF165LP.RealCut"
+  ],
+  "RP.SF165LP.Result": [
+    "RP.SF165LP.Print",
+    "RP.SF165LP.Quality",
+    "RP.SF165.App.Theorem"
+  ],
+  "RP.SF165LP.SparClean": [
+    "RP.SF165LP.SparSize"
+  ],
+  "RP.SF165LP.SparColumns": [
+    "RP.SF165LP.SparSystem"
+  ],
+  "RP.SF165LP.SparFlow": [
+    "RP.SF165LP.MatrixDefs",
+    "RP.SF167.RealRows"
+  ],
+  "RP.SF165LP.SparLetters": [
+    "RP.SF165LP.SparColumns",
+    "RP.SF167.OldCuts",
+    "RP.SF167.Laminar"
+  ],
+  "RP.SF165LP.SparParts": [
+    "RP.SF165LP.SparSize"
+  ],
+  "RP.SF165LP.SparSize": [
+    "RP.SF165LP.SparFlow",
+    "RP.SF167.Support"
+  ],
+  "RP.SF165LP.SparSystem": [
+    "RP.SF165LP.Sparse",
+    "RP.SF165LP.Inputs"
+  ],
+  "RP.SF165LP.SparTree": [
+    "RP.SF165LP.SparParts"
+  ],
+  "RP.SF165LP.Sparse": [
+    "RP.SF165LP.SparTree",
+    "RP.SF165LP.SparClean"
+  ],
+  "RP.SF165LP.Termination": [
+    "RP.SF165LP.Result",
+    "RP.SF165LP.SparLetters"
+  ],
+  "RP.SF165LP.Terms": [
+    "RP.SF165LP.Pooling",
+    "RP.SF165.Core.Decision"
+  ]
+}

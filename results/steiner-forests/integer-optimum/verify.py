@@ -1,11 +1,15 @@
-"""Verification of the integer-optimum v1 source package (Python 3.10+).
+# SPDX-License-Identifier: Apache-2.0
+"""Verification of the joint forest and LP, version 2 (Python 3.10+).
+
+Adapted from the integer-optimum v1 verifier. Version 2 checks the combined inventory. Checks the added LP proof,
+the two independent downstream files and the 141-sigma allowance.
 
 With no option this checks the computational inputs only. Compilation requires an
 already installed Lean 4.35.0 and the pinned dependency sources. Run only in
 a dedicated local copy, outside any shared build coordinator. No fetch step.
 """
 from __future__ import annotations
-import argparse, hashlib, importlib.util, json, os, re, subprocess, sys, tempfile
+import argparse, shutil, hashlib, importlib.util, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 from collections import Counter
 
@@ -14,7 +18,8 @@ V = ROOT / "verification"
 P = ROOT / "numbers"
 F = ROOT / "formal"
 A = F / "Audit"
-EDITION = "e00786f051748d6c33c44795c364469bbf4a874fa08b1e01b6abf27e216fd95a"
+BASE = "e00786f051748d6c33c44795c364469bbf4a874fa08b1e01b6abf27e216fd95a"
+EDITION = "1e1683e9c4dadef67d0be91e3f24c400dc1b9046417970d61ac7620401866b7a"
 MAIN = "14f2494acacd03001700aeebb3f3ca17ed32d581bc3590c79997d7c4442c6be3"
 NORMAL = "f34b2f13c60cb7c1f3d80e5b1d3bcd36a8ac43a032bd2598a5ed4550b793e2e9"
 VERSION = "4.35.0"
@@ -37,7 +42,8 @@ def files():
     for p,h in read(V/"assets.json").items():
         check((ROOT/p).resolve()==ROOT/p and sha(ROOT/p)==h,("asset",p))
     check(sha(V/"inputs.json")==EDITION,"edition inventory")
-    doc=read(V/"inputs.json")
+    check(sha(V/"base-inputs.json")==BASE,"prior release inventory")
+    doc=read(V/"base-inputs.json")
     for k,h in doc.items():
         p=ROOT/k
         check(p.is_file() and p.resolve()==p and sha(p)==h,("formal input",k))
@@ -48,7 +54,21 @@ def files():
         for n in fs:
             if n.endswith('.lean') or n in ('lakefile.toml','lean-toolchain','lake-manifest.json'):
                 actual.add((Path(d)/n).relative_to(ROOT).as_posix())
-    check(actual==set(doc) and len(doc)==2479,"unexpected or missing formal files")
+    extension = load("audit_lp").extra_files()
+    check(not set(doc)&set(extension) and actual == set(doc)|set(extension)
+          and len(doc)==2479, "unexpected or missing formal files")
+    check(read(V/"inputs.json") == doc | extension, "wrong combined source map")
+    check(len(actual)==2523, "release population")
+    lp = read(V/"lp/replay.json")
+    check(lp["formal_release"]["sha256"]==EDITION,"release digest")
+    ordered = H("".join(f"{b}  {a[7:]}\n" for a,b in sorted((doc | extension).items())).encode())
+    check(ordered == lp["formal_release"]["root_lines_sha256"],"root-relative digest")
+    checks = lp["packaged_checks"]["results"]
+    check(len(checks)==8 and all(x["exit"]==0 for x in checks.values()),"downstream record")
+    for lab,entry in checks.items():
+        d=F if lab=="Journal.lean" else A
+        check(sha(d/lab)==entry["sha256"],"downstream input "+lab)
+    print(f"Version 2 {EDITION} | {len(actual)} Lean and configuration inputs")
     check(sha(V/"main.json")==MAIN, "wrong F1 inventory")
     m = read(V/"main.json")
     check(m=={k:v for k,v in doc.items() if not k.startswith("formal/Audit/")}, "formal inventory")
@@ -98,7 +118,8 @@ def plan(m, width):
         seen.update(batch)
     check(seen==set(graph), "incomplete batches")
     print("Candidate closure",len(graph),"modules",len(batches),"stages, width",width)
-    return driver,graph
+    new,extra = load("audit_lp").plan(driver,graph)
+    return driver,graph,new,extra
 def numbers():
     with tempfile.TemporaryDirectory(prefix="sf-c21-p3-") as d:
         dst = Path(d)
@@ -116,6 +137,9 @@ def numbers():
                 check(sha(local)==h,("changed during replay",f))
             check(got==base, ("numeric disagreement", name))
         check((dst/"lean.txt").read_bytes()==(P/"lean.txt").read_bytes(), "binding mismatch")
+        shutil.copytree(P/"checks",dst/"checks")
+        subprocess.run([sys.executable,"-BI",str(ROOT/"checker"/"budget.py"),
+                        "--replay",str(dst/"replay.json")],check=True,cwd=dst)
     print("PASS independent rational calculations, negative controls and 530-file Lean data binding")
 def setup():
     for key in ("LEAN_PATH","LEAN_SRC_PATH","LEAN_SYSROOT","LAKE_HOME","GIT_DIR","GIT_WORK_TREE"):
@@ -174,6 +198,7 @@ def audit(all_names):
         check(answer(result)=={n:expected[n] for n in group},("axiom drift",start))
         print("Fresh Lean queries",start+len(group),"/",len(names),flush=True)
     if all_names:load("full_graph").run(A,lean)
+    load("audit_lp").run(lean,answer,all_names)
     print("PASS independent type assertions, trace and decimal proofs, queried axioms")
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -181,15 +206,17 @@ def main():
     p.add_argument("--plan",action="store_true",help="check the bounded build plan without Lean")
     p.add_argument("--width",type=int,choices=[1,2,3],default=2)
     p.add_argument("--build",action="store_true",help="bounded Lake build with installed dependency sources")
-    p.add_argument("--audit",action="store_true",help="check the 130 signposts, contract and run semantics")
+    p.add_argument("--audit",action="store_true",help="check both theorem families, contracts, new modules and run semantics")
     p.add_argument("--all",action="store_true",help="audit all located public names, including definitions")
     opts=p.parse_args()
     m=files()
     if opts.numbers:numbers()
-    if opts.plan or opts.build:driver,graph=plan(m,opts.width)
+    if opts.plan or opts.build:driver,graph,new,extra=plan(m,opts.width)
     if opts.build or opts.all or opts.audit:
         setup()
-        if opts.build:driver.build(F,graph,opts.width,"Candidate")
+        if opts.build:
+            driver.build(F,graph,opts.width,"Candidate")
+            driver.build(F,new,opts.width,load("audit_lp").ENTRY,dirty=extra)
         if opts.all or opts.audit:audit(opts.all)
         files()
     elif not opts.numbers:

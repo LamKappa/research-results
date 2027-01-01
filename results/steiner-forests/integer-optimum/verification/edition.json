@@ -1,0 +1,170 @@
+{
+  "edition": "steiner-forests/integer-optimum/v2",
+  "environment": {
+    "FORCE_SOURCE_DATE": 1,
+    "LC_ALL": "C",
+    "SOURCE_DATE_EPOCH": 1798761600,
+    "TZ": "UTC",
+    "compiler": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "engine_inputs": {
+      "glyphtounicode.tex": "395e568c1f4db5e89013e6aa4aac22a668b543256a20b4349436070356870851"
+    },
+    "input": "paper.tex, with the TeX distribution",
+    "security": "No shell escape. Network denied during compilation."
+  },
+  "manuscript": {
+    "paper.pdf": "c7814a52425fe251e6ce3cca3c62d320b939539bddd7326a29216c48bab5bfe5",
+    "paper.tex": "261ca5d1039ff8fec80889e3145aa5c6aaa5e52860d6225c33b0d978ffd08a9e"
+  },
+  "navigation": {
+    "anchors": 289,
+    "bookmarks": 86,
+    "checked": "Destination resolution in the document and the format of external addresses. No live link availability guarantee.",
+    "counts": {
+      "appendix": 7,
+      "equation": 122,
+      "figure": 4,
+      "principal": 45,
+      "section": 9,
+      "section*": 4,
+      "subsection": 60,
+      "subsubsection": 37,
+      "table": 1
+    },
+    "https_annotations": 28,
+    "internal_links": 691,
+    "named_destinations": 489
+  },
+  "pages": 108,
+  "pages_checked": {
+    "attachments": 0,
+    "embedded_fonts_with_unicode": 16,
+    "modes": {
+      "default": {
+        "bad": {},
+        "sha256": "7a7d082a4b2c70c3cf32cd514cfa67a0f2c475fcc58bfcfcc25cb95579305e80",
+        "special": {
+          "(": 1641,
+          ")": 1642,
+          "[": 158,
+          "]": 157,
+          "{": 74,
+          "}": 72,
+          "Õ": 0,
+          "Ö": 0,
+          "ˆ": 24,
+          "∏": 3,
+          "∑": 249,
+          "√": 1,
+          "⋃": 3,
+          "⌈": 5,
+          "⌉": 5,
+          "⌊": 3,
+          "⌋": 3,
+          "⎛": 1,
+          "⎜": 1,
+          "⎝": 1,
+          "⎞": 1,
+          "⎟": 1,
+          "⎠": 1,
+          "⎧": 4,
+          "⎨": 4,
+          "⎩": 4,
+          "⎪": 24,
+          "⨁": 1,
+          "𝔼": 14,
+          "𝔽": 9
+        }
+      },
+      "layout": {
+        "bad": {},
+        "sha256": "ea3bcd455bf7c5187398dd7a7c96dfca72d3d5a42b8724231d2cc9ec3214159b",
+        "special": {
+          "(": 1641,
+          ")": 1642,
+          "[": 158,
+          "]": 157,
+          "{": 74,
+          "}": 72,
+          "Õ": 0,
+          "Ö": 0,
+          "ˆ": 24,
+          "∏": 3,
+          "∑": 249,
+          "√": 1,
+          "⋃": 3,
+          "⌈": 5,
+          "⌉": 5,
+          "⌊": 3,
+          "⌋": 3,
+          "⎛": 1,
+          "⎜": 1,
+          "⎝": 1,
+          "⎞": 1,
+          "⎟": 1,
+          "⎠": 1,
+          "⎧": 4,
+          "⎨": 4,
+          "⎩": 4,
+          "⎪": 24,
+          "⨁": 1,
+          "𝔼": 14,
+          "𝔽": 9
+        }
+      },
+      "raw": {
+        "bad": {},
+        "sha256": "f1699332695e3c2a8a0f0a4ae430d5007a563519e5d82b711705c236b960b90a",
+        "special": {
+          "(": 1641,
+          ")": 1642,
+          "[": 158,
+          "]": 157,
+          "{": 74,
+          "}": 72,
+          "Õ": 0,
+          "Ö": 0,
+          "ˆ": 24,
+          "∏": 3,
+          "∑": 249,
+          "√": 1,
+          "⋃": 3,
+          "⌈": 5,
+          "⌉": 5,
+          "⌊": 3,
+          "⌋": 3,
+          "⎛": 1,
+          "⎜": 1,
+          "⎝": 1,
+          "⎞": 1,
+          "⎟": 1,
+          "⎠": 1,
+          "⎧": 4,
+          "⎨": 4,
+          "⎩": 4,
+          "⎪": 24,
+          "⨁": 1,
+          "𝔼": 14,
+          "𝔽": 9
+        }
+      }
+    },
+    "review": "AI inspection of all 108 rendered pages, with larger views of the title, affected text, numerical tables and concluding pages.",
+    "scope": "No missing label or detected replacement or private control character. Formula copying still requires checking the two-dimensional layout against the source.",
+    "text_extraction": "Poppler pdftotext 26.06.0"
+  },
+  "typesetting": {
+    "independent_AI_copy_pdf_by_pass": [
+      "05f9ba9aaff95300946bc414b49cc5c69f923a1ac0c804301f82fb4b195853bf",
+      "c7814a52425fe251e6ce3cca3c62d320b939539bddd7326a29216c48bab5bfe5",
+      "c7814a52425fe251e6ce3cca3c62d320b939539bddd7326a29216c48bab5bfe5"
+    ],
+    "reproducible_on_tested_setup": true,
+    "scope": "Two clean document directories on the same machine. A different TeX installation can change the bytes.",
+    "source_copy_pdf_by_pass": [
+      "05f9ba9aaff95300946bc414b49cc5c69f923a1ac0c804301f82fb4b195853bf",
+      "c7814a52425fe251e6ce3cca3c62d320b939539bddd7326a29216c48bab5bfe5",
+      "c7814a52425fe251e6ce3cca3c62d320b939539bddd7326a29216c48bab5bfe5"
+    ]
+  }
+}

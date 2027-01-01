@@ -1,6 +1,6 @@
 # Contributions and review
 
-**AI research candidate · steiner-forests/integer-optimum/v1**
+**AI research candidate · steiner-forests/integer-optimum/v2**
 
 ## Research direction
 
@@ -16,8 +16,16 @@ AI systems, including OpenAI Codex, developed the specific constructions, proofs
 
 The work on active components by [Gupta and Traub](https://arxiv.org/abs/2511.18460) and the use of width in [Groß et al.](https://arxiv.org/abs/1707.02753) informed the earlier comparison. The [cut-space approach of Cheshm Jahan, Keshavarz Hedayati, Safari and Shahrezaei](https://prove2.me/missions/Improved_Steiner_Forest_Approximation_via_Cut_Spaces) informed the use of demand coordinates to justify deletions. The rounding analysis of [Li, Zeng, Zhang and Zhang](https://arxiv.org/pdf/2612.27841v1#page=20) motivated the study of first contacts and correlated clocks. That work concerns one terminal set. The proof here tracks the cost of keeping separate forest components connected to what they need.
 
-The team also investigated chronological packing after reading [Correia's manuscript](https://github.com/Toolbloxindex/solved-problems/blob/main/research/steiner-forest-39-20-approximation/paper.tex) and compared our search for a finite set of offsets with finite range witnesses in [work on Forest-BCR](https://github.com/kchromatic/forest-bcr-lean). Those comparisons do not supply a numerical guarantee used in this proof. The [research path](research/route.md) records the main branches that were retained.
+The team also investigated chronological packing after reading [Correia's manuscript](https://github.com/Toolbloxindex/solved-problems/blob/main/research/steiner-forest-39-20-approximation/paper.tex) and compared our search for a finite set of offsets with finite range witnesses in [work on Forest-BCR](https://github.com/kchromatic/forest-bcr-lean). Those comparisons do not supply a numerical guarantee used in this proof. The [first version’s research path](https://github.com/LamKappa/research-results/tree/03d4fbccdef1dbe5c5ece6f3e296a72478c46071/results/steiner-forests/integer-optimum/research) records the branches retained at that stage.
+
+## The joint result
+
+Chang Xu proposed bringing the deterministic and LP guarantees together and requested verification of the resulting theorem. The revised proof keeps the original algorithm. AI systems developed the LP extension, supplied the new proofs and code, rewrote the article and prepared the verification records. This work included the mean before selecting a replay, the child subsets for a fixed refund vector, the support on the uncontracted graph and the sparse output proof. The [scope note](proof.md#scope-of-the-physical-comparison) distinguishes two clarifications of the earlier proof from the LP result.
+
+Chang Xu has reviewed and understood the main algorithmic framework. Some technical proof details developed with AI tools were verified through their Lean formalizations. Xu did not independently check them line by line. The scope of independent checks is described below.
 
 ## Review boundary
 
-Separate AI reviewers checked the claims and the correspondence between the mathematics and the software. An AI reviewer who did not write the proof rebuilt the project from source. Other checks covered the numerical inequalities, statement types, program, exposition, attribution and diagram. See [verification](verification.md) for the objects checked and remaining limitations. AI reviews can share blind spots. No human proof review is claimed for the manuscript as a whole. No peer review, institutional endorsement or priority is claimed.
+Independent AI readers examined the structure and the technical claims. A reviewer who did not implement the extension reconstructed the 36 new modules from the frozen sources and independently wrote and checked 20 specification and boundary assertions. Both builds of the extension used the same toolchain on the same machine and reused previously checked project objects. Other AI readers checked the two auxiliary hypotheses against the earlier applications and the formal statements. See the [evidence and limits](verification.md).
+
+The acknowledgments in the article cover technical ideas from earlier work. The [reference notes](verification/sources.md) distinguish historical comparisons from actual derivations. No full human proof review, external peer review or priority determination is claimed. AI reviews may share blind spots. See [the research path](research/route.md) and [the licensing terms](LICENSE.md).

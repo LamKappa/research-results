@@ -1,53 +1,44 @@
-# Rebuilding the proof
+# Rebuilding the joint theorem
 
-**AI research candidate · steiner-forests/integer-optimum/v1**
+[Theorem and corollaries](RP/SF165LP/Result.lean) · [Input and output contracts](RP/SF165LP/Quality.lean) · [Top-level checks](Journal.lean) · [Proof correspondence](../verification/theorems.md) · [Audit summary](../verification.md)
 
-[Main declarations](Candidate.lean#L15) · [Execution](RP/SF165/App/Forest.lean#L11) · [Statement map](../verification/theorems.md) · [Audits and limitations](../verification.md)
+The [joint statement](../paper.pdf#page=1) connects the returned edge indices to the sparse linear program. It gives a program for the joint output. [Appendix F.6](../paper.pdf#page=103) and [write_matrix](RP/SF165LP/Result.lean#L60-L67) also give a separate matrix writer with unique decoding at fixed dimensions. The original forest-only entry point [Candidate.lean](Candidate.lean) is unchanged.
 
-The solver function is [`R65.App.concrete`](RP/SF165/App/Concrete.lean#L11). The theorem quantifies over one finite control program and a fixed exponent before all inputs. It proves existence and cost bounds for the program. The distribution contains no compiled solver.
+## Prerequisites
 
-## Source set
+Use [Lean 4.35.0](lean-toolchain), compiler commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, and the nine packages in [lake-manifest.json](lake-manifest.json), including mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. The verifier expects clean checkouts at the pinned commits under `.lake/packages/`. Install the toolchain and supply these dependencies with your normal Lean setup before building. The driver checks each package revision with Git and restricts its Git subprocesses to local files. It has no dependency installation step. Use a dedicated copy. Keep your own artifacts out of the source directories.
 
-[Lean 4.35.0](lean-toolchain) is required, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The [Lake project](lakefile.toml) uses mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. All nine package revisions are locked in [lake-manifest.json](lake-manifest.json).
+## Commands
 
-| Inventory | Content |
-| --- | --- |
-| [Main inputs](../verification/main.json) | 2,470 reachable source modules by imports from `Candidate`, plus the toolchain, project file and dependency lock |
-| [Full source set](../verification/inputs.json) | The main inputs plus six separately executed Lean inspections |
-| [Comparison with the earlier proof](../verification/baseline.json) | Paths added, carried forward, replaced or left out of the main project |
-| [Proof dependencies](../verification/scope.json) | Actual transitive dependencies of the four headline declarations, distinct from import reachability |
-
-Use an independent, writable copy of the whole release. In particular, a directory containing just the files changed from the previous paper cannot reproduce the proof. All commands below start at the release root, one level above this directory.
-
-## Check source and plan
-
-With Python 3.10 or later the following commands use the standard library only.
+From the [release root](../README.md), use Python 3.10 or later. The first command checks hashes and import order without Lean. The second needs Git, Lean and Lake on the command path and the required dependencies installed. It builds the two proof targets and checks their statements.
 
 ~~~sh
-python3 -BI verify.py
-python3 -BI verify.py --plan --width 2
-python3 -BI verify.py --numbers
+python3 -BI verify.py --plan --width 1
+python3 -BI verify.py --build --audit --width 1
 ~~~
 
-The first command checks the computational inventories and the archived results. The second constructs and verifies a build order without compiling. The third recomputes the [price and clock evidence](../numbers/README.md). No step in this group requires Lean.
+A complete build is large. The width bounds how many module targets the driver requests in each stage. One target can pull in many prerequisites. The final checks load all required declarations. With existing matching objects, `python3 -BI verify.py --audit` checks the main theorem entries, downstream tests, exact types and axioms. `python3 -BI verify.py --all` also traverses the dependency records and rechecks the earlier declaration inventory. It does not request a full build unless you add `--build`. The [standalone numerical replay](../numbers/README.md) is available separately.
 
-## Provision dependencies and rebuild
-
-Install the pinned Lean toolchain and its Lake first. In `formal/.lake/packages/` provide clean Git checkouts named exactly as in the manifest, at each recorded revision. These are third-party dependencies. A local mirror or preprovisioned checkouts are suitable. The driver checks revision, tracked changes and extra Lean sources, refuses an override file and disables Git network transports for its subprocesses. Provision any required third-party build inputs in advance. Do not regenerate the lock or copy project build objects for a clean rebuild. Use an offline environment if strict network isolation is required.
+For an installation with previously built, matching dependencies and sufficient resources, the corresponding direct checks from this directory are
 
 ~~~sh
-python3 -BI verify.py --build --width 2
-python3 -BI verify.py --all
+lake --no-cache --wfail build +Candidate
+lake --no-cache --wfail build +RP.SF165LP.Termination
+lake --no-cache --wfail lean Journal.lean
+lake --no-cache --wfail lean Audit/SpecReview.lean
+lake --no-cache --wfail lean Audit/BoundaryReview.lean
 ~~~
 
-The first command builds and finishes with `lake --no-cache --wfail build +Candidate`. The [bounded scheduler](../verification/bounded_build.py) submits a small number of dependency chains at a time and sets `LEAN_NUM_THREADS=1`. Width 2 gives 528 stages before the final target check. Use width 1 on a constrained machine. This is a substantial proof build. Keep its working files out of the source inventory. A failed batch can be investigated in the same build tree before rerunning the command.
+These direct commands do not perform the inventory, axiom and dependency comparisons of the driver. Use the bounded driver for a first build. The unmodified default target covers the integer version only. Use the additional target for the LP. No compiled proof objects, dependency checkouts, solver binaries or workspace logs are distributed.
 
-The second command requires a successful build. It runs the six inspections and queries all 34,093 located public declarations. For a shorter pass use `python3 -BI verify.py --audit`, which runs the contract, trace and decimal checks and queries 130 selected declarations. Neither command requests a new project build. All three forms check the source set again at the end.
+For the exact import plan see the [base inventory](../verification/main.json), [extension order](../verification/lp/order.json) and [all source and configuration inputs](../verification/inputs.json). The historical checks used two incremental builds over previously checked copies of the base. See the [evidence record](../verification/lp/replay.json) for these scopes and the [verification guide](../verification.md) for their limits. An independent fresh build can take considerable time and memory.
 
-## Reading the inspections
+Section and equation numbers in some proof comments predate this edition. Use the [statement map](../verification/theorems.md) to locate the current text. In particular, the [comment in Pooling.lean](RP/SF165LP/Pooling.lean#L4) refers to the argument in [Section 6.1.2 and Lemma 6.2](../paper.pdf#page=28) and its use in [Section 3.3](../paper.pdf#page=9). The [clock check](Audit/Decimal.lean#L67-L81) concerns [inequality (11)](../paper.tex#L852-L856).
 
-* [C21Contract](Audit/C21Contract.lean) restates the specification over the raw lists and checks the types at the interface.
-* [Traces](Audit/Traces.lean#L55) relates every completed run to a unique decodable answer and includes existence of a run. [Decimal](Audit/Decimal.lean#L69) proves the displayed interval and component budgets.
-* [Inventory](Audit/Inventory.lean), [CopyBodies](Audit/CopyBodies.lean) and [Outer](Audit/Outer.lean) inspect project constants, repeated names and external dependencies. [The graph checker](../verification/full_graph.py) compares their union with the packaged closure and axiom data.
+## What to inspect
 
-These checks consume the built project. None is imported by `Candidate`. The original independent build used its own scheduling and the same main sources. See [Verification](../verification.md) for exactly what was rebuilt and which artifacts were reused.
+1. [Base](RP/SF165LP/Base.lean) gives the recursive mathematical conditions. [Inputs](RP/SF165LP/Inputs.lean) fixes the actual order book and the weighted mean of trial charges. The stop field in the LP book is empty.
+2. [Common comparison](RP/SF165LP/Certified.lean) uses one minimal completion and one allocation. [Orders](RP/SF165LP/Orders.lean) matches the real purchases. [Layers](RP/SF165LP/Layers.lean) applies the decision bound directly to fractional budgets.
+3. [Matrix definitions](RP/SF165LP/MatrixDefs.lean) and [equivalence](RP/SF165LP/Matrix.lean) give the explicit LP. [Sparsification](RP/SF165LP/SparSystem.lean) preserves feasibility and objective on each assignment. [Finite coordinates](RP/SF165LP/SparColumns.lean) limit the mathematical variables to the columns present in the sparse matrix.
+4. [Real assignments](RP/SF165LP/RealProjection.lean) and [rational minima](RP/SF165LP/Real.lean) justify the passage beyond rational candidates. [Output](RP/SF165LP/Output.lean) accounts for the original list and pruning.
+5. [Printing](RP/SF165LP/Print.lean) and [all executions](RP/SF165LP/Termination.lean) concern the same functions as the main cost bound. [Specification review](Audit/SpecReview.lean) and [boundary review](Audit/BoundaryReview.lean) are independent downstream assertions and are not premises of the solver.

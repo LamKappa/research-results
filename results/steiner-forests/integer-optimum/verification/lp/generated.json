@@ -1,0 +1,74 @@
+{
+  "reached": [],
+  "unused_compiler_rec": [
+    "R65.Journal.Spar.blockTree._unsafe_rec",
+    "R65.Journal.Spar.multiplier._unsafe_rec",
+    "R65.Journal.lift._unsafe_rec",
+    "R65.Journal.tree._unsafe_rec",
+    "R65.Journal.trialMean._unsafe_rec",
+    "_private.RP.SF165LP.MatrixKeys.0.R65.Journal.trail._unsafe_rec"
+  ],
+  "variants": {
+    "R65.Journal.lift.eq_def": [
+      [
+        "RP.SF165LP.Matrix",
+        [
+          "_private.RP.SF165LP.Layers.0.R65.Journal.lift.match_1.splitter",
+          "_private.RP.SF165LP.Matrix.0.R65.Journal.lift.match_1.splitter"
+        ]
+      ]
+    ],
+    "R65.Journal.tree.eq_def": [
+      [
+        "RP.SF165LP.SparTree",
+        [
+          "_private.RP.SF165LP.Emit.0.R65.Journal.tree.match_1.splitter",
+          "_private.RP.SF165LP.SparTree.0.R65.Journal.tree.match_1.splitter"
+        ]
+      ],
+      [
+        "RP.SF165LP.MatrixRows",
+        [
+          "_private.RP.SF165LP.Emit.0.R65.Journal.tree.match_1.splitter",
+          "_private.RP.SF165LP.MatrixRows.0.R65.Journal.tree.match_1.splitter"
+        ]
+      ]
+    ],
+    "R65.Journal.trialMean.eq_def": [
+      [
+        "RP.SF165LP.MeanBound",
+        [
+          "_private.RP.SF165LP.MeanBound.0.R65.Journal.trialMean.match_1.splitter",
+          "_private.RP.SF165LP.MeanReady.0.R65.Journal.trialMean.match_1.splitter"
+        ]
+      ]
+    ],
+    "R67.ForestDP.solve.eq_def": [
+      [
+        "RP.SF167.RowLedger",
+        [
+          "_private.RP.SF167.MinCostDP.0.R67.ForestDP.solve.match_1.splitter",
+          "_private.RP.SF167.RowLedger.0.R67.ForestDP.solve.match_1.splitter"
+        ]
+      ]
+    ],
+    "Tempo.Bin.walk.eq_def": [
+      [
+        "RP.Tempo.TreeFold",
+        [
+          "_private.RP.Tempo.TreeFold.0.Tempo.Bin.Cell.size.match_1.splitter",
+          "_private.RP.Tempo.Wind.0.Tempo.Bin.Cell.size.match_1.splitter"
+        ]
+      ]
+    ],
+    "Tempo.walkAux.eq_def": [
+      [
+        "RP.Tempo.Unwind",
+        [
+          "_private.RP.Tempo.Traversal.0.Tempo.walkAux.match_1.splitter",
+          "_private.RP.Tempo.Unwind.0.Tempo.walkAux.match_1.splitter"
+        ]
+      ]
+    ]
+  }
+}
