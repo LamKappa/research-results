@@ -1,4 +1,23 @@
-# Real 3SUM on the additive Real RAM · verification of 3sum/real-ram/v3
+# Verification of Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries
+
+**AI research candidate · 3sum/real-ram/v4 · 1 January 2027**
+
+The additive Real RAM and the short-word Word RAM are distinct. The paper uses the former. No human proof review is claimed.
+
+[Paper, version 2 (20 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/c66f3616acb3aebff8930f192f22c5b9d4ff4cda/results/3sum/real-ram/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `94708fbde3af14666174fc834cd2a49baa18c20c2be5c5a783f144bcddb7d869` |
+| `paper.pdf` | `7b9e0fb68c9055a8c0a257ebc22eca2f9c4a35f1bf868c45c44600d3372ee0c9` |
+
+In manuscript version 2, [Theorem R (1.1)](paper.tex#L154), [Theorem D (1.2)](paper.tex#L161) and [Corollary S (1.3)](paper.tex#L167) are on page 3. [Lemma P (3.1)](paper.tex#L265) begins on page 4. The evidence note is on page 20. The [extended Lean entry](formal/RealT4/Paper.lean) for the additive Real RAM includes the time bounds. It does not give these bounds for the short-word Word RAM.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/c66f3616acb3aebff8930f192f22c5b9d4ff4cda/results/3sum/real-ram/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
 
 **AI research candidate · 16 December 2026. No human proof review is claimed.** Exact real copies, additions, subtractions and comparisons cost constant time. Every doubling is charged. Integer control and addressing use short words. Coefficients of stored reals can have polynomial bit length. **The proof gives no matching bound on an $O(\log n)$-bit Word RAM or under a charge based on coefficient length.**
 
@@ -8,7 +27,7 @@
 
 **Documentation in v3.** The [research path](research/route.md) distinguishes our retrospective account from the published proofs. We checked the diagram against the sources and compared the files with the [fixed v2 snapshot](https://github.com/LamKappa/research-results/tree/f0e8eca6fedb8988753d719473562d1bb40fc1ea/results/3sum/real-ram). Only this page, the result page and the new route differ. The build, replay and export records below belong to v2. We did not rebuild the paper or rerun Lean for v3.
 
-The [paper](paper.pdf) and [TeX](paper.tex) are version 1, dated 14 December 2026, [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1). The [original evidence](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) corresponds to `3sum/real-ram/v1`. The note on page 18 accurately describes that version. The v2 revision added 16 Lean modules and expanded the entry file. All 170 original proof modules, the configuration and both paper files are byte-identical to v1. The v2 extension proves the RAM cost comparison, the probability and expectation calculation and the final asymptotic inequalities.
+The [paper](https://github.com/LamKappa/research-results/blob/c66f3616acb3aebff8930f192f22c5b9d4ff4cda/results/3sum/real-ram/paper.pdf) and [TeX](https://github.com/LamKappa/research-results/blob/c66f3616acb3aebff8930f192f22c5b9d4ff4cda/results/3sum/real-ram/paper.tex) are version 1, dated 14 December 2026, [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1). The [original evidence](https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram) corresponds to `3sum/real-ram/v1`. The note on page 18 accurately describes that version. The v2 revision added 16 Lean modules and expanded the entry file. All 170 original proof modules, the configuration and both paper files are byte-identical to v1. The v2 extension proves the RAM cost comparison, the probability and expectation calculation and the final asymptotic inequalities.
 
 | Item | Size | SHA-256 |
 | --- | --- | --- |

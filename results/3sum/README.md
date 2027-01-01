@@ -30,9 +30,9 @@ For sets, after negating targets, the flags give [All-Nums-3SUM](https://arxiv.o
 
 | Paper | Output | Status |
 | --- | --- | --- |
-| [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](real-ram/README.md) | One answer per original target position, with a witness for every positive answer | Web v3 · Lean evidence v2 · AI research candidate |
+| [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](real-ram/README.md) | One answer per original target position, with a witness for every positive answer | v4 · Paper v2 · AI research candidate |
 
-**Evidence v2.** The [Lean theorems for R, D and S](real-ram/formal/RealT4/Paper.lean) now include the Real RAM time bounds. The [randomized statement](real-ram/formal/RealT4/PaperTime.lean#L107) charges each coin read and proves the expected time separately for every fixed input. [Lemma P](real-ram/formal/RealT4/PrescribedRam.lean#L39) gives the time, space and word length for computing the requested product entries. Cite [v1](https://github.com/LamKappa/research-results/releases/tag/3sum/real-ram/v1) for the unchanged paper.
+**Evidence v2.** The [Lean theorems for R, D and S](real-ram/formal/RealT4/Paper.lean) now include the Real RAM time bounds. The [randomized statement](real-ram/formal/RealT4/PaperTime.lean#L107) charges each coin read and proves the expected time separately for every fixed input. [Lemma P](real-ram/formal/RealT4/PrescribedRam.lean#L39) gives the time, space and word length for computing the requested product entries. Cite [v1](https://github.com/LamKappa/research-results/releases/tag/3sum/real-ram/v1) for the original text. The revised manuscript keeps the same mathematical statements.
 
 ## Decision and witnesses
 
@@ -45,7 +45,7 @@ Given real lists $A,B,C$ of length at most $n$ each, decide for each $k$ whether
 | Las Vegas | $n^{3/2}\exp(O(\sqrt{\log n}))$ in expectation for each fixed input. Every bit stream gives a correct terminating run. |
 | Deterministic | $n^{5/3}\exp(O(\sqrt{\log n}))$ in the worst case. |
 
-[Paper](real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [Lean build](real-ram/formal/README.md) · [Verification and limits](real-ram/verification.md) · [Version history](real-ram/CHANGELOG.md) · [Research path](#path-real-ram)
+[Paper](real-ram/paper.pdf) · [Earlier text · Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [Lean build](real-ram/formal/README.md) · [Verification and limits](real-ram/verification.md) · [Version history](real-ram/CHANGELOG.md) · [Research path](#path-real-ram)
 
 Section 2 compares the real operations used by [Alman and Vassilevska Williams, Theorem 35](https://arxiv.org/abs/2610.06783v1) with the more restrictive comparisons used by [Chan, Itakura, Ma and Yu, Corollary 5.10](https://arxiv.org/abs/2610.42012v2). The comparison was checked on 14 December 2026.
 

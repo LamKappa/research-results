@@ -129,7 +129,7 @@ The worst-case bounds are $O(n^{1.8158})$ time and $O(n^{1.62883})$ writable wor
 
 For every target, return original indices of a matching pair or report that none exists. The Las Vegas algorithm takes $n^{3/2}\exp(O(\sqrt{\log n}))$ expected time per input. The deterministic algorithm takes $n^{5/3}\exp(O(\sqrt{\log n}))$ worst-case time.
 
-[Paper (PDF)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Research path](results/3sum/README.md#path-real-ram) · [Real-All-Nums-3SUM and model](results/3sum/README.md)
+[Paper (PDF)](results/3sum/real-ram/paper.pdf) · [Earlier text · Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Research path](results/3sum/README.md#path-real-ram) · [Real-All-Nums-3SUM and model](results/3sum/README.md)
 
 ## [Integer Min-Plus Convolution with Unbounded Integer Registers](results/min-plus-convolution/integer-registers/README.md)
 

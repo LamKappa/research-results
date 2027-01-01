@@ -1,3 +1,7 @@
+## v4 · exposition · 1 January 2027
+
+Manuscript version 2. The revision follows the counting step into the randomized and deterministic searches and separates the RAM cost analysis from the recovery of original indices. The mathematical results and proofs are unchanged. [Paper](paper.pdf) · [Previous text](https://github.com/LamKappa/research-results/blob/c66f3616acb3aebff8930f192f22c5b9d4ff4cda/results/3sum/real-ram/paper.pdf) · [Verification](verification.md)
+
 ## v3 · route · 2026-12-16
 
 The [AI research path](research/route.md) traces the prescribed matrix entries and the two Real RAM algorithms, including the work needed to account for their running times. The v1 paper, Hexagon version and v2 Lean proofs are unchanged.

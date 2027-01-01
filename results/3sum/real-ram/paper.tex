@@ -1,86 +1,88 @@
 % Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries
-% Version 1. AI research candidate. Original text, diagrams and TeX under CC BY 4.0.
-% Adapted general typography and document layout from the AI-generated manuscript
+% AI research candidate. Version 2, 1 January 2027. English exposition and typesetting revised.
+% Version 1, 14 December 2026, maintained by LamKappa. Original text, figures and TeX, CC BY 4.0.
+% https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram
+% The Version 1 layout credit is retained here for attribution. Version 1
+% adapted the general typography and layout of the AI-generated manuscript
 % Witness Exchanges for Steiner Forests with Component or Facility Budgets, v1,
 % maintained by LamKappa. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 % https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper
-% New paper, mathematical content, drawings, metadata and running heads.
-% Compile three times with pdfLaTeX. All illustrations are drawn below.
+% Run pdfLaTeX three times with -no-shell-escape. Figures and bibliography are inline.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
-            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm}
-% All figures are native TikZ. No external conversion is needed.
 \newcommand{\DoNotLoadEpstopdf}{}
-\usepackage{newpxtext,newpxmath}
-\usepackage{microtype}
-\linespread{1.025}
-\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage{lmodern}
+\usepackage[headheight=14pt,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,booktabs,array,longtable}
+\usepackage{needspace,fancyhdr,xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{titlesec}
-\definecolor{ink}{HTML}{153F54}
-\definecolor{sea}{HTML}{00695F}
-\definecolor{rust}{HTML}{A33A27}
-\definecolor{slate}{HTML}{485761}
-\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
-            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries},
+\colorlet{ink}{black}
+\colorlet{sea}{black}
+\colorlet{rust}{black}
+\colorlet{slate}{black}
+\usepackage[unicode]{hyperref}
+\hypersetup{hidelinks}
+\hypersetup{allbordercolors=black,bookmarksnumbered,pdfdisplaydoctitle}
+\hypersetup{
+  pdftitle={Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries},
   pdfauthor={AI-generated research manuscript},
-  pdfsubject={AI research candidate. Real RAM algorithms for all targets with exact unit-cost addition, subtraction and comparison.},
-  pdfkeywords={Real RAM, Real 3SUM, Real-All-Nums-3SUM, All-Numbers 3SUM, prescribed matrix entries, Las Vegas algorithms, Lean}}
-\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
-\ifdefined\pdftrailerid \pdftrailerid{} \fi
-\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+  pdfsubject={AI research candidate. Version 2, 1 January 2027. All-target witnesses on the additive Real RAM.},
+  pdfkeywords={Real 3SUM, additive Real RAM, Real-All-Nums-3SUM, All-Numbers 3SUM, prescribed matrix entries, Las Vegas algorithms, Lean}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 \input{glyphtounicode}
 \pdfgentounicode=1
+% Unicode extraction for the Latin Modern display operators and delimiters.
+\pdfglyphtounicode{tfm:lmex10/parenleftbig}{0028}
+\pdfglyphtounicode{tfm:lmex10/parenrightbig}{0029}
+\pdfglyphtounicode{tfm:lmex10/parenlefttp}{239B}
+\pdfglyphtounicode{tfm:lmex10/parenleftbt}{239D}
+\pdfglyphtounicode{tfm:lmex10/parenrighttp}{239E}
+\pdfglyphtounicode{tfm:lmex10/parenrightbt}{23A0}
+\pdfglyphtounicode{tfm:lmex10/summationtext}{2211}
+\pdfglyphtounicode{tfm:lmex10/summationdisplay}{2211}
+\pdfglyphtounicode{tfm:lmex10/radicalbig}{221A}
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Real 3SUM on the additive Real RAM}
-\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\renewcommand{\subsectionmark}[1]{}
-\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
-\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
-  justification=justified,singlelinecheck=false,skip=6pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .2pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{4pt}
-\emergencystretch=1em
-\widowpenalty=10000
-\clubpenalty=10000
-\displaywidowpenalty=10000
-\raggedbottom
-\newtheorem{lemma}{Lemma}
-\newtheorem*{randomized}{Theorem R}
-\newtheorem*{deterministic}{Theorem D}
-\newtheorem*{singlelist}{Corollary S}
-\newtheorem*{prescribed}{Lemma P}
-\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\runningtitle}{Real 3SUM on the Additive Real RAM}
+\fancyhead[L]{\small\runningtitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newenvironment{randomized}{\theorem[Theorem R]}{\endtheorem}
+\newenvironment{deterministic}{\theorem[Theorem D]}{\endtheorem}
+\newenvironment{singlelist}{\corollary[Corollary S]}{\endcorollary}
+\newenvironment{prescribed}{\lemma[Lemma P]}{\endlemma}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}:\nolinkurl{#1}}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\EE}{\mathbb{E}}
 \newcommand{\bits}{\operatorname{bits}}
-\newcommand{\rank}{\operatorname{rank}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\polylog}{\operatorname{polylog}}
 \newcommand{\cost}{\mathcal{L}}
-\newcommand{\ZZ}{\mathbb{Z}}
-\newcommand{\RR}{\mathbb{R}}
-\newcommand{\idx}[1]{\{0,\ldots,#1-1\}}
-\newcommand{\abs}[1]{\lvert#1\rvert}
 \newcommand{\lo}{\operatorname{lo}}
 \newcommand{\hi}{\operatorname{hi}}
 \newcommand{\dist}{\mathcal{D}}
@@ -94,53 +96,60 @@
   cut/.style={draw=rust,line width=1.25pt},
   extent/.style={draw=sea,line width=1.35pt}
 }
-\begin{document}
 
-\thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries Real 3SUM on the Additive Real RAM\\[3pt]
-via Prescribed Matrix Entries\par}
-\vspace{10pt}
-{\large AI-generated research manuscript\par}
-\vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 1
- \enspace$\cdot$\enspace 14 December 2026\par}
-\end{center}
+\title{Real 3SUM on the Additive Real RAM\\via Prescribed Matrix Entries}
+\author{AI-generated research manuscript}
+\date{AI research candidate \enspace\textperiodcentered\enspace
+  Version 2 \enspace\textperiodcentered\enspace 1 January 2027\\[4pt]
+  \small First published as \href{https://hexagonmath.org/2612.02188v1}{Version 1}
+  on 14 December 2026. This revision changes the exposition and layout.}
+\begin{document}
+\maketitle
 \begin{abstract}
-We give Real RAM algorithms for Real 3SUM that return a witness for
-each attainable target. With exact unit-cost real addition, subtraction
-and comparison, a Las Vegas algorithm takes
-\(n^{3/2}\exp(O(\sqrt{\log n}))\) expected time on each input and a
-deterministic algorithm takes \(n^{5/3}\exp(O(\sqrt{\log n}))\)
-worst-case time. We encode prescribed entries of short integer matrix
-products using progression-free row codes and a shared sequence of
-shifts. The resulting comparison counts support both random pivots and
-deterministic cuts at certified gaps. Every doubling is charged, yet a
-single real register can accumulate a coefficient of polynomial bit
-length. Only control, addresses and integer arithmetic use short words.
-The bounds do not extend by this argument to the \(O(\log n)\)-bit
-Word RAM or to costs based on coefficient length.
+On the additive Real RAM we solve Real 3SUM for all targets in a
+list, returning a pair of original indices for each attainable target.
+For lists of length at most \(n\), a Las Vegas algorithm takes
+\(n^{3/2}\exp(O(\sqrt{\log n}))\) expected time on each fixed input
+and a deterministic algorithm takes \(n^{5/3}\exp(O(\sqrt{\log n}))\)
+worst-case time. Both search blocks of pair sums by counting how many
+positions survive a comparison. We obtain these counts from prescribed
+entries of products of short integer matrices. Progression-free row codes
+isolate the entries, and one descending pass shares the shifts needed
+to recover them. The counts let us select a random surviving position
+or find a deterministic cut at a point or in a certified gap.
+Real addition, subtraction and comparison are exact and cost one
+operation each. We charge every doubling, but a real register can
+accumulate a coefficient of polynomial bit length. Control, addresses
+and integer arithmetic use short words. This argument does not establish the
+same bounds on the \(O(\log n)\)-bit Word~RAM or under charges based on
+coefficient length.
 \end{abstract}
 
+\clearpage
+\tableofcontents
+\clearpage
+
 \section{Problem and results}\label{sec:results}
-Let \(A,B,C\) be three lists of arbitrary real numbers, each of length at
-most \(n\). For every original position \(k\) in \(C\), in order, return
+Given three lists \(A,B,C\) of arbitrary real numbers, each of length at
+most \(n\), we ask which entries of \(C\) occur in the array of pair sums
+of \(A\) and \(B\). For every original position \(k\) in \(C\), in order,
+the required answer is
 \[
  (\mathrm{true},i,j)\quad\text{with}\quad A[i]+B[j]=C[k],
  \qquad\text{or}\qquad
  (\mathrm{false},0,0)\quad\text{if no pair exists}.
 \]
-Indices start at zero. A witness can be any valid pair. Equal entries
-keep their positions. Negative values, zeros and empty lists are allowed.
-The decision question asks whether any flag is true.
+Indices start at zero. Any valid pair suffices. Equal entries retain
+their separate positions, including in the target list. We allow negative
+values, zeros and empty lists. Testing whether any flag is true solves
+the decision problem.
 
 \step{Model}
-On our additive Real RAM, each real register holds an exact real.
-Copying a register and each real addition, subtraction and comparison
-cost constant time. Control, addresses
-and integer arithmetic use \(O(\log(n+2))\)-bit words. The randomized
-machine can read successive independent fair bits at unit cost.
-Section~\ref{sec:model} specifies the instruction set and its limits.
+A register of the additive Real RAM holds an exact real. A copy,
+addition, subtraction or comparison of reals costs constant time.
+Control, addresses and integer arithmetic use \(O(\log(n+2))\)-bit
+words. The randomized machine reads successive independent fair bits
+at unit cost per bit. Section~\ref{sec:model} gives the full conventions.
 
 \begin{randomized}
 On this additive Real RAM, a uniform Las Vegas algorithm solves the three-list
@@ -162,90 +171,96 @@ at each \(k\), two original indices \(i,j\) with \(X[i]+X[j]+X[k]=0\)
 and \(i,j,k\) pairwise distinct, or the same negative answer if impossible.
 \end{singlelist}
 
-\newpage
-\section[Computation model]{Computation and comparison with earlier bounds}\label{sec:model}
-\markright{Computation model}
+\section{Computation and comparison with earlier bounds}\label{sec:model}
+
 
 \subsection{Exact values and short words}
-The Real RAM input consists of ordinary lists and a natural number \(n\)
-bounding their lengths.
-One can take \(n\) to be the largest list length by an initial scan.
-A fixed finite program serves every size. Memory has a fixed number of
-banks for tags, pointers, short integers and reals. A short address selects a
-cell. Short operations include comparison, addition, subtraction, multiplication,
-integer quotient and remainder. We allow a fixed constant in the word length
-large enough for all intermediate words. Natural subtraction truncates at
-zero. On a zero divisor we implement the total conventions \(x/0=0\)
-and \(x\bmod 0=x\) by a branch. Even binary long division on these words
-would cost only a logarithmic factor.
+One fixed finite program for each result handles all input sizes. It
+receives ordinary lists and a natural number \(n\) bounding their lengths.
+An initial scan can supply the maximum length as \(n\). The machine
+has a fixed number of memory banks for tags, pointers, short integers and
+reals. A short address selects a cell.
 
-On real data there is no multiplication, division, floor, bit access or
-conversion to an address. To multiply a register by a short signed weight
-we double and add, then apply the sign. Each step is charged. The register
-itself can hold a multiple \(2^s\delta\) after \(s\) doublings, even when
-\(s\) grows polynomially with the input length. Saving time will require
-sharing these operations across many outputs.
+Short words support comparison, addition, subtraction, multiplication,
+integer quotient and remainder. The constant in the word length is
+large enough for intermediate results. Natural subtraction truncates
+at zero. A branch implements \(x/0=0\) and \(x\bmod 0=x\). Implementing
+division on words by binary long division would add at most a
+logarithmic factor.
 
-Write \(\ell(x)=\lfloor\log_2 x\rfloor\) for positive integers and
-\(\ell(0)=0\). Define
+Real data admit no multiplication, division, floor, bit access or
+conversion to an address. To apply a signed short weight to a real,
+the program doubles and adds according to the magnitude, then applies
+the sign. Each step costs time. After \(s\) doublings a single register
+can hold \(2^s\delta\), even for \(s\) polynomial in the input length.
+The cost of reaching such a value explains why sharing shifts across
+many outputs matters.
+
+For positive integers write \(\ell(x)=\lfloor\log_2 x\rfloor\), and
+put \(\ell(0)=0\). We use
 \[
  \bits(x)=\ell(x)+1,\qquad S(x)=2^{1+\lfloor\sqrt{\ell(x)}\rfloor}.
 \]
-A factor denoted by \(\cost(n)\) is bounded by \(S(n)^{O(1)}\), with
-the constant allowed to vary between occurrences. It absorbs any fixed
-power of \(\log(n+2)\). The asymptotic statements use \(n\ge 2\).
-Section~\ref{sec:machine} gives finite bounds including smaller sizes.
+The factor \(\cost(n)\) denotes a bound of the form \(S(n)^{O(1)}\).
+The constant may change between uses, so this notation absorbs any
+fixed power of \(\log(n+2)\). Asymptotic bounds assume \(n\ge2\).
+The finite bounds in Section~\ref{sec:machine} include the smaller sizes.
 
 \subsection{Where the savings arise}
 The equation \(a+b=c\) is a standard form of 3SUM~\cite[Section~1]{chan}.
-Negating the third list converts it to the zero-sum convention in
-\cite[Problems 2.1 and 2.2]{cvx}. Ignoring witness indices gives the
-flags of Real-All-Nums-3SUM, also called All-Numbers 3SUM on reals, with
-a flag for each copy of a target. Decision trees can use very few
-comparisons~\cite[Theorem 1.1]{gp}, \cite[Theorem 1.1]{klm}.
-A uniform algorithm also has to find those comparisons and process
-their outcomes within its time budget.
+Negating \(C\) gives the zero-sum convention of
+\cite[Problems 2.1 and 2.2]{cvx}. Keeping just the flags gives
+Real-All-Nums-3SUM, also called All-Numbers 3SUM on reals, with one flag
+per occurrence. Decision trees can use very few comparisons
+\cite[Theorem 1.1]{gp}, \cite[Theorem 1.1]{klm}. A uniform algorithm
+must also find the comparisons and process their outcomes.
 
-We use the ordered blocks and comparison counts of
+We use ordered blocks and comparison counts as in
 \cite[Sections 3.3 and 4]{cvx} and \cite[Lemma 36(b)]{aw}.
-Alman and Vassilevska Williams give \(O(n^{1.998})\) expected time for
+Alman and Vassilevska Williams obtain \(O(n^{1.998})\) expected time for
 Real 3SUM on a Real RAM with the same real operations~\cite[Theorem 35]{aw}.
-On the Real RAM, Chan, Itakura, Ma and Yu give an \(O(n^{1.9998})\)
-deterministic algorithm. Their comparisons of input reals use only a pair
-sum and a third entry, or sums and differences of two pairs
+Chan, Itakura, Ma and Yu give a deterministic \(O(n^{1.9998})\)-time
+Real RAM algorithm. Their comparisons of input reals involve only a
+pair sum and a third entry, or sums and differences of two pairs
 \cite[Corollary 5.10 and the following paragraph]{cimy}.
 
-Allowing long integer coefficients matters even for addition and
-comparison alone~\cite[Appendix A]{cvx}. Fischer, Polak and Schmidt
-distinguish comparison-addition from realistic comparison-addition
+Long integer coefficients matter even with just addition and comparison
+\cite[Appendix A]{cvx}. Fischer, Polak and Schmidt distinguish
+comparison-addition from realistic comparison-addition
 \cite[Section 1.1]{fps}. The latter charges for the description of
-integer coefficients. In Lemma~P even the decoding threshold
-can need polynomially many bits. A single \(O(\log n)\)-bit word cannot
-in general hold that threshold.
+integer coefficients. Even a decoding threshold in Lemma~P can require
+polynomially many bits and exceed the capacity of an \(O(\log n)\)-bit word.
 
-With block length \(d\), we need \(O(n^2/d)\) block queries.
-Random selection lets one pair sum vary in each count, generating
-\(O(nd)\) records. Deterministic selection lets two vary, generating
-\(O(nd^2)\) records. The next lemma processes just the requested counts,
-within a factor \(\cost(n)\) of the combined record and query volume.
+\step{Balancing records against queries}
+Divide the sorted lists into blocks of length \(d\). A staircase scan
+leaves \(O(n^2/d)\) block queries across all targets. Scanning the
+surviving blocks separately would lose the saving. Instead we count
+positions in many blocks at once. A random pivot needs counts with
+one free point, represented by \(O(nd)\) records. A deterministic cut
+uses counts of ordered pairs of points and \(O(nd^2)\) records. In
+both cases we need only certain entries of a matrix product. Computing
+those entries within a factor \(\cost(n)\) of the combined record and
+query volume lets us balance the two costs separately for each search.
 
-\newpage
 \section{The prescribed entries of a product}\label{sec:product}
-\markright{Prescribed entries}
-The auxiliary problem uses integer records and real registers.
-Let \(u\ge0\) be a public integer
-parameter and \(K\) an integer with \(1\le K\le 2^u\). The two input lists consist of records
+
+A query specifies a row and a column of a product. Even a short list
+of queries can span a large rectangle. We compute the requested entries
+without enumerating this rectangle.
+
+Let \(u\ge0\) be a public integer. The number of buckets is an integer
+\(K\) with \(1\le K\le2^u\). The left and right lists contain records
 \[
  (i,\sigma,a,w)\in X,\quad 0\le a<K,
  \qquad
  (\sigma,j,v)\in Y .
 \]
-Names \(i,\sigma,j\) are nonnegative integers. Weights \(w,v\) are signed
-integers. Each list length, name and weight magnitude is at most \(2^u\).
-The list \(Q\) has \(q\le 2^u\) requests \((i,j)\) with the same name
-bounds, possibly repeated.
-Put \(m=|X|+|Y|\). An entry \(X_{i\sigma a}\) or \(Y_{\sigma j}\) is the
-sum of the weights of all matching records, zero for an empty sum.
+The names \(i,\sigma,j\) are nonnegative integers and the weights
+\(w,v\) are signed integers. Each list length, name and weight magnitude
+is at most \(2^u\). The list \(Q\) consists of \(q\le2^u\) requests
+\((i,j)\) with the same name bounds. Records and requests may repeat.
+Put \(m=|X|+|Y|\). Each entry \(X_{i\sigma a}\) or \(Y_{\sigma j}\)
+sums the weights of all matching records, with zero for an empty sum.
 
 \begin{prescribed}
 On the additive Real RAM, given any scale \(\delta>0\), a fixed
@@ -262,9 +277,15 @@ Its worst-case time and space are
 with \(O(u+1)\)-bit words. In our applications \(u=O(\log(n+2))\).
 \end{prescribed}
 
-For \(K=1\) this is an arbitrary list of entries of a sparse matrix
-product. There is no term for the size of the rectangle containing the
-requested entries. We prove the lemma in three steps.
+For \(K=1\) these are arbitrary prescribed entries of a sparse matrix
+product. No term in~\eqref{eq:product} pays for the enclosing rectangle. The program returns the rows of answers in memory. To see the
+idea, imagine coding a row \(i\) by a shift \(\alpha_i\). A left
+record from row \(i\) paired with a request from row \(i'\) will
+contribute at a shift determined by \(\alpha_i+\alpha_{i'}\).
+We want to read row \(t\) at \(2\alpha_t\). We need that sum to force both
+rows to be \(t\). We also need room to distinguish requests in the
+same row, and a way to perform the shifts without paying for each
+record separately.
 
 \subsection{A code for the rows}\label{sec:code}
 For \(r\ge1\) put \(s=1+\lfloor\sqrt{\ell(r)}\rfloor\), \(R=2^s=S(r)\)
@@ -275,167 +296,174 @@ digits \(x_0,\ldots,x_{h-1}\), including leading zeros. Use the integer
  \alpha_i=\sum_{\nu=0}^{h-1}x_\nu(2R)^\nu
        +(2R)^h \sum_{\nu=0}^{h-1}x_\nu^2 .
 \end{equation}
-This variant of Behrend's construction~\cite[p.~331]{behrend} stores the
-squared norm above the digit vector. It avoids a search for a populous sphere and permits every vector
-to be used.
+In this variant of Behrend's construction~\cite[p.~331]{behrend},
+the squared norm sits above the digit vector. This lets us use every
+vector without searching for a populous sphere.
 
-If \(\alpha_i+\alpha_j=2\alpha_t\), neither side carries out of any
-of the low \(h\) digits. Thus the three vectors satisfy \(x+y=2z\)
-and \(\|x\|^2+\|y\|^2=2\|z\|^2\). The parallelogram identity gives
-\(\|x-y\|^2=0\), hence \(i=j=t\). Finally,
+Suppose \(\alpha_i+\alpha_j=2\alpha_t\), with digit vectors \(x,y,z\)
+respectively. Neither side produces a carry out of any of the low \(h\)
+digits. Reading these digits and then the high part gives \(x+y=2z\)
+and \(\|x\|^2+\|y\|^2=2\|z\|^2\). The parallelogram identity now gives
+\(\|x-y\|^2=0\), so \(i=j=t\). The code values satisfy
 \[
  0\le\alpha_i<(hR^2+1)(2R)^h\le rR^5=:M
 \]
 because \(h+1\le R\), \(2^h\le R\) and \(R^h\le rR\).
-Repeated quotient and remainder, with one running place value and one
-sum of squares, compute a code in \(O(u+1)\) steps when \(r\le2^u\).
-The integer logarithm and the square root of the logarithm can also
-be found in \(O(u+1)\) short steps by doubling and trial increments.
+For \(r\le2^u\), doubling and trial increments give \(\ell(r)\)
+and \(\lfloor\sqrt{\ell(r)}\rfloor\) in \(O(u+1)\)
+short steps. Repeated quotient and remainder, with one running place
+value and a sum of squares, give each code in \(O(u+1)\) steps.
 
-\newpage
 \subsection{Placing the requests}\label{sec:placing}
-Give each occurrence of \((i,j)\) the slot \(s\) equal to the number
-of later requests in row \(i\). In a row of length \(l\) these slots run
-from \(l-1\) down to zero. For each power of two \(\Delta\le q\), take
-the requests with
+Allocating as many slots to every row as to the longest row could
+waste most of the shifts. Group the slots by powers of two instead.
+Give an occurrence of \((i,j)\) the slot \(s\) equal to the number of
+later requests in row \(i\). Here \(s\) is local to the placement
+procedure. In a row of length \(l\) the slots run from \(l-1\) down
+to zero. For each power of two \(\Delta\le q\), form the band
 \[
    \Delta\le s+1<2\Delta,\qquad b=s+1-\Delta .
 \]
-In this band, \(0\le b<\Delta\) and a pair \((i,b)\) specifies a unique
-request occurrence. A row is active precisely when it has a slot
-\(\Delta-1\). Listing those occurrences once gives at most
-\(r=\lfloor q/\Delta\rfloor\) rows. Renumber these rows from zero and
-use~\eqref{eq:code} with this \(r\). Write \(X_\Delta\) for the left
-records in active rows, and \(Q_\Delta\) for this band's requests
-with their local slots. In these two lists we use the new row names.
-The right list \(Y\) is unchanged.
+Within a band, \(0\le b<\Delta\), and \((i,b)\) identifies one request
+occurrence whenever that slot is occupied. An active row has a slot
+\(\Delta-1\), hence at least \(\Delta\) requests in the original list.
+Listing just those slots gives the active rows once each, at most
+\(r=\lfloor q/\Delta\rfloor\) rows. Renumber them from zero and apply
+\eqref{eq:code} with this \(r\). Use the new names in \(X_\Delta\),
+the left records in active rows, and in \(Q_\Delta\), the requests
+in this band with their local slots. Keep \(Y\) unchanged.
 
+\step{Encoding a band}
 Set
 \[
  B=2^{5u+1},\qquad \beta=2B,\qquad L=2M\Delta K .
 \]
-Build the real ladder \(t_e=\delta\beta^e\), \(0\le e<L\), by
-\(5u+2\) doublings per step. Form three successive tables, with absent
-entries understood to be zero,
+Build \(t_e=\delta\beta^e\) for \(0\le e<L\) by \(5u+2\) doublings
+per step. First put the shifts for requests in column \(j\) into \(W_j\).
+Pass these values through the right records to form \(V_\sigma\).
+Group the left records by the exponent of their remaining shift,
+forming \(U_e\). The three tables, with absent entries zero, are
 \begin{align}
  W_j&=\sum_{(i',j,b)\in Q_{\Delta}}t_{(\alpha_{i'}\Delta+b)K},
  & V_\sigma&=\sum_{(\sigma,j,v)\in Y} v W_j,\label{eq:WV}\\
  U_e&=\sum_{\substack{(i,\sigma,a,w)\in X_{\Delta}\\
                  \alpha_i\Delta K+a=e}} w V_\sigma .\label{eq:U}
 \end{align}
-Here and below a subscript fixed on the left restricts the sum on
-the right. In particular the middle sum uses just records with key
-\(\sigma\). For each scalar multiple, read the weight magnitude in binary and
-apply the sign at the end. The implementation uses \(10u+10\)
-binary iterations of constant cost each. It charges the doublings
-even on leading zeros.
+A subscript fixed on the left restricts the sum on the right. In
+particular \(V_\sigma\) uses only records with key \(\sigma\).
+For each scalar multiple, read the weight magnitude in binary and
+apply the sign last. The implementation uses \(10u+10\) constant-cost
+binary iterations and charges the doublings even on leading zeros.
 
-\step{Shared shifts}
-Start with \(Z=0\). For \(e=L-1,\ldots,0\), replace \(Z\) by
-\(\beta Z+U_e\). This single descending pass costs \(L(5u+2)\) doublings,
-including empty slots. It avoids shifting a separate long register for
-every left record. To see which entries it computes, write the final value
-as a formal expansion
+\step{Sharing the shifts}
+Start at \(Z=0\). For \(e=L-1,\ldots,0\), replace \(Z\) by
+\(\beta Z+U_e\). The pass performs \(L(5u+2)\) doublings including
+empty slots. Every term of \(U_e\) experiences the same \(e\) subsequent
+shifts. The final register therefore has the formal expansion
 \[
  Z=\sum_e U_e\beta^e=\delta\sum_{f=0}^{L-1} c_f\beta^f .
 \]
-A left record \((i,\sigma,a,w)\), a right record \((\sigma,j,v)\), and a
-request \((i',j,b)\) contribute \(wv\) to the coefficient at
+The records \((i,\sigma,a,w)\), \((\sigma,j,v)\) and request \((i',j,b)\)
+contribute \(wv\) to the coefficient at
 \begin{equation}\label{eq:cross}
  f=\bigl((\alpha_i+\alpha_{i'})\Delta+b\bigr)K+a .
 \end{equation}
-The range follows from \(\alpha_i,\alpha_{i'}<M\), \(b<\Delta\) and
-\(a<K\). The notation is for the proof. No operation evaluates \(wv\)
-by multiplying two real registers.
+The exponent is in range since \(\alpha_i,\alpha_{i'}<M\),
+\(b<\Delta\) and \(a<K\). The expansion describes the contributions
+to the register. The program never multiplies two real registers to
+obtain \(wv\).
 
-\step{Isolating a requested entry}
-For a request \((t,j_0,b_0)\) read position
+\step{Isolating the coefficient}
+For request \((t,j_0,b_0)\) and bucket \(a_0\), the desired position is
 \begin{equation}\label{eq:readplace}
        \bigl(2\alpha_t\Delta+b_0\bigr)K+a_0 .
 \end{equation}
-Equality with~\eqref{eq:cross} first forces \(a=a_0\) and \(b=b_0\)
-by the two radices. The code forces \(i=i'=t\). The slot then forces the
-request itself, hence \(j=j_0\). Conversely each matching record pair
-contributes there exactly once for this occurrence. Thus the coefficient
-is \(C_{tj_0a_0}\), even when weights cancel or requests repeat.
+Matching this position to~\eqref{eq:cross} forces \(a=a_0\) and
+\(b=b_0\) successively by the two radices. The remaining equality
+\(\alpha_i+\alpha_{i'}=2\alpha_t\) forces \(i=i'=t\). The row and
+slot identify the request, so \(j=j_0\). Conversely, every matching
+record pair contributes there once for that occurrence. The coefficient
+is exactly \(C_{tj_0a_0}\), even with cancellation and repeated requests.
 
-\newpage
 \subsection{Reading signed coefficients and paying for the shifts}
-The formal expansion contains many coefficients we never requested.
-We bound \emph{all} of them, since a carry at any one of them could
-corrupt the answer. Equation~\eqref{eq:cross} gives
+The register also contains coefficients at positions we will never
+request. A carry from any of them could affect a requested position.
+Counting all triples in~\eqref{eq:cross} gives a bound valid at every
+position,
 \begin{equation}\label{eq:digitbound}
  |c_f|\le |X|\,|Y|\,q\,(2^u)^2\le 2^{5u}<B .
 \end{equation}
-We can therefore add \(B\) to every coefficient, making each an ordinary
-digit between zero and \(\beta-1\). To do this using only additions,
-start with \((T,J)=(\delta,0)\) and repeat \(L\) times
+Adding \(B\) to each coefficient puts it between zero and \(\beta-1\).
+To add this bias using real additions alone, initialize
+\((T,J)=(\delta,0)\) and repeat the following assignments \(L\) times.
 \[
    E\gets B T,\qquad (T,J)\gets(E+E,J+E).
 \]
-Each first assignment takes \(5u+1\) doublings. Now \(T=\delta\beta^L\)
-and \(J=\delta B\sum_{e=0}^{L-1}\beta^e\). Put \(z=Z+J\), so
-\(0\le z<T\).
+The first assignment uses \(5u+1\) doublings. At the end
+\(T=\delta\beta^L\) and \(J=\delta B\sum_{e=0}^{L-1}\beta^e\).
+Thus \(z=Z+J\) satisfies \(0\le z<T\).
 
-\step{One bit}
+\step{Reading one bit}
 Double \(z\). If the result is at least \(T\), emit one and subtract
-\(T\). Otherwise emit zero and keep the doubled value. The new residual
-lies in \([0,T)\). For the proof, let \(F=(5u+2)L\).
-Initially \(z=\delta v\) where \(v\) has the \(F\)-bit expansion of
-the biased digits, most significant first. After reading \(j\) bits,
+\(T\). Otherwise emit zero and keep the doubled value. Either way the
+new residual lies in \([0,T)\). To verify the test, write \(F=(5u+2)L\).
+Initially \(z=\delta v\), where the \(F\) bits of \(v\) spell out the
+biased digits, most significant first. After \(j\) bits the invariant is
 \[
    z=\delta\,2^j\bigl(v\bmod 2^{F-j}\bigr).
 \]
-The comparison with the fixed threshold \(T=\delta\,2^F\) tests exactly
-the next bit, including when the doubled residual equals \(T\).
-This proves the invariant by induction. The large integer \(v\) and
-its remainder appear only in the analysis. Every \(5u+2\) bits,
-finish a short word, subtract \(B\), and prepend the signed result to a
-list. At the end this list is in increasing exponent order.
+Indeed, since \(\delta>0\), comparing the doubled residual with
+\(T=\delta\,2^F\) tests the leading remaining bit. Equality emits one.
+Subtracting the threshold on a one removes just that bit and proves the
+next instance of the invariant. Only the analysis uses the large integer
+\(v\) or its remainder. Every \(5u+2\) bits complete a short word.
+Subtract \(B\) and prepend the signed result to a list. This puts the
+coefficients in increasing exponent order.
 
 \step{Storage and time}
-Use binary tries on short keys. An absent key returns a specified default.
-A write can copy the search path, sharing every untouched subtree. Lookup,
-addition to a table entry and insertion each take \(O(u+1)\) steps and
-at most that many cells. A reverse scan tags requests. Per band, a
-constant number of scans produces the row directory with its codes.
-Scans of \(X,Y,Q\) and three such dictionaries implement
-\eqref{eq:WV}--\eqref{eq:U}. The ladder, the descending pass, biasing,
-decoding and indexing the digits use \(O((L+1)(u+1))\) steps.
-The crucial length bound is
+Use binary tries on short keys, with specified defaults for missing
+keys. A write may copy the search path and share all untouched subtrees.
+Lookups, additions to table entries and insertions each take \(O(u+1)\)
+steps and at most as many cells. A reverse scan assigns slots. In
+each band, a constant number of scans builds the row directory and
+codes. Scanning \(X,Y,Q\) with three such dictionaries implements
+\eqref{eq:WV}--\eqref{eq:U}. The powers \(t_e\), descending pass, bias,
+decoding and indexing take \(O((L+1)(u+1))\) steps together. The
+increase in slot width cancels the decrease in the row bound,
 \[
     L=2\Delta K\,r S(r)^5\le 2Kq\,S(q)^5 .
 \]
-There are at most \(u+1\) bands. Store each indexed list with its row
-directory. A final pass on the original requests uses the saved slots to
-identify a band, then~\eqref{eq:readplace} for each bucket. All these
-lookups and the output cost \(O((1+Kq)(u+1))\). If \(q=0\), there are
-no bands and the output is empty.
+There are at most \(u+1\) bands. Keep each indexed list with its row
+directory. A final scan in original request order identifies each
+band by the saved slot and uses~\eqref{eq:readplace} for each bucket.
+Lookups and output in this scan cost \(O((1+Kq)(u+1))\). For \(q=0\)
+there are no bands and the output is empty.
 
-All keys, indices, counts and short arithmetic results are bounded by
-\(2^{O(u+1)}\) since \(S(r)\le2r\) for \(r\ge1\). This also bounds
-the number of cells allocated. Counting every write even when it
-supersedes a previous value gives~\eqref{eq:product} for both resources,
-proving Lemma~P.\hfill\(\square\)
+Since \(S(r)\le2r\) for \(r\ge1\), all keys, indices, counts and short
+arithmetic results are bounded by \(2^{O(u+1)}\). The same bound covers
+the number of cells allocated. Summing the scan and shift costs over
+the bands gives~\eqref{eq:product} for time and space, even counting
+writes that supersede earlier ones. This proves Lemma~P.\hfill\(\square\)
 
 \step{Why the model matters}
-For Lemma~P the pointer implementation in
-Section~\ref{sec:machine} bounds ticks and allocated cells by
+The pointer implementation of Section~\ref{sec:machine} bounds both
+ticks and allocated cells for Lemma~P by
 \[
   11+4q+6|Y|+8|X|+
   300000(1+m+Kq S(q)^5)(u+1)^2 .
 \]
-The first four terms pay for input. The bound and short magnitudes are
-below \(2^{10u+30}\). Yet for \(\delta=1\) the real threshold \(2^F\)
-has \(F+1\) bits. Reduction modulo a short prime need not preserve
-\(2z\ge T\). This use of order gives no bilinear rank bound over a field.
+The first four terms pay for input. The bound and all short magnitudes
+are below \(2^{10u+30}\). For \(\delta=1\), however, the real threshold
+\(2^F\) has \(F+1\) bits. Reduction modulo a short prime can change the
+outcome of \(2z\ge T\). Decoding by order therefore gives no bilinear
+rank bound over a field.
 
-\newpage
 \section{From records to comparison counts}\label{sec:counts}
-\markright{Comparison counts}
-Here is the precise batching operation used in both algorithms.
-It explains how a query can choose its own endpoints and threshold
-without causing a scan of a whole block.
+
+In the searches, each query supplies its own endpoints and threshold.
+We need to count record pairs satisfying comparisons with that query.
+The key restriction is where the fields used in a comparison come from.
+Each record must be able to compute its fields on its own.
 
 \begin{lemma}\label{lem:batch}
 Let \(\mathcal A,\mathcal B,\mathcal Q\) be lists of records of
@@ -457,91 +485,95 @@ fields and weights for each index tuple. The shared tables are built
 separately.
 \end{lemma}
 
+\newpage
 \begin{proof}
-First let the three records emit, respectively,
-\((i,\sigma,w)\), \((j,\tau,v)\) and \((i',j',z)\).
-An elementary contribution is
+Start with equalities. Let \(x,y,q\) emit \((i,\sigma,w)\),
+\((j,\tau,v)\) and \((i',j',z)\), respectively. Consider a contribution
 \[
  wvz\,\ind\{i=i'\}\,\ind\{j=j'\}\,\ind\{\sigma=\tau\}.
 \]
-Apply Lemma~P with \(K=1\), putting the right fields in key-column
-order. Multiply each short returned integer by its own \(z\). Unused
-names can be zero and unused weights one. Thus any equality between
-two roles has a place. A local predicate just gives a zero or one weight.
+The three equalities connect the three possible pairs of roles. To sum
+these contributions, use Lemma~P with \(K=1\), writing the right record
+in key-column order. Multiply the returned short integer for each query
+by that query's \(z\). Set unused names to zero and unused weights to one.
+A predicate on a single record supplies a zero or one weight.
 
-Two elementary contributions multiply pointwise by pairing corresponding
-names and multiplying the weights on each record. The map
-\((a,b)\mapsto(a+b)^2+a\) on nonnegative integers is injective because
-the intervals for consecutive sums are disjoint. A fixed number of such
-pairings keeps the fields short. Products are taken \emph{before} the sum
-over \(x,y\). For complements and unions use \(1-f\) and \(f+g-fg\)
-on indicators and expand by distributivity.
+\emph{Combining tests.}
+To multiply two such contributions pointwise, pair the corresponding
+names and multiply the weights within each record. For nonnegative
+integers, \((a,b)\mapsto(a+b)^2+a\) is injective. Indeed, the ranges
+for consecutive values of \(a+b\) are disjoint, and within one range
+the image determines \(a\). A fixed number of pairings preserves short
+word length. The product here is taken for the same \(x,y,q\)
+\emph{before} summing over \(x,y\). Complements and unions of indicators
+use \(1-f\) and \(f+g-fg\), which we expand by distributivity.
 
-For two nonnegative fields \(a,b<2^p\), the indicator of \(a<b\)
-is the sum over \(0\le j<p\) of
+\emph{Reducing order to equality.}
+For \(0\le a,b<2^p\), express the indicator of \(a<b\) as the sum
+over \(0\le j<p\) of
 \begin{equation}\label{eq:bit}
  \ind\{\lfloor a/2^{j+1}\rfloor=\lfloor b/2^{j+1}\rfloor\}
  \,\ind\{a_j=0\}\,\ind\{b_j=1\}.
 \end{equation}
-Here \(a_j,b_j\) are bits of short words, counted from the low end.
-Only the highest differing bit can contribute. Signed fields can first
-be translated by a public bound. The equality links two records and
-the other two factors are local. We can use the chosen level in other
-local fields of the same term.
+The bits \(a_j,b_j\) are numbered from the low end. Only the highest
+differing bit can contribute. At that bit the higher parts must agree
+and the two local bit tests determine the order. For signed fields, first
+translate by a public bound. The same level \(j\) may enter other local
+fields of the term.
 
-The expansion has only polylogarithmically many terms, since the
-number of tests is fixed and the level indices form a fixed-dimensional
-product. Per term, construct the three lists by scans and use one call of
-Lemma~P. Intermediate signed counts are polynomially bounded by the
-list lengths, weights and number of terms. Summing in query order proves
-the bound, including the cost of making those lists.
+The number of tests is fixed, as is the number of level and
+auxiliary indices. Their ranges give only polylogarithmically many terms.
+For each term, scan the records to construct three lists and make one
+call to Lemma~P. List lengths, weights and the number of terms bound the
+intermediate signed counts by a polynomial. Summing the results in query
+order gives the stated time, including construction of the lists.
 \end{proof}
 
-\newpage
 \section{A staircase of blocks}\label{sec:blocks}
-\markright{A staircase of blocks}
-Label each entry by its original position. If either factor list is empty,
-all answers are negative. Otherwise make a zero real by subtraction and
-form \(\delta=\sum_i|A[i]|+\sum_j|B[j]|\). If this vanishes, the first
-pair witnesses precisely the zero targets. In all remaining cases we have
-the positive scale for Lemma~P. This preparation works also for an empty
-target list.
 
-Use integer parameters
+Label entries by original position. An empty factor list gives all
+negative answers. Otherwise make a real zero by subtraction and form
+\(\delta=\sum_i|A[i]|+\sum_j|B[j]|\). If it vanishes, the first pair
+witnesses exactly the zero targets. Otherwise Lemma~P has its positive
+scale. This also works for empty \(C\).
+
+Choose
 \begin{equation}\label{eq:sizes}
  k_0=1+\lfloor\ell(n)/6\rfloor,\qquad
  N=2^{6k_0},\qquad H=6k_0+1 .
 \end{equation}
-Thus \(n<N\le64(n+1)\). Sort both factor lists by real value, retaining
-the labels. Read every position beyond the end up to length \(N\) as
-the last entry, including its label. Divide each padded array into
-\(m=N/d\) blocks of \(d\) entries. Henceforth \(m\) counts blocks per side. We take \(d=2^{3k_0}\) for Theorem~R and
-\(d=2^{2k_0}\) for Theorem~D. In both cases \(d^2<2^H\).
-
-For a cell \((i,j)\) of two blocks write \(A_i[p]\), \(B_j[q]\) for the
-two sorted values and use the point set
+Then \(n<N\le64(n+1)\). Sort \(A,B\) by value, keeping labels. Pad
+to length \(N\) by reading the last entry and label beyond each end.
+From now on \(m=N/d\) counts blocks of length \(d\) per side.
+Take \(d=2^{3k_0}\) for Theorem~R and \(d=2^{2k_0}\) for Theorem~D,
+so \(d^2<2^H\). Cell \((i,j)\) pairs blocks \(A_i,B_j\) and has positions
+and values
 \[
  \cellset=\{0,\ldots,d-1\}^2,\qquad
  v(p,q)=A_i[p]+B_j[q].
 \]
-We count positions, including all ties. We never store a table of the
-\(d^2\) values for each queried cell.
+We count tied positions separately without storing all \(d^2\) values per queried cell.
 
+\newpage
 \begin{lemma}\label{lem:stair}
 For each target \(c\) one can generate \(2m\) cells, with repetition,
 such that if \(c\) is attainable then some generated cell contains a
 witness. Only \(O(m)\) array probes and arithmetic operations are needed.
 \end{lemma}
 \begin{proof}
-Start at \(i=0,\ j=m\). While \(i<m\) and \(j>0\), retain
-\((i,j-1)\) and compare \(A_i[d-1]+B_{j-1}[0]\) with \(c\).
-If the corner is smaller, every entry in the current row of blocks
-strictly to the left of this cell is too small, so increment \(i\).
-Otherwise decrement \(j\). If the corner is strictly larger, all entries
-in the remaining rows of that column are too large.
-Equality already gives a witness in the retained cell. This preserves a witness in the retained cells or the remaining
-rectangle whenever one exists. The nonnegative potential \(m-i+j\)
-drops by one. Pad the list with \((0,0)\) after the scan finishes.
+The unexamined rectangle starts with row \(i=0\) and ends just before
+column \(j=m\). While \(i<m\) and \(j>0\), retain cell \((i,j-1)\)
+and compare \(A_i[d-1]+B_{j-1}[0]\) with \(c\).
+
+If the corner is smaller than \(c\), all entries in row \(i\) strictly
+to the left of the retained cell are too small, so increment \(i\).
+Otherwise decrement \(j\). A strictly larger corner makes every entry in
+the remaining rows of that column too large, and equality gives a witness
+in the retained cell. Figure~\ref{fig:stair} shows the two strict cases.
+
+Thus whenever a witness exists, one remains in a retained cell or in
+the unexamined rectangle. The potential \(m-i+j\ge0\) drops by one per step. Pad with \((0,0)\)
+to length \(2m\) after the scan.
 \end{proof}
 
 \begin{figure}[ht]
@@ -566,57 +598,63 @@ drops by one. Pad the list with \((0,0)\) after the scan finishes.
     \node[rust] at (1.51,4.60) {drop a column};
   \end{scope}
 \end{tikzpicture}
-\caption{The remaining block rectangle, with increasing indices down and
-to the right. Keep the shaded cell before moving. Its lower left corner
-is below \(c\) on the left and above \(c\) on the right.}\label{fig:stair}
+\caption{Block indices increase downwards and to the right. Retain the
+shaded cell before moving. Its lower left corner certifies the row
+exclusion on the left and the column exclusion on the right.}\label{fig:stair}
 \end{figure}
 
-There are \(Q=2m|C|\) requests, each carrying a cell, a target and its
-original label. For each, test the bottom and top points \((0,0)\) and
-\((d-1,d-1)\). On a hit set both endpoints to the hitting point.
-Otherwise use their respective values as lower and upper bounds \(L,U\).
-Keep the open window
+\step{The open window}
+Each of the \(Q=2m|C|\) requests carries a cell, a target and its
+original label. Test \((0,0)\) and \((d-1,d-1)\). On a hit save that
+point as both endpoints. Otherwise take their respective values as
+\(L,U\). Keep the window and its mass
 \begin{equation}\label{eq:window}
    G=\{x\in\cellset:L<v(x)<U\},\qquad P=|G|.
 \end{equation}
-Each attainable target in the cell has a saved witness or one in \(G\).
-A hit freezes the window with \(P=0\). Pivoting at a point of \(G\)
-maintains this invariant by testing equality, then raising \(L\) or
-lowering \(U\) on a miss. This discards all copies of a missed value.
+The invariant concerns each request separately. If the target occurs
+in its cell, we have either saved a witness or kept one in \(G\).
+To pivot at \(x\in G\), compare \(v(x)\) with the target. A hit saves
+\(x\) as both endpoints and freezes the window with \(P=0\). A miss raises \(L\) to
+\(v(x)\) if the value is too small or lowers \(U\) to it if too large.
+The strict endpoints remove all copies of that missed value.
 
-\newpage
-\section[Counting and selection]{Counting and selecting inside a window}\label{sec:select}
-\markright{Counting and selection}
-We explain how to handle different cells, endpoints and search positions
-in a common batch. Let an \emph{anchor} \(e=(p_0,q_0)\) be an actual
-position, retained with its cell. Initially all endpoints are anchors.
-Within each block form the ordered differences of every pair of entries.
-Both sides together give \(2md^2=2Nd\) numbers. Sort them into a single
-indexed list \(D\). Define \(\lo_D(z)\) and \(\hi_D(z)\) as the numbers
-of entries strictly below and at most \(z\), respectively. On the entries
-of \(D\), lower ranks preserve strict order and equality even with ties.
-For \(a\in D\) and arbitrary \(b\), \(a\le b\) is equivalent to
+\section{Counting and selecting inside a window}\label{sec:select}
+
+A window is defined by \emph{values}, but we can select a point in
+\emph{position order}. Counting survivors in a prefix of the grid
+suffices. We show first how to count relative to one endpoint and then
+how to combine two such counts.
+
+Call an actual position \(e=(p_0,q_0)\) retained with its cell an
+\emph{anchor}. Initially both endpoints are anchors. Form the differences
+of all ordered pairs within each block on each side. Sort the resulting
+\(2md^2=2Nd\) numbers together into an indexed list \(D\).
+Write \(\lo_D(z)\) and \(\hi_D(z)\) for the numbers of entries strictly
+below and at most \(z\), respectively. On entries of \(D\), lower ranks
+preserve strict order and equality, including ties. If \(a\in D\) and
+\(b\) is arbitrary, \(a\le b\) holds exactly when
 \(\lo_D(a)<\hi_D(b)\).
 
+\newpage
 \step{One free point}
-For \(x=(p,q)\) the comparison
+For \(x=(p,q)\) the equivalence
 \begin{equation}\label{eq:fred}
   v(x)<v(e)\quad\Longleftrightarrow\quad
     A_i[p]-A_i[p_0]<B_j[q_0]-B_j[q]
 \end{equation}
-is the difference comparison commonly called Fredman's
-trick~\cite{fredman}, \cite[Section 1.5]{gp}. Precompute records as in the first row
-of Table~\ref{tab:one}. Fields from either side can look up their own
-difference rank. A query fixes just the block and anchor coordinate on
-each side. Those two equalities leave exactly one record pair for every
-\(x\in\cellset\). Lemma~\ref{lem:batch} now tests~\eqref{eq:fred}.
-Weak comparisons follow by complementing the opposite strict comparison.
+is the comparison known as Fredman's trick~\cite{fredman}, \cite[Section 1.5]{gp}.
+Each side can now look up a difference rank from its own record.
+Precompute the first row of Table~\ref{tab:one}. A query fixes the
+block and anchor coordinate on each side. Matching these fields leaves
+one record pair for each \(x\in\cellset\), so Lemma~\ref{lem:batch}
+can count the positions satisfying~\eqref{eq:fred}. Complementing the
+opposite strict comparison gives the weak test.
 
 \begin{table}[ht]
 \centering\small
-\caption{Records for one cell query. Each list is shared by all requests.
-The last two coordinates of each record in the second row give the
-free points \(x=(p,q)\) and \(y=(p',q')\).}\label{tab:one}
+\caption{Lists shared by all queries. In the second row the last two
+coordinates on each side specify two free points \(x=(p,q)\) and
+\(y=(p',q')\) when the records are paired.}\label{tab:one}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
 Summation & Left record & Right record & Records per side\\
@@ -628,146 +666,159 @@ Ordered pair & \((i,p_0,p,p')\) & \((j,q_0,q,q')\) & \(md^3=Nd^2\)\\
 \end{table}
 
 \step{Position prefixes}
-Let \(\ord(p,q)=pd+q\) and \(E_s=\{x:\ord(x)<s\}\) for
-\(0\le s\le d^2\). Its test is \(p<\lfloor s/d\rfloor\), or
-\(p=\lfloor s/d\rfloor\) and \(q<s\bmod d\).
-The request supplies the quotient and remainder. Hence
+Put \(\ord(p,q)=pd+q\) and \(E_s=\{x:\ord(x)<s\}\) for
+\(0\le s\le d^2\). A point belongs to \(E_s\) if
+\(p<\lfloor s/d\rfloor\), or if \(p=\lfloor s/d\rfloor\) and
+\(q<s\bmod d\). The request supplies the quotient and remainder.
+We compute the surviving prefix mass as
 \begin{equation}\label{eq:prefix}
  P_s=|G\cap E_s|=
  \max\left(0,\sum_{x\in E_s}\ind\{v(x)<U\}
                     -\sum_{x\in E_s}\ind\{v(x)\le L\}\right).
 \end{equation}
-When \(L<U\), the second count discards just the positions in the first
-whose values are at most \(L\). When \(L\ge U\), the signed difference
-is nonpositive and the window is empty. The subtraction is performed
-on the returned counts. In particular, a left record need not encode
-both the lower and upper anchor coordinates.
-A batch of \(Q\) such requests costs \((1+Nd+Q)\cost(n)\),
-including sorting and indexing \(D\).
+For \(L<U\) the second sum removes exactly the positions counted in
+the first whose values are at most \(L\). For \(L\ge U\) the difference
+is nonpositive and the window is empty. Subtracting \emph{after} the two
+counts return lets each record carry only one anchor coordinate.
+Including the sorting and indexing of \(D\), the cost for \(Q\) requests
+is \((1+Nd+Q)\cost(n)\).
 
 \step{Selection}
-For any \(0\le j<P=P_{d^2}\), find adjacent prefix lengths \(s,s+1\)
-with \(P_s\le j<P_{s+1}\). Then the position with ordinal \(s\)
-is the requested point. A bisection on prefix lengths takes at most
-\(H\) steps. At every step use one batch for all windows, with one
-current prefix length per request. The displayed batch bound still holds
-after absorbing this logarithmic factor. This chooses ranks in position
-order, so coincident sums need no perturbation.
+For \(0\le j<P=P_{d^2}\), bisect the prefix lengths to find adjacent
+\(s,s+1\) with \(P_s\le j<P_{s+1}\). Only the position of ordinal
+\(s\) can cause this increase, so it has rank \(j\) among the survivors.
+Bisection takes at most \(H\) steps. In each step all requests share a
+batch, each supplying its current prefix length. The logarithmic factor
+fits in \(\cost(n)\), preserving the batch bound.
 
-For instance, take the blocks \((1,1,3,3)\) and \((0,2,2,2)\)
-and endpoints of values \(1,5\). The eight surviving ordinals are
-\(1,2,3,5,6,7,8,12\), all at value \(3\). Rank three selects ordinal
-five. A miss at that value removes all eight positions. The two counts in
-\eqref{eq:prefix} implement this convention without listing the ties.
+For example, take blocks \((1,1,3,3)\) and \((0,2,2,2)\) with endpoint
+values \(1,5\). The surviving ordinals are \(1,2,3,5,6,7,8,12\), all
+at value \(3\). Zero-based rank three selects ordinal five. A miss
+there removes all eight positions. Equation~\eqref{eq:prefix} handles
+the ties without listing or perturbing them.
+
+\section{The Las Vegas search}\label{sec:random}
+
+A random pivot needs only the one-point counts of Section~\ref{sec:select}.
+We can even use the same random word for every window in a round.
+The reason is that we will bound the conditional mean of each window's
+mass and add these bounds.
+
+At the start, read \(64H\) words of \(H\) independent fair bits each.
+Use the words in reverse list order, one per synchronous round. An
+update reads only the current states and the current word. Conditional
+on all earlier outcomes of this search, the next word is uniform.
 
 \newpage
-\section{The Las Vegas search}\label{sec:random}
-\markright{The Las Vegas search}
-At the start read \(64H\) words of \(H\) independent fair bits each.
-Use them in reverse list order, one word per synchronous round.
-The same word serves every window in a round. Each update reads
-just this word and the current states. Hence the next word is uniform
-conditional on the outcomes of all earlier rounds of this search.
-
 \step{One round}
-For a window with \(P>0\) reduce the short word \(z\) modulo
-\(M_P=2^{\bits(P)}\). If the residue is at least \(P\), leave the window
-unchanged. Otherwise select the point at that zero-based rank by
-Section~\ref{sec:select} and pivot there. Empty windows stay fixed.
+For a window of mass \(P>0\), reduce the word \(z\) modulo
+\(M_P=2^{\bits(P)}\). If the residue is at least \(P\), leave the
+window unchanged. Otherwise use the residue as a zero-based rank and
+pivot at the selected point. Empty windows stay fixed.
+
 Since \(P<M_P\le2P\) and \(M_P\) divides \(2^H\), each residue has
 exactly \(2^H/M_P\) preimages. Acceptance has probability at least
-\(1/2\), including at powers of two, and the accepted position is
-uniform on \(G\).
+\(1/2\), even when \(P\) is a power of two. Conditional on acceptance,
+the pivot is uniform on the positions of \(G\).
 
 \begin{lemma}\label{lem:contraction}
 Conditional on the previous rounds, the expected new mass of a window
 is at most \(7P/8\).
 \end{lemma}
 \begin{proof}
-For \(a,b\in G\), let \(K(a,b)\) indicate that \(b\) survives a pivot at
-\(a\). This requires either \(v(a)<c\) and \(v(a)<v(b)\), or \(c<v(a)\)
-and \(v(b)<v(a)\). Both \(K(a,b)\) and \(K(b,a)\) can be one only
-when the two values are strictly on opposite sides of \(c\). Let
-\(l,r\) count positions strictly below and strictly above \(c\).
-Summing this observation over ordered pairs gives
+An empty window stays empty. For \(P>0\) and \(a,b\in G\), write
+\(K(a,b)\) for the indicator that \(b\) survives a pivot at \(a\).
+Survival requires \(v(a)<c\) and \(v(a)<v(b)\), or \(c<v(a)\) and
+\(v(b)<v(a)\). Thus \(K(a,b)+K(b,a)\) can exceed one only for values
+strictly on opposite sides of \(c\). If \(l,r\) count the positions
+strictly below and strictly above \(c\), there are \(2lr\) such ordered
+pairs. Summing and using \(l+r\le P\) gives
 \[
  2\sum_{a,b\in G} K(a,b)\le P^2+2lr\le\tfrac32 P^2 .
 \]
-The mean over accepted pivots is at most \(3P/4\) for \(P>0\).
-A rejection preserves the mass, giving the stated factor.
-The empty case has mass zero throughout.
+Dividing the sum of \(K(a,b)\) by \(P\) bounds the mean mass after
+acceptance by \(3P/4\). Rejection keeps mass \(P\) and occurs with
+probability at most \(1/2\). Together these give the factor \(7/8\).
 \end{proof}
 
 \step{A fixed stopping rule}
-Let \(\Phi\) be the sum of the masses of all requests.
-Linearity of conditional expectation suffices even though the pivots
-are correlated. With \(R_0=64H\) and \((7/8)^8\le1/2\),
+Let \(\Phi\) be the sum of all request masses. By linearity of conditional
+expectation, correlation between windows does not affect the contraction
+of \(\Phi\). With \(R_0=64H\) and \((7/8)^8\le1/2\), iteration gives
 \[
  \EE\Phi_{R_0}\le 2^{-8H}\Phi_0,\qquad \Phi_0\le Qd^2 .
 \]
-Count once more. If any request still has positive mass, run \(d^2\)
-further synchronous rounds, each with word zero. Each nonempty window
-then loses at least one position per round. Thus every bit stream leads
-to termination and the invariant of Section~\ref{sec:blocks} gives
-correctness. The number \(J\) of further rounds is
-\(d^2\ind\{\Phi_{R_0}>0\}\). As \(\Phi_{R_0}\) is a nonnegative
-integer,
+Count once more. If any mass remains, schedule \(d^2\) further rounds
+for all requests, always using word zero. This word selects rank zero
+in each nonempty window, which therefore loses at least one position
+per round. Every bit stream leads to termination, and the invariant of
+Section~\ref{sec:blocks} preserves correctness.
+
+Since \(\Phi_{R_0}\) is a nonnegative integer,
+\(\ind\{\Phi_{R_0}>0\}\le\Phi_{R_0}\). The number of further rounds is
+\(J=d^2\ind\{\Phi_{R_0}>0\}\), so
 \[
    \EE J\le d^2\EE\Phi_{R_0}\le Qd^4\,2^{-8H}\le1 ,
 \]
 using \(Q\le2N^2\), \(d^2=N\) and \(N<2^H\).
 
 \step{Early returns}
-For a uniform upper bound define \(\bar J\) by the mathematical search
-on every input, using zero values on an empty side of the grid.
-When the search runs, \(\bar J=J\). When Section~\ref{sec:blocks}
-returns early, no further rounds run, although \(\bar J\) can be
-positive. The same estimate \(\EE\bar J\le1\) holds because the
-contraction proof needs only the grid values, the window sizes and
-the word distribution. This is an accounting device. There is no
-product call on a zero scale.
+For accounting on all inputs, define \(\bar J\) by the mathematical
+search with zero values on an empty side of the grid. When the search
+runs, \(\bar J=J\). An early return in Section~\ref{sec:blocks} incurs
+no further rounds even if \(\bar J>0\). The contraction argument uses
+only grid values, window sizes and the word distribution, so it still
+gives \(\EE\bar J\le1\). The program never invokes Lemma~P at scale
+zero.
 
 \step{Real RAM time}
 With \(d=m=2^{3k_0}\), preprocessing, a full round and the final test
-each cost at most \((1+Nd+Q)\cost(n)\). Even if all windows are
-updated in every extra round, the mean charge for those rounds fits
-the same bound. Since \(Nd=Nm=2^{9k_0}=N^{3/2}\), the expected total is
-\(n^{3/2}\cost(n)\). We account for output and the bit source in
-Sections~\ref{sec:output} and~\ref{sec:machine}.
+each cost at most \((1+Nd+Q)\cost(n)\). This also bounds the expected
+cost of all further rounds together, even charging every window in each
+round. The \(64H\) initial rounds contribute a logarithmic factor.
+Since \(Nd=Nm=2^{9k_0}=N^{3/2}\), the expected total is
+\(n^{3/2}\cost(n)\). Sections~\ref{sec:output} and~\ref{sec:machine}
+include the output and bit source in this bound.
 
 \newpage
-\section[Distance tests]{A distance with separate left and right tests}\label{sec:distance}
-\markright{Distance tests}
-A deterministic pivot should discard a fixed fraction of the positions
-even if the target is very near one end. We will first find a position
-with many nearby neighbors. An arbitrary threshold on a difference of
-pair sums would couple both sides of a record with a third real from the
-query. We replace that difference by a value from a small common list.
+\section{A distance with separate left and right tests}\label{sec:distance}
+
+For a deterministic cut we need progress even when almost all positions
+lie on one side of the target. We will locate a point with many neighbors
+at a carefully chosen scale. Counting these neighbors poses a problem.
+Comparing a difference of pair sums with a query threshold would bring
+together a real from each record and a third real from the query.
+Lemma~\ref{lem:batch} works with pairwise tests on short fields.
+We split the difference into two lengths so that each record can test
+its own length against the threshold.
 
 \subsection{A cut in the sorted differences}
-In a fixed cell take \(x=(p,q)\), \(y=(p',q')\) with \(v(x)<v(y)\).
-As in~\eqref{eq:fred}, set
+Fix a cell and take \(x=(p,q)\), \(y=(p',q')\) with \(v(x)<v(y)\).
+As in~\eqref{eq:fred}, put
 \[
    X=A_i[p]-A_i[p'],\qquad Y=B_j[q']-B_j[q].
 \]
-Thus \(X<Y\) and \(Y-X=v(y)-v(x)\). Use the lower ranks
-\(a=\lo_D(X)\), \(b=\lo_D(Y)\). At their highest differing bit \(j_0\)
-they have a common prefix
+Then \(X<Y\) and \(Y-X=v(y)-v(x)\). In the sorted list \(D\) of
+Section~\ref{sec:select}, the lower ranks \(a=\lo_D(X)\), \(b=\lo_D(Y)\)
+satisfy \(a<b\). Let \(j_0\) be their highest differing bit.
+The higher bits give a common prefix
 \(r=\lfloor a/2^{j_0+1}\rfloor=\lfloor b/2^{j_0+1}\rfloor\).
 The last index of the lower half of this prefix class is
-\(s=(2r+1)2^{j_0}-1\). Then \(a\le s<b\). With \(z=D[s]\) we have
-\(X\le z<Y\), since \(b\) is the first occurrence of \(Y\).
-Define
+\(s=(2r+1)2^{j_0}-1\), so \(a\le s<b\). In particular \(z=D[s]\)
+satisfies \(X\le z<Y\), since \(b\) marks the first occurrence of \(Y\).
+
+Use the longer of the two segments in Figure~\ref{fig:arms} as the
+distance,
 \begin{equation}\label{eq:distance}
  \dist(x,y)=\max\{z-X,Y-z\}.
 \end{equation}
-Interchange the points for the opposite order and set \(\dist=0\)
-on equal values. This is symmetric and satisfies
+Reverse the points for the opposite order and put \(\dist=0\) on ties.
+The result is symmetric. The two nonnegative lengths sum to the true
+difference, so
 \begin{equation}\label{eq:sandwich}
  0\le\dist(x,y)\le |v(x)-v(y)|\le 2\dist(x,y).
 \end{equation}
-The two nonnegative lengths in Figure~\ref{fig:arms} sum to the
-true difference. No triangle inequality is needed.
+We need no triangle inequality.
 
 \begin{figure}[ht]
 \centering
@@ -782,51 +833,54 @@ true difference. No triangle inequality is needed.
  \draw[axis,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (1,.40)--node[above,sea] {\(z-X\)}(4.7,.40);
  \draw[axis,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (4.7,.40)--node[above,rust] {\(Y-z\)}(11,.40);
 \end{tikzpicture}
-\caption{The shared prefix determines the same cut on both sides.
-The longer segment gives \(\dist\). Each side computes only its own
-segment length and compares its lower rank with the upper rank of the
-query threshold.}
+\caption{At the separating bit both records locate the same cut \(z\).
+The left record computes \(z-X\) and the right computes \(Y-z\).
+Bounding both lengths by a threshold bounds their maximum \(\dist\).}
 \label{fig:arms}
 \end{figure}
 
 \subsection{All possible scales}
-Use a common bit width \(b_D=O(\log(n+2))\) with \(|D|<2^{b_D}\).
-For every entry \(Z\) in \(D\) and every \(0\le j<b_D\), compute
+We do not yet know the separating bit for any given pair of records.
+Tabulate each record's possibilities over all bit levels. Choose a
+common width \(b_D=O(\log(n+2))\) with \(|D|<2^{b_D}\).
+For every \(Z\) in \(D\) and \(0\le j<b_D\), compute
 \[
  s_j(Z)=\bigl(2\lfloor\lo_D(Z)/2^{j+1}\rfloor+1\bigr)2^j-1,
  \qquad a_j(Z)=|Z-D[s_j(Z)]|.
 \]
-Use zero as the array value for an out-of-range slot. It never occurs
-at the separating bit of a valid pair. Sort all the \(a_j(Z)\) together
-with zero into \(\arm\). This costs \(O((1+Nd)\polylog(n+2))\)
-time and space. Every positive distance occurs in \(\arm\), since the
-maximum in~\eqref{eq:distance} is one of its two arguments. Ties
-contribute the explicitly included zero.
+Use zero for the array value at an out-of-range slot. Such a slot
+cannot occur at the separating bit because \(a\le s<b\).
+Sort all \(a_j(Z)\) together with zero into \(\arm\), in
+\(O((1+Nd)\polylog(n+2))\) time and space. The maximum
+in~\eqref{eq:distance} equals one of its two arguments. Thus \(\arm\)
+contains every positive distance, and the extra zero covers ties.
 
 \newpage
 \subsection{Ordered pairs in a window}
-\markright{Counting close pairs}
-For a nonnegative threshold \(t\) supplied by a request, the test
-\(\dist(x,y)\le t\) expands as follows. Include equality of values, and
-for each strict direction sum over separating bits. In the \(X<Y\)
-direction combine the three tests of~\eqref{eq:bit} with
+
+Given a request threshold \(t\ge0\), count ties directly for
+\(\dist(x,y)\le t\). For each strict direction sum over separating
+bits. In the direction \(X<Y\), combine the three tests
+in~\eqref{eq:bit} on the lower ranks with
 \[
  \lo_{\arm}(a_j(X))<\hi_{\arm}(t),\qquad
  \lo_{\arm}(a_j(Y))<\hi_{\arm}(t).
 \]
-The cut test uses just the two records. The two extra comparisons
-link one record each to the request. Even for different thresholds in
-every request, the left and right lists do not depend on those thresholds. Each rank is computed by binary
-search in an indexed table. Exactly the separating term contributes for
-an eligible unequal pair. The same method works when one point is an
-anchor. It also tests a specified direction alone.
+At level \(j\), the higher bits in~\eqref{eq:bit} force both records to
+use the same slot \(s_j\). The comparison of the bits at level \(j\)
+places the two ranks on opposite sides of this cut. Each displayed
+comparison relates one record to the query. Binary search in indexed
+tables gives these ranks, and the lists of records are independent of
+the query thresholds. For an eligible unequal pair exactly one level
+in one direction contributes. We may also test just one specified
+direction or fix one point as an anchor.
 
-We maintain a representation of an endpoint \(E\) by one anchor and a
-constant amount of additional data. It must give both indicators
-\(\ind\{v(x)<E\}\) and \(\ind\{v(x)\le E\}\) by the preceding tests
-for every position in the cell. An actual anchor qualifies by
-\eqref{eq:fred}. Section~\ref{sec:gap} constructs the only other kind we
-will need.
+We will represent each endpoint \(E\) by one anchor and a constant
+amount of additional data. From this representation the preceding
+tests must give both \(\ind\{v(x)<E\}\) and \(\ind\{v(x)\le E\}\)
+for \emph{every} position in the cell. An actual anchor meets this
+requirement by~\eqref{eq:fred}. Section~\ref{sec:gap} supplies the
+other representation we need.
 
 \begin{lemma}\label{lem:close}
 For a nonempty window with such endpoints and \(t\ge0\) satisfying
@@ -840,40 +894,41 @@ These are counts of ordered pairs, including self-pairs. A batch of
 thresholds costs \((1+Nd^2+Q)\cost(n)\).
 \end{lemma}
 \begin{proof}
-For a pair with \(\dist(x,y)\le t\), its values differ by at most \(2t\).
-If either is at most \(L\), both are strictly below \(U\). Thus on such
-pairs the indicator of membership in \(G^2\) equals
+The restriction \(2t<U-L\) lets us use the endpoints separately.
+On a pair with \(\dist(x,y)\le t\), the values differ by at most \(2t\).
+If one is at most \(L\), both are strictly below \(U\). The second event
+in the following difference is therefore contained in the first.
+On these pairs the indicator of membership in \(G^2\) is exactly
 \begin{equation}\label{eq:two}
   \ind\{v(x)<U,\ v(y)<U\}
   -\ind\{v(x)\le L\ \text{or}\ v(y)\le L\}.
 \end{equation}
-Multiply both terms by the proximity and prefix indicators and sum over
-the entire cell. For each term, match the relevant endpoint's two
-anchor coordinates as in Section~\ref{sec:select}. Each side now has
-two free coordinates, as in Table~\ref{tab:one}. The pair of records
-\((i,p_0,p,p')\), \((j,q_0,q,q')\) gives the unique ordered pair
-\(((p,q),(p',q'))\) at that anchor. Lemma~\ref{lem:batch} applies to
-each term with \(Nd^2\) records on each side. The subtraction removes
-the need to index the records by two anchors at once. In particular it
-avoids the extra factor of \(d\) per list that a second independent
-anchor would cost.
+Multiply each term by the proximity test and the prefix restriction on
+\(x\), then sum over the whole cell. Match only the anchor of the
+endpoint used in that term. As in Table~\ref{tab:one}, the records
+\((i,p_0,p,p')\) and \((j,q_0,q,q')\) at that anchor specify exactly
+one ordered pair \(((p,q),(p',q'))\), and every ordered pair occurs
+once. Each list has \(Nd^2\) records. Apply Lemma~\ref{lem:batch} to
+each term and subtract the returned counts. A second independent anchor would enlarge each list by a factor of \(d\).
 \end{proof}
 
 \step{Bisection without monotonicity}
-We shall use the following search repeatedly. Given tests \(f(0)\)
-true and \(f(b)\) false, keep a true left endpoint and a false right
-endpoint. Test an interior midpoint and replace the endpoint having
-its truth value. In \(O(\log(b+1))\) steps we have \(f(j)\) true
-and \(f(j+1)\) false. Even a nonmonotone sequence has such a crossing.
-All searches on polynomial ranges can be synchronized by padding
-finished searches with in-range probes.
+The next searches need only an adjacent change of truth value.
+Given \(f(0)\) true and \(f(b)\) false, test an interior midpoint and
+replace the endpoint having its truth value. After \(O(\log(b+1))\)
+steps the remaining endpoints are adjacent, with \(f(j)\) true and
+\(f(j+1)\) false. This argument works even for a nonmonotone sequence.
+For searches on polynomial ranges we can synchronize all requests by
+padding finished searches with in-range probes.
 
 \newpage
 \section{Choosing a scale and a point}\label{sec:density}
-\markright{Choosing a scale}
-Fix a nonempty window and put \(W=U-L>0\), \(b=65536=256^2\).
-We need a scale with many close pairs, yet few pairs at every strictly
-smaller distance. A large tie class can make the distinction essential.
+
+Fix a nonempty window of width \(W=U-L>0\) and set \(b=65536=256^2\).
+To find a point with many neighbors, we want many close pairs. To move
+away from that point without passing too many positions, we also want
+few pairs at strictly smaller distances. The distinction between the
+two counts allows many positions to share one value.
 
 \begin{lemma}\label{lem:scale}
 One can find \(t\in\arm\) satisfying
@@ -885,101 +940,110 @@ If \(t>0\), any closed interval of length at most \(16t\)
 contains values of fewer than \(P/8\) positions of \(G\).
 \end{lemma}
 \begin{proof}
-Let \(t_0,\ldots,t_{a-1}\) be the sorted list \(\arm\), with repeats.
-Take \(f(0)\) true and, for \(0\le j<a\), use the test
+List \(\arm\) in sorted order as \(t_0,\ldots,t_{a-1}\), keeping
+repetitions. Set \(f(0)\) true and for \(0\le j<a\) test
 \[
  f(j+1)=[128t_j\le W]\ \land\ [bF(t_j)<P^2].
 \]
-When the first condition fails, the signed expression obtained
-from~\eqref{eq:two} may be computed and ignored. It is never
-interpreted as a pair count in that case. Otherwise
-\(2t_j<W\), so Lemma~\ref{lem:close} applies. The final test is false
-because the largest entry covers every distance. Find an adjacent
-true-to-false crossing \(j,j+1\) and take \(t=t_j\).
-All distances strictly smaller than \(t\) occur no later than \(j-1\).
-For \(j>0\), the true test \(f(j)\) bounds all such pairs by
-\(F(t_{j-1})<P^2/b\). This gives the strict inequality of~\eqref{eq:jump}.
-For \(j=0\) there are no such distances.
+The first condition guards the use of Lemma~\ref{lem:close}. When it
+holds, \(2t_j<W\). When it fails, the batch may still compute the signed
+expression from~\eqref{eq:two}, but the search ignores the result.
+In particular it makes no inference about pair counts from that result.
 
-For \(t>0\), a closed interval of length less than \(t\) containing
-\(k\) positions of the window supplies \(k^2\) ordered pairs of distance
-less than \(t\), by~\eqref{eq:sandwich}. Thus \(256k<P\). By halving
-an interval of length less than \(2^i t\) into \(2^i\) closed pieces
-of length less than \(t\), its count is less than \(2^iP/256\).
-Overlaps at the endpoints can only increase the sum. These subdivisions
-are for the proof alone.
+The last test is false because the largest entry covers every distance.
+Find an adjacent true-to-false crossing \(j,j+1\) and set \(t=t_j\).
+If \(j>0\), every distance strictly below \(t\) occurs by index \(j-1\),
+and the true test \(f(j)\) gives \(F(t_{j-1})<P^2/b\). If \(j=0\),
+there are no smaller distances. This proves the strict half
+of~\eqref{eq:jump} before we know which condition failed at \(j+1\).
 
-If \(128t>W\), apply this estimate with \(i=7\) to \([L,U]\).
-It would contain fewer than \(P/2\) positions of \(G\), a contradiction.
-This proves~\eqref{eq:guard}, also immediate at \(t=0\).
-The false test at \(j+1\) now implies \(P^2\le bF(t)\).
-For positive \(t\), taking \(i=5\) proves the final assertion.
+Suppose \(t>0\). A closed interval of length less than \(t\) containing
+\(k\) positions of \(G\) accounts for \(k^2\) ordered pairs of distance
+less than \(t\), by~\eqref{eq:sandwich}. Hence \(256k<P\). Repeated
+halving divides an interval of length less than \(2^i t\) into \(2^i\)
+closed pieces of length less than \(t\). The interval thus contains
+fewer than \(2^iP/256\) positions. Shared endpoints can only increase
+the sum of the counts. This subdivision is used only in the proof.
+
+If \(128t>W\), the bound with \(i=7\) applied to \([L,U]\) puts fewer
+than \(P/2\) positions there, although it contains all \(P\). This
+proves~\eqref{eq:guard}, which also holds at \(t=0\). The failed test
+at \(j+1\) must therefore give \(P^2\le bF(t)\). For \(t>0\),
+use \(i=5\) since \(16t<2^5t\), giving the \(P/8\) bound.
 \end{proof}
 
 \subsection{Finding a point of large degree}
-Write \(h_t(x)=\#\{y\in G:\dist(x,y)\le t\}\). We want an actual
-\(x\in G\) with \(b h_t(x)\ge P\). Search the ordinal prefixes for a
-true-to-false crossing of
+For \(x\in G\) write \(h_t(x)=\#\{y\in G:\dist(x,y)\le t\}\).
+The sum of these degrees is \(F(t)\). To locate a point with
+\(b h_t(x)\ge P\), search the ordinal prefixes for a true-to-false
+crossing of
 \begin{equation}\label{eq:degree}
     bF_s(t)\le (P-1)P_s .
 \end{equation}
-The empty prefix gives equality. At \(s=d^2\) the left side is at least
-\(P^2\), strictly greater than \((P-1)P\). At a crossing the new position
-\(x\) must lie in \(G\), since otherwise neither side changes.
-The prefix mass increases by one, and the first-coordinate restriction
-in \(F_s\) adds exactly \(h_t(x)\) ordered pairs. Subtracting the two
-inequalities gives \(b h_t(x)>P-1\), as required by integrality. Both searches need only logarithmically many synchronized
-batches. No list of the neighbors of \(x\) is constructed.
+The empty prefix gives equality. At \(s=d^2\) the left side is at
+least \(P^2\), which exceeds \((P-1)P\). A crossing from \(s\) to
+\(s+1\) must add a point \(x\in G\), since otherwise neither side
+changes. The mass \(P_s\) increases by one. Only the first coordinate
+of an ordered pair is restricted to the prefix, so \(F_s(t)\) increases
+by exactly \(h_t(x)\). Subtraction gives \(b h_t(x)>P-1\), hence
+\(b h_t(x)\ge P\) by integrality.
+
+Both searches use only logarithmically many synchronized batches.
+We obtain \(x\) without constructing a list of its neighbors.
 
 \newpage
 \section{Splitting at a point or a gap}\label{sec:gap}
-\markright{Points and gaps}
-For a nonempty window let \(a=4b=262144\) with \(b\) as in
-Section~\ref{sec:density}. Call a real cut \(z\) \emph{balanced} if both its strict tails in
-\(G\) have size at most \(P-P/a\). This implies \(L<z<U\).
-We will give a balanced cut whose two prefix tests still need only
-one anchor each.
+
+For a nonempty window put \(a=4b=262144\), with \(b\) as in
+Section~\ref{sec:density}. A real cut \(z\) is \emph{balanced} if
+each of its two strict tails in \(G\) has size at most \(P-P/a\). In particular \(L<z<U\). We seek
+a balanced cut that still admits both endpoint tests with one anchor.
+If the point found in Section~\ref{sec:density} is itself unbalanced,
+its dense neighborhood gives an interval of balanced cuts. We will
+either find an actual point there or certify a gap in which we can
+place a virtual endpoint.
 
 \subsection{Moving away from a crowded end}
-Let \(x\) be the point from~\eqref{eq:degree} and put \(\xi=v(x)\).
-Count the strict tails of \(\xi\) using~\eqref{eq:prefix} on
-\((L,\xi)\) and \((\xi,U)\). For a tail of size \(s\), its being too
-large is the short test \(a(P-s)<P\). If neither is too large, choose
-the actual anchor \(x\). This always suffices when \(t=0\), since the
-entire neighborhood of size at least \(P/b\) then has value \(\xi\).
+Take the point \(x\) found using~\eqref{eq:degree} and put \(\xi=v(x)\).
+Count its strict tails by applying~\eqref{eq:prefix} to \((L,\xi)\)
+and \((\xi,U)\). A tail of size \(s\) is too large exactly when
+\(a(P-s)<P\), a short integer test. If neither tail is too large, take
+\(x\) itself. This always works for \(t=0\), since all \(h_t(x)\ge P/b\)
+neighbors then share the value \(\xi\).
 
-Suppose the right tail is too large. We have \(t>0\).
-For every \(z\) with \(\xi+2t\le z\le\xi+16t\), all \(h_t(x)\)
-neighbors are at or below \(z\) by~\eqref{eq:sandwich}. The strict
-right tail of \(z\) therefore has size at most \(P-P/b\). Fewer
-than \(P/a\) positions are at or below \(\xi\), and fewer than \(P/8\)
-are in \([\xi,\xi+16t]\) by Lemma~\ref{lem:scale}. Thus the strict
-left tail of \(z\) has size less than \(P/a+P/8\le P-P/a\).
-Every such cut is balanced. Negating the values in this argument
-gives the interval \([\xi-16t,\xi-2t]\) for a large left tail.
+Suppose the right tail is too large, so \(t>0\). For any
+\(\xi+2t\le z\le\xi+16t\), all \(h_t(x)\) neighbors are at or below
+\(z\) by~\eqref{eq:sandwich}. The strict right tail at \(z\) therefore
+has size at most \(P-P/b\). To bound the other tail, fewer than \(P/a\)
+positions are at or below \(\xi\) by the failed balance test, and fewer
+than \(P/8\) lie in \([\xi,\xi+16t]\) by Lemma~\ref{lem:scale}.
+The strict left tail has size less than \(P/a+P/8\le P-P/a\).
+Every cut in this interval is balanced. Negating the values in the
+argument gives \([\xi-16t,\xi-2t]\) when the left tail is too large.
 
-\step{Search the entire cell}
-In the rightward case seek an actual position \(y\in\cellset\) with
+\step{Searching the entire cell}
+In the rightward case seek \(y\in\cellset\) satisfying
 \begin{equation}\label{eq:bridge}
    \xi<v(y),\qquad 2t<\dist(x,y)\le8t .
 \end{equation}
-For each prefix \(E_s\) the number of such points is
+For each prefix \(E_s\) the count \(B_s\) of such points is
 \[
  \sum_{y\in E_s}\ind\{\xi<v(y)\}
    \bigl(\ind\{\dist(x,y)\le8t\}-\ind\{\dist(x,y)\le2t\}\bigr).
 \]
-Here \(x\) is fixed. One free point suffices in Table~\ref{tab:one}.
-Both proximity tests use the direction shown, with thresholds supplied
-by the request. Call the count \(B_s\). If \(B_{d^2}=0\), return the sentinel
-\(d^2\). Otherwise select the point of ordinal \(s\) with
-\(B_s=0<B_{s+1}\).
-This search costs \((1+Nd+Q)\cost(n)\) for all requests.
+Since \(x\) is fixed, this uses the one-point row of Table~\ref{tab:one}.
+The request supplies both thresholds, and the tests use the indicated
+direction. Return the sentinel \(d^2\) if \(B_{d^2}=0\). Otherwise
+select the position of ordinal \(s\) with \(B_s=0<B_{s+1}\).
+The cost for all requests is \((1+Nd+Q)\cost(n)\).
 
-If a position \(y\) is found, then \(2t<v(y)-\xi\le16t\)
-by~\eqref{eq:sandwich}, so choose \(y\). Its balanced value lies
-inside \((L,U)\) even though the search covered the entire cell.
-If none exists, choose the \emph{virtual} cut \(z=\xi+6t\)
-shown in Figure~\ref{fig:gap}.
+On success, \(2t<v(y)-\xi\le16t\) by~\eqref{eq:sandwich}. Take \(y\)
+as the new anchor. Its value is balanced and therefore lies in \((L,U)\),
+even though we searched the entire cell. On failure, take the
+\emph{virtual} cut \(z=\xi+6t\) in Figure~\ref{fig:gap}.
+The leftward search uses \(v(y)<\xi\) with the same distance tests
+and fallback \(z=\xi-6t\). Forming the required multiples of \(t\)
+takes a fixed number of additions and subtractions.
 
 \begin{figure}[ht]
 \centering
@@ -1001,136 +1065,132 @@ shown in Figure~\ref{fig:gap}.
  \draw[cut] (6,.10)--(6,.62);
  \node[anchor=west,rust] at (8.4,.39) {gap if the search fails};
 \end{tikzpicture}
-\caption{Offsets from \(\xi\) toward a large right tail.
-A point at offset in \((4t,8t]\) would satisfy~\eqref{eq:bridge}.
-A failed search thus certifies the open circle at offset \(6t\)
-against the entire cell.}
+\caption{Offsets from \(\xi\) toward a large right tail. Every offset
+in \([2t,16t]\) gives a balanced cut. A point at an offset in
+\((4t,8t]\) would satisfy~\eqref{eq:bridge}, so failure certifies that
+the open circle at \(6t\) represents no position in the cell.}
 \label{fig:gap}
 \end{figure}
 
-The leftward search uses \(v(y)<\xi\) and the same distance conditions,
-with fallback \(z=\xi-6t\). All comparisons with multiples of \(t\)
-use a fixed number of additions and subtractions.
-
 \newpage
 \subsection{Using a virtual cut in the next round}
-\markright{Virtual cuts}
-Write \(R_t(x,y)=\ind\{v(x)<v(y),\ \dist(x,y)\le t\}\).
-The search of~\eqref{eq:bridge} used \(R_{8t}-R_{2t}\). If the
-rightward search fails, then for every \(y\) of value above \(\xi\)
-either \(\dist(x,y)\le2t\) or \(\dist(x,y)>8t\).
-In the first case the increment is at most \(4t\). In the second it
-exceeds \(8t\). No point in the cell has value \(\xi+6t\).
-Consequently \emph{both} the strict and the weak prefix tests at this
-virtual cut are given by
+
+Each term of~\eqref{eq:two} uses an endpoint test over the \emph{whole cell}
+before subtraction. When the search for~\eqref{eq:bridge} fails, it certifies
+a gap on exactly the domain where those tests must hold.
+
+Write \(R_t(x,y)=\ind\{v(x)<v(y),\ \dist(x,y)\le t\}\). The rightward
+search used \(R_{8t}-R_{2t}\). If it failed, every \(y\) above \(\xi\)
+has either \(\dist(x,y)\le2t\) or \(\dist(x,y)>8t\). The increment in
+value is at most \(4t\) in the first case and greater than \(8t\) in
+the second. There is no point at \(\xi+6t\). For a point above \(\xi\), the test \(R_{8t}(x,y)\) now selects exactly
+the first case. Both the strict and weak tests for being below the cut
+therefore equal
 \begin{equation}\label{eq:plus}
   \ind\{v(y)\le\xi\}+R_{8t}(x,y).
 \end{equation}
-For a failed leftward search there is no point at \(\xi-6t\), and both
-tests there equal
+After a failed leftward search there is no point at \(\xi-6t\), and
+both tests there equal
 \begin{equation}\label{eq:minus}
   \ind\{v(y)<\xi\}-R_{8t}(y,x).
 \end{equation}
-Indeed this subtracts precisely the points to the left of \(\xi\)
+The subtracted term removes exactly the points to the left of \(\xi\)
 within distance \(2t\), whose values are at least \(\xi-4t\).
 
-These identities explain the domain of the search. The two terms of
-\eqref{eq:two} count over the whole cell prior to subtraction. Certifying
-a gap only among the surviving positions would leave those terms
-unjustified. Store a virtual endpoint as \((x,\text{direction},t)\)
-with a flag. Its tests refer to the actual point \(x\) and never to an
-earlier endpoint. Hence the number of tests per count stays bounded
-independently of the number of rounds.
+Store a virtual endpoint as \((x,\text{direction},t)\) with a flag.
+Equations~\eqref{eq:plus} and~\eqref{eq:minus} refer directly to the
+actual point \(x\). No test needs to follow a chain of earlier endpoints,
+so the number of tests per count stays bounded across rounds.
 
 \subsection{Updating the window and proving Theorem D}
-Compare the balanced cut with \(c\). If it is smaller, make it the lower
-endpoint. If larger, make it the upper endpoint. Equality at an actual
-point saves that point in both endpoints. Equality at a virtual cut
-implies that the cell has no solution, so retain the lower part.
-No virtual cut is ever used as a witness. Empty windows keep their
-state. Where a synchronized computation needs a position for an inactive
-request, it uses an in-range position and discards the proposed update.
+If the cut is below \(c\), make it the lower endpoint. If it is above
+\(c\), make it the upper endpoint. On equality at an actual point, save
+the point in both endpoints. On equality at a virtual cut there is no
+solution in the cell, so retain the lower part. A virtual cut never
+serves as a witness. Empty windows keep their states. If a synchronized
+step needs a position for an inactive request, supply an in-range
+position and discard the proposed update.
 
-In either strict comparison branch the survivors constitute a strict
-tail of the chosen cut. The virtual equality branch has the same
-property, and an actual equality leaves no open window. Every active
-transition therefore replaces \(P\) by \(P'\le P\) with
-\(a(P-P')\ge P\). Thus \(a\) consecutive rounds at least halve the
-mass. Indeed, if the final mass is \(P_*\), summing the losses gives
-\(a(P_{\rm start}-P_*)\ge aP_*\). Since \(d^2<2^H\), exactly
-\(aH\) scheduled rounds suffice to empty every window. A solved request
-still has its actual witness. An attainable target could not have lost
-its last witness by the open-window invariant.
+\step{Progress}
+A strict comparison keeps a strict tail of the cut. So does equality at
+a virtual cut, while an actual hit empties the window. Each active
+transition thus takes \(P\) to \(P'\le P\) with \(a(P-P')\ge P\).
+Over \(a\) consecutive rounds the mass at each start is at least the
+final mass \(P_*\). Summing the losses gives
+\(a(P_{\rm start}-P_*)\ge aP_*\), so the mass at least halves.
+Since \(d^2<2^H\), scheduling exactly \(aH\) rounds empties every
+window. A solved request retains its actual witness. By the open-window
+invariant an attainable target cannot have lost its last witness.
 
-The two catalogs and the record lists are built in
-\((1+Nd^2)\cost(n)\) time. Each round uses the two searches of
-Section~\ref{sec:density}, the two tail counts and the search for
-\eqref{eq:bridge}, costing \((1+Nd^2+Q)\cost(n)\) in total.
-All comparison thresholds and query-dependent data are computed anew
-by short operations and exact real additions, subtractions and comparisons.
-With \(d=2^{2k_0}\) and \(m=2^{4k_0}\),
+\step{Real RAM time}
+Building \(D,\arm\) and the record lists takes \((1+Nd^2)\cost(n)\)
+time. The two searches of Section~\ref{sec:density}, the two tail counts
+and the search for~\eqref{eq:bridge} together cost
+\((1+Nd^2+Q)\cost(n)\) per round. The program recomputes thresholds
+and query-dependent data by short operations and exact real additions,
+subtractions and comparisons. With \(d=2^{2k_0}\) and \(m=2^{4k_0}\),
 \[
  Nd^2=Nm=2^{10k_0}=N^{5/3}.
 \]
-The scheduled \(aH=O(\log(n+2))\) rounds thus cost
-\(n^{5/3}\cost(n)\) worst-case time on the additive Real RAM.
-The final steps are common to the two algorithms.
+Thus \(aH=O(\log(n+2))\) rounds cost \(n^{5/3}\cost(n)\) worst-case
+time on the additive Real RAM. Both searches finish with the same
+procedure for recovering original indices.
 
 \newpage
-\section[Original witnesses]{Original witnesses and distinct indices}\label{sec:output}
-\markright{Original witnesses}
+\section{Original witnesses and distinct indices}\label{sec:output}
+
 
 \step{Returning to the inputs}
-For each retained cell test the actual point stored with its lower
-endpoint against the target. Even when the endpoint is virtual, a positive
-answer requires equality at the underlying actual point.
-On equality, read the two original indices from the labeled arrays.
-Every pair so returned is sound, including after padding. If a target is
-attainable, Lemma~\ref{lem:stair} supplied a cell containing a witness.
-The invariant and termination ensure a stored hit there. In the zero-scale
-branch the first pair already has its original labels.
+For every retained cell, test the actual point stored with the lower
+endpoint against the target. Even if the endpoint is virtual, a positive
+report requires equality at the underlying point. On equality read
+both original indices from the labeled arrays. This test makes every
+reported pair sound, including pairs drawn from padded positions.
 
-Store positive reports in a trie under the original target position,
-allowing a new positive report to replace an earlier one. A scan of
-the target indices returns the stored answers, with
-\((\mathrm{false},0,0)\) for missing keys. Distinct occurrences of equal
-targets have distinct keys. On a nontrivial three-list instance this
-takes \(O((1+Q+n)\polylog(n+2))\) time and space. This proves the
-required output guarantee for Theorems R and D.
+Conversely, Lemma~\ref{lem:stair} gives a cell containing a witness for
+each attainable target. By termination and the window invariant, that
+cell must have a saved hit. In the direct branch for zero scale, the
+first pair already carries its original labels.
+
+Store positive reports in a trie keyed by original target position.
+One positive report may overwrite another for the same key. Scan the
+target indices in order, returning \((\mathrm{false},0,0)\) for each
+missing key. Equal targets at different positions have different keys.
+On a nontrivial three-list instance this step costs
+\(O((1+Q+n)\polylog(n+2))\) time and space. This establishes the
+output guarantee in Theorems R and D.
 
 \subsection{One list with three distinct positions}
-Give every original position in \(X\) its \(H\)-bit index.
-For each ordered pair of bit positions, color each index by the two
-bits there. For every ordered triple of distinct colors from the four
-possibilities, make three labeled lists in that order, negating each
-value of the third list. Run the three-list procedure on each split, keeping the original labels.
-Aggregate the positive reports by the original third position across all
-runs and output in order. Include direct hits from the \(\delta=0\)
-branch. For example, on three zeros it is the first pair from two
-\emph{different} color classes that witnesses the remaining zero.
+Give each original position of \(X\) its \(H\)-bit index. For each
+ordered pair of bit positions, color each index by the two bits there.
+For each ordered triple of distinct colors out of the four, form three
+labeled lists in that order and negate the entries of the third.
+Run the three-list procedure on each split with the original labels.
+Combine all positive reports by original third position and output in
+order. Include the direct hits for \(\delta=0\). For instance, with
+three zeros, the first pair from two different color classes witnesses
+the remaining zero.
 
-Distinct colors enforce distinct indices. Conversely, take any three
-distinct indices \(i,j,k\). Some bit separates \(i,j\). Index \(k\)
-agrees at that bit with exactly one of them. Choose a second bit that
-separates \(k\) from that one. The colors are now all different and
-the appropriate ordered triple is tried. A zero sum therefore supplies a
-positive report for the designated \(k\). This proof applies without
-any condition on equality of values.
+Distinct colors enforce distinct indices. For the converse, fix
+distinct \(i,j,k\) and choose a bit separating \(i\) and \(j\).
+At this bit \(k\) agrees with exactly one of them. A second bit can
+separate \(k\) from that index. The three colors are now distinct,
+and we try the ordered triple placing \(k\) last. Thus a zero sum
+yields a report for this \(k\), regardless of ties among the values.
 
-The number of splits is \(24H^2\). Each requires a scan of the original
-list and creates at most \(2Nm\) reports in a nontrivial run. The
-aggregate time outside the searches fits the same bounds as above,
-up to powers of \(\log(n+2)\). In the randomized program use the same
-bit tape for every split. The input of each split is determined by
-the original list and its colors alone. Its marginal expectation is
-therefore bounded by Section~\ref{sec:random}, and the expectations
-add without any independence assumption between splits. Each split is
-correct on every tape. This proves Corollary~S.
+The \(24H^2\) splits each scan the original list, and each nontrivial
+run creates at most \(2Nm\) reports. Outside the searches this work
+fits the previous bounds up to powers of \(\log(n+2)\).
+The randomized program reuses one bit tape for all splits. Each split
+input depends only on the list and its colors, so its marginal expected
+cost satisfies Section~\ref{sec:random}. These expectations add even
+for dependent runs, and every split is correct on every tape.
+This proves Corollary~S.
 
 \step{Real RAM costs}
-The following charges include all active and inactive records. Each
-column permits a common factor \(\cost(n)\). The random column gives the
-expected charge for the whole search, including its final rounds.
+The charges below include inactive records as well as active ones.
+Allow a common factor \(\cost(n)\) in each column. The Las Vegas column
+gives expected costs over the whole search, including the extra rounds.
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
@@ -1146,145 +1206,152 @@ Balanced volume & \(2^{9k_0}\) & \(2^{10k_0}\)\\
 \end{center}
 
 \newpage
-\section[Machine and costs]{From the algorithms to a uniform machine}\label{sec:machine}
-\markright{Machine and costs}
-We describe how the running times cover the programs that return the
-answers. The accompanying Lean development separates a budget for a
-finite program from the cost of its execution on a store.
+\section{From the algorithms to a uniform machine}\label{sec:machine}
+
+We now relate the counts of records, iterations and random words to the
+cost of returning the answers. The Lean development separates a budget
+for a finite program from its execution on a store. We first explain
+what a tick pays for, then apply the budgets to the two searches.
 
 \subsection{A costed instruction set}
-A scalar cell holds a tag and a short integer, a Boolean or an exact real.
-A link cell holds one or two earlier addresses. A distinguished tag marks
-the empty list or tree. Starting with empty memory, write the input as
-tagged cells, with links to components already stored. This costs one
-tick per cell. The ordinary three-list input occupies at most \(5+6n\)
-cells before the size information. A list of reals uses one cell for
-each value, one link per element and a terminal cell.
+A scalar cell stores a tag and a short integer, a Boolean or an exact
+real. A link cell holds one or two earlier addresses. A distinguished
+tag marks an empty list or tree. Starting with empty memory, write tagged
+input cells, linking to components already stored. Charge one tick per
+cell. Each list of reals uses one value cell and one link per element,
+plus a terminal cell. Before the size information, the ordinary three-list
+input occupies at most \(5+6n\) cells.
 
-The program syntax contains word and real gates, projections, constructors,
-branches, composition, list scans and counted loops. Each elementary operation in a gate uses available pointers. It reads
-a bounded number of cells and can append a new cell or retain a
-pointer. Each real arithmetic gate is
-addition or subtraction. Real comparison is strict order, so equality
-uses two order tests. Selecting one branch costs its guard, the chosen
-branch and constant control. Keeping a pair of results links two
-pointers. No copied pointer causes its reachable list to be traversed.
+The program uses word and real gates, projections, constructors, branches,
+composition, list scans and counted loops. Each elementary operation
+in a gate reads a bounded number of cells via available pointers and
+may append a cell or retain a pointer. Real arithmetic gates add or
+subtract. Strict comparison of reals gives equality in two tests.
+A branch pays for its guard, the selected arm and constant control.
+Keeping a pair of results links two pointers. Copying a pointer requires
+no traversal of the list it reaches.
 
-A scan carries an environment pointer, a list pointer and a state pointer.
-On a nonempty cell it links the head and state to the environment, runs
-the body, then links the tail and new state. The tail address decreases.
-The abstract charge is five ticks beyond the body per element and one at
-the end. A counted loop computes its length and initial state once and
-pays three ticks in addition to the body per iteration, plus two for
-control at entry. Its index is a short word. Induction on instructions,
-and on the remaining iterations for scans and loops, gives the following
-simulation. On a well-formed store containing its input, a valid abstract run
-with budget \(T\) preserves the old cells, represents its specified output at the returned pointer and takes
-at most \(T\) ticks after loading. The new cells are bounded by \(T\)
-as well. The interpreter receives neither the budget nor a trajectory.
+\step{Scans and loops}
+A scan keeps pointers to the environment, list and state. At a nonempty
+cell it links the head and state to the environment, runs the body, then
+links the tail and new state. The tail address decreases. The abstract
+charge beyond the body is five ticks per element and one at the end.
+A counted loop computes its length and initial state once. It pays two
+ticks for entry control and three beyond the body for each iteration.
+Its index is a short word.
+
+Induct on instructions and, for scans and loops, on the remaining
+iterations. On a well-formed store containing its input, a valid
+abstract run with budget \(T\) preserves all old cells and leaves the
+specified output at the returned pointer. After loading it uses at most
+\(T\) ticks and at most \(T\) new cells. The interpreter receives
+neither the budget nor an execution trajectory.
 
 \step{Interpreting a tick}
-Use a fixed array for tags and one for each possible payload field.
-The allocation counter selects the next fresh address, and a pointer
-selects a previously allocated address. Each access to one array costs a RAM step. Each link, tag test, scalar gate or pointer
-projection takes a bounded number of ordinary operations. Compile the
-fixed finite control tree into jumps, using the current state and index
-as loop registers. The depth of nesting is fixed by the program.
-Loading input or constructing bit lists recursively uses an explicit
+Use one fixed array for tags and one for each possible payload field.
+The allocation counter selects the next fresh address. A pointer selects
+a previously allocated address. The mathematical lookup in the store
+denotes an array read, with one RAM step for each access to one array.
+A link, tag test, scalar gate or projection costs a bounded number of
+ordinary operations. Compile the finite control tree into jumps, using
+the current state and index as loop registers. The program fixes the
+nesting depth. Recursive loading and bit-list construction use an explicit
 stack with constant work per cell. Flattening the raw input into tags
-and fields also costs linear time. Thus one fixed
-constant times the total charge suffices for the RAM simulation.
-The store's mathematical lookup function denotes an array read.
-The time counter is for the proof and never controls a branch.
-The only numeric literals in the gate language are fixed naturals.
-There is no operation for selecting an arbitrary real or solving a
+and fields takes linear time as well. A fixed constant times the total
+charge thus suffices for the RAM simulation. The time counter is used only
+in the proof and never controls a branch. The gate language has only fixed natural literals
+and offers no instruction to select an arbitrary real or to solve a
 subproblem from a certificate.
 
 \step{Lists and tables}
-Sorting begins with singleton runs and merges neighboring runs in
-passes. Each pass consumes and writes a linear number of list cells.
-A logarithmic number suffices. Binary tries of logarithmic depth
-implement indexed tables, including ranked access in a sorted list.
-Even binary search using one such access at each step costs only a
-squared logarithm. Creating, filtering, reversing and joining the lists
-in the counting operations charges every scanned and produced record.
+Start with singleton runs and merge neighboring runs in passes. Each
+pass consumes and writes a linear number of list cells, and a logarithmic
+number of passes suffices. Logarithmic-depth binary tries implement
+indexed tables, including access by rank in a sorted list. Binary search
+with one such access per step costs only a squared logarithm. Creating,
+filtering, reversing and joining lists for the counts charges every
+record scanned or produced.
 
 \newpage
 \subsection{Budgets, coin reads and actual outputs}
-\markright{Real RAM bounds}
+
 The program constructors in Lean supply finite instruction trees with
-a fixed integer constant \(k\) and prove a run on each input.
-For an analysis volume \(V\) the intermediate time and word-magnitude
-bounds have the respective forms
+a fixed integer constant \(k\) and establish a run on every input.
+For an analysis volume \(V\), the intermediate bounds on time and on
+short word magnitudes, respectively, have the forms
 \begin{equation}\label{eq:budget}
  (V+1)\,2^{(\lfloor\sqrt H\rfloor+1)k},
  \qquad 2^{(H+1)k}.
 \end{equation}
-A fixed product of the overhead factors adds their exponents. A batch
-of \(O(V+1)\) records with local work bounded by one overhead factor
-fits the time bound by summing that work. The same holds through a
-fixed number of nested logarithmic loops, since \(H+1\) is bounded
-by a fixed power of \(2^{\lfloor\sqrt H\rfloor+1}\).
-A product call with polynomial-sized names can take \(u=O(H+1)\)
-in Lemma~P. For \(q\le 2^{O(H+1)}\), its factor \(S(q)^5(u+1)^2\)
-also fits. The volume is a proof parameter, unavailable to the program.
+Multiplying a fixed number of overhead factors adds their exponents.
+A batch of \(O(V+1)\) records fits the time bound by summing the local
+work if each record costs at most one such factor. A fixed number of
+nested logarithmic loops also fits because \(H+1\) is bounded by a fixed
+power of \(2^{\lfloor\sqrt H\rfloor+1}\). Polynomial-sized names allow
+\(u=O(H+1)\) in Lemma~P, and for \(q\le2^{O(H+1)}\) its factor
+\(S(q)^5(u+1)^2\) fits the same overhead. The program has no access
+to \(V\).
 
 For the deterministic core take \(V=2^{10k_0}\). For the randomized
-three-list core the volume is
-\((2^{9k_0}+1)(1+\bar J)\), including the allowance for early returns
-in Section~\ref{sec:random}.
-This is polynomial on every path and its mean is at most
-\(2(2^{9k_0}+1)\). For a single list the random volume adds the split volumes to
-\(2^{9k_0}\). The split count fits in the overhead. Thus even the largest costs
-and the allocation counter have \(O(\log(n+2))\) bits on every path.
+three-list core use \((2^{9k_0}+1)(1+\bar J)\), including the allowance
+for early returns in Section~\ref{sec:random}. This volume is polynomial
+on every path and has mean at most \(2(2^{9k_0}+1)\). For one list
+the random volume adds the split volumes to \(2^{9k_0}\). The overhead
+absorbs the number of splits. Even on the most expensive path, the
+costs and allocation counter fit in \(O(\log(n+2))\) bits.
 
 \step{Fair bits}
-The Real RAM header computes \(H\) and \(R_0=64H\) from \(n\). Its own execution
-uses at most \(101+60n\) ticks. A cursor starts at zero. Each toss
-reads the next bit, increments the cursor and writes a Boolean cell.
-Link \(H\) such cells into a list and link \(R_0\) lists into the tape.
-There are
+The Real RAM header computes \(H\) and \(R_0=64H\) from \(n\) in at
+most \(101+60n\) ticks. Start the cursor at zero. Each toss reads the
+next bit, advances the cursor and writes a Boolean cell. Link \(H\)
+such cells into a list and \(R_0\) lists into the tape. The charges are
 \[
   D_0=64H^2\ \text{draws},\quad
   1+(2+2H)R_0\ \text{tape cells},\quad
   (4H+4)R_0+1\ \text{additional ticks}
 \]
-for draws and control beyond the cell charges. Indeed the empty list
-uses one cell and one additional tick. A cons adds one link cell and
-three control ticks, and the bit itself uses one cell and one draw tick.
-Splitting a string into equal chunks and reading each chunk as a word
-with its first bit least significant are bijections. Hence fair independent
-bits give precisely the uniform words of Section~\ref{sec:random}.
+in total. The last term pays for draws and control beyond the cell charges.
+An empty list costs one cell and one additional tick. A cons
+costs one link cell and three control ticks, and a bit costs one cell
+and one draw tick. Splitting a bit string into equal chunks is bijective,
+as is interpreting each chunk as a word with the first bit least
+significant. Independent fair bits therefore give exactly the uniform
+words used in Section~\ref{sec:random}.
 
-\step{Same execution}
-Read the returned list by following its tail pointers. Each answer has
-a flag and two indices. The charge is \(16s+1\) ticks for \(s\) answers.
-Let \(T(\omega)\) include header, loading, generation, execution and this
-readout. Write \(T_{\rm det}\) for the deterministic cost including
-input and readout. Two streams with the same \(D_0\)-bit prefix yield the same
-store, output, draw count and cost. Write \(T(z)\) for that cost on
-prefix \(z\). For fixed constants \(b,w\) chosen before the input,
-the formal bounds, separately for each applicable program, are
+\step{Charging the execution that returns the witnesses}
+Follow the tail pointers of the returned list. Each answer has a
+flag and two indices, and reading \(s\) answers costs \(16s+1\) ticks.
+Let \(T(\omega)\) include header, loading, tape generation, execution
+and this readout. Let \(T_{\rm det}\) include the deterministic execution
+with input and readout. Two streams with the same \(D_0\)-bit prefix
+give the same store, output, draw count and cost. Denote this cost by
+\(T(z)\) for prefix \(z\). With constants \(b,w\) fixed before the
+input, separately for each applicable program, the finite bounds are
 \begin{align}
  \left(\sum_{z\in\{0,1\}^{D_0}}T(z)\right)^2
    &\le (2^{D_0})^2(n+1)^3 S(n)^b, \label{eq:expect}\\
  T_{\rm det}^3&\le(n+1)^5 S(n)^b .\label{eq:det}
 \end{align}
+On every path the cost, short magnitudes and allocation count are
+bounded by \(2^{(\bits(n)+1)w}\), using a separate sign where needed.
+Real magnitudes have no such bound. Only the proofs use the sums and
+powers in~\eqref{eq:expect} and~\eqref{eq:det}.
 
-On every path the cost, short magnitudes and allocation count are bounded by
-\(2^{(\bits(n)+1)w}\), with a separate sign if needed. No such bound is
-placed on real magnitudes. The sums and powers in~\eqref{eq:expect} and
-\eqref{eq:det} occur only in proofs. Each prefix has probability
-\(2^{-D_0}\). Dividing~\eqref{eq:expect} by \(2^{2D_0}\) and taking a
-square root bounds \(\EE T\) by \((n+1)^{3/2}S(n)^{b/2}\).
-A cube root in~\eqref{eq:det} gives \((n+1)^{5/3}S(n)^{b/3}\).
-These yield the stated Real RAM time bounds, since
-\(S(n)=\exp(O(\sqrt{\log n}))\). Space for input, stack, store and output is at most linear in the charged work.
+Each prefix has probability \(2^{-D_0}\). Dividing~\eqref{eq:expect}
+by \(2^{2D_0}\) gives a bound on the square of the mean. Taking a square
+root yields \(\EE T\le(n+1)^{3/2}S(n)^{b/2}\). The cube root
+in~\eqref{eq:det} gives \(T_{\rm det}\le(n+1)^{5/3}S(n)^{b/3}\).
+Since \(S(n)=\exp(O(\sqrt{\log n}))\), the constant-factor simulation
+gives the stated additive Real RAM time bounds. Space for the input,
+stack, store and output is at most linear in the charged work.
 
-\section*{Evidence and scope}\markright{Evidence and references}
-\phantomsection\addcontentsline{toc}{section}{Evidence and scope}
-The Lean entry file checks these \texttt{RealT4} declarations and their
-axioms. The bounds concern the same programs that return the witnesses.
+\clearpage
+\phantomsection
+\section*{Evidence and scope}
+\addcontentsline{toc}{section}{Evidence and scope}
+The \href{https://github.com/LamKappa/research-results/tree/c445d219781e87a60e66db52ad76e2c4ea5d7dfd/results/3sum/real-ram}{Version~1} Lean entry file
+checked these \texttt{RealT4} declarations and their axioms. For R, D and S the finite
+bounds apply to the programs that return the witnesses.
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
@@ -1298,13 +1365,14 @@ P & \texttt{AP.physical} & Product and store, \eqref{eq:product}\\
 \bottomrule
 \end{tabular*}
 \end{center}
-The two pointwise output equivalences are \texttt{target\_iff} and
-\texttt{distinct\_iff}. The finite bit accounting includes the cursor,
-writes and output.
-The interpretation of independent fair bits, the constant-factor RAM
-implementation of ticks and the final asymptotic conversions above are
-mathematical arguments in the paper. The verification record specifies
-the pinned dependencies, checks and remaining trust assumptions.
+The two pointwise output equivalences were \texttt{target\_iff} and
+\texttt{distinct\_iff}. The finite bit accounting included the cursor,
+writes and output. At first publication the interpretation of independent
+fair bits, the constant-factor RAM implementation of ticks and the
+final asymptotic conversions were mathematical arguments in the paper.
+The \href{https://github.com/LamKappa/research-results/blob/f0e8eca6fedb8988753d719473562d1bb40fc1ea/results/3sum/real-ram/verification.md}{verification record for the subsequent evidence release}
+of 16 December 2026 distinguishes the later Lean coverage from those
+original checks and specifies dependencies and trust assumptions.
 
 \step{Disclosure}
 This is an AI research candidate. OpenAI models working through Codex
@@ -1328,7 +1396,7 @@ extent applicable rights are held. Third-party terms are separate.
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{10}
 \raggedright
-\setlength{\itemsep}{4pt}
+\setlength{\itemsep}{3pt}
 \setlength{\parskip}{0pt}
 
 \bibitem{aw} J.~Alman and V.~Vassilevska Williams.
