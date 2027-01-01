@@ -10,7 +10,7 @@ Choose the model by the input representation. Both papers answer every target po
 
 The worst-case bounds are $O(n^{1.8158})$ time and $O(n^{1.62883})$ writable words, including output. A separate program handles the single-list version with three distinct indices under the same bounds.
 
-[Paper (PDF)](word-ram/paper.pdf) · [Earlier text · Hexagon 2612.05326v2](https://hexagonmath.org/2612.05326v2) · [LaTeX](word-ram/paper.tex) · [Lean theorem](word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](word-ram/verification.md) · [Build](word-ram/formal/README.md) · [History](word-ram/CHANGELOG.md) · [Diagram](#path-word-ram)
+[Paper (PDF)](word-ram/paper.pdf) · [Hexagon 2612.05326v3](https://hexagonmath.org/2612.05326v3) · [LaTeX](word-ram/paper.tex) · [Lean theorem](word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](word-ram/verification.md) · [Build](word-ram/formal/README.md) · [History](word-ram/CHANGELOG.md) · [Diagram](#path-word-ram)
 
 The word length is $O(\log(n+2))$ with a fixed constant for the input bounds. Repeated values keep their positions. A zero weight sum can accompany a positive count. The second program excludes a target's own index and repeated source indices.
 
