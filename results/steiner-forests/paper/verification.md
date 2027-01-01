@@ -1,4 +1,23 @@
-# Verification of steiner-forests/paper v4
+# Verification of Witness Exchanges for Steiner Forests with Component or Facility Budgets
+
+**AI research candidate · steiner-forests/paper/v5 · 1 January 2027**
+
+K1 and K2 concern component counts. F1 and F2 concern the facility budget and the exchanges used in its proof. No human proof review is claimed.
+
+[Paper, version 2 (17 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/f84980d3aa6c6d157dbdd9f7e386a27a6d5000fd/results/steiner-forests/paper/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `cf347d2e31994ed55bd55433d04fbbff669ace06f1d8c959f76c0afa15395948` |
+| `paper.pdf` | `3571177c384cbcf2366cb5797d4c316c2cab7c73ffe7e2252fba55ce9e1196bf` |
+
+The identifiers K1, K2, F1 and F2 are retained. In the revised paper they correspond to [Theorem 1.1](paper.tex#L133), [Corollary 1.2](paper.tex#L145), [Theorem 1.3](paper.tex#L158) and [Theorem 1.4](paper.tex#L206). The component arguments occupy pages 7–11, balanced exchanges pages 11–14 and facility rounding pages 14–16. The [Lean guide](formal/README.md) gives the original page numbers.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/f84980d3aa6c6d157dbdd9f7e386a27a6d5000fd/results/steiner-forests/paper/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
 
 **AI research candidate · K1, K2, F1, F2**
 
@@ -10,7 +29,7 @@ No human proof review is claimed. OpenAI models working through Codex carried ou
 
 ## Scope
 
-The [claim map](formal/README.md) and [statement file](formal/Steiner.lean) identify the Lean results supporting the four main statements. The [paper](paper.pdf) and [source](paper.tex) are the original [v1 files](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper). Their historical disclosure describes v1. The v2 review checked the conclusions using the variants documented in the guide. It does not certify every intermediate assertion or figure in the manuscript.
+The [claim map](formal/README.md) and [statement file](formal/Steiner.lean) identify the Lean results supporting the four main statements. The [paper](https://github.com/LamKappa/research-results/blob/f84980d3aa6c6d157dbdd9f7e386a27a6d5000fd/results/steiner-forests/paper/paper.pdf) and [source](https://github.com/LamKappa/research-results/blob/f84980d3aa6c6d157dbdd9f7e386a27a6d5000fd/results/steiner-forests/paper/paper.tex) are the original [v1 files](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper). Their historical disclosure describes v1. The v2 review checked the conclusions using the variants documented in the guide. It does not certify every intermediate assertion or figure in the manuscript.
 
 | Claim | Coverage |
 | --- | --- |

@@ -1,66 +1,67 @@
-% CC BY 4.0. AI-generated research manuscript, steiner-forests/paper/v1.
-% Compile three times with pdfLaTeX. All illustrations are drawn below.
+% Witness Exchanges for Steiner Forests with Component or Facility Budgets
+% Version 2, 1 January 2027. Editorial revision of the 13 December 2026 manuscript.
+% CC BY 4.0 to the extent applicable rights are held. See Sources and scope of verification.
+% Build with pdfLaTeX three times, without shell escape.
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
-            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm}
-% All figures are native TikZ. No external conversion is needed.
 \newcommand{\DoNotLoadEpstopdf}{}
-\usepackage{newpxtext,newpxmath}
-\usepackage{microtype}
-\linespread{1.025}
-\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[headheight=14pt,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,booktabs,array,longtable}
+\usepackage{needspace,fancyhdr,xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{titlesec}
-\definecolor{ink}{HTML}{153F54}
-\definecolor{sea}{HTML}{00695F}
-\definecolor{rust}{HTML}{A33A27}
-\definecolor{slate}{HTML}{485761}
-\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
-            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Witness Exchanges for Steiner Forests with Component or Facility Budgets},
-  pdfauthor={AI-generated research manuscript},
-  pdfsubject={AI research candidate. Component quotas, partition duality and root degree.},
-  pdfkeywords={minimum q-Steiner forest, k-Sum-of-Steiner, k-median Steiner forest, approximation, balanced exchange}}
-\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
-\ifdefined\pdftrailerid \pdftrailerid{} \fi
-\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\colorlet{ink}{black}
+\definecolor{sea}{HTML}{006969}
+\colorlet{slate}{black}
+\definecolor{rust}{HTML}{AB3B1C}
+\usepackage[unicode]{hyperref}
+\hypersetup{hidelinks}
+\hypersetup{pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\hypersetup{
+ pdftitle={Witness Exchanges for Steiner Forests with Component or Facility Budgets},
+ pdfauthor={AI-generated research manuscript},
+ pdfsubject={AI research candidate. Version 2, 1 January 2027. Prose revision of Version 1, 13 December 2026.},
+ pdfkeywords={minimum q-Steiner forest, k-Sum-of-Steiner, k-median Steiner forest, approximation, balanced exchange}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
 \input{glyphtounicode}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightbt}{23A0}
 \pdfgentounicode=1
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Witness exchanges for Steiner forests}
-\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\renewcommand{\subsectionmark}[1]{}
-\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
-\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
-  justification=justified,singlelinecheck=false,skip=6pt}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1.2pt plus .2pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{4pt}
-\emergencystretch=1em
-\widowpenalty=10000
-\clubpenalty=10000
-\displaywidowpenalty=10000
-\raggedbottom
-\newtheorem{lemma}{Lemma}
-\newtheorem*{ksum}{Theorem K1}
-\newtheorem*{gap}{Corollary K2}
-\newtheorem*{facility}{Theorem F1}
-\newtheorem*{balanced}{Theorem F2}
+\newcommand{\runningtitle}{Witness Exchanges for Steiner Forests}
+\fancyhead[L]{\small\runningtitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newenvironment{ksum}{\begin{theorem}[K1]}{\end{theorem}}
+\newenvironment{gap}{\begin{corollary}[K2]}{\end{corollary}}
+\newenvironment{facility}{\begin{theorem}[F1]}{\end{theorem}}
+\newenvironment{balanced}{\begin{theorem}[F2]}{\end{theorem}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\OPT}{\mathrm{OPT}}
 \newcommand{\LP}{\mathrm{LP}_k}
@@ -81,68 +82,78 @@
   rededge/.style={draw=rust,line width=1.35pt},
   emphline/.style={draw=sea,line width=1.35pt}
 }
-\begin{document}
+\newcommand{\archive}[2]{\href{https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/#1}{#2}}
 
-\thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries Witness Exchanges for Steiner Forests\\[3pt]
-with Component or Facility Budgets\par}
-\vspace{10pt}
-{\large AI-generated research manuscript\par}
-\vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 1
- \enspace$\cdot$\enspace 13 December 2026\par}
-\end{center}
+\title{Witness Exchanges for Steiner Forests\\with Component or Facility Budgets}
+\author{AI-generated research manuscript}
+\date{AI research candidate \enspace$\cdot$\enspace Version 2
+      \enspace$\cdot$\enspace 1 January 2027\\[3pt]
+      \small First published as Version 1 on 13 December 2026.
+      This revision changes the exposition.}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\maketitle
 \begin{abstract}
-We give deterministic algorithms for two minimum-cost forest problems.
-For the \mbox{minimum q-Steiner forest} problem, a rank constraint enforces
-the component count. A chain of partitions prices each replacement,
-speeds up the search and supplies a dual lower bound. For facility location
-with a strict facility budget and opening costs, we prove a balanced
-exchange theorem that preserves the degree of a virtual root. In both
-total-cost bounds the coefficient on the optimal edge cost is
-\(\ln4+\eps\). The facility bound adds the opening cost of the same
-optimum with coefficient one.
+In a Steiner forest, removing a path frees only the edges that no
+other path needs. To price an exchange we split the cost of each
+edge copy among the witness paths using that copy.
+For minimum \(q\)-Steiner forest (\(k\)-Sum-of-Steiner), the cost shares
+of the current paths determine a chain of partitions. We use this
+chain both to find an exchange and to return a dual bound within a
+factor \(\ln 4+\eps\) of the forest cost. For \(k\)-median Steiner forest,
+we group exchanges to preserve the number of edges at a virtual root.
+The total cost is at most \(\ln 4+\eps\) times the edge cost of an
+optimum plus the opening cost of that same optimum. Both algorithms
+are deterministic and run in polynomial bit time for fixed rational
+\(0<\eps\le1\). For the component budget the degree of the polynomial
+in the input length is independent of \(\eps\).
 \end{abstract}
 
+\clearpage
+\tableofcontents
+\clearpage
+
 \section{Problems and results}
-Let \(G=(V,E)\) be an explicitly given finite undirected graph with nonnegative
-rational edge costs in binary. A purchased edge is paid for once, however many paths
-use it. Both problems allow Steiner vertices, disconnected inputs and zero
-costs. The budget \(k\ge0\) is an input integer. There are no prescribed demand
-pairs. We write \(L\) for the total input bit length, including any supplied
+We buy edges of an explicitly given finite undirected graph \(G=(V,E)\).
+We pay for each edge once, regardless of how many paths use it. Both
+problems allow Steiner vertices, disconnected inputs and zero costs.
+Neither specifies demand pairs. The integer budget \(k\ge0\) is part of
+the input. For the algorithms, edge costs are nonnegative binary
+rationals and \(L\) is the total input bit length, including any supplied
 precision parameter.
 
 \step{Component budget}
-In \(k\)-Sum-of-Steiner, a set \(T\) of \(n\ge1\) terminals must be spanned
-by exactly \(k\) trees, each containing a terminal, where \(1\le k\le n\).
-Singletons count. Denote the minimum cost by \(\OPT\). Write \(s=n-k\), the number
-of merges needed if the terminals start as singletons.
+In \(k\)-Sum-of-Steiner we must span a set \(T\) of \(n\ge1\) terminals by exactly
+\(k\) trees, with \(1\le k\le n\). Each tree must contain a terminal.
+A single terminal counts as a tree. Write \(\OPT\) for the minimum cost
+and \(s=n-k\) for the number of merges needed from the singleton partition.
 
 \begin{ksum}\label{thm:K1}
-For each rational \(0<\eps\le1\), a deterministic algorithm detects infeasibility
-or returns a forest of cost \(C\) and a feasible dual solution of value \(D\)
-for the partition relaxation in Section~\ref{sec:refund}, with
+A single deterministic algorithm takes any rational \(0<\eps\le1\)
+and detects infeasibility or returns a forest of cost \(C\) and a feasible
+dual of value \(D\) for the relaxation in Section~\ref{sec:refund} with
 \[
  D\le\LP\le\OPT\le C\le(\ln4+\eps)D .
 \]
-The dual has support on a chain of at most \(s\) partitions. The bit
-complexity is \(2^{2^{O(1/\eps)}}\poly(L)\), with polynomial degree independent
-of \(\eps\).
+The dual is supported on a chain of at most \(s\) partitions. The bit
+complexity is \(2^{2^{O(1/\eps)}}\poly(L)\), with polynomial degree
+independent of \(\eps\).
 \end{ksum}
 
 \begin{gap}
-For every feasible instance, \(\OPT\le(\ln4)\LP\).
+For every feasible instance with nonnegative real edge costs,
+\(\OPT\le(\ln4)\LP\).
 \end{gap}
 
 \step{Facility budget}
-In \(k\)-median Steiner forest, \(J\subseteq V\) is a set of clients and
-\(W\subseteq V\) a set of sites with nonnegative binary rational opening
-costs \(\phi_f\). Choose \(O\subseteq W\), \(|O|\le k\), and edges \(F\)
-that connect every client to some site in \(O\). Minimize
-\(c(F)+\phi(O)\), where \(\phi(O)=\sum_{f\in O}\phi_f\).
-A client can be a site. Closed sites can carry paths. There is no separate
-assignment charge.
+In \(k\)-median Steiner forest the clients \(J\subseteq V\) must reach
+open sites along purchased edges \(F\). From the sites \(W\subseteq V\),
+open a set \(O\) of size at most \(k\). Minimize \(c(F)+\phi(O)\), where
+\(\phi(O)=\sum_{f\in O}\phi_f\) and the opening costs \(\phi_f\) are
+nonnegative binary rationals. A client may itself be a site. Paths may
+pass through closed sites. There are no capacities or assignment charges.
 
 \begin{facility}
 Fix a rational \(0<\eps\le1\). A deterministic polynomial-time algorithm in
@@ -153,39 +164,44 @@ the bit model detects infeasibility or returns a feasible \(F,O\) with
 where \(C^\ast\) and \(F^\ast\) are the edge and opening costs of the same optimum.
 \end{facility}
 
-\newpage
-\markright{Two exchange problems}
-\subsection{What changes when the budget counts facilities?}
+\subsection{What changes when the budget counts facilities?}\label{sec:budgets}
+For \(J=W=T\), free openings and \(1\le k\le n\), the two optima agree.
+Open one terminal in each tree. In the other direction, delete cycles
+and components without clients. Each remaining tree contains an open
+site, so there are at most \(k\) trees. Whenever there are fewer, some
+tree contains two terminals. Cutting an edge on the path between them
+adds a tree at no extra cost. With an arbitrary set \(W\), the same cut
+can strand clients on a side with no site.
 
-A tree joining a set of labels can be represented by a spanning tree on
-those labels. Each edge of the latter tree, called a \emph{witness}, stands
-for the path between its endpoints in the original tree. This separates the
-combinatorics of replacement from the cost of shared paths.
+We represent a tree connecting labels by a spanning tree on the labels.
+Each edge of this second tree, a \emph{witness}, stands for the path between
+its endpoints in the first. We test connectivity on the witnesses
+and use their paths to price exchanges.
 
-For K1 we keep \(s\) acyclic witnesses. A candidate can be inserted first
-and the cheapest compatible old witnesses retained. For F1 we replace
-facility labels by a virtual root \(o\). A witness incident to \(o\) records
-a site. We must now preserve a count as well as acyclicity. For example,
-both trees
+For K1 we maintain \(s\) acyclic witnesses. After inserting new witnesses
+we keep the cheapest compatible old ones, priced by their shares of the
+current cost. At threshold \(t\), old witnesses priced at most \(t\)
+induce a partition of \(T\). The number of parts a candidate meets determines how
+many more expensive witnesses we can discard, up to the remaining number
+of merges. Summing over thresholds gives the refund in Section~\ref{sec:refund}.
+The same partitions guide the search in Section~\ref{sec:search} and
+supply the dual solution when it stops in Section~\ref{sec:dual}.
+
+For F1 we identify site labels with a virtual root \(o\). Each witness at
+\(o\) records a site. Within one search we must preserve the degree of
+\(o\) as well as the tree property. Consider the trees
 \[
  X=\{ob,oc,ab\},\qquad Y=\{oa,ob,bc\}
 \]
-have root degree two on \(\{o,a,b,c\}\). Removing \(ab\) from \(X\) and inserting \(oa\)
-raises that degree, while inserting \(bc\) creates a cycle. Even a single
-old edge need not admit an exchange with a single new one.
+on \(\{o,a,b,c\}\), both of root degree two. After removing \(ab\) from
+\(X\), inserting \(oa\) raises that degree, while \(bc\) creates a cycle.
+Thus a specified old edge need not admit a one-edge exchange.
 
-For \(1\le k\le n\), the optimal costs agree when \(J=W=T\) and
-openings are free. One terminal per tree can serve as a site. Conversely,
-after removing cycles and components without clients, a network with at
-most \(k\) open sites has at most \(k\) client trees. If it has fewer, some
-tree contains two terminals. Cutting any edge between them increases the
-count by one with no increase in cost. For arbitrary \(W\), such a cut can
-leave clients without a site.
-
-Our remedy groups connected parts of the comparison tree. The slightly
-more general coloring below is needed because contraction can bring an
-unmarked edge to the root. We use \(r(A)\) for the number of red edges in
-an edge set \(A\).
+We group connected parts of the comparison tree so that their insertion
+can be balanced by a deletion of the same size and root count. We mark
+the edges to be counted red and write \(r(A)\) for their number in \(A\).
+Contraction may bring a blue edge to the root, so we allow this in the
+statement.
 
 \begin{balanced}\label{thm:F2}
 Let \(p\ge1\) be integral. Let \(X,Y\) be spanning trees on the same vertices with disjoint edge
@@ -200,67 +216,65 @@ most one red edge. There are partitions \(Y=\dot\bigcup_j I_j\) and
  (X\setminus D_j)\cup I_j\ \text{is a spanning tree}.
 \]
 \end{balanced}
-
-Each exchange is measured against the \emph{same} \(X\). We can therefore
-sum the savings of the individual moves, although we execute only one.
-Section~\ref{sec:balanced} proves F2 by finding one two-way exchange and
-contracting the old edges it removes. Section~\ref{sec:fac} applies it to F1.
+Each exchange starts from the \emph{same} \(X\). We can sum their
+individual savings to bound the gain from executing just one.
+Section~\ref{sec:balanced} proves F2 by finding a two-way exchange and
+contracting the old edges it removes. Section~\ref{sec:fac} uses F2
+to prove F1.
 
 \subsection{Context and scope}
+Ravi gives a bound of \(2(1-1/(n-k+1))\) in our notation for minimum
+\(q\)-Steiner forest with at most \(q=k\) trees~\cite[Theorem~1]{ravi}.
+The splitting argument above makes the count conventions equivalent.
+For facilities with free opening costs, Lai and Xu~\cite{lai} give
+\(2-1/|J|\) on a complete graph for nonempty \(J\). Shortest-path
+completion preserves the optimum on connected inputs. Both earlier
+bounds can be smaller on small instances.
 
-Ravi's bound for the minimum \(q\)-Steiner forest problem with at most
-\(q=k\) trees is \mbox{\(2(1-1/(n-k+1))\)} in our notation~\cite[Theorem~1]{ravi}.
-Splitting trees makes the two count conventions equivalent. For the
-facility problem without opening costs, Lai and Xu~\cite{lai} give
-\(2-1/|J|\) for nonempty \(J\) on a complete graph. On connected inputs,
-shortest-path completion preserves the optimum. Both earlier bounds can
-be smaller in small instances.
+We use the restricted-tree idea of Borchers and Du~\cite{bd}, the harmonic
+witness analysis for Steiner tree~\cite{bgrs,gorz} and the local search
+framework of Traub and Zenklusen~\cite[Section~3]{tz}. For the partition formulation
+with a single tree, see~\cite{ckp}. Only K1 puts precision outside the polynomial degree.
+In F1 the coefficient one on \(F^\ast\) applies to the comparison
+of \emph{total} costs. It does not imply \(\phi(O)\le F^\ast\).
 
-We use the restricted-tree idea of Borchers and Du~\cite{bd}, the
-harmonic witness analysis for Steiner tree~\cite{bgrs,gorz} and the
-local-search framework of Traub and Zenklusen~\cite[Section~3]{tz}.
-The partition formulation for a single tree is discussed
-in~\cite{ckp}. The two budgets lead to different extensions of this machinery.
-Only K1 places precision outside the polynomial degree. F1 gives a bound
-on the total cost and does not imply \(\phi(O)\le F^\ast\).
+We develop the arguments of the two research notes~\cite{knote,fnote} and retain their
+claim identifiers.
 
-This paper develops the arguments of the two versioned notes~\cite{knote,fnote}.
-We keep their claim identifiers throughout.
-
-\newpage
 \section{Small trees and shared paths}\label{sec:pieces}
-\markright{Cutting a tree}
+Both searches insert small trees and delete witnesses. We bound the cost
+of cutting up a comparison tree and the saving from deleting paths in an old tree.
 
-A \emph{piece} is a rooted full binary tree with distinct leaf labels.
-Each leaf is fixed at the vertex it labels. Internal nodes may occupy
-any vertices in the same input component. Positions may coincide.
-An edge between positions \(u,v\) has price \(\ell(u,v)\), the shortest-path
-distance. Fix a realizing path for every finite distance, using the empty path
-at a repeated position. Write \(c(P)\) for the sum of edge prices of a piece
-\(P\), counting copies separately. For a set \(K\) of at least two terminals
-in one component, \(c(K)\) denotes its minimum Steiner tree cost in \(G\).
-The tree may pass through terminals outside \(K\).
+A \emph{piece} \(P\) is a rooted full binary tree with distinct leaf
+labels. Each leaf sits at the vertex it labels. Internal nodes may sit
+at any vertices in the same input component, and positions may coincide.
+An edge with endpoints at \(u,v\) has price \(\ell(u,v)\), their
+shortest-path distance. Fix a realizing path for each finite distance,
+using the empty path at a repeated position. The price \(c(P)\) sums the
+edge prices with multiplicity. For a set \(K\) of at least two terminals
+in one component, \(c(K)\) denotes the minimum cost of a Steiner tree
+for \(K\) in \(G\). Such a tree may pass through terminals outside \(K\).
 
-\step{Realization in the graph}
-The paths for different copies may meet or even coincide. Their union
-retains all connections claimed by the witnesses and costs at most the
-sum of the prices. Delete cycles and terminal-free components, always
-retaining isolated terminals. In K1 a forest with at most \(k\) components
-can then be split as in Section~1.1. Thus feasibility amounts to having at
-most \(k\) input components containing terminals. Take a spanning tree in
-each such component for sufficiency.
+\step{From paths to a forest}
+Expand the paths and buy their union. This preserves every connection
+represented by a witness and costs at most the sum of the copy prices.
+Delete cycles and components without terminals in K1, retaining isolated
+terminals. If at most \(k\) trees remain, split them as in Section~\ref{sec:budgets}.
+In particular, K1 is feasible exactly when at most \(k\) input components
+contain terminals. Necessity follows from connectivity, and a spanning
+tree in each such component suffices.
 
-This also proves that the minimum cost in K1 equals the minimum sum of
-independently priced Steiner trees over partitions into \(k\) nonempty sets.
-Take the union and split for one direction, and use the terminal sets of
-the forest components for the other. A singleton costs zero. This argument
-can change the partition, for instance when a shortest path passes through
-a terminal assigned to another tree.
+It follows that \(\OPT\) is also the minimum, over partitions of \(T\)
+into \(k\) nonempty sets, of the sum of their independent Steiner tree
+costs. A singleton costs zero. The terminal sets of a forest give one
+inequality. For the other, take the union of the independently bought
+trees and split. This direction may change the partition, for example
+if a path passes through a terminal assigned to another tree.
 
 \subsection{Cutting without introducing new labels}
-
-We say that pieces \emph{connect} \(K\) if their label sets are subsets of \(K\)
-and making each set a clique connects \(K\). Height and depth count edges.
+Pieces \emph{connect} \(K\) if their label sets lie in \(K\) and making
+each set a clique connects \(K\). We measure height and depth in edges.
+A cut must leave a common label through which the two sides can reconnect.
 
 \begin{lemma}[Depth cuts]\label{lem:cuts}
 For every integer \(h\ge1\), a tree of cost \(c\) spanning the labels \(K\)
@@ -269,39 +283,44 @@ price at most \((1+1/h)c\). Each piece has between \(2\) and \(2^h\) leaves.
 The sum of their leaf counts minus one per piece is \(|K|-1\).
 \end{lemma}
 \begin{proof}
-Prune unlabelled tips. Make the labels in \(K\) leaves using zero-length copies,
-root the tree and resolve high degrees into binary forks at the same
-position. Shortcut unary nodes. For two labels we may put the root at a
-copy of either endpoint. These operations do not increase cost.
+Prune unlabelled tips and give each label in \(K\) a leaf, using
+zero-length copies as needed. Root the tree, resolve high degrees into
+binary forks at the same position and shortcut unary nodes. For two
+labels we can root at a copy of either endpoint. None of these operations
+increases cost.
 
-For a rooted subtree \(U\), let \(R(U)\) be its maximum root-to-leaf length
-and let \(\lambda_v\) be the distance in the tree from \(v\) to its nearest
-descendant leaf. Then
+For each internal \(v\), let \(\lambda_v\) be the distance in the tree
+to its nearest descendant leaf. We copy this path if we cut at \(v\). If
+\(R(U)\) is the longest root-to-leaf distance in a rooted subtree \(U\),
+then
 \begin{equation}\label{eq:nearest}
  \sum_{v\text{ internal in } U}\lambda_v\le c(U)-R(U).
 \end{equation}
-For a leaf both sides vanish. At a fork, let \(a,b\) be the two maximum
-branch lengths including the edges to the children. The two inductive
-bounds leave \(a+b\) of the cost unused. This pays for the nearest leaf at
-the fork, at distance at most \(\min(a,b)\), and reserves \(\max(a,b)\).
+Both sides vanish at a leaf. At a fork let \(a,b\) be the maximum
+branch lengths, including the two edges to the children. Applying the
+induction hypothesis to the children leaves \(a+b\) of the cost
+unspent. This covers \(\lambda_v\le\min(a,b)\) and leaves at least
+\(\max(a,b)=R(U)\).
 
-Fix one label order for ties. Cut at all internal nodes of positive depth
-in one residue class modulo \(h\). A cut at \(v\) starts a lower piece.
-In the upper piece replace the subtree by the chosen leaf of \(v\), combining
-the path to that leaf with the incoming edge. The new edge costs at most
-the old edge plus \(\lambda_v\). A further cut along this path chooses the
-same leaf. Thus consecutive pieces share the intended label, and disjoint
-cut subtrees give distinct labels inside a piece.
+Fix a label order to break ties. Cut at every internal vertex of positive
+depth in one residue class modulo \(h\). At each cut \(v\), start a lower
+piece at \(v\). In the upper piece replace the subtree by the chosen
+leaf, shortcutting the incoming edge and the copied path to a single
+edge. The extra cost is at most \(\lambda_v\). A deeper cut on that
+path chooses the same leaf by the fixed tie rule. Thus adjacent pieces
+share the required label, while disjoint cut subtrees supply distinct
+labels within a piece.
 
-Every cut adds one label occurrence and one piece (Figure~\ref{fig:cut}). The pieces have the
-claimed heights, including the first band starting at depth zero. Over all
-\(h\) choices of residue the added cost is at most \(c\) by~\eqref{eq:nearest}.
-Choose the cheapest residue.
+Every piece, including the top one, has height at most \(h\)
+by the spacing of cuts. It has \(2\) to \(2^h\) leaves. Each cut adds
+one leaf occurrence and one piece, preserving
+the sum of leaf counts minus the number of pieces
+(Figure~\ref{fig:cut}). By~\eqref{eq:nearest} the extra costs over all
+\(h\) residue classes sum to at most \(c\). Choose the cheapest class.
 \end{proof}
 
-\newpage
-\markright{Harmonic witnesses}
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
  \begin{scope}
   \node at (1.95,.65) {\textit{Original tree}};
@@ -337,23 +356,26 @@ Choose the cheapest residue.
   \node at (1,-2.66) {\(\{bc\}\)};
  \end{scope}
 \end{tikzpicture}
-\captionof{figure}{A cut at \(v\) for \(h=2\). The upper piece uses a shortcut to
-the nearest leaf \(b\). Only the segment from \(v\) to \(b\) is charged twice
-before shortcutting. The displayed witness sets form one tree through \(b\).}
+\caption{Cutting at \(v\) for \(h=2\) duplicates only the segment from
+\(v\) to its nearest leaf \(b\) before shortcutting. The upper piece
+keeps \(b\) as a label. The two sets of witnesses shown below the pieces
+join at \(b\) to form a single tree.}
 \label{fig:cut}
-\end{center}
+\end{figure}
 
 \subsection{From a piece to a witness tree}
+Choose one child at each fork. The \emph{anchor} of a node is the leaf
+reached by following these choices. At each fork join the anchors of
+its two children by one witness. Inductively this joins two disjoint
+trees, so the witnesses span the labels as a tree. The path of a
+witness is the unique path between its labels in the piece. For
+instance, anchors \(b,d\) at the two children of the upper root in
+Figure~\ref{fig:cut} give the witness \(bd\).
 
-At each fork choose one child. The \emph{anchor} of a node is the leaf reached
-by following the chosen children. At every fork add one witness joining
-the anchors of its two children. This joins two disjoint trees inductively,
-so the witnesses form a spanning tree on the labels. Each witness uses
-its unique path in the piece. In Figure~\ref{fig:cut}, choosing \(b\) and \(d\)
-as the two child anchors at the upper root gives the witness \(bd\).
+Write \(m_e\) for the number of witness paths using a piece edge \(e\)
+of price \(\ell_e\). We charge a shared edge according to the harmonic
+numbers \(H_j=\sum_{i=1}^j1/i\), with \(H_0=0\).
 
-For an edge \(e\) of price \(\ell_e\), let \(m_e\) count its witness paths.
-Write \(H_j=\sum_{i=1}^j1/i\) and \(H_0=0\).
 \begin{lemma}[Harmonic charge]\label{lem:witness}
 A piece \(P\) of height at most \(h\) has a choice of anchors satisfying
 \[
@@ -362,50 +384,54 @@ A piece \(P\) of height at most \(h\) has a choice of anchors satisfying
 \]
 \end{lemma}
 \begin{proof}
-Choose independently and uniformly at the forks. An edge ending at depth
-\(d\) is used by the witness at its parent fork. For the next \(j\) ancestors
-to use it, the intervening \(j\) choices must point down its branch. After
-the first miss no higher witness uses it. Thus
-\(\Pr[m_e\ge j+1]=2^{-j}\) for \(0\le j<d\), and \(m_e\le d\).
-Summing these tails with coefficients \(1/(j+1)\) gives
-\(\mathbb E H_{m_e}=A_d\). The infinite series sums to
-\(-2\ln(1-1/2)\). Linearity of expectation proves the claim.
+Choose independently and uniformly at the forks. An edge ending at
+depth \(d\) carries the witness of its parent fork. The next \(j\)
+ancestors also use the edge exactly when the intervening \(j\) choices
+point down its branch. After the first miss no higher witness uses it.
+Hence \(m_e\le d\) and \(\Pr[m_e\ge j+1]=2^{-j}\) for \(0\le j<d\).
+Weighting these probabilities by \(1/(j+1)\) and summing gives
+\(\mathbb E H_{m_e}=A_d\le A_h\). The infinite series has sum
+\(-2\ln(1-1/2)\). By linearity of expectation some choice attains
+the bound.
 \end{proof}
 
-\subsection{The price of deleting old witnesses}
-
-Every purchase uses fresh edge copies. Keep a copy while any of its witnesses
-remains. With \(m_e\) now denoting the current load, write
+\subsection{The price of deleting old witnesses}\label{sec:shares}
+Each insertion uses fresh edge copies. A copy remains live as long as
+one of its witnesses survives. Now \(m_e\) denotes its current load.
+Let \(B\) be the price of the live copies, \(\Phi_E\) their harmonic
+potential and \(w_j\) the share of witness \(j\) when each copy splits
+its price equally among its users. Thus
 \begin{equation}\label{eq:shares}
  B=\sum_{m_e>0}\ell_e,\qquad
  \Phi_E=\sum_e\ell_e H_{m_e},\qquad
  w_j=\sum_{e\text{ used by }j}\frac{\ell_e}{m_e}.
 \end{equation}
-Then \(\sum_jw_j=B\le\Phi_E\). Removing \(a\) of \(m\) users reduces a
-multiplier by \(H_m-H_{m-a}\ge a/m\). Deleting a set of witnesses therefore
-releases at least its total share. This remains true when several deleted
-paths share an edge. If two paths use a unit edge, deleting one releases
-\(1/2\) and deleting both releases \(3/2\), at least their joint share of one.
+The shares sum to \(B\le\Phi_E\). Removing \(a\) of \(m\) users decreases
+the multiplier by \(H_m-H_{m-a}\ge a/m\). Summing over copies, the drop
+in potential covers the sum of the deleted witnesses' shares, even when
+their paths overlap. For two paths on a unit edge, deleting one lowers
+the potential by \(1/2\). Deleting both lowers it by \(3/2\), covering
+their joint share of one.
 
-In both algorithms set \(h=\lceil8/\eps\rceil\), \(p=2^h\) and \(\delta=1/h\).
-The search uses ordinary pieces of height at most \(h\) with at least two
-leaves, labelled by terminals in K1 and clients in F1. We enumerate anchor
-choices. The coins in Lemma~\ref{lem:witness} are used only in the analysis.
+In both algorithms set \(h=\lceil8/\eps\rceil\), \(p=2^h\) and
+\(\delta=1/h\). Ordinary search pieces have height at most \(h\) and at
+least two leaves, labelled by terminals in K1 and clients in F1.
+We enumerate anchors. Lemma~\ref{lem:witness} uses randomness only in the analysis.
 
-\newpage
+\Needspace{12\baselineskip}
 \section{A partition relaxation and an exact refund}\label{sec:refund}
-\markright{Partitions and refunds}
-In K1 we need \(s=n-k\) acyclic witnesses on \(T\). First consider an
-arbitrary partition \(\calP\) of \(T\). If we identify every part to a point,
-the number of further merges needed is \(d_{\calP}=(|\calP|-k)_+\), where
-\(x_+=\max\{x,0\}\). A tree on a label set \(K\) could merge many more parts
-than necessary. Its contribution is capped at the residual demand.
+In K1 we have a quota of \(s=n-k\) acyclic witnesses on \(T\). Suppose
+we identify the terminals within each part of a partition \(\calP\).
+The remaining demand for merges is \(d_{\calP}=(|\calP|-k)_+\), where
+\(x_+=\max\{x,0\}\). Connecting \(K\) merges all the parts it meets.
+We credit it with at most the outstanding demand. Write
 \begin{equation}\label{eq:cap}
  r_{\calP}(K)=|\{U\in\calP:U\cap K\ne\varnothing\}|-1,\qquad
  b_{\calP}(K)=\min\{d_{\calP}, r_{\calP}(K)\}.
 \end{equation}
-Use all \(K\subseteq T\) of size at least two lying in one input component.
-The primal and dual linear programs are
+The columns range over all sets \(K\subseteq T\) of at least two
+terminals in one input component. With one row per partition, the
+primal and dual are
 \begin{equation}\label{eq:LP}
 \begin{aligned}
  \LP&=\min_{x\ge0}\left\{\sum_K c(K)x_K:
@@ -414,42 +440,46 @@ The primal and dual linear programs are
      \ \sum_{\calP} b_{\calP}(K)y_{\calP}\le c(K)\quad\forall K\right\}.
 \end{aligned}
 \end{equation}
-The nonsingleton terminal sets of an optimal forest give an integral
-primal solution of cost at most \(\OPT\). Identifying the parts touched by
-each of these sets leaves at most \(k\) parts. Hence their uncapped ranks
-sum to at least \(d_{\calP}\). If a term reaches the cap, that term already
-suffices. Thus \(\LP\le\OPT\).
 
-Conversely, for an integral feasible vector, join each positive column's
-labels into a clique. If the resulting component partition had more than
-\(k\) parts, its constraint would have zero left side and positive demand.
-Realize the columns by trees and split as in Section~\ref{sec:pieces}.
-This proves equality of the integer optimum and \(\OPT\). The algorithm
-never has to solve~\eqref{eq:LP} or evaluate the column costs.
+\step{Integral solutions}
+Take the nonsingleton terminal sets of an optimal forest. Selecting
+their columns once costs at most \(\OPT\). For each \(\calP\), identifying
+the parts touched by each set leaves at most \(k\) parts, so the uncapped
+ranks sum to at least \(d_{\calP}\). If any rank reaches the cap, that
+term alone suffices. Thus \(\LP\le\OPT\).
 
-\step{The role of the cap}
-With \(k=|T|-1\), the singleton partition needs just one merge. Consider a star
-with four terminal leaves and unit edges, with \(k=3\). Without the cap,
-weight \(1/3\) on the column of all four leaves would satisfy the only
-positive demand at cost \(4/3\). Joining any two leaves costs two. The
-cap limits the contribution of that column to one per unit of weight.
+Conversely, given a feasible integral vector, join the labels of each
+positive column into a clique. If the resulting component partition
+had more than \(k\) parts, its row would have zero left side and positive
+demand. Realizing the columns by trees and splitting as in
+Section~\ref{sec:pieces} now gives a feasible forest at no greater cost.
+Hence the integer optimum equals \(\OPT\). The search needs neither
+the column costs nor a solution of~\eqref{eq:LP}.
+
+\step{The effect of the cap}
+Consider a star with four terminal leaves and unit edges. For \(k=3\)
+only the singleton partition has positive demand, equal to one. Without
+the cap, weight \(1/3\) on the four-leaf column would cover that demand
+at cost \(4/3\), although joining any two leaves costs two. The cap
+credits the column with only one merge per unit of weight. The same
+cap will count the old witnesses that an insertion can displace.
 
 \subsection{Insertion before deletion}
+Assume feasibility and \(s>0\). Maintain a forest \(S\) of exactly \(s\)
+witnesses on \(T\), with shares from~\eqref{eq:shares}. Every insertion
+uses fresh identities. Copies of one pair are parallel and cannot coexist
+in a forest. For a threshold \(t\ge0\), the light edges
+\(S_{\le t}=\{j\in S:w_j\le t\}\) induce a component partition \(\calP_t\)
+including isolated terminals. Since these edges form a forest,
+\(m(t)=|S_{\le t}|\) gives \(d_{\calP_t}=s-m(t)\).
 
-Suppose the instance is feasible and \(s>0\). Maintain a forest \(S\) of
-exactly \(s\) abstract witness edges on \(T\), with the shares in~\eqref{eq:shares}.
-An edge receives a fresh identity at insertion. Copies of the same pair are
-parallel, so two cannot belong to a forest. At price \(t\ge0\) let
-\(S_{\le t}=\{j\in S:w_j\le t\}\), \(m(t)=|S_{\le t}|\), and let \(\calP_t\) be
-its component partition, with isolated terminals included. Then
-\(d_{\calP_t}=s-m(t)\).
-
-For a piece \(P\) of height at most \(h\) on a label set \(K\) with \(|K|\ge2\), take a
-witness tree as in Lemma~\ref{lem:witness}. If it has more than \(s\) edges,
-keep any \(s\) of them. Insert these edges first. Scan the old edges in
-nondecreasing order of \(w_j\), accepting each that preserves acyclicity
-until size \(s\) is reached. The scan always succeeds since the old edges
-alone have rank \(s\). Denote the sum of the discarded old shares by \(R(K)\).
+Take a piece \(P\) of height at most \(h\) on \(K\), with \(|K|\ge2\),
+and a witness tree satisfying Lemma~\ref{lem:witness}. Insert its edges
+first, keeping any \(s\) if there are more than \(s\). Scan the old
+witnesses in nondecreasing order of \(w_j\), accepting each that preserves
+acyclicity until the forest has size \(s\). The old forest alone has rank
+\(s\), so the scan succeeds. Call the sum of discarded old shares the
+\emph{refund} \(R(K)\).
 
 \begin{lemma}[Refund identity]\label{lem:refund}
 The refund depends on the new piece only through \(K\). In fact,
@@ -459,31 +489,33 @@ The refund depends on the new piece only through \(K\). In fact,
 \end{equation}
 The decrease in \(\Phi_E\) is at least \(R(K)-A_h c(P)\).
 \end{lemma}
-
-\newpage
-\markright{The refund identity}
-\begin{proof}[Proof of Lemma~\ref{lem:refund}]
-First suppose the entire new tree fits. After scanning the light edges
-\(S_{\le t}\), the number accepted, including the insertion, is
+\begin{proof}
+First suppose the whole new tree fits. After the scan through price
+\(t\), the number of accepted witnesses, including the insertion, is
 \[
  \min\{s,\,m(t)+r_{\calP_t}(K)\}.
 \]
-Indeed, unless the quota stops the scan, the accepted forest is maximal
-in the union of the light edges and the new tree. Contracting the light
-forest shows that the latter joins exactly the parts touched by \(K\).
-The number of old edges above \(t\) still needed is \(s\) minus the displayed
-quantity. Subtracting this number from \(s-m(t)\) gives \(b_{\calP_t}(K)\)
-discarded edges above \(t\).
+Unless the quota stops the scan, the accepted forest is maximal in the
+union of the light forest and the new tree. Contracting the light forest
+shows that the tree joins precisely the parts meeting \(K\). To reach
+size \(s\), the scan must keep \(s\) minus the displayed count from
+among the \(s-m(t)\) old edges above \(t\). The difference is exactly
+\(b_{\calP_t}(K)\) discarded edges above \(t\).
 
-If the new tree is truncated, all old edges are discarded. Each light
-edge can reduce the number of parts meeting \(K\) by at most one. Thus
-\(r_{\calP_t}(K)\ge |K|-1-m(t)\ge s-m(t)\), giving exactly the same count.
-Integrating counts of edges above \(t\) gives both identities, including
-ties and zero prices. The old copies release at least \(R(K)\) by
-Section~2.3. Keeping fewer witnesses only lowers the new harmonic charge.
+If we truncate the insertion, we discard all old edges. Each light edge
+reduces the number of parts meeting \(K\) by at most one. Hence
+\(r_{\calP_t}(K)\ge |K|-1-m(t)\ge s-m(t)\), so the same count applies.
+
+Integrating the counts above \(t\) for the discarded edges and for all
+old edges gives~\eqref{eq:refund}, including ties and zero shares
+(Figure~\ref{fig:refund}).
+Section~\ref{sec:shares} bounds the release from the old copies below by \(R(K)\).
+The fresh copies cost at most \(A_h c(P)\) in potential, since removing
+witnesses can only lower their harmonic charge.
 \end{proof}
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[font=\small,tree]
 \begin{scope}[shift={(0,.2)}]
  \node at (2.25,2.6) {\textit{Old forest \(S\)}};
@@ -510,254 +542,265 @@ Section~2.3. Keeping fewer witnesses only lowers the new harmonic charge.
     (0,3)--(1,3)--(1,2)--(4,2)--(4,1)--(6,1)--(6,0);
  \node[slate,anchor=west] at (1.2,4.05) {\(d_{\mathcal P_t}\)};
  \draw[sea,thin,-{Stealth[length=1.25mm]}] (3.92,3.18)--(3.52,2.08);
- \node[sea,anchor=west] at (3.91,3.19) {\(b_{\mathcal P_t}(K)\)};
+ \node[black,anchor=west] at (3.91,3.19) {\(b_{\mathcal P_t}(K)\)};
 \end{scope}
 \end{tikzpicture}
-\captionof{figure}{Refund for \(K=\{a,b,e,f\}\) (filled), \(n=6\), \(k=2\).
-The solid refund curve coincides with the dashed demand curve on
-\([2,6)\). On \([4,6)\) the piece meets three parts but only one merge
-is needed. The refund is \(3\cdot1+2\cdot3+1\cdot2=11\) out of \(13\).
-Only \(bc\), of weight \(2\), is retained.}\label{fig:refund}
-\end{center}
+\caption{Inserting a tree on \(K=\{a,b,e,f\}\) (filled vertices) for
+\(n=6\), \(k=2\). The solid refund curve agrees with the dashed demand
+curve on \([2,6)\). On \([4,6)\) the piece meets three parts and only one
+merge remains. The refund is \(3\cdot1+2\cdot3+1\cdot2=11\) out of \(13\).
+The scan keeps only \(bc\), of share \(2\).}
+\label{fig:refund}
+\end{figure}
 
 \section{Searching without enumerating terminal subsets}\label{sec:search}
-The search must compete with every assignment of terminals to the leaves
-of a piece. Its output is one move with actual potential decrease \(g\),
-allowing a null move with \(g=0\). We will guarantee, simultaneously for
-every eligible \(P\) with label set \(K\),
+A search piece has at most \(p\) leaves, but trying every assignment of terminals
+to those leaves would put \(p\) in the exponent of the input size.
+Lemma~\ref{lem:refund} tells us what information an assignment must
+preserve. It suffices to estimate how many parts the labels meet at
+several thresholds and then minimize the price subject to that information.
+
+We seek one move whose actual decrease \(g\) in \(\Phi_E\) satisfies,
+simultaneously for every eligible piece \(P\) on \(K\),
 \begin{equation}\label{eq:search}
                  g\ge (1-\delta)R(K)-A_h c(P).
 \end{equation}
-The accuracy loss falls on the refund alone. A small difference between a
-large refund and a large insertion cost needs no relative approximation.
+We include a null move of gain zero. Only the refund bears the relative
+error. This matters when the insertion charge nearly cancels the refund.
 
-\step{A grid for the refund}
-Guess \(\omega\) among the positive old shares. Put \(M=ph\) and \(t_i=i\omega/M\)
-for \(1\le i\le M\). The right sum
+\step{Sampling the refund}
+Try every positive old share as a guess \(\omega\). With \(M=ph\), take
+the right endpoints \(t_i=i\omega/M\) for \(1\le i\le M\). Since the
+partitions coarsen as \(t\) grows, the right sum
 \[
              \widehat R_{\omega}(K)=\frac{\omega}{M}\sum_{i=1}^M b_{\calP_{t_i}}(K)
 \]
-is at most \(R(K)\) by monotonicity. If \(R(K)>0\), choose the guess equal
-to the largest discarded share. Each discarded share loses at most \(\omega/M\)
-in the sum, even when it lies on a grid point. There are at most \(p\)
-such shares, so the loss is at most \(p\omega/M\le\delta R(K)\).
-If \(R(K)=0\), the null move already gives~\eqref{eq:search}.
+is at most \(R(K)\). If \(R(K)>0\), consider the guess equal to the
+largest discarded share for \(K\). A discarded share contributes at
+precisely the grid points strictly below it, so it loses at most
+\(\omega/M\), even at a grid point. There are at most \(p\) discarded
+shares. The total loss is at most \(p\omega/M\le\delta R(K)\).
+When \(R(K)=0\), the null move suffices for~\eqref{eq:search}.
 
-\newpage
-\markright{Finding a move}
 \subsection{One coloring for all thresholds}\label{sec:hash}
-
-For a fixed guess \(\omega\), associate to terminal \(u\) the objects
+For this guess associate to each terminal \(u\) the objects
 \[
         (0,u),\quad (1,\calP_{t_1}(u)),\quad\ldots,\quad
         (M,\calP_{t_M}(u)),
 \]
-where \(\calP_t(u)\) is its part. The universe has size \(U\le n(M+1)\).
-A piece touches at most \(a=p(M+1)\) distinct objects. We need a family
-of maps into \(a^2\) colors such that, for every set of at most \(a\)
-objects, some map is injective on that set. The layer indexed by zero
-distinguishes terminals even if they belong to the same part at every
-sampled threshold.
+where \(\calP_t(u)\) is the part containing \(u\). Layer zero distinguishes
+terminals even if they share a part at every sample. There are
+\(U\le n(M+1)\) objects in all. A single piece uses at most
+\(a=p(M+1)\) distinct objects. We need a family of maps to \(a^2\)
+colors such that every set of at most \(a\) objects has some map
+injective on the whole set.
 
-Here is an elementary perfect hash family (see also~\cite{nss}). Number
-the objects from zero. If \(U\le a^2\), use the identity. Otherwise find
-a prime \(U\le P'<2U\) by trial division, using Bertrand's postulate.
-Enumerate the maps
+For completeness we construct a perfect hash family
+(see also~\cite{nss}). Number the objects from zero. For \(U\le a^2\)
+take the identity. Otherwise use Bertrand's postulate and trial division
+to find a prime \(U\le P'<2U\). Enumerate
 \[
  x\longmapsto ((\alpha x+\beta)\bmod P')\bmod a^2,
  \qquad 1\le\alpha<P',\quad 0\le\beta<P'.
 \]
-For a uniform choice of parameters, two distinct inputs have uniform
-ordered distinct images modulo \(P'\), by solving for \(\alpha,\beta\).
-Their collision probability is at most
-\((\lceil P'/a^2\rceil-1)/(P'-1)\le1/a^2\).
-A union bound over the pairs in the target set proves the assertion.
+For two distinct inputs, each ordered pair of distinct images modulo
+\(P'\) determines a unique \(\alpha,\beta\). With uniform parameters,
+the collision probability after the second reduction is at most
+\((\lceil P'/a^2\rceil-1)/(P'-1)\le1/a^2\). A union bound over the
+pairs in the target set gives a collision-free choice.
 
 \subsection{Recovering an actual piece from a color table}
-
-Enumerate \(\omega\), a map, an ordered full binary shape of height at most \(h\)
-with at least two leaves, and a table with one column of \(M+1\) colors
-per leaf. Require the colors in row zero to be distinct. In row \(i>0\),
-let \(z_i\) be the number of distinct colors. The table assigns the value
+For each guess and map, enumerate ordered full binary shapes of height
+at most \(h\) with at least two leaves. For each shape, enumerate tables
+with a column of \(M+1\) colors per leaf. Require distinct colors in row
+zero. If row \(i>0\) has \(z_i\) distinct colors, assign the table the
+refund estimate
 \[
           \widetilde R=\frac{\omega}{M}\sum_{i=1}^M
                      \min\{d_{\calP_{t_i}},z_i-1\}.
 \]
-Two labels in the same part have the same color in that row. Extra
-collisions only lower the count. Thus every assignment matching this table
-has refund at least \(\widetilde R\). For a map injective on the target
-objects the target's own table gives exactly \(\widehat R_{\omega}(K)\).
+In a given row two terminals in one part always have one color. Collisions
+between parts can only lower the count. Hence \(\widetilde R\) is a
+lower bound on the refund of \emph{every} matching assignment. For a map
+injective on a target's objects, the target table has
+\(\widetilde R=\widehat R_{\omega}(K)\).
 
 \step{Minimum price for a table}
-Compare each terminal's full color vector to each column to build its
-list of compatible terminals. For leaf \(v\), let \(D_v(x)=0\) if \(x\)
-is on its list and \(+\infty\) otherwise. For an internal node at \(x\),
-compute
+At each leaf \(v\), list the terminals whose full color vector matches
+its column. Put \(D_v(x)=0\) if \(x\) is on the list and \(+\infty\)
+otherwise. At an internal node \(v\), the minimum price of its subtree
+with \(v\) at \(x\) is
 \begin{equation}\label{eq:dp}
  D_v(x)=\sum_{u\text{ child of }v}\min_{y:\ell(x,y)<\infty}
                       \bigl(D_u(y)+\ell(x,y)\bigr).
 \end{equation}
-Once the parent position is fixed, the two subproblems are independent.
-Their leaf sets cannot clash by row zero. Minimize at the root and backtrack
-if finite. Internal positions can coincide. This minimizes the raw price
-of the piece, with no harmonic multipliers in the recurrence.
+Fixing \(x\) separates the two children. Distinct row-zero colors prevent
+their leaves from using the same terminal, and internal positions may
+coincide. Minimize at the root, skipping an infinite minimum. Backtrack
+to recover a piece of minimum raw price. No harmonic multiplier enters
+this recurrence.
 
-For each returned piece, enumerate anchor choices, use the insertion scan,
-and measure the actual decrease. Choose the best of these moves and zero.
-For any target, its separating table returns a piece of no greater price.
-Its refund is at least the target's sampled refund. Apply
-Lemmas~\ref{lem:witness} and~\ref{lem:refund} to this returned piece to
-obtain~\eqref{eq:search}.
+For every piece recovered, try all anchor choices and run the insertion
+scan. Measure the actual potential decrease and keep the best move,
+including the null move. To check~\eqref{eq:search}, fix any target of
+positive refund and take its largest discarded share and a separating
+map. The piece recovered from its table has price at most \(c(P)\)
+and refund at least \(\widehat R_\omega(K)\ge(1-\delta)R(K)\).
+Lemmas~\ref{lem:witness} and~\ref{lem:refund} apply to this recovered
+piece. Since the search maximizes over all trials, the same winning move
+satisfies the inequality for every target.
 
-\newpage
 \section{From a stopping rule to a dual certificate}\label{sec:dual}
-\markright{Stopping and duality}
+After the feasibility test, initialize \(S\) by running Kruskal's
+algorithm on the finite terminal distances until \(s\) edges have been
+accepted. Feasibility supplies the rank. Give each witness a private
+path of load one. Double each tree of an optimal forest and shortcut its
+walk in order of first visits to terminals. The resulting terminal trees
+have \(s\) edges in all and total price at most \(2\OPT\). By Kruskal's
+rule the initial state therefore satisfies \(\Phi_E=B\le2\OPT\).
 
-Initialize \(S\) by Kruskal's algorithm on all finite terminal distances,
-stopping after \(s\) edges. Give each edge a private copy of its path with
-load one. Feasibility ensures enough rank. Doubling each optimal tree and
-shortcutting the walk in order of first visits gives one terminal tree per
-component. Their total price is at most \(2\OPT\), so the initial
-\(\Phi_E=B\le2\OPT\).
-
-If \(s=0\), return singletons. If the initial price is zero, return its
-physical realization. In either case return the zero dual. Otherwise
-\(\OPT>0\). Recompute shares and run Section~\ref{sec:search} at each step,
-with a fixed order for all ties. Execute the chosen move only when
+For \(s=0\) return singletons. For zero initial price return the physical
+realization of \(S\). In either case the zero dual suffices. Otherwise
+\(\OPT>0\). At every step recompute the shares and run the search in
+Section~\ref{sec:search}, using fixed tie orders throughout. Execute the
+chosen move only if
 \begin{equation}\label{eq:tau}
                      g>\tau,\qquad \tau=\delta B/s .
 \end{equation}
-After every move, retire the unused copies and recompute the remaining
-loads. This preserves the entire path of each surviving witness.
-The physical cost after realization is at most \(B\), so
-\(\Phi_E\ge B\ge\OPT\). The total decrease is at most \(\OPT\) and each
-accepted step gains more than \(\delta\OPT/s\). At most \(s/\delta\) moves
-are accepted.
+After a move discard unused copies and recompute the loads, keeping
+the entire path of each surviving witness. Every state yields a feasible
+forest of physical cost at most \(B\), so \(\Phi_E\ge B\ge\OPT\).
+The total decrease is at most \(\OPT\), and each accepted move gains
+more than \(\delta\OPT/s\). We accept at most \(s/\delta\) moves.
 
 \subsection{Paying the stopping tolerance once}
-
-Set \(\mu=\tau/(1-\delta)\) at termination. First consider only a search
-piece \(P\) of height at most \(h\) on a terminal set \(K\), \(2\le |K|\le p\).
-For every such piece we have
+At termination, \(g\le\tau\) and~\eqref{eq:search} bound the refund
+of each search piece up to an additive \(\tau\). A large column can
+require many pieces, so applying this bound separately would charge the
+tolerance many times. Instead remove the same initial interval of
+thresholds for all pieces. Set \(\mu=\tau/(1-\delta)\). For every
+search piece \(P\) of height at most \(h\) on \(K\), \(2\le|K|\le p\),
+we have
 \begin{equation}\label{eq:trim}
     (1-\delta)\int_\mu^\infty b_{\calP_t}(K)\,dt\le A_h c(P).
 \end{equation}
-If the integral is zero, this is immediate. Otherwise the nonincreasing
-integer count is at least one throughout \([0,\mu)\). Consequently the
-left side is at most \((1-\delta)R(K)-\tau\), which is at most \(A_hc(P)\)
-by~\eqref{eq:search} and~\eqref{eq:tau}. Removing the same interval for all
-pieces avoids summing a separate additive error for each column.
+If the integral vanishes we are done. Otherwise the nonincreasing
+integer count is at least one throughout \([0,\mu)\). Thus the left side
+is at most \((1-\delta)R(K)-\tau\), which is at most \(A_hc(P)\)
+by~\eqref{eq:search} and~\eqref{eq:tau}.
 
-For partitions of positive demand define
+Give each partition of positive demand the weight
 \begin{equation}\label{eq:dual}
  y_{\calP}=\frac{1-\delta}{A_h(1+\delta)}
                \operatorname{length}\{t\ge\mu:\calP_t=\calP\}.
 \end{equation}
-All other coordinates are zero. This chain has at most \(s\) positive
-coordinates, given by the intervals before successive distinct positive
-old shares. Sorting the shares suffices to compute the endpoints.
-If some shares vanish, the chain starts with their edges already present.
+Set all other coordinates to zero. Sorting the shares gives the
+interval endpoints. Zero-share edges are present from the start, and
+each distinct positive share ends one interval. The positive coordinates
+therefore lie on a chain of at most \(s\) partitions.
 
 \begin{lemma}\label{lem:feas}
 The vector in~\eqref{eq:dual} is feasible for the dual in~\eqref{eq:LP}.
 \end{lemma}
 \begin{proof}
-Now consider any column \(K\), however large. Apply Lemma~\ref{lem:cuts}
-to a minimum tree for \(K\), obtaining pieces \(P_i\) of height at most
-\(h\) on sets \(K_i\). In every
-partition their joint connections merge all the parts touched by \(K\).
-Thus \(r_{\calP}(K)\le\sum_i r_{\calP}(K_i)\), and the inequality persists
-when each term is capped at the same \(d_{\calP}\). Integrating and
-applying~\eqref{eq:trim} gives
+Take any column \(K\), with no size restriction. Apply
+Lemma~\ref{lem:cuts} to a minimum tree for \(K\). The pieces \(P_i\)
+on label sets \(K_i\) have height at most \(h\) and jointly connect
+all the parts meeting \(K\) in any partition \(\calP\). Hence
+\(r_{\calP}(K)\le\sum_i r_{\calP}(K_i)\). Capping each term at the same
+\(d_{\calP}\) preserves this inequality, since a single term reaching
+the cap suffices. Integrating over the retained thresholds and using
+\eqref{eq:trim} on each piece gives
 \[
  \sum_{\calP} b_{\calP}(K)y_{\calP}
  \le \frac{\sum_i c(P_i)}{1+\delta}\le c(K).\qedhere
 \]
 \end{proof}
 
-\newpage
-\markright{Cost and bit complexity}
-\subsection{Finishing the component bound}
-
-The chain initially carries total demand integral \(B\). Discarding
-\([0,\mu)\) removes at most \(s\mu\), since there are only \(s\) old edges.
-The resulting dual value satisfies
+\subsection{Finishing the component bound}\label{sec:closing}
+By~\eqref{eq:refund} the demand integral before trimming is \(B\).
+The discarded interval costs at most \(s\mu\), since the demand is
+at most \(s\) everywhere. Substituting \(\mu=\delta B/(s(1-\delta))\)
+gives
 \begin{equation}\label{eq:objective}
  D=\sum_{\calP}d_{\calP}y_{\calP}
  \ge \frac{(1-\delta)(B-s\mu)}{A_h(1+\delta)}
  = \frac{1-2\delta}{A_h(1+\delta)}B .
 \end{equation}
-Expand all live paths and split as in Section~\ref{sec:pieces}. The returned
-cost is at most \(B\). By Lemma~\ref{lem:feas}, weak duality, and the primal
-comparison in Section~\ref{sec:refund},
+Expand the live paths and split as in Section~\ref{sec:pieces}. The
+returned forest costs \(C\le B\). Lemma~\ref{lem:feas}, weak duality,
+the primal comparison of Section~\ref{sec:refund} and~\eqref{eq:objective}
+now give
 \[
  D\le\LP\le\OPT\le C\le B
  \le A_h\frac{h+1}{h-2}D\le(\ln4+\eps)D .
 \]
-For the last inequality, \(h-2\ge6/\eps\), so
-\(3\ln4/(h-2)\le\eps\). This proves the approximation in K1. The same
-relaxation is used at every precision. For each fixed feasible input we
-have \(\OPT\le(\ln4+\eps)\LP\) for every admissible \(\eps\), proving K2 by
-taking the limit. This argument also covers \(\LP=0\).
+Indeed, \(h-2\ge6/\eps\), so \(3\ln4/(h-2)\le\eps\). This proves the
+approximation bound in K1.
 
-When \(D>0\), the ratio \(C/D\) is an instance-specific upper bound on the
-approximation ratio. Feasibility of \(y\) follows from the search guarantee
-for every small piece. The value \(D\) can be read from this short
-chain even though the dual has constraints for sets of all sizes.
-We do not obtain a separation oracle for arbitrary dual vectors or an
-algorithm that attains the limiting factor at zero tolerance.
+For K2 fix a feasible instance. The relaxation is independent of
+precision, so \(\OPT\le(\ln4+\eps)\LP\) for every admissible \(\eps\).
+Letting \(\eps\) decrease to zero proves K2, including \(\LP=0\).
+This cost comparison uses only nonnegative real costs. The bit bound
+below concerns the algorithm on binary rationals.
+
+If \(D>0\), the ratio \(C/D\) bounds the approximation ratio on this
+instance. The short chain gives \(D\) directly. Its feasibility for
+all columns follows from the search guarantee for small pieces.
+This argument supplies neither a separation oracle for arbitrary dual
+vectors nor an algorithm attaining the limiting factor at zero tolerance.
 
 \subsection{Bit complexity of K1}
+Let \(N=|V|\). Compute the distances and realizing paths in polynomial
+time. In one iteration there are at most \(s\) guesses \(\omega\) and
+\(O(U^2)\) maps per guess. A preorder traversal encodes an ordered binary
+shape with one bit per node. With at most \(p\) leaves, there are
+\(2^{O(p)}\) choices even including the anchor patterns. Each table has
+at most \(a\) entries from \(a^2\) colors, giving \(2^{O(a\log a)}\)
+tables per shape and map.
 
-Let \(N=|V|\). All distances and realizing paths can be computed in polynomial
-time. For one iteration there are at most \(s\) choices of \(\omega\), and
-\(O(U^2)\) maps per choice. Ordered binary shapes with at most \(p\) leaves
-can be encoded by a preorder traversal with one bit per node, giving
-\(2^{O(p)}\) choices including anchor patterns. A table has at most \(a\)
-entries from \(a^2\) colors. Thus at most \(2^{O(a\log a)}\) tables suffice
-per shape and map.
+For each table the leaf lists take \(O(np(M+1))\) color comparisons.
+Given the lists, \eqref{eq:dp} uses \(O(pN^2)\) additions and comparisons.
+Sorting, computing components, recovering paths and evaluating a move
+take \(\poly(L,p,h)\) bit operations.
 
-Building the leaf lists takes \(O(np(M+1))\) color comparisons per table.
-With these lists available, recurrence~\eqref{eq:dp} takes \(O(pN^2)\)
-additions and comparisons. Sorting, finding components, reconstructing
-paths and evaluating one move all take \(\poly(L,p,h)\) bit operations.
-
-To see the size of the numbers, scale costs by the product of their
-denominators. Simple paths suffice for finite distances. Each live piece
-still has a witness, so at most \(s\) pieces of \(O(p)\) edges remain.
-The product used for scaling has \(O(L)\) bits. Each scaled path length
-is bounded by \(N\) times the largest scaled edge cost. Loads never
-exceed \(h\). Recompute shares from the current paths using
-\(h!\) as a common denominator. The grid and the cutoff add factors from
+To bound the arithmetic, multiply costs by the product of their
+denominators, which has \(O(L)\) bits. A finite distance uses a simple
+path and is at most \(N\) times the largest scaled edge cost. Each live
+piece retains a witness, so at most \(s\) pieces of \(O(p)\) edges remain.
+Loads are at most \(h\). Recompute shares from the current paths with
+common denominator \(h!\). The grid and cutoff add factors from
 \(M,h,s,h-1\), and \(2^{h-1}h!\) clears the denominator of \(A_h\).
 All bit lengths are polynomial in \(L,p,h\).
-Divide the output cost and the dual coordinates by the scaling factor. Including the iteration bound and using
-\(a=p(ph+1)\), the total bit bound is
+
+Divide the output cost and dual coordinates by the scaling factor.
+Including the iteration bound and using \(a=p(ph+1)\), we obtain
 \[
        2^{O(a\log a)}\poly(L,p,h)
-       =2^{\,2^{O(1/\eps)}}\poly(L).
+       =2^{\,2^{O(1/\eps)}}\poly(L)
 \]
-This completes K1. No step needs an irrational comparison.
+bit operations. This completes K1. No step needs an irrational comparison.
 
-\newpage
 \section{Balanced exchanges at a common root}\label{sec:balanced}
-\markright{The red-row polynomial}
-
-We now prove Theorem F2. We first find a nonempty union \(I\) of at most
-\(p+1\) blocks of \(Y\) and an equally large edge set \(D\) in \(X\), with
-\(r(D)=r(I)\), for which \emph{both} exchanges are trees. The reverse
-exchange will allow recursion even though the final statement requires
-only the forward exchanges. The search will enumerate exchanges directly.
+For F2 we need many exchanges against the original \(X\). We first
+seek just one but require it to work in both directions. We will find
+a nonempty union \(I\) of at most \(p+1\) blocks of \(Y\) and a set
+\(D\subseteq X\) with \(|D|=|I|\) and \(r(D)=r(I)\) such that exchanging
+\(D\) and \(I\) leaves \emph{both} trees spanning. The reverse exchange
+puts \(D\) in a second tree, so we can contract the same forest in both
+trees and recurse. The search in Section~\ref{sec:fac} will enumerate
+moves directly.
 
 \subsection{Recording the number of red rows}
+Orient both trees away from \(o\). In each incidence matrix use a positive
+entry at the head and delete the root row. Leaf elimination shows that
+the resulting square matrices \(N_X,N_Y\) are invertible. Over the
+rationals write \(M=N_X^{-1}N_Y\). Its rows correspond to old edges
+in \(X\) and its columns to new edges in \(Y\).
 
-Orient both trees away from \(o\) and delete the root row from their
-incidence matrices, taking a positive entry at the head. The resulting
-square matrices \(N_X,N_Y\) are invertible by leaf elimination. Work over
-the rationals and write \(M=N_X^{-1}N_Y\), with rows indexed by \(X\)
-and columns by \(Y\). For \(I\subseteq Y\), multiply \(M_{ef}\) by an
-indeterminate \(t\) precisely when \(e\) is red and \(f\in I\).
-Call the result \(M_t\), and put
+Fix \(I\subseteq Y\). To count the red rows used by the columns in
+\(I\), multiply \(M_{ef}\) by \(t\) exactly when \(e\) is red and
+\(f\in I\). Call this matrix \(M_t\) and set
 \[
                    f_I(t)=\det(M_t)/\det M .
 \]
@@ -768,23 +811,27 @@ If the coefficient of \(t^{r(I)}\) in \(f_I(t)\) is nonzero, there is a set
 \((X\setminus D)\cup I\) and \((Y\setminus I)\cup D\) are spanning trees.
 \end{lemma}
 \begin{proof}
-Expand along the columns \(I\). The summand indexed by a row set \(D\) of
-size \(|I|\) in the numerator is
+Expand the numerator along columns \(I\). A row set \(D\) of size
+\(|I|\) contributes
 \[
           \pm t^{r(D)} \det M[D,I]\,\det M[X\setminus D,Y\setminus I].
 \]
-Some summand at the desired degree has both minors nonzero. In \(X\)
-coordinates the old columns are the identity. Completing each minor by
-the corresponding identity columns gives the two reduced incidence
-determinants in these coordinates, up to sign. Nonsingularity at this
-size is equivalent to being a spanning tree.
+A nonzero coefficient at the desired degree gives a summand with
+\(r(D)=r(I)\) and both minors nonzero. In \(X\) coordinates the old
+columns form the identity. Completing the first minor with columns
+\(X\setminus D\) and the second with columns \(D\) gives, up to sign,
+the reduced incidence determinants of the two exchanged sets in these
+coordinates. At this size nonsingularity is equivalent to being a
+spanning tree.
 \end{proof}
 
 \step{A path formula}
-Number the old red edges \(ox_i\), \(1\le i\le b\). Give a vertex \(v\)
-label \(a(v)=i\) when its \(X\)-path from \(o\) starts with \(ox_i\) and
-label zero otherwise, including \(a(o)=0\). Write \(e_1,\dots,e_b\) for
-the unit vectors and \(e_0=0\). Then
+We can compute the relevant determinant on just the red rows. Number
+the old red edges \(ox_i\), \(1\le i\le b\). Give \(v\) the label
+\(a(v)=i\) if its \(X\)-path from \(o\) begins with \(ox_i\), and
+zero otherwise, including \(a(o)=0\). Let \(e_1,\ldots,e_b\) be unit
+vectors and \(e_0=0\). Writing \(Y[o,x_i]\) for the directed path in
+\(Y\), we have
 \begin{equation}\label{eq:poly}
  \begin{aligned}
  f_I(t)&=\det(\Id_b+(t-1)P_I),\\
@@ -792,74 +839,86 @@ the unit vectors and \(e_0=0\). Then
                        (e_{a(v)}-e_{a(u)}).
  \end{aligned}
 \end{equation}
-Indeed, rows outside the old red set are identity rows in \(M_tM^{-1}\).
-The red entries of column \(uv\) of \(M\) give the signed red edges on
-the \(X\)-path from \(u\) to \(v\), namely \(e_{a(v)}-e_{a(u)}\).
-Column \(ox_i\) of \(M^{-1}\) describes the directed \(Y\)-path from \(o\)
-to \(x_i\). Expanding along the identity rows gives~\eqref{eq:poly}.
+Indeed, \(f_I(t)=\det(M_tM^{-1})\), and every row outside the old
+red set is an identity row in this product. The red entries of column
+\(uv\) in \(M\) record the signed red edges on the \(X\)-path from
+\(u\) to \(v\), giving \(e_{a(v)}-e_{a(u)}\). Column \(ox_i\) in
+\(M^{-1}\) records the directed path from \(o\) to \(x_i\) in \(Y\).
+Thus the part of that path in \(I\) gives the stated change to column
+\(i\). Expanding along the identity rows proves~\eqref{eq:poly}.
 
 \subsection{Choosing blocks to force the coefficient}\label{sec:group}
+If there are no edges, F2 is vacuous. If \(b=0\), any single block
+passes Lemma~\ref{lem:test} because \(f_I=1\). Suppose \(b>0\).
+Call a block containing \(o\) a \emph{top block}. Its branch contains
+all nonroot vertices whose \(Y\)-path from \(o\) begins with an edge
+of the block. These branches partition the nonroot vertices. Exactly
+\(b\) top blocks contain a red edge, since all red edges meet \(o\)
+and each block has at most one.
 
-If there are no edges, F2 is vacuous. If \(b=0\), any one block passes
-Lemma~\ref{lem:test} since \(f_I=1\). Otherwise call a block containing \(o\)
-a \emph{top block}. Its branch consists of the nonroot vertices whose
-\(Y\)-path from \(o\) starts with an edge of that block. The branches
-partition the nonroot vertices. There are exactly \(b\) top blocks with a
-red edge, since every red edge meets \(o\) and no block contains two.
+We start with a block whose contribution to~\eqref{eq:poly} is easy
+to compute. Each connected block has a unique vertex nearest the root
+in \(Y\), measuring depth in edges. Choose a block \(C\) whose nearest
+vertex \(u\) is as deep as possible. If all blocks are top blocks,
+prefer one with no red edge. If all contain a red edge, choose one
+containing some \(x_i\), possible since \(b>0\).
 
-Each connected block has a unique vertex nearest to the root in \(Y\),
-measuring depth by edge count. Choose a block \(C\) with this vertex \(u\)
-as deep as possible. No vertex of \(U=V(C)\setminus\{u\}\) has an incident
-edge of \(Y\) outside \(C\). Its parent edge already lies in \(C\), so an
-outside child edge would belong to a block starting strictly deeper.
-If all blocks are top blocks, prefer a blue block. If all are red, choose
-one containing an \(x_i\), which is possible since \(b>0\).
+For \(U=V(C)\setminus\{u\}\), every edge of \(Y\) incident to a vertex
+of \(U\) lies in \(C\). Indeed, its parent edge is in \(C\) by
+connectivity. An outside child edge would start a block strictly deeper.
+Consequently a path from \(o\) that uses an edge of \(C\) ends in \(U\).
 
-
-\newpage
-\markright{Choosing a balanced group}
-\step{Counting the additional blocks}
-Put
+\step{How many top blocks to add}
+Index the old red endpoints in \(U\) by \(S\) and set
 \begin{equation}\label{eq:sets}
  S=\{i:x_i\in U\},\qquad R=S\setminus\{a(u)\},\qquad m=|R|.
 \end{equation}
-Since \(C\) is a tree, \(|U|=|C|\). We have \(r(C)\le m\le |C|\le p\). Indeed, a nontop block is blue. If we
-chose a red top block, then \(u=o\) and \(S\ne\varnothing\).
-There are \(b-r(C)\) other red top blocks. At most \(b-m\) of their
-branches contain any old red endpoint indexed outside \(R\). Hence at least
+We have \(r(C)\le m\le |U|=|C|\le p\). For the first inequality,
+a nontop block is blue, and a chosen red top block has \(u=o\) and
+\(S\ne\varnothing\).
+
+Among the \(b-r(C)\) other red top blocks, avoid every branch containing
+an old red endpoint with index outside \(R\). Since the branches are
+disjoint, at most \(b-m\) branches are forbidden. This leaves at least
 \[
                     (b-r(C))-(b-m)=m-r(C)
 \]
-are available. Choose exactly this many red top blocks avoiding those
-endpoints. Write \(H\) for their edge union and let \(I=C\cup H\).
-Then \(r(I)=m\), and the group has at most \(1+m\le p+1\) blocks.
+available blocks. Take exactly \(m-r(C)\) of them and let \(H\) be
+their union. Then \(I=C\cup H\) has \(r(I)=m\) and uses at most
+\(1+m\le p+1\) blocks.
 
-\step{Why one index is removed}
-If \(i\notin S\), the path to \(x_i\) misses \(C\) by the choice of \(u\).
-It also misses \(H\) since \(i\notin R\). Only columns in \(S\) of \(P_I\)
-can be nonzero, so only the principal submatrix on \(S\) matters
-in~\eqref{eq:poly}. For \(i\in S\) the contribution of \(C\) telescopes to
-\(e_i-e_{a(u)}\). There are two cases.
+\step{Why the index \(a(u)\) is excluded}
+For \(i\notin S\), the path to \(x_i\) misses \(C\) by the choice of
+\(u\), and it misses \(H\) because \(i\notin R\). Thus \(P_I\) can have
+nonzero columns only in \(S\). Expanding along the other columns in
+\eqref{eq:poly} leaves only the principal submatrix on \(S\).
+For \(i\in S\), the contribution from \(C\) telescopes along the path
+from \(u\) to \(x_i\) to give \(e_i-e_{a(u)}\).
 
-\begin{enumerate}[label=\textit{(\roman*)},leftmargin=2.15em]
-\item If \(a(u)\in S\), its exclusion from \(R\) prevents \(H\) from using
-the top block of the branch containing \(C\). The principal submatrix is
-\(\Id-e_{a(u)}\one^\top\) in \(S\) coordinates, with \(\one\) the all-ones
-vector. This is an idempotent of rank \(|S|-1\). Its eigenvalues are one on the subspace of zero coordinate sum and
-zero on the span of \(e_{a(u)}\). Thus \(f_I(t)=t^{|S|-1}=t^m\).
-\item If \(a(u)\notin S\), the contribution of \(C\) on the principal
-submatrix is the identity. The paths to all \(x_i\) with \(i\in S\) receive
-the same contribution from \(H\). It is zero unless a selected top block
-lies above \(C\). In that case the paths leave it at the same vertex \(w\)
-on the way to \(u\), giving \(e_{a(w)}\) restricted to \(S\). The submatrix
-is \(\Id+v\one^\top\) for zero or a unit vector \(v\), of determinant
-\(1+\one^\top v\in\{1,2\}\). This is the leading coefficient at degree
-\(|S|=m\), with the empty determinant interpreted as one.
+\begin{enumerate}[label=\textit{(\roman*)},leftmargin=2.15em,parsep=0pt]
+\item Suppose \(a(u)\in S\). Then \(x_{a(u)}\) lies below \(u\).
+Excluding its index from \(R\) keeps the top block above \(C\) out
+of \(H\). The principal submatrix in \(S\) coordinates is therefore
+\(\Id-e_{a(u)}\one^\top\), with \(\one\) the all-ones vector. This
+idempotent is the identity on vectors of coordinate sum zero and
+vanishes on the span of \(e_{a(u)}\). Its rank is \(|S|-1\), so
+\(f_I(t)=t^{|S|-1}=t^m\).
+
+\item Suppose \(a(u)\notin S\). On restricting to \(S\), the contribution
+of \(C\) is the identity. All paths to the indexed endpoints have the
+same contribution from \(H\). It vanishes unless a selected top block
+lies above \(C\). Then the paths leave that block at a common vertex
+\(w\) on the way to \(u\), contributing \(e_{a(w)}\) restricted to
+\(S\). Thus the principal submatrix is \(\Id+v\one^\top\) with \(v\)
+zero or a unit vector. Its determinant \(1+\one^\top v\in\{1,2\}\)
+is the leading coefficient at degree \(|S|=m\). The empty determinant
+is one.
 \end{enumerate}
-In both cases the two-way test succeeds. Figure~\ref{fig:group}
-shows why \(a(u)\) need not count toward the required red total.
+In both cases the coefficient at \(r(I)=m\) is nonzero.
+Figure~\ref{fig:group} illustrates the first case.
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[font=\small]
  \begin{scope}
   \node at (-.2,2.7) {\itshape Old tree \(X\)};
@@ -876,7 +935,7 @@ shows why \(a(u)\) need not count toward the required red total.
   \node at (-.2,2.7) {\itshape New tree \(Y\)};
   \foreach \i/\x/\y in {o/2.3/2.7,u/1/1.35,v/2.7/1.35,w/4.4/1.35,1/0/0,2/2/0,3/4.4/0}
     \coordinate (Y\i) at (\x,\y);
-  \draw[rededge] (Yu)--(Yo)--(Yw) (Yo)--node[left=1pt,pos=.57,text=rust]{$H$}(Yv);
+  \draw[rededge] (Yu)--(Yo)--(Yw) (Yo)--node[left=1pt,pos=.57,text=black]{$H$}(Yv);
   \draw[tree] (Y1)--(Yu)--(Y2) (Yw)--(Y3);
   \node[ink] at (1,.42) {\(C\)};
   \foreach \i in {1,2,3}\node[term,label=below:$x_{\i}$] at (Y\i) {};
@@ -884,99 +943,92 @@ shows why \(a(u)\) need not count toward the required red total.
   \node[chosen,label=above:$o$] at (Yo) {};
  \end{scope}
 \end{tikzpicture}
-\captionof{figure}{The index exclusion in~\eqref{eq:sets}. Thick edges are red.
+\caption{The index exclusion in~\eqref{eq:sets}. Thick edges are red.
 In \(Y\) take \(C=\{ux_1,ux_2\}\) and all other blocks singletons.
 Here \(a(u)=1\), \(S=\{1,2\}\), and \(R=\{2\}\). Choosing \(H=\{ov\}\)
 gives a two-way exchange with \(D=\{ox_2,x_1u,x_2v\}\). The copies of
 \(x_1u\) in the two trees are distinct.}
 \label{fig:group}
-\end{center}
+\end{figure}
 
-
-\newpage
-\markright{Contraction and facility pieces}
+\Needspace{16\baselineskip}
 \subsection{Contracting and lifting the exchange}
+Contract the set \(D\) from Lemma~\ref{lem:test}
+in \(X\) and in the reverse exchange tree \((Y\setminus I)\cup D\).
+The residual trees \(X\setminus D\) and \(Y\setminus I\) have the
+same quotient vertices and equal red counts. All remaining red edges
+meet the image of \(o\), where blue edges may now also appear. Surviving
+blocks stay connected and lose no edges, since a tree has no loops or
+parallel pairs.
 
-Take \(D\) supplied by Lemma~\ref{lem:test}. Contract the forest \(D\) in
-both \(X\) and \((Y\setminus I)\cup D\). The two residual trees have edge
-sets \(X\setminus D\) and \(Y\setminus I\) on the same quotient vertices.
-They still have equal red counts. Each remaining red edge meets the image
-of \(o\). A blue edge may now meet that vertex, which explains the freedom
-in F2. Every surviving block remains connected and loses no edge, since a
-loop or a pair of parallel edges in either residual tree would contradict
-that it is a tree.
-
-Recurse on the smaller instance. For a later exchange, expand the
-contracted vertices by reinstating the old forest \(D\). Expanding a
-vertex to a tree preserves the tree property. This produces the required
-exchange relative to \(X\), with \(D\) still present. Together with the
-first exchange, the inserted and removed sets partition \(Y\) and \(X\),
-respectively. This proves F2. The recursion never requires an arbitrary
-collection of the resulting exchanges to be feasible together.
+Recurse on the smaller instance. Lift each later exchange by restoring
+\(D\). Expanding a vertex to a tree preserves the tree property, so each
+lifted exchange works against \(X\) with \(D\) present. Together with the
+first exchange these moves partition \(Y\) and \(X\), proving F2.
+They need not be performed together.
 
 \section{The facility problem}\label{sec:fac}
+Write \(n_J=|J|\). For \(n_J=0\) the empty solution is optimal.
+Otherwise at most \(k\) components may contain clients and each needs
+a site. These tests also settle \(k=0\) and suffice since we can open
+one site and buy a tree in each client component.
 
-Write \(n_J=|J|\). If \(n_J=0\), the empty solution is optimal. Otherwise
-each input component containing clients needs a site, and there may be at
-most \(k\) such components. These tests are sufficient by opening one site
-in each and buying connecting trees. They also handle \(k=0\).
-
-Remove cycles and unused components from an optimum. Keep one open
+For the analysis fix an optimum with edge cost \(C^\ast\) and opening
+cost \(F^\ast\). Delete cycles and unused components, retain one open
 site per client tree and prune leaves other than clients and retained
-sites. Neither cost increases, so optimality preserves both. Write \(q\) for the
-remaining site count. The algorithm tries every integer from \(1\) through
-\(\min\{k,n_J,|W|\}\).
+sites. Neither cost increases, so optimality preserves both costs.
+Let \(q\) count the retained sites. The algorithm tries every integer
+from \(1\) to \(\min\{k,n_J,|W|\}\), including this unknown \(q\).
 
-For each feasible guess maintain a tree on \(J\cup\{o\}\), where \(o\) is a virtual
-root. Its \(q\) root edges are red. An edge \(oj\) names a site \(f\) and
-represents a path from \(f\) to \(j\). Blue edges represent paths between
-clients. Each tree left by deleting \(o\) had exactly one red attachment, by
-connectivity and acyclicity. Open the named sites and take the union of the paths, deleting cycles. Every client
-is served, even if paths overlap or several red edges name the same site.
+For each attainable guess we maintain a tree on \(J\cup\{o\}\) with
+exactly \(q\) edges at the virtual root \(o\), all red. A red witness
+\(oj\) names a site \(f\) and represents a path from \(f\) to \(j\).
+A blue witness represents a path between clients. Removing \(o\)
+leaves trees each with exactly one former attachment to \(o\), by
+connectivity and acyclicity. Open the named sites, buy the union of
+the paths and delete cycles. Every client reaches an open site even
+if paths overlap or several witnesses name the same site.
 
-\subsection{A comparison tree with one red witness per site}
+\subsection{A comparison tree with one red witness per site}\label{sec:client}
+An \emph{ordinary piece} has height at most \(h\) and between \(2\)
+and \(p\) distinct client leaves. To form a \emph{facility piece},
+start with a client subtree of height at most \(h\) with \(1\) to \(p\)
+distinct client leaves. Choose a site \(f\in W\) in the same input
+component. Add a fork at \(f\) with a separate site leaf at \(f\) on
+the left and the subtree root on the right. The subtree may consist
+of one client, even a client at \(f\).
 
-An \emph{ordinary piece} has between \(2\) and \(p\) distinct client
-leaves and height at most \(h\). For a \emph{facility piece} take a client
-subtree of height at most \(h\) with \(1\) to \(p\) distinct client leaves.
-Choose \(f\in W\) in the same input component. Add a fork at \(f\) whose
-left child is a separate site leaf at \(f\) and whose right child is the
-subtree root. A single client leaf suffices, even at \(f\).
+Apply the anchor rule, renaming the site \(o\) only in the witness tree.
+Each block is connected with at most \(p\) witnesses. Only the new fork
+gives a red witness. Enumerating anchors achieves a harmonic factor of
+at most \(A_{h+1}<\ln4\), including the stem to the client subtree.
 
-Apply the anchor rule, renaming the site label \(o\) only in the witness
-tree. The top fork of a facility piece creates its only red witness.
-Each block is connected with at most \(p\) edges. The extra level gives
-harmonic factor at most \(A_{h+1}<\ln4\), including the stem. Enumerating
-anchor choices attains this bound.
+In each normalized optimal tree follow the stem, possibly of length
+zero, from the site to the first client or fork. Binarize the client
+subtree with clients as leaves and apply Lemma~\ref{lem:cuts} to it
+alone. Shortcut the stem to its endpoint on the top piece. One client
+needs only a site attachment. All pieces together cost at most
+\((1+1/h)C^\ast\).
 
-In each normalized optimal tree follow the stem from the site to the first
-client or branching point. Its length may be zero. Binarize the client
-subtree with clients as leaves and apply Lemma~\ref{lem:cuts} to this subtree
-alone. Keep the stem on the top piece, shortcutting to its endpoint.
-A single client needs only a site attachment. The total piece price is at
-most \((1+1/h)C^\ast\). Each cut adds one piece and one label occurrence.
-A tree with \(j\) clients therefore contributes \(j-1\) blue witnesses and
-one red witness. The shared labels connect these witnesses to the root.
-
-Over all trees this gives a spanning tree \(Y\) with \(n_J\) edges, exactly
-\(q\) of them red. We can choose the patterns so that the sum of the
-harmonic charges of the fresh pieces plus their opening charges is at most
+Each cut adds one piece and one label occurrence. A tree on \(j\)
+clients therefore gives \(j-1\) blue witnesses and one red witness.
+Shared labels connect them to \(o\). The \(n_J\) edges thus form a
+spanning tree \(Y\) with \(q\) red edges. Choosing anchors as above
+and paying each retained opening once bounds the combined harmonic
+and opening charges by
 \begin{equation}\label{eq:compare}
                       (\ln4)(1+1/h)C^\ast+F^\ast .
 \end{equation}
-The algorithm never has to guess the client groups of \(Y\).
+The search never needs the client groups of this comparison tree.
 
-\newpage
-\markright{Searching with a hard budget}
+\Needspace{12\baselineskip}
 \subsection{Initialization with an exact count}\label{sec:init}
-
-Make every finite client-distance edge blue with its distance as cost.
-For each finite site-client pair \(f,j\) add a red copy of \(oj\) of cost
-\(\ell(f,j)+\phi_f\). Seek a minimum-cost spanning tree with exactly \(q\)
-red edges, skipping a guess for which no such tree exists. Allow different
-red copies to name the same site. Only the red \emph{edges} are subject to this exact
-count. In particular, repeated names give a feasible physical solution
-with fewer than \(q\) distinct open sites.
+For each pair of clients at finite distance add a blue edge at that
+distance. For every site-client pair \(f,j\) at finite distance add a
+red copy of \(oj\) at cost \(\ell(f,j)+\phi_f\). Find a minimum-cost
+spanning tree with exactly \(q\) red edges. Skip the guess if none exists.
+The exact count applies to red edges. Several red copies may name one
+site, in which case decoding opens fewer than \(q\) distinct sites.
 
 \begin{lemma}\label{lem:init}
 An optimal initial tree for each attainable red count can be found in
@@ -984,77 +1036,81 @@ polynomial bit time. For the count of the normalized optimum the initial
 cost is at most \(2C^\ast+F^\ast\).
 \end{lemma}
 \begin{proof}
-Add a common parameter \(\lambda\) to every red cost. Sweep from below all
-red-blue crossing values to above all of them. A blue edge of cost \(a\) and a red
-edge of cost \(b\) cross at \(\lambda=a-b\). Fix the order within each color.
-At a crossing, every tied group starts red-first and ends blue-first.
-Pass between these orders by adjacent swaps within the group, running
-Kruskal's algorithm at every intermediate order. Each gives a minimum
-tree at the crossing, even if several groups tie at the same parameter.
+Add a common parameter \(\lambda\) to every red cost. A blue edge of
+cost \(a\) and a red edge of cost \(b\) cross at \(\lambda=a-b\).
+Sweep from below all crossings to above them, keeping a fixed order
+within each color. At a crossing, change each tied group from red-first
+to blue-first by adjacent swaps. Run Kruskal's algorithm for every
+intermediate order, including the end orders. All these orders give
+minimum trees at the crossing, even when several groups tie at once.
 
-A swap can change the red count by at most one. The component partition
-after scanning the two edges is the same in both orders, so all later
-decisions agree. The extreme orders maximize and minimize the red count,
-respectively, since Kruskal takes a maximal forest of the first color.
-Thus no intermediate count is skipped. For a fixed count \(q\) the term
-\(\lambda q\) cancels in every cost comparison. There are at most as many
-swaps as red-blue pairs. If there is no crossing, one order suffices.
+An adjacent swap changes the red count by at most one. After the two
+edges the component partition is the same in either order, so later
+decisions agree. At the extremes Kruskal takes a maximal forest of the
+first color, maximizing and minimizing the red count, respectively.
+Thus the sweep skips no intermediate count. At a fixed count \(q\)
+the added \(\lambda q\) cancels in every comparison. Each red-blue
+pair needs at most one swap. With no crossings a single order suffices.
 
-For the correct count, double each optimal tree and start a walk at its
-site. Shortcut to clients in order of first visit, omitting the return
-to the site. A client at the starting site is visited at once. This gives
-one red edge followed by a blue path per tree. Together they form a
-spanning tree at the claimed cost, paying each retained opening once.
+For the count of the normalized optimum, double each optimal tree and
+start a walk at its site. Shortcut to clients in order of first visit,
+counting a client at the starting site immediately and omitting the
+return to the site. This gives one red edge followed by a blue path
+per tree. Their union in the auxiliary graph is a spanning tree costing
+at most \(2C^\ast+F^\ast\), with each retained opening paid once.
 \end{proof}
 
 \subsection{Search and termination}
-
-Each initial witness has a private path of load one. In addition to
-\eqref{eq:shares}, charge every live red witness its own opening cost,
-even for a repeated site. Write \(A\) for their sum. The potential is
-\(\Phi=\Phi_E+A\). The decoded cost is at most \(B+A\le\Phi\). Deleting
-a red witness releases its entire opening charge, even if some surviving
-client path still passes through that site.
+Give each initial witness a private path of load one. In addition to
+the charges in~\eqref{eq:shares}, charge each live red witness the full
+opening cost of its site, including repeated names. Let \(A\) be the
+sum of these charges. The potential is \(\Phi=\Phi_E+A\), and the
+decoded cost is at most \(B+A\le\Phi\). Deleting a red witness releases
+its entire opening charge even if a surviving path still goes through
+that site.
 
 \step{Sharing within a piece}
-Let a free site \(f\) have unit edges to clients \(x,y\), with a direct edge
-\(xy\) of cost \(1.9\). Buying \(fx\) and the shortest \(xy\) path separately
-costs \(2.9\). A single facility piece can use \(fx\) for the red witness and
-\(xfy\) for the blue one. Its two arms have loads two and one. The insertion
-charge is \(H_2+H_1=2.5\) and the physical cost is two.
+Suppose a free site \(f\) has unit edges to clients \(x,y\) and the
+direct edge \(xy\) costs \(1.9\). Buying \(fx\) and the shortest \(xy\)
+path separately costs \(2.9\). A facility piece can use \(fx\) for the
+red witness and \(xfy\) for the blue witness. The two arms then carry
+loads two and one, so insertion costs \(H_2+H_1=2.5\) in potential
+and two in physical edges.
 
-\step{A move}
-Enumerate one to \(p+1\) fresh pieces as in Section~7.1. Each client tree
-has height at most \(h\) and at most \(p\) leaves. The minimum is two for an
-ordinary piece and one for a subtree attached to a site \(f\in W\). Try all
-legal shapes, labels, positions and anchor choices. Insert all the new
-witnesses. Enumerate sets
-of old witnesses of the same size and red count, keeping a replacement
-only if the resulting graph is a tree. Each accepted move retains exactly
-\(q\) red witnesses. Evaluate the full potential change by recomputing
-the loads of surviving copies and pricing the fresh copies separately.
-Execute a largest positive decrease, or stop if none exists. Break ties
-in a fixed order. In each branch make at most \(hn_J+1\) moves and save
-the least expensive decoded solution seen, including initialization.
+\step{Choosing a move}
+Enumerate groups of one to \(p+1\) fresh pieces from Section~\ref{sec:client}.
+Try all legal shapes, labels, positions and anchor choices. Each client
+subtree has height at most \(h\) and at most \(p\) leaves, with at least
+two for an ordinary piece and at least one for a piece attached to a
+site \(f\in W\). Insert all the new witnesses. Enumerate old deletion
+sets of the same size and red count as the insertion, retaining only
+exchanges that yield a tree. Every such move preserves the count \(q\).
 
-\newpage
-\markright{Cost of the facility solution}
+For each move recompute the loads on surviving copies and charge fresh
+copies separately. Execute a move of largest positive decrease in
+\(\Phi\), breaking ties in a fixed order. Stop if none exists. Limit
+each branch to \(hn_J+1\) moves and save the cheapest decoded solution
+seen, including initialization. Compare branches by actual decoded cost.
+
+\Needspace{12\baselineskip}
 \subsection{The opening term in the comparison}
-
 \begin{proof}[Proof of Theorem F1]
-Use the branch with the correct \(q\). Apply F2 to the current tree \(X\)
-and a fresh copy of the comparison tree \(Y\) from Section~7.1. Its blocks
-are the witness sets of the comparison pieces. The copies have new
-identities even when an endpoint pair is already in \(X\). Each individual
-exchange \((D_i,I_i)\) given by F2 occurs in the search.
+Consider the branch for the count \(q\) of the normalized optimum.
+Apply F2 to the current tree \(X\) and a fresh copy of \(Y\) from
+Section~\ref{sec:client}, with the witness sets of its pieces as blocks. Each
+inserted edge has a new identity, even if its endpoints already form
+an edge of \(X\). Every individual exchange \((D_i,I_i)\) supplied
+by F2 occurs in the search.
 
-Augment each old share \(w_j\) by the opening charge of \(j\) if it is red,
-and call the resulting share \(\bar w_j\). Let \(\Psi_i\) include the
-harmonic and opening charges of the new group \(I_i\). Exchanging this
-group alone decreases the potential by at least
-\(\sum_{j\in D_i}\bar w_j-\Psi_i\). These lower bounds all use the old
-loads in \(X\). Since the \(D_i\) partition the old edges and the \(I_i\)
-partition the new ones, the largest nonnegative decrease \(g\) satisfies
+Let \(\bar w_j\) be the old share \(w_j\) plus the opening charge
+if \(j\) is red. Let \(\Psi_i\) sum the harmonic and opening charges
+of the fresh group \(I_i\). Exchanging this group alone decreases
+\(\Phi\) by at least \(\sum_{j\in D_i}\bar w_j-\Psi_i\). All these
+bounds use the same loads in \(X\). The groups partition both sides
+of the comparison, so the old shares sum to \(B+A\), and each fresh
+piece enters the sum of the \(\Psi_i\) once. There are at most \(n_J\)
+groups. Thus the largest nonnegative decrease \(g\), allowing zero,
+satisfies
 \begin{equation}\label{eq:gain}
  \begin{aligned}
  n_J g
@@ -1062,51 +1118,48 @@ partition the new ones, the largest nonnegative decrease \(g\) satisfies
  &\ge B+A-(\ln4)(1+1/h)C^\ast-F^\ast .
  \end{aligned}
 \end{equation}
-Here the number of groups is at most \(n_J\), and the second line uses
-\eqref{eq:compare}. No two exchanges have to be performed together.
+The last inequality uses~\eqref{eq:compare}. The sum uses separate moves, of
+which we need to execute only one.
 
-Suppose the current decoded cost exceeds \((\ln4+\eps)C^\ast+F^\ast\) and
-\(C^\ast>0\). Using \(B+A\) as an upper bound on the decoded cost gives
+Suppose the decoded cost exceeds \((\ln4+\eps)C^\ast+F^\ast\) and
+\(C^\ast>0\). Since \(B+A\) bounds this cost from above, we obtain
 \[
              n_J g>(\eps-\ln(4)/h)C^\ast>C^\ast/h ,
 \]
-since \(h\eps\ge8\). All decoded solutions are feasible. Thus the potential
-is at least \(C^\ast+F^\ast\) at every step and at most \(2C^\ast+F^\ast\) initially
-by Lemma~\ref{lem:init}. The same \(F^\ast\) occurs at both ends of this
-interval. This cancellation bounds the entire decrease by \(C^\ast\), even
-if \(F^\ast\) is arbitrarily large compared with \(C^\ast\). A branch
-remaining above the target could neither stop nor execute \(hn_J\) such
-moves. If \(C^\ast=0\), initialization is already optimal. Taking the least
+where \(h\eps\ge8\). Every decoded solution is feasible, so
+\(\Phi\ge C^\ast+F^\ast\) throughout the branch. Initially
+\(\Phi\le2C^\ast+F^\ast\) by Lemma~\ref{lem:init}. The same \(F^\ast\)
+cancels between these bounds. The entire decrease is therefore at most
+\(C^\ast\), however large the opening cost. A branch remaining above
+the target could neither stop nor execute \(hn_J\) such moves. For
+\(C^\ast=0\), initialization is already optimal. Taking the least
 actual cost over all branches proves the guarantee.
 
 \step{Bit complexity}
-There are at most \(n_J\) guesses. For a move we insert at most
-\(p(p+1)\) edges, and remove the same number. The trees being inserted
-have \(O(p^2)\) nodes in total. Their enumeration and that of all deletion
-sets take at most
+There are at most \(n_J\) guesses. A move inserts at most \(p(p+1)\)
+witnesses and deletes as many. The fresh trees have \(O(p^2)\) nodes
+in all. Enumerating them and the deletion sets uses at most
 \[
       (p+1)^{O(p^2)} (|V|+n_J+1)^{O(p^2)}\poly(L)
 \]
-bit operations per step. At most \(n_J\) pieces keep a live witness. Path
-loads only decrease after insertion, so they are at most \(h+1\).
-Scaling by the product of all input denominators and using \((h+1)!\)
-for harmonic charges allows exact recomputation at each step. There are \(O(n_J^2+n_J|W|)\) auxiliary edges in Section~\ref{sec:init}.
-The number of crossings is at most the square of this quantity. Crossing
-values use differences of scaled costs, and one can use one unit below
-or above the extreme values for the two end orders.
-The resulting bit lengths and the total number of operations are polynomial
-in \(L\) for every fixed \(\eps\).
+bit operations per step. At most \(n_J\) pieces retain live witnesses.
+Loads only decrease after insertion, so they are at most \(h+1\).
+Scaling by the product of the input denominators and using \((h+1)!\)
+for harmonic charges permits exact recomputation at every step.
+
+The auxiliary graph of Section~\ref{sec:init} has
+\(O(n_J^2+n_J|W|)\) edges. The number of crossings is at most the square
+of the edge count. Crossing values are differences of scaled costs.
+For the extreme orders use one unit below and above the extreme
+crossings. All bit lengths and the total operation count are polynomial
+in \(L\) for each fixed \(\eps\).
 \end{proof}
 
-\newpage
-\markright{Sources and references}
 \section*{Sources and scope of verification}
 \addcontentsline{toc}{section}{Sources and scope of verification}
-
-This manuscript combines two research notes. The following identifiers
-refer to their statements. The proofs here are self-contained apart from
-standard facts about graphs, determinants, prime numbers and linear
-programming.
+This manuscript combines the two research notes below. The proofs use
+only standard facts about graphs, determinants, prime numbers and linear
+programming in addition to the arguments given here.
 
 \begin{center}
 \small
@@ -1114,27 +1167,40 @@ programming.
 \toprule
 Statement & Mathematical source & Argument in this paper\\
 \midrule
-K1 & Component-count note~\cite{knote} & Sections 2--5\\
-K2 & Component-count note~\cite{knote} & Section 5.2, using K1\\
-F1 & Facility note~\cite{fnote} & Sections 2, 6 and 7\\
-F2 & Facility note~\cite{fnote} & Section 6\\
+K1 & Component-count note~\cite{knote} & Sections~\ref{sec:pieces}--\ref{sec:dual}\\
+K2 & Component-count note~\cite{knote} & Section~\ref{sec:closing}, using K1\\
+F1 & Facility note~\cite{fnote} & Sections~\ref{sec:pieces}, \ref{sec:balanced} and~\ref{sec:fac}\\
+F2 & Facility note~\cite{fnote} & Section~\ref{sec:balanced}\\
 \bottomrule
 \end{tabular*}
 \end{center}
 
-F1 uses the bounded-height decomposition and harmonic estimate from the
-component-count note. It does not need that note's LP or its search over
-color tables. The elementary tests distributed with the notes cover small
-instances of the refund identity and the existence of one two-way exchange.
-The general claims rest on the arguments above.
+\noindent F1 uses the bounded-height decomposition and harmonic estimate from
+the component-count note. Its proof requires neither the partition LP
+nor the color tables. The elementary tests accompanying the notes cover
+small instances of the refund identity and of the existence of a two-way
+exchange. The general claims rest on the proofs above.
 
+\Needspace{12\baselineskip}
 \step{Disclosure}
 This is an AI research candidate. OpenAI models working through Codex
-developed the arguments, wrote the manuscript and performed informal
-checks. Model checks can share blind spots. No human proof review is
-claimed. The manuscript has not been peer reviewed or formally verified.
-LamKappa serves solely as release maintainer. No human mathematical
-authorship, institutional endorsement or priority is claimed.
+developed the arguments, wrote and revised the manuscript and performed
+informal checks. Model checks can share blind spots. No human proof
+review is claimed. The manuscript has not been peer reviewed or formally
+verified. LamKappa serves solely as release maintainer. No human
+mathematical authorship, institutional endorsement or priority is claimed.
+
+\step{Versions and formal evidence}
+\href{https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper}{Manuscript Version 1}
+first appeared on 13 December 2026. The separate
+\archive{formal/README.md}{Lean guide} and
+\archive{verification.md}{verification record} from web edition v2
+describe the AI formalization and checks for K1, K2, F1 and F2.
+Some proofs and search procedures differ from those here. The record
+covers the principal statements, including K2 for nonnegative real
+costs. It does not certify every intermediate argument or figure.
+Manuscript Version 2 revises the exposition. No Lean checks were rerun
+for this revision.
 
 \step{Reuse}
 The original text, figures and \LaTeX{} source are offered under
@@ -1148,7 +1214,6 @@ applicable rights are held. The companion scripts have separate licenses.
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{10}
 \raggedright
-\setlength{\itemsep}{4pt}
 \setlength{\parskip}{0pt}
 
 \bibitem{bd} A.~Borchers and D.-Z.~Du.

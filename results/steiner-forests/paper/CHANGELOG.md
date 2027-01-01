@@ -1,3 +1,7 @@
+## v5 · exposition · 1 January 2027
+
+Manuscript version 2. The revision distinguishes the common exchange argument from the two budget constraints and explains which parts of the proof transfer to facility costs. The mathematical results and proofs are unchanged. [Paper](paper.pdf) · [Previous text](https://github.com/LamKappa/research-results/blob/f84980d3aa6c6d157dbdd9f7e386a27a6d5000fd/results/steiner-forests/paper/paper.pdf) · [Verification](verification.md)
+
 ## v4 · route · 2026-12-16
 
 The [AI research path](research/route.md) traces the shared exchange technique and the separate component and facility budget arguments. The v1 paper, v2 Lean project and both standalone notes are unchanged.

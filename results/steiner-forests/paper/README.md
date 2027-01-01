@@ -1,12 +1,14 @@
 # Witness Exchanges for Steiner Forests with Component or Facility Budgets
 
-**steiner-forests/paper · v4 · AI research candidate**
+**AI research candidate · steiner-forests/paper/v5 · Manuscript version 2 · 1 January 2027**
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean guide](formal/README.md) · [Main statements](formal/Steiner.lean) · [Verification](verification.md) · [Research path](research/route.md) · [Live status](https://github.com/LamKappa/research-results/blob/main/results/steiner-forests/README.md) · [History](CHANGELOG.md)
 
+This revision changes the exposition only. The [previous text](https://github.com/LamKappa/research-results/blob/f84980d3aa6c6d157dbdd9f7e386a27a6d5000fd/results/steiner-forests/paper/paper.pdf) and the [verification record](verification.md) distinguish the manuscript and evidence versions.
+
 This paper studies minimum q-Steiner forest (k-Sum-of-Steiner) and k-median Steiner forest. In both problems an algorithm buys edges of a finite undirected graph. Paths may share a purchased edge at no further cost. The budget is part of the input and there are no prescribed demand pairs.
 
-**Asset edition v4.** This edition adds a diagram tracing the exchange rules and the verification of bit complexity. Web edition v3 corrected the display of the K1 time bound. The [v1 manuscript](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper) is unchanged, including the version and disclosure it carried on publication. The [v2 release](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/README.md) added Lean proofs supporting all four principal statements. The proofs of K1 and F1 count transitions on four tapes from the input bits through the complete output. Some proofs and search procedures differ from the paper. The [guide](formal/README.md) explains the differences and the [verification record](verification.md) gives the scope of the checks.
+**Asset edition v4.** That edition added a diagram tracing the exchange rules and the verification of bit complexity. Web edition v3 corrected the display of the K1 time bound. The [v1 manuscript](https://github.com/LamKappa/research-results/tree/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper) is unchanged, including the version and disclosure it carried on publication. The [v2 release](https://github.com/LamKappa/research-results/blob/bcbbf0ba87a9de36fa03da0c368ec012781b7157/results/steiner-forests/paper/README.md) added Lean proofs supporting all four principal statements. The proofs of K1 and F1 count transitions on four tapes from the input bits through the complete output. Some proofs and search procedures differ from the paper. The [guide](formal/README.md) explains the differences and the [verification record](verification.md) gives the scope of the checks.
 
 ## Results
 
@@ -45,7 +47,7 @@ lake --wfail build Steiner
 
 The proof establishes existence of the finite transition tables. It does not distribute those tables or report a practical solver benchmark. The algorithms can enumerate very large lists even for small graphs.
 
-For the paper, use pdfLaTeX with TeX Live 2026, New PX, PGF/TikZ, microtype and the packages in the preamble. From the directory containing `paper.tex` run
+The [TeX source](paper.tex) is self-contained. Use pdfLaTeX with Latin Modern and the packages listed in the preamble. Compile in a clean directory until the references are stable. The commands below use a separate output directory.
 
 ```sh
 mkdir -p build
@@ -54,9 +56,9 @@ for pass in 1 2 3; do
 done
 ```
 
-The result is a 15-page A4 paper in `build/paper.pdf`. The source contains all three vector figures and the bibliography.
+The result is a 17-page A4 paper in `build/paper.pdf`. The source includes the figures and bibliography.
 
-Cite [*Witness Exchanges for Steiner Forests with Component or Facility Budgets* (2026), `steiner-forests/paper/v2`](https://github.com/LamKappa/research-results/tree/steiner-forests/paper/v2/results/steiner-forests/paper) and the claim identifier. The manuscript is v1. The formal evidence is v2.
+*Witness Exchanges for Steiner Forests with Component or Facility Budgets*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub steiner-forests/paper/v5](https://github.com/LamKappa/research-results/tree/steiner-forests/paper/v5/results/steiner-forests/paper). Include the relevant claim identifier. The Lean proofs first appeared with the v2 release.
 
 OpenAI models working through Codex developed the arguments, manuscript, formalization and checks. LamKappa maintains the release and claims no authorship. No human proof review, peer review, priority or institutional endorsement is claimed.
 
