@@ -4,7 +4,7 @@
 
 [Paper (PDF)](known-locations/paper.pdf) · [LaTeX](known-locations/paper.tex) · [Model](known-locations/model.md) · [Lean theorem](known-locations/formal/Candidate/SealD.lean#L9) · [Reproduction and checks](known-locations/verification.md) · [Contributions](known-locations/AI.md) · [History](known-locations/CHANGELOG.md)
 
-**[A Randomized 2.13-Competitive Algorithm for Closed Online TSP with Known Locations](known-locations-expected/README.md)** · v1 · AI research candidate · Lean formalization is incomplete.
+**[A Randomized 2.13-Competitive Algorithm for Closed Online TSP with Known Locations](known-locations-expected/README.md)** · v2 · Paper v2 · AI research candidate · Lean formalization is incomplete.
 
 [Paper (PDF)](known-locations-expected/paper.pdf) · [LaTeX](known-locations-expected/paper.tex) · [Proof and checks](known-locations-expected/verification.md) · [Certificates](known-locations-expected/certificate-guide.md) · [Model](known-locations-expected/model.md) · [Contributions](known-locations-expected/AI.md) · [History](known-locations-expected/CHANGELOG.md)
 

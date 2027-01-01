@@ -1,3 +1,7 @@
+## v2 · exposition · 1 January 2027
+
+Manuscript version 2. The revision separates the online execution, the cost argument and the price certificates. It retains the fixed-input expectation and the per-tape feasibility and bit cost. The mathematical results and proofs are unchanged. [Paper](paper.pdf) · [Previous text](https://github.com/LamKappa/research-results/blob/5559b5e0579c4241b79a1c33ef2e89c72b1b88fb/results/online-rtsp/known-locations-expected/paper.pdf) · [Verification](verification.md)
+
 ## v1 · initial · 23 December 2026
 
 Lean formalization is incomplete. This release provides the written proof and reproducible numerical certificates.
