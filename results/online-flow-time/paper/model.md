@@ -1,6 +1,6 @@
 # Model and information
 
-[Result statements](README.md) · [Manuscript definitions](paper.pdf#page=2) · [Formal definitions](formal/OFT/Information.lean) · [Cost conventions](formal/OFT/Attempts.lean)
+[Result statements](README.md) · [Manuscript definitions](paper.pdf#page=3) · [Formal definitions](formal/OFT/Information.lean) · [Cost conventions](formal/OFT/Attempts.lean)
 
 ## Job-specific lists
 

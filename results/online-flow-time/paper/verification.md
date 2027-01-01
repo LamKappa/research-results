@@ -1,8 +1,27 @@
-# Verification for web edition online-flow-time/paper/v2
+# Verification of Online Flow Time with Finite Lists of Processing Times
+
+**AI research candidate · online-flow-time/paper/v3 · 1 January 2027**
+
+The statements retain their separate information and timing assumptions. No human proof review is claimed.
+
+[Paper, version 2 (18 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `b0099deaf094932cd65c95e0bea237c52000ea11bf52a9ffe510fd2863ee3598` |
+| `paper.pdf` | `5060601df953164c8aadfc0d15f386a95efa7c4754656fbcea9336190a8066b4` |
+
+The [statement table](paper.pdf#page=2) retains T1–T6 and L1–L4. The current theorems are [1.1](paper.tex#L161), [3.1](paper.tex#L470), [4.1](paper.tex#L753), [5.1](paper.tex#L919), [5.2](paper.tex#L956) and [5.3](paper.tex#L1019). The four lemmas are now [3.2](paper.tex#L517), [3.3](paper.tex#L564), [3.4](paper.tex#L620) and [A.1](paper.tex#L1064). The [model](paper.pdf#page=3) continues on [page 4](paper.pdf#page=4). The entry points for the proof projects are unchanged.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
 
 **AI research candidate · Web edition `online-flow-time/paper/v2` · Paper and Lean proofs `online-flow-time/paper/v1` · 23 December 2026**
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Formal statement map](formal/README.md) · [Source-side checks](formal/checks.json) · [Non-author replay](formal/reader-check.json)
+[Paper](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/paper.pdf) · [TeX](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/paper.tex) · [Formal statement map](formal/README.md) · [Source-side checks](formal/checks.json) · [Non-author replay](formal/reader-check.json)
 
 This release concerns single-machine online total flow time under finite lists of processing times and under gradual revelation. The benchmark knows the true sizes, and randomized cost is evaluated on each fixed input. The checked Lean statements support the conclusions of the six theorems and four lemmas, with the proof variants below. The mathematical interpretation of the statements is a separate judgment by the originating AI and non-author AI readers. No human proof review is claimed.
 
@@ -36,12 +55,12 @@ The sole TeX change for distribution was the reuse paragraph on page 16. All mat
 
 | Paper | Formal scope and differences |
 |---|---|
-| [T1, pp. 1–3](paper.pdf#page=1) | [OFT.T1](formal/OFT/Main.lean#L45) includes ordinary and announced common lists. The [single witness](formal/OFT/Comparisons.lean#L44) precedes both parameters. [Integer witnesses](formal/OFT/Witness.lean#L105) depend on the proposed smaller factor for arbitrary real caps. The nondegenerate real witness uses all entries and the full span. The [singleton endpoint](formal/OFT/Rising.lean#L67) has exact ratio one. |
-| [T2 and L1–L3, pp. 5–8](paper.pdf#page=5) | [OFT.T2](formal/OFT/Sequential.lean#L27) covers every observation time. [Explicit traces](formal/OFT/Recorded.lean#L52) retain the waiting set at a push, the last high segment and both cut exceptions. The cost proof maintains a service difference directly. It uses tags only for analysis. The [ESA slot result](formal/OFT/Visible.lean#L83) supplies no estimate or list and never gives the rule the operation cap. |
-| [T3, pp. 9–11](paper.pdf#page=9) | [OFT.T3](formal/OFT/Families.lean#L62) permits an infinite family supremum. The proof rounds the start of the later arrivals upward in both time models and pays at most one unit of work for rounding. It chooses finite parameters for each strictly smaller factor. The [disjoint class](formal/OFT/Families.lean#L75) uses real time. An integer conversion may rescale the base list separately for each witness. |
-| [T4, p. 11](paper.pdf#page=11) | The [estimate](formal/OFT/T4.lean#L39) can fall inside an operation, on its boundary or at completion. Its shared value can vary across instances. The [no-estimate case](formal/OFT/StepLower.lean#L73) is a different policy class. Completion reports imply consistent operation disclosures on compatible prefixes. |
-| [T5, p. 12](paper.pdf#page=12) | [Equation (14)](formal/OFT/Waiting.lean#L109) follows by integration on the actual service intervals. The [virtual comparison](formal/OFT/Virtual.lean#L103) uses residual-sum dominance and keeps original releases. [Exact shared pairs](formal/OFT/T5.lean#L97) and [disjoint scalings](formal/OFT/T5.lean#L82) have distinct quantifiers. |
-| [T6 and L4, pp. 12–15](paper.pdf#page=12) | [The real-parameter lemma](formal/OFT/LemmaFour.lean#L113) includes the old-job offline promises. The concrete construction also exhibits its own disjoint offline windows. [OFT.T6](formal/OFT/KnownCount.lean#L65) permits the count and span bound in advance. The bad instance depends on the fixed deterministic policy. It gives neither a randomized lower bound of three nor an exact deterministic ratio. |
+| [T1, pp. 1–3](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/paper.pdf#page=1) | [OFT.T1](formal/OFT/Main.lean#L45) includes ordinary and announced common lists. The [single witness](formal/OFT/Comparisons.lean#L44) precedes both parameters. [Integer witnesses](formal/OFT/Witness.lean#L105) depend on the proposed smaller factor for arbitrary real caps. The nondegenerate real witness uses all entries and the full span. The [singleton endpoint](formal/OFT/Rising.lean#L67) has exact ratio one. |
+| [T2 and L1–L3, pp. 5–8](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/paper.pdf#page=5) | [OFT.T2](formal/OFT/Sequential.lean#L27) covers every observation time. [Explicit traces](formal/OFT/Recorded.lean#L52) retain the waiting set at a push, the last high segment and both cut exceptions. The cost proof maintains a service difference directly. It uses tags only for analysis. The [ESA slot result](formal/OFT/Visible.lean#L83) supplies no estimate or list and never gives the rule the operation cap. |
+| [T3, pp. 9–11](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/paper.pdf#page=9) | [OFT.T3](formal/OFT/Families.lean#L62) permits an infinite family supremum. The proof rounds the start of the later arrivals upward in both time models and pays at most one unit of work for rounding. It chooses finite parameters for each strictly smaller factor. The [disjoint class](formal/OFT/Families.lean#L75) uses real time. An integer conversion may rescale the base list separately for each witness. |
+| [T4, p. 11](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/paper.pdf#page=11) | The [estimate](formal/OFT/T4.lean#L39) can fall inside an operation, on its boundary or at completion. Its shared value can vary across instances. The [no-estimate case](formal/OFT/StepLower.lean#L73) is a different policy class. Completion reports imply consistent operation disclosures on compatible prefixes. |
+| [T5, p. 12](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/paper.pdf#page=12) | [Equation (14)](formal/OFT/Waiting.lean#L109) follows by integration on the actual service intervals. The [virtual comparison](formal/OFT/Virtual.lean#L103) uses residual-sum dominance and keeps original releases. [Exact shared pairs](formal/OFT/T5.lean#L97) and [disjoint scalings](formal/OFT/T5.lean#L82) have distinct quantifiers. |
+| [T6 and L4, pp. 12–15](https://github.com/LamKappa/research-results/blob/2c9f4ebb4fc14caafcefdf2778d861cd5fbc4fa9/results/online-flow-time/paper/paper.pdf#page=12) | [The real-parameter lemma](formal/OFT/LemmaFour.lean#L113) includes the old-job offline promises. The concrete construction also exhibits its own disjoint offline windows. [OFT.T6](formal/OFT/KnownCount.lean#L65) permits the count and span bound in advance. The bad instance depends on the fixed deterministic policy. It gives neither a randomized lower bound of three nor an exact deterministic ratio. |
 
 For completed runs, the ordinary queue integral and the slotted queue sum equal the real flow cost. A missing hit uses zero in the completion field and infinity in the [extended cost](formal/OFT/Attempts.lean#L49). The finite queue identities are not applied to that encoding. In the randomized lower bound, a finite guarantee implies integrability on each fixed input. The argument synchronizes only finitely many inputs on the tape space before extracting one bad input. The empty carrier, included for convenience in Lean, contributes zero to the worst-case ratio.
 
