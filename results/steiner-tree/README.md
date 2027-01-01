@@ -16,19 +16,19 @@ Li et al. prove 1.288 in [Theorem 1.1](https://arxiv.org/pdf/2612.27841v1#page=2
 
 ## Against the hypergraphic partition LP
 
-**[A 1.385-Approximation for Steiner Tree](approximation/README.md)** · Paper v2 · web v5 · AI research candidate
+**[A 1.385-Approximation for Steiner Tree](approximation/README.md)** · v6 · Paper v3 · AI research candidate
 
 The earlier algorithm returns an original-edge tree of cost at most **1.38499114** times the hypergraphic partition LP minimum in deterministic polynomial bit time. [Diagram](#path-approximation)
 
 The algorithm detects infeasibility and returns a zero-cost tree when the optimum is zero. The polynomial has very large fixed parameters. The proof compares the same output to two equivalent partition formulations. It gives no guarantee of this strength for the bidirected cut relaxation.
 
-Page 24 compares this proof with the one by [Ilya Hajiaghayi and Mohammad Hajiaghayi](https://arxiv.org/abs/2612.21415v1). Both proofs improve on ln 4 by allowing a surviving link to change an endpoint. They differ in how they account for these moves and combine local savings.
+Page 26 compares this proof with the one by [Ilya Hajiaghayi and Mohammad Hajiaghayi](https://arxiv.org/abs/2612.21415v1). Both proofs improve on ln 4 by allowing a surviving link to change an endpoint. They differ in how they account for these moves and combine local savings.
 
 ### Verification of the partition LP guarantee
 
 [AI research path](approximation/research/route.md)
 
-- [Theorem 1 and Proposition 2](approximation/paper.pdf) ([Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1)) state the algorithmic and LP guarantees. Figure 3 on page 13 illustrates why two different reconnections are needed.
+- [Theorem 1.1 and Proposition 3.1](approximation/paper.pdf) ([Earlier text · Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1)) state the algorithmic and LP guarantees. Figure 3 on page 15 illustrates why two different reconnections are needed.
 - [The certificate checker](approximation/check_certificate.py) checks the finite inequality in Section 7.4. [The Lean entry point](approximation/formal/ST/Addendum/Readback.lean#L48) connects the original graph, the output tree and the running time.
 - [Verification](approximation/verification.md) maps claims to proofs and records the limits of the checks. [Changes](approximation/CHANGELOG.md) · [Editable source](approximation/paper.tex)
 

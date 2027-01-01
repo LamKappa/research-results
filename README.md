@@ -69,7 +69,7 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 
 **One tree.** The Steiner problem in graphs asks for a tree connecting all terminals, with other vertices allowed. For undirected graphs with nonnegative rational costs, the deterministic algorithm achieves a ratio strictly below **1.385** at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
-[Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#path-approximation)
+[Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Earlier text · Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#path-approximation)
 
 ## [A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations](results/offline-rtsp/three-windows/README.md)
 

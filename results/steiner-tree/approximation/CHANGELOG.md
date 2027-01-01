@@ -1,3 +1,7 @@
+## v6 · exposition · 1 January 2027
+
+Manuscript version 3. The revised text separates the partition LP comparison from the exchange analysis and traces the computation of the final coefficient. The mathematical results and proofs are unchanged. [Paper](paper.pdf) · [Previous text](https://github.com/LamKappa/research-results/blob/dd4a88a081edc876e56415346d689b4650221f88/results/steiner-tree/approximation/paper.pdf) · [Verification](verification.md)
+
 ## v5 · route · 2026-12-16
 
 The [AI research path](research/route.md) replaces the v4 web supplement. It records the transfer from k-Sum-of-Steiner and a pricing error repaired before v1. The v2 paper, Lean proofs and certificate are unchanged.

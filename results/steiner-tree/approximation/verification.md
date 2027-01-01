@@ -1,4 +1,23 @@
-# Verification of steiner-tree/approximation v5
+# Verification of A 1.385-Approximation for Steiner Tree
+
+**AI research candidate · steiner-tree/approximation/v6 · 1 January 2027**
+
+The 1.385 guarantee concerns the hypergraphic partition LP. No human proof review is claimed.
+
+[Paper, version 3 (27 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/dd4a88a081edc876e56415346d689b4650221f88/results/steiner-tree/approximation/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `635d755d0274de1dd1abe68552b6012cde62355f25fa2811cedeacbe75c43b93` |
+| `paper.pdf` | `1ccdd2fb8ee855f3bfcd01fe25abb318bb8bba5be15e75081526f78044b2ee5f` |
+
+[Theorem 1.1](paper.tex#L155) on page 3 and [Proposition 3.1](paper.tex#L313) on page 5 correspond to the earlier Theorem 1 and Proposition 2. Equations (23), (24) and (27) are now (7.6), (8.1) and (8.4). The comparison with concurrent work is on [page 26](paper.pdf#page=26).
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/dd4a88a081edc876e56415346d689b4650221f88/results/steiner-tree/approximation/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
 
 **Web version 5.** The paper is unchanged from GitHub v2 and [Hexagon 2612.02662v1](https://hexagonmath.org/2612.02662v1). This update documents the research path.
 
@@ -30,8 +49,8 @@ The comparison, references, dates and numerical conversions were checked by the 
 
 | Object | SHA-256 |
 | --- | --- |
-| [Manuscript, 25 pages](paper.pdf) | `dc61a6b64505b497eb093b0f22b8f1723376b95fc4d76b4ffb8903c081a205db` |
-| [Source](paper.tex) | `c975b04fef6fdad545a44ecb4bfdce9e90f3370ccc264eb1fdc68cf36ee7fc98` |
+| [Manuscript, 25 pages](https://github.com/LamKappa/research-results/blob/dd4a88a081edc876e56415346d689b4650221f88/results/steiner-tree/approximation/paper.pdf) | `dc61a6b64505b497eb093b0f22b8f1723376b95fc4d76b4ffb8903c081a205db` |
+| [Source](https://github.com/LamKappa/research-results/blob/dd4a88a081edc876e56415346d689b4650221f88/results/steiner-tree/approximation/paper.tex) | `c975b04fef6fdad545a44ecb4bfdce9e90f3370ccc264eb1fdc68cf36ee7fc98` |
 | [Finite checker](check_certificate.py) | `bda0cb57ea191a897ecabf9da51afae49f1a153cf3df55c05688611707e97377` |
 | [Lean project](formal), including its lock | `4245013285ba63aa824ffd564abcdc99bc60fe1f5aee9cf73ad79e226e1e8429` |
 | Sorted checksums relative to `formal/` | `4c7cdcd82d74e99104b130052f42ae2f013008ceaaba6ef48edfd335c69237da` |
