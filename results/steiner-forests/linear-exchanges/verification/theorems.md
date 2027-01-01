@@ -6,7 +6,7 @@ The results are existence and comparison statements. No algorithmic running time
 
 ## thm-physical
 
-**Theorem A. Physical exchanges.** [TeX line 140](../paper.tex#L140) · [PDF page 1](../paper.pdf#page=1)
+**Theorem A. Physical exchanges.** [TeX line 137](../paper.tex#L137) · [PDF page 3](../paper.pdf#page=3)
 
 All real positive tolerances, one fixed density before the size quantifier, arbitrary supports and all added terminal demands. A sequence may delete any number of old edges. Each spoke is counted once per support.
 
@@ -33,7 +33,7 @@ All real positive tolerances, one fixed density before the size quantifier, arbi
 
 ## thm-metric
 
-**Theorem B. Metric links and path unions.** [TeX line 486](../paper.tex#L486) · [PDF page 6](../paper.pdf#page=6)
+**Theorem B. Metric links and path unions.** [TeX line 558](../paper.tex#L558) · [PDF page 8](../paper.pdf#page=8)
 
 Both strict thresholds are the two projections in the short-link lemmas. The abstract test is on the augmented graph. Arbitrarily overlapping physical paths are allowed in a single move. A finite sequence uses additive link costs.
 
@@ -52,7 +52,7 @@ Both strict thresholds are the two projections in the short-link lemmas. The abs
 
 ## thm-trial
 
-**Theorem C. Uniform prizes.** [TeX line 551](../paper.tex#L551) · [PDF page 7](../paper.pdf#page=7)
+**Theorem C. Uniform prizes.** [TeX line 636](../paper.tex#L636) · [PDF page 9](../paper.pdf#page=9)
 
 The terminal component count includes singletons. Stability allows any physical mask and temporary links. The claim concerns the displayed trial function and does not assume or certify an initialization.
 
@@ -71,7 +71,7 @@ The terminal component count includes singletons. Stability allows any physical 
 
 ## thm-degree
 
-**Theorem D. Maximum degree three.** [TeX line 607](../paper.tex#L607) · [PDF page 7](../paper.pdf#page=7)
+**Theorem D. Maximum degree three.** [TeX line 706](../paper.tex#L706) · [PDF page 10](../paper.pdf#page=10)
 
 Separate graph with scaled physical costs. Each ordered demand has its reverse and a unique partner at a used endpoint. The size bound and cost comparison hold for arbitrarily large orders. The physical, metric and arbitrary realization statements concern one exchange.
 
@@ -94,7 +94,7 @@ Separate graph with scaled physical costs. Each ordered demand has its reverse a
 
 ## lem-expansion
 
-**Lemma 1. Few repeated arms.** [TeX line 211](../paper.tex#L211) · [PDF page 2](../paper.pdf#page=2)
+**Lemma 1. Few repeated arms.** [TeX line 224](../paper.tex#L224) · [PDF page 4](../paper.pdf#page=4)
 
 The finite draw space is a product of permutation groups. The integer union bound excludes every bad set at every size up to the cutoff.
 
@@ -109,7 +109,7 @@ The finite draw space is a product of permutation groups. The integer union boun
 
 ## lem-prices
 
-**Lemma 2. Ratios and minimality.** [TeX line 298](../paper.tex#L298) · [PDF page 3](../paper.pdf#page=3)
+**Lemma 2. Ratios and minimality.** [TeX line 323](../paper.tex#L323) · [PDF page 5](../paper.pdf#page=5)
 
 All spokes and a single column connect every terminal.
 
@@ -124,7 +124,7 @@ All spokes and a single column connect every terminal.
 
 ## lem-repeat
 
-**Lemma 3. Repeated visits.** [TeX line 353](../paper.tex#L353) · [PDF page 4](../paper.pdf#page=4)
+**Lemma 3. Repeated visits.** [TeX line 390](../paper.tex#L390) · [PDF page 6](../paper.pdf#page=6)
 
 Restricting stars to a subset of spokes and then to nonroot terminal pieces cannot increase the excess.
 
@@ -134,7 +134,7 @@ Restricting stars to a subset of spokes and then to nonroot terminal pieces cann
 
 ## lem-arm
 
-**Lemma 4. The cost of a cut arm.** [TeX line 380](../paper.tex#L380) · [PDF page 4](../paper.pdf#page=4)
+**Lemma 4. The cost of a cut arm.** [TeX line 419](../paper.tex#L419) · [PDF page 6](../paper.pdf#page=6)
 
 Nonroot marks give the terminal pieces. The exceptional surcharge has its own indicator.
 
@@ -149,7 +149,7 @@ Nonroot marks give the terminal pieces. The exceptional surcharge has its own in
 
 ## lem-refund
 
-**Lemma 5. Joint refund.** [TeX line 405](../paper.tex#L405) · [PDF page 5](../paper.pdf#page=5)
+**Lemma 5. Joint refund.** [TeX line 448](../paper.tex#L448) · [PDF page 7](../paper.pdf#page=7)
 
 Counts a lost root component, including when demands are ignored.
 
@@ -162,7 +162,7 @@ Counts a lost root component, including when demands are ignored.
 
 ## lem-components
 
-**Lemma 6. Rejoining pieces.** [TeX line 423](../paper.tex#L423) · [PDF page 5](../paper.pdf#page=5)
+**Lemma 6. Rejoining pieces.** [TeX line 475](../paper.tex#L475) · [PDF page 7](../paper.pdf#page=7)
 
 A coloring obtained by merging references supplies the existential count. A coarser coloring suffices. The paper also describes the count using final components themselves.
 
@@ -173,7 +173,7 @@ A coloring obtained by merging references supplies the existential count. A coar
 
 ## lem-chains
 
-**Lemma 7. Forcing chain edges.** [TeX line 671](../paper.tex#L671) · [PDF page 8](../paper.pdf#page=8)
+**Lemma 7. Forcing chain edges.** [TeX line 774](../paper.tex#L774) · [PDF page 11](../paper.pdf#page=11)
 
 Without spoke connectors the additional pairs force every old chain edge. Connectivity is on the support, with unused new-center vertices excluded.
 

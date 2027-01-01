@@ -30,7 +30,7 @@ The [scope note](integer-optimum/proof.md#scope-of-the-physical-comparison) clar
 
 ## How large must an improving exchange be?
 
-**[A Linear Lower Bound on Improving Exchanges in Steiner Forest](linear-exchanges/README.md)** · v1 · AI research candidate
+**[A Linear Lower Bound on Improving Exchanges in Steiner Forest](linear-exchanges/README.md)** · v2 · Paper v2 · AI research candidate
 
 Start at a specified inclusion-minimal tree. On some instances its cost is almost twice optimum. Even if a move can buy part of each chosen star of an optimal forest, discard arbitrary old edges and regroup the demands, any improvement has to touch linearly many stars. The constant depends on the desired proximity to two.
 

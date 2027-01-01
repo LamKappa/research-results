@@ -1,8 +1,10 @@
 # A Linear Lower Bound on Improving Exchanges in Steiner Forest
 
-**steiner-forests/linear-exchanges · v1 · AI research candidate**
+**AI research candidate · steiner-forests/linear-exchanges/v2 · Manuscript version 2 · 1 January 2027**
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean statement](formal/RP/Exchange/Subcubic.lean#L72) · [Build](formal/README.md) · [Verification](verification.md) · [Research path](research/route.md)
+
+This revision changes the exposition only. The [previous text](https://github.com/LamKappa/research-results/blob/86397b7315648b865cae4fc8b30c47a3849e8e0d/results/steiner-forests/linear-exchanges/paper.pdf) and the [verification record](verification.md) distinguish the manuscript and evidence versions.
 
 In prescribed-pair **Steiner Forest**, a support must join every required pair. Each edge is paid for once. This is the minimum-cost requirement join of [Agrawal, Klein and Ravi](https://doi.org/10.1137/S0097539792236237) with one unit of connectivity for each requested pair. Our examples have positive integer costs and no bound on the number of demands.
 
@@ -25,7 +27,7 @@ These are limits on conclusions drawn from local optimality at a specified start
 
 ## Reproduction and citation
 
-Run the following command three times in a clean copy of the paper directory. Use pdfLaTeX and a full TeX Live installation with newpx, microtype, fancyhdr, enumitem, titlesec, caption, hyperref and TikZ. The nine-page paper draws its two figures directly in TeX.
+The [TeX source](paper.tex) is self-contained. Use pdfLaTeX with Latin Modern and the packages listed in the preamble. Compile in a clean directory until the references are stable. The resulting paper has 12 pages.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
@@ -35,4 +37,4 @@ Use the [reproduction commands](verification.md#reproduction) for the formal pro
 
 Chang Xu maintains this release through the LamKappa account. See the [license terms](LICENSE.md) for CC BY 4.0 and Apache 2.0 coverage.
 
-Cite *A Linear Lower Bound on Improving Exchanges in Steiner Forest*, AI-generated research manuscript, version 1, 21 December 2026, identifier `steiner-forests/linear-exchanges/v1`. For corrections, identify the version and the theorem, formula or declaration in the repository issue tracker.
+*A Linear Lower Bound on Improving Exchanges in Steiner Forest*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub steiner-forests/linear-exchanges/v2](https://github.com/LamKappa/research-results/tree/steiner-forests/linear-exchanges/v2/results/steiner-forests/linear-exchanges). For corrections, identify the version and the theorem, formula or declaration in the repository issue tracker.

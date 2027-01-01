@@ -2,8 +2,8 @@
   "claims": [
     {
       "label": "thm:physical",
-      "line": 140,
-      "page": 1,
+      "line": 137,
+      "page": 3,
       "roots": [
         "Exchange.complete",
         "Exchange.physical_theorem",
@@ -32,8 +32,8 @@
     },
     {
       "label": "thm:metric",
-      "line": 486,
-      "page": 6,
+      "line": 558,
+      "page": 8,
       "roots": [
         "Exchange.complete",
         "Exchange.metric_theorem",
@@ -54,8 +54,8 @@
     },
     {
       "label": "thm:trial",
-      "line": 551,
-      "page": 7,
+      "line": 636,
+      "page": 9,
       "roots": [
         "Exchange.complete",
         "Exchange.Family.trial_result",
@@ -76,8 +76,8 @@
     },
     {
       "label": "thm:degree",
-      "line": 607,
-      "page": 7,
+      "line": 706,
+      "page": 10,
       "roots": [
         "Exchange.complete",
         "Exchange.Resolved.subcubic",
@@ -102,8 +102,8 @@
     },
     {
       "label": "lem:expansion",
-      "line": 211,
-      "page": 2,
+      "line": 224,
+      "page": 4,
       "roots": [
         "Exchange.expansion",
         "Exchange.count_into",
@@ -120,8 +120,8 @@
     },
     {
       "label": "lem:prices",
-      "line": 298,
-      "page": 3,
+      "line": 323,
+      "page": 5,
       "roots": [
         "Exchange.Diagram.minimal",
         "Exchange.Diagram.stars_opt",
@@ -138,8 +138,8 @@
     },
     {
       "label": "lem:repeat",
-      "line": 353,
-      "page": 4,
+      "line": 390,
+      "page": 6,
       "roots": [
         "Exchange.Diagram.repetitions",
         "Exchange.missing_arms",
@@ -151,8 +151,8 @@
     },
     {
       "label": "lem:arm",
-      "line": 380,
-      "page": 4,
+      "line": 419,
+      "page": 6,
       "roots": [
         "Exchange.deleted_bound",
         "Exchange.early_special_bound",
@@ -169,8 +169,8 @@
     },
     {
       "label": "lem:refund",
-      "line": 405,
-      "page": 5,
+      "line": 448,
+      "page": 7,
       "roots": [
         "Exchange.special_one",
         "Exchange.root_lost_load",
@@ -185,8 +185,8 @@
     },
     {
       "label": "lem:components",
-      "line": 423,
-      "page": 5,
+      "line": 475,
+      "page": 7,
       "roots": [
         "Exchange.Diagram.no_marooned",
         "Exchange.Diagram.collapse",
@@ -199,8 +199,8 @@
     },
     {
       "label": "lem:chains",
-      "line": 671,
-      "page": 8,
+      "line": 774,
+      "page": 11,
       "roots": [
         "Exchange.Resolved.basic_forced",
         "Exchange.Resolved.basic_root",
@@ -217,7 +217,7 @@
     }
   ],
   "inputs": "a0beb84660c9a6a53b97a10a45cba1a4bcb6f9047f4fe5c3bd98cb29c8fa366d",
-  "pdf": "7d5ae903dfaded652546cb417ffae8f172f6cda3920f2233dcf15a80e15fc92c",
-  "source": "f40ed0e3384dad1ccd6606e9ebe6480aa4ab4d99592024fdba41c6ea58405b46",
-  "version": 1
+  "pdf": "2d8e827c3cd67b8e6cd142b960604acdf284afdeab205749fbc8177c937055d0",
+  "source": "e8809780281309ac8e95bb3858e4fa4af39565078bfff99ca03742593392bf7d",
+  "version": 2
 }

@@ -1,6 +1,25 @@
-# Verification of steiner-forests/linear-exchanges v1
+# Verification of A Linear Lower Bound on Improving Exchanges in Steiner Forest
 
-**AI research candidate · 21 December 2026.** The [nine-page paper](paper.pdf) contains four theorems and seven numbered lemmas. The [correspondence](verification/theorems.md) records 98 distinct supporting declarations. [Exchange.complete](formal/RP/Exchange/Subcubic.lean#L72) binds the four main conclusions. The separately indexed short-link lemmas include both thresholds in Theorem B. No human proof review is claimed.
+**AI research candidate · steiner-forests/linear-exchanges/v2 · 1 January 2027**
+
+The lower bound concerns the size of an improving exchange within the stated neighborhood. No human proof review is claimed.
+
+[Paper, version 2 (12 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/86397b7315648b865cae4fc8b30c47a3849e8e0d/results/steiner-forests/linear-exchanges/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `e8809780281309ac8e95bb3858e4fa4af39565078bfff99ca03742593392bf7d` |
+| `paper.pdf` | `2d8e827c3cd67b8e6cd142b960604acdf284afdeab205749fbc8177c937055d0` |
+
+[Theorems A–D](verification/theorems.md) are now 1.1, 6.1, 7.1 and 8.1. The original Lemmas 1–7 correspond to 2.1, 3.1, 4.1, 4.2, 4.3, 5.1 and 8.2. The statement index retains the original identifiers and points to the revised text. Its checksums identify this edition.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/86397b7315648b865cae4fc8b30c47a3849e8e0d/results/steiner-forests/linear-exchanges/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
+
+**AI research candidate · 21 December 2026.** The [nine-page paper](https://github.com/LamKappa/research-results/blob/86397b7315648b865cae4fc8b30c47a3849e8e0d/results/steiner-forests/linear-exchanges/paper.pdf) contains four theorems and seven numbered lemmas. The [correspondence](verification/theorems.md) records 98 distinct supporting declarations. [Exchange.complete](formal/RP/Exchange/Subcubic.lean#L72) binds the four main conclusions. The separately indexed short-link lemmas include both thresholds in Theorem B. No human proof review is claimed.
 
 | Check | Scope and result | Limits |
 | --- | --- | --- |
@@ -24,8 +43,8 @@ The formal proof uses the same parameter choices and integer costs. Lemma 6 uses
 
 | File or input set | SHA-256 |
 | --- | --- |
-| [paper.tex](paper.tex) | `f40ed0e3384dad1ccd6606e9ebe6480aa4ab4d99592024fdba41c6ea58405b46` |
-| [paper.pdf](paper.pdf) | `7d5ae903dfaded652546cb417ffae8f172f6cda3920f2233dcf15a80e15fc92c` |
+| [paper.tex](https://github.com/LamKappa/research-results/blob/86397b7315648b865cae4fc8b30c47a3849e8e0d/results/steiner-forests/linear-exchanges/paper.tex) | `f40ed0e3384dad1ccd6606e9ebe6480aa4ab4d99592024fdba41c6ea58405b46` |
+| [paper.pdf](https://github.com/LamKappa/research-results/blob/86397b7315648b865cae4fc8b30c47a3849e8e0d/results/steiner-forests/linear-exchanges/paper.pdf) | `7d5ae903dfaded652546cb417ffae8f172f6cda3920f2233dcf15a80e15fc92c` |
 | [Canonical Lean inputs](verification/inputs.json) | `a0beb84660c9a6a53b97a10a45cba1a4bcb6f9047f4fe5c3bd98cb29c8fa366d` |
 | Root-relative sorted digest lines | `f7585b64807af05e656db8ee3703767565f643cd2165d8430f30ca5d05538ec0` |
 
