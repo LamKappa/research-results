@@ -1,8 +1,27 @@
-# Verification of online-bin-packing/dispatch-deadlines · v5
+# Verification of Optimal Rules for Online Bin Packing with Dispatch Deadlines
+
+**AI research candidate · online-bin-packing/dispatch-deadlines/v6 · 1 January 2027**
+
+The deterministic lower bounds and the guarantees for specific packing rules retain their original scope. No human proof review is claimed.
+
+[Paper, version 3 (21 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/9faec16e666f560c375e0f5a47dd87b61df2a8cc/results/online-bin-packing/dispatch-deadlines/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `14bcc03da9c9ee1ddf8c889f5203a1dbd92d7d393076b6f4eec586f8a9665576` |
+| `paper.pdf` | `48b8f72625b46d494502e36096b1f51941a542bd52ce64767facfaa20e62669b` |
+
+The previous Theorems 1–7 correspond to [2.1](paper.tex#L233), [3.1](paper.tex#L300), [5.1](paper.tex#L699), [5.3](paper.tex#L790), [6.1](paper.tex#L861), [7.1](paper.tex#L954) and [8.1](paper.tex#L1034). Lemma 1 is now [5.2](paper.tex#L714). The comparison of the two dispatch representations is on page 4. The established formal names and claim suffixes are unchanged.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/9faec16e666f560c375e0f5a47dd87b61df2a8cc/results/online-bin-packing/dispatch-deadlines/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
 
 **AI research candidate · 16 December 2026. No human proof review is claimed.**
 
-The [19-page paper](paper.pdf) on Online Bin Packing with Dispatch Deadlines (OBP-DD) and its original Lean library remain v2. [The v3 web revision](https://github.com/LamKappa/research-results/tree/f62dcdb1c6a23243b212cbc7bdf11e0bcf4ca881/results/online-bin-packing/dispatch-deadlines) fixed the display of the parameter formula. The evidence supplement `online-bin-packing/dispatch-deadlines/v4` adds a timed dispatch model, the two simulations on page 2 and [direct theorem statements](formal/Candidate/Dispatch.lean). The [build commands](#reproduction) select the additional module explicitly.
+The [19-page paper](https://github.com/LamKappa/research-results/blob/9faec16e666f560c375e0f5a47dd87b61df2a8cc/results/online-bin-packing/dispatch-deadlines/paper.pdf) on Online Bin Packing with Dispatch Deadlines (OBP-DD) and its original Lean library remain v2. [The v3 web revision](https://github.com/LamKappa/research-results/tree/f62dcdb1c6a23243b212cbc7bdf11e0bcf4ca881/results/online-bin-packing/dispatch-deadlines) fixed the display of the parameter formula. The evidence supplement `online-bin-packing/dispatch-deadlines/v4` adds a timed dispatch model, the two simulations on page 2 and [direct theorem statements](formal/Candidate/Dispatch.lean). The [build commands](#reproduction) select the additional module explicitly.
 
 **[AI research path](research/route.md) (v5).** We checked the account against earlier records and published proofs, compared the files with v4 and reviewed both diagram themes locally. Only the route and its two entry pages changed. The README uses a plain space in the product of the coefficient and OPT to avoid a spurious comma on GitHub. The paper, Lean inputs and earlier evidence are unchanged. No new Lean run or paper build was performed for v5.
 

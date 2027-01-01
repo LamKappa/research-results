@@ -1,3 +1,7 @@
+## v6 · exposition · 1 January 2027
+
+Manuscript version 3. The revision separates the bound for every deterministic rule from the analyses of individual rules. It distinguishes a cap on the entire input from a threshold for small items. The mathematical results and proofs are unchanged. [Paper](paper.pdf) · [Previous text](https://github.com/LamKappa/research-results/blob/9faec16e666f560c375e0f5a47dd87b61df2a8cc/results/online-bin-packing/dispatch-deadlines/paper.pdf) · [Verification](verification.md)
+
 ## v5 · route · 2026-12-16
 
 The [AI research path](research/route.md) distinguishes the original unrestricted analysis, the extension to bounded item sizes and the subsequent proof of dispatch behavior. The entry also removes a spacing command from the product in the lower bound to prevent a stray comma on GitHub. The v2 paper and v4 Lean evidence are unchanged.
