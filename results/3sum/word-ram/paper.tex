@@ -1,43 +1,42 @@
 % Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank
-% 3sum/word-ram/v2. AI-generated research manuscript. Original TeX and figures CC BY 4.0.
-% General layout adapted from Witness Exchanges for Steiner Forests with Component or Facility Budgets,
-% steiner-forests/paper/v1, CC BY 4.0. New title, metadata, article, notation, figures and references.
+% AI-generated research manuscript, Version 3, 1 January 2027.
+% CC BY 4.0 for original text, TeX and figure. Revised exposition, typesetting
+% and diagram of Version 2 (31 December 2026), with the same mathematical results.
+% https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/paper.tex
+% Version 2 carried the following layout and article credits.
+% Its general layout adapted Witness Exchanges for Steiner Forests with Component
+% or Facility Budgets (steiner-forests/paper/v1, CC BY 4.0), replacing the title,
+% metadata, article, notation, figures and references.
 % https://github.com/LamKappa/research-results/blob/f945319d20729eb1b305760db42f7fb8f3b7b0bc/results/steiner-forests/paper/paper.tex
 % This article develops and reworks the projection and decoding arguments of the v1 paper.
 % https://github.com/LamKappa/research-results/blob/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram/paper.tex
-% Compile three times with pdfLaTeX. No external figures or shell commands.
+% The large-operator and delimiter mappings below retain the credit to
+% A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations
+% (offline-rtsp/three-windows/v1, CC BY 4.0). Adapted for the fonts used here.
+% https://github.com/LamKappa/research-results/blob/offline-rtsp/three-windows/v1/results/offline-rtsp/three-windows/paper.tex#L37-L70
+% Run pdfLaTeX three times with shell escape disabled.
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage[textwidth=157mm,textheight=238mm,top=29mm,
-            headheight=14pt,headsep=15pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm}
-% All figures are native TikZ. No external conversion is needed.
 \newcommand{\DoNotLoadEpstopdf}{}
-\usepackage{newpxtext,newpxmath}
-\usepackage{microtype}
-\linespread{1.025}
-\usepackage{enumitem,booktabs,caption,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[headheight=14pt,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,booktabs,array,longtable}
+\usepackage{needspace,fancyhdr,xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{titlesec}
-\definecolor{ink}{HTML}{153F54}
-\definecolor{sea}{HTML}{00695F}
-\definecolor{rust}{HTML}{A33A27}
-\definecolor{slate}{HTML}{485761}
-\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
-            pdfdisplaydoctitle=true,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank},
+\usepackage[unicode]{hyperref}
+\hypersetup{hidelinks}
+\hypersetup{allbordercolors=black,pdfdisplaydoctitle,bookmarksnumbered}
+\hypersetup{
+  pdftitle={Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank},
   pdfauthor={AI-generated research manuscript},
-  pdfsubject={AI research candidate. Joint time and writable space for counts, signed sums and position witnesses.},
+  pdfsubject={AI research candidate. Version 3. Counts, signed sums and position witnesses on the Word RAM.},
   pdfkeywords={integer 3SUM, Word RAM, All-Nums-3SUM, Int-All-Nums-3SUM, signed weights, witnesses, asymptotic tensor rank}}
-\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
-\ifdefined\pdftrailerid \pdftrailerid{} \fi
-\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15 \fi
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 \input{glyphtounicode}
-% ToUnicode adapted from offline-rtsp/three-windows/v1 (CC BY 4.0).
-% https://github.com/LamKappa/research-results/blob/offline-rtsp/three-windows/v1/results/offline-rtsp/three-windows/paper.tex#L37-L70
-% Targets this txexs subset, including inline products and ceilings. Expand the ij ligature.
 \pdfglyphtounicode{summationtext}{2211} \pdfglyphtounicode{summationdisplay}{2211}
 \pdfglyphtounicode{producttext}{220F} \pdfglyphtounicode{productdisplay}{220F}
 \pdfglyphtounicode{bracketleftbig}{005B} \pdfglyphtounicode{bracketrightbig}{005D}
@@ -51,32 +50,41 @@
 \pdfglyphtounicode{parenleftbtA}{239D} \pdfglyphtounicode{parenrightbtA}{23A0}
 \pdfglyphtounicode{hatwide}{02C6} \pdfglyphtounicode{tildewide}{02DC}
 \pdfglyphtounicode{ij}{0069 006A}
+\pdfglyphtounicode{parenlefttp}{239B} \pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenleftex}{239C} \pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenleftbt}{239D} \pdfglyphtounicode{parenrightbt}{23A0}
 \pdfgentounicode=1
-\pagestyle{fancy} \fancyhf{}
-\fancyhead[L]{\small\itshape All-target integer 3SUM on the Word RAM}
-\fancyhead[R]{\small\scshape\nouppercase{\rightmark}}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
-\renewcommand{\subsectionmark}[1]{}
-\titleformat{\section}{\large\bfseries}{\thesection}{.75em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
-\setlist{leftmargin=1.75em,itemsep=3pt,topsep=4pt,parsep=0pt}
-\captionsetup{hypcap=false,format=plain,font=small,labelfont=bf,labelsep=period,
-  justification=justified,singlelinecheck=false,skip=6pt}
-\setlength{\parindent}{1.25em} \setlength{\parskip}{1.2pt plus .2pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt} \setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
-\setlength{\abovedisplayshortskip}{3pt} \setlength{\belowdisplayshortskip}{4pt}
-\emergencystretch=1em
-\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
-\raggedbottom
-\newtheorem*{threelist}{Theorem B1}
-\newtheorem*{onelist}{Theorem B2}
-\newtheorem*{grid}{Proposition G}
-\newtheorem*{rankbound}{Rank bound R}
-\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\runningtitle}{All-Target Integer 3SUM on the Word RAM}
+\fancyhead[L]{\small\runningtitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{threelist}[theorem]{Theorem}
+\newtheorem{onelist}[theorem]{Theorem}
+\newtheorem{grid}[theorem]{Proposition}
+\newtheorem{rankbound}[theorem]{Rank bound}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\hexid}[1]{\href{https://hexagonmath.org/pdf/#1}{Hexagon #1}}
@@ -87,45 +95,59 @@
 \newcommand{\rrk}{\widetilde{\mathrm R}}
 \newcommand{\ind}[1]{\left[#1\right]} \newcommand{\eps}{\varepsilon}
 \newcommand{\polylog}{\operatorname{polylog}}
-\newcommand{\wt}{\operatorname{wt}} \newcommand{\view}{\operatorname{view}}
-\newcommand{\word}{\operatorname{word}} \newcommand{\pt}{\operatorname{pt}}
-\newcommand{\pre}{\mathrm{pre}} \newcommand{\low}{\mathrm{lo}} \newcommand{\high}{\mathrm{hi}}
-\newcommand{\headcol}{\mathrm U} \newcommand{\tailcol}{\mathrm W}
+\newcommand{\word}{\operatorname{word}}
+\newcommand{\pt}{\operatorname{pt}}
+\newcommand{\pre}{\mathrm{pre}}
+
+\title{Deterministic All-Target Integer 3SUM\\
+on the Word RAM via Rectangular Tensor Rank}
+\author{AI-generated research manuscript\\AI research candidate}
+\date{Version 3 \enspace$\cdot$\enspace Exposition revised 1 January 2027\\[4pt]
+{\normalsize First public version of Theorems B1 and B2\enspace$\cdot$\enspace
+\href{https://github.com/LamKappa/research-results/tree/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram}{Version 2, 31 December 2026}}}
 \begin{document}
-\thispagestyle{plain}
-\begin{center}
-{\LARGE\bfseries Deterministic All-Target Integer 3SUM\\[3pt]
-on the Word RAM via Rectangular Tensor Rank\par}
-\vspace{10pt}
-{\large AI-generated research manuscript\par}
-\vspace{3pt}
-{\small AI research candidate \enspace$\cdot$\enspace Version 2
- \enspace$\cdot$\enspace 31 December 2026\par}
-\end{center}
+\maketitle
 \begin{abstract}
-We solve all-target integer 3SUM deterministically on the Word RAM
-with logarithmic words. No Real RAM operations are needed.
-For each target position we return the number of matching position
-pairs, the sum of their signed weight products and a witness whenever
-the count is positive. One execution takes \(O(n^{1.8158})\) worst-case
-time and \(O(n^{1.62883})\) writable words including the output.
-The same bounds hold for three distinct positions in one list.
-We use a rectangular asymptotic rank bound to group cells even when
-their input coordinates move. Two counting tests keep corrections
-affordable. Fixing an initial segment of the rank index lets us
-decode only the requested cells while reusing storage.
+We solve all-target integer 3SUM on a Word RAM with logarithmic
+words. Two source lists and a target list each have length at most
+\(n\). All keys are polynomially bounded integers, as are the signed
+weights on the two sources. At each target position we count
+the ordered pairs of source positions whose keys sum to the target
+value, sum their weight products and return one such pair if any exists.
+One deterministic run takes \(O(n^{1.8158})\) worst-case time and
+\(O(n^{1.62883})\) writable words including the output. In one list we give the same guarantees at every position for
+ordered partners forming a zero-sum triple of distinct positions.
+No Real RAM operations are needed.
+
+The main cost is computing many projected sums without listing the
+pairs that contribute to them. A rectangular tensor rank bound lets
+us group sums even when both source coordinates change. We count
+the work of separating the sums before enumerating the extra terms.
+Fixing a prefix of the rank index lets us decode batches of requested
+entries within the space bound.
 \end{abstract}
 
+\clearpage
+\tableofcontents
+\clearpage
+
 \section{Results and method}\label{sec:results}
-Let \(A,B,C\) be integer lists. For each position \(k\) in \(C\), put
+One matching pair and its target certify a positive 3SUM instance. For
+all-target 3SUM we want an answer at every target, yet even three
+sets of size \(n\) can have quadratically many matching triples.
+We account for all of them in four words per target.
+
+Let \(A,B,C\) be integer lists, with integer weights \(f_i\) on
+\(A\) and \(g_j\) on \(B\). For each position \(k\) in \(C\), put
 \[
    S_k=\{(i,j): A_i+B_j=C_k\},\qquad
    m_k=|S_k|,\qquad w_k=\sum_{(i,j)\in S_k} f_i g_j .
 \]
-The integer weights \(f,g\) accompany the two source lists. Equal keys at
-different positions count separately. Even if the weights cancel, every positive count requires a witness.
+Equal keys at different positions count separately. The sum \(w_k\)
+can vanish by cancellation even when \(m_k>0\). In that case the
+output must still include a witness.
 
-\begin{threelist}
+\begin{threelist}[B1]\label{thm:B1}
 Fix integers \(\kappa\ge1\) and \(\lambda\ge0\).
 There is a deterministic Word RAM program for lists of lengths at
 most \(n\), with keys of absolute value at most \(n^\kappa\) and integer weights
@@ -139,7 +161,7 @@ and simultaneous writable space, including its answers, are
 \]
 \end{threelist}
 
-\begin{onelist}
+\begin{onelist}[B2]\label{thm:B2}
 Under the same bounds on length, keys and weights, one integer list
 \(X\) with two integer weight arrays admits the same guarantees for every
 position \(k\) of \(X\), with ordered partner pairs
@@ -148,9 +170,10 @@ position \(k\) of \(X\), with ordered partner pairs
 \]
 \end{onelist}
 
-The programs may differ. Each is fixed before \(n\) and the input.
-Both allow empty lists, arbitrary order, repetitions, zeros and
-negative numbers. The constants can be extremely large.
+Each problem has its own fixed finite program, chosen before \(n\)
+and the input. The programs may differ. Both allow empty lists,
+arbitrary order, repetitions, zeros and negative numbers. The
+constants in the bounds can be extremely large.
 
 \subsection{Machine and interpretation}
 A word holds a sufficiently large fixed multiple of
@@ -163,19 +186,19 @@ denominator. No real number is an operand, address or entry in a
 precomputed table. Arguments involving real analysis select constants
 before the program is fixed.
 
-The read-only input gives \(n\), the actual lengths and the arrays
-padded to \(n\). The writable store starts at zero. For a program
-with instruction clock \(t_0\) and writable span \(s_0\), the accounting
-in the proof includes
+The read-only tape holds \(n\), the actual lengths and the arrays
+padded to \(n\). The three-list tape has \(4+5n\) words. The
+one-list tape has just \(2+3n\), for \(n\), the length and the
+arrays \(X,f,g\). The writable store starts at zero. A primitive
+instruction costs 16 ticks. Composition, tests and loop control incur
+additional positive charges. For instruction clock \(t_0\) and writable span \(s_0\), we charge
 \begin{equation}\label{eq:cost}
        T=t_0+16(4+5n+s_0+4n+1).
 \end{equation}
-This covers loading, initialization and reading the answers.
-A primitive instruction costs 16 ticks, with additional positive
-charges for composing instructions and controlling tests and loops.
-The one-list tape has only \(2+3n\) words and uses the same upper
-allowance. In the formal statements one output store and one pair
-\((s_0,t_0)\) satisfy, for a fixed constant \(K_0\),
+Both programs use this allowance for loading the input, clearing
+the store and reading the answers. In the formal statements, the
+execution that writes all the rows satisfies both bounds with
+the same \(s_0,t_0\) and a fixed constant \(K_0\),
 \[
   T^{10000}\le K_0(n+2)^{18158},\qquad
   s_0^{100000}\le K_0(n+2)^{162883}.
@@ -193,61 +216,73 @@ interface \cite[Section 8]{ww}. We keep multiplicities when passing
 from lists to keys. We require one witness when a pair exists. No canonical
 choice or listing of all solutions is required.
 
-\subsection{What changes in the algorithm}
-The previous version, W1 \cite{first}, obtains the output of
-Theorem B1 in \(O(n^{1.8357})\) time with \(O(n^{1.663})\) writable
-words. We retain its projection and residual tests. The row-selection
-and collision cleanup framework also draws on Wang
-\cite[Sections 4--5]{wang} and the earlier work credited there.
-A projection
-of a sum creates many apparent matches. We need to count these
-matches repeatedly, both to construct a useful projection and to
-recover the exact answers. The primitive for doing so computes a
-table with one sum per target site and high source coordinate.
+\subsection{Where the improvement comes from}
+W1 \cite{first} gives the three-list output of \hyperref[thm:B1]{Theorem B1} in
+\(O(n^{1.8357})\) time and \(O(n^{1.663})\) writable words. We keep
+its projection and residual tests. The row selection and removal of
+collisions also draw on Wang \cite[Sections 4--5]{wang} and the
+earlier work credited there.
 
-Grouping entries saves work in this table, but the resulting sums
-mix contributions to different entries. We allow a displacement
-to change both high source coordinates. A rank bound that depends
-only on the three dimensions of a tensor makes this possible.
-The positive and negative exponential moments of the number of
-bits crossing a partition control the two sides of a correction dictionary. We count
-prospective corrections before expanding any of them.
-A separate storage problem remains. The number of rank terms can
-exceed the number of requested entries by a polynomial factor.
-We keep only one batch of terms at a time and undo a color transform
-before reading the entries. Section~\ref{sec:dense} gives the order
-of summation that makes this economical.
+Projecting integer keys preserves true sums but can create false
+matches. We count projected matches to choose each row of the
+projection, then sum over them with different weights to recover
+the answers. Both tasks use one kind of table. Each cell fixes a
+target site and the high coordinate of one source, which determines
+the other high coordinate. We sum over the remaining positions.
+
+We speed up this computation by grouping cells so that one bilinear
+product serves many requests. A displacement within a group may
+change both high coordinates, so we use a rank bound that depends
+only on the three tensor dimensions. Grouping mixes terms from
+different cells. We remove these extra terms before testing which
+projected matches are true integer sums.
+
+Two costs could erase the saving. To separate grouped cells we need
+a dictionary of partial descriptions of pairs. Bits that cross a
+partition reduce the number of distinct queries but increase the
+number of possible completions. We bound both costs with opposite
+exponential moments of the same crossing count. We then count
+potential matches before expanding them
+(Sections~\ref{sec:layout}--\ref{sec:filters}). For space, the rank
+terms alone can outnumber the requested cells by a polynomial factor.
+Section~\ref{sec:dense} fixes part of the rank index, decodes the
+colors in that batch and reads one entry per request. We can then
+discard the batch. Section~\ref{sec:projection} shows how the
+integer keys determine the sites and relates the table size
+parameter \(N\) to \(n\) in \eqref{eq:scale}.
 
 \subsection{Related work and the output requirement}
-The comparison below concerns the stated outputs and models.
-The sources were checked through 31 December 2026 UTC at the
-versions listed. We make no priority or optimality claim.
+The comparisons refer to the listed versions, checked through
+31 December 2026 UTC. We make no priority or optimality claim.
 
 \step{Decision and one witness}
 Yilin Liu \cite[Theorem 1.1]{liu} gives a deterministic
 \(O(n^{1.8340})\) algorithm on real inputs with a witness for a
 positive instance. His single-list version requires distinct positions.
 The all-entry guarantee with least minimizing indices in that theorem
-concerns min-plus convolution. The mass invariant in Appendix~A gives the following
-simulation for polynomial integers. If the number of original summands
-in a physical register before cancellation is at most \(c n^b\), its
-magnitude on such inputs is at most \(c n^{b+\kappa}\). The bound holds
-at every execution prefix and covers both registers in a signed
-representation. A sufficiently large constant times \(\log(n+2)\)
-bits therefore suffices for each physical register. Copying, addition
-and comparison retain constant cost, and the discrete work is already
-charged. This preserves the exponent for integer decision and one
-witness. The argument needs the mass invariant. The question of sharing selected entries was motivated by
-\cite{real}. Its additive Real RAM packing allows much larger
-coefficients and does not give the same short-word transfer.
+concerns min-plus convolution. The mass invariant in Liu's Appendix~A gives the following
+simulation for polynomial integers. Suppose a physical register
+contains at most \(c n^b\) original summands before cancellation.
+With input magnitudes at most \(n^\kappa\), its magnitude is at most
+\(c n^{b+\kappa}\). The mass bound holds at every execution prefix
+and covers both registers of a signed representation. A sufficiently
+large constant times \(\log(n+2)\) bits thus suffices per register.
+Copying, addition and comparison retain constant cost, and the
+discrete work is already charged. This preserves the exponent for
+integer decision and one witness. The transfer relies on the mass
+bound. The additive Real RAM construction in \cite{real} motivated
+the question of sharing selected entries. Its packing permits much
+larger coefficients and gives no such short-word transfer.
 
-Liu's intermediate listing routines do serve many targets. Their
-costs involve the number of solutions in a batch
-\cite[Lemmas 2.2, 3.1--3.2 and Proposition 3.3]{liu}. In the convention \(A_i+B_j=C_k\), taking each of the three
-sets to be \(\{0,\ldots,n-1\}\) gives \(n(n+1)/2\) solutions.
-This exceeds the solution budget of rate \(1.64\) in Proposition~3.3
-of \cite{liu} at the balanced parameter \(a=0\). This leaves open other ways of
-adapting those techniques.
+Liu's intermediate listing procedures handle many targets, with
+costs that depend on the number of solutions in a batch
+\cite[Lemmas 2.2, 3.1--3.2 and Proposition 3.3]{liu}. To see the
+distinction, take all three sets to be \(\{0,\ldots,n-1\}\). In
+the convention \(A_i+B_j=C_k\), the target of value \(r\) has
+\(r+1\) representations. The resulting \(n(n+1)/2\) solutions
+exceed the budget of rate \(1.64\) in Proposition~3.3 of
+\cite{liu} at the balanced parameter \(a=0\). Other adaptations
+of these techniques remain possible.
 
 \step{Reporting and counting}
 Subquadratic equivalences \cite[Theorem 8.1]{ww},
@@ -268,12 +303,14 @@ Their supplied-target theorem does not specify our joint witness and
 space bounds.
 
 \step{Techniques and benchmark}
-We use ideas from Liu's displacement and correction arguments
-\cite[Section 6]{liu}, \cite[Section 3 and Appendix A]{minplus}, Tao He's
-signed subgroup boxes, seven-position masks and color filtering
-\cite{he}. We also consulted He's grouping code in Bebel's
-development \cite{bebel}. See also the later benchmark entry \cite{sam}.
-The benchmark developments contain weighted internal computations.
+The displacement and correction arguments draw on Yilin Liu
+\cite[Section 6]{liu}, \cite[Section 3 and Appendix A]{minplus}.
+We use Tao He's signed subgroup boxes, seven-position masks and
+color filtering \cite{he}. We also consulted He's grouping code
+in Bebel's development \cite{bebel}. See also the later benchmark
+entry \cite{sam}. These developments already use weighted internal
+computations.
+
 The public benchmark \cite{bench} asks a single yes/no question
 about three distinct positions, with a bit-vector instruction set
 and a quantifier over all sufficiently large word widths.
@@ -292,7 +329,13 @@ the paper's citation of the rank estimate from the proof of the
 required special case in the accompanying Lean files.
 
 \section{A table of colored sums}\label{sec:grid}
-All terminating decimals in the construction are exact rationals.
+For a fixed target site, choosing the high coordinate of the right
+source splits the sum into smaller sums. We keep this coordinate
+in the output. Later it will let us search a single cell for a
+witness. Colors impose a second additive constraint on pairs
+within each cell.
+
+All terminating decimals in the construction denote exact rationals.
 Let \(p\) be a sufficiently large fixed odd prime. Put
 \(M=210000000m\) for an integer \(m\) chosen sufficiently large
 after \(p\). Write \(P=p^M\) and \(N=P^s\), where \(s\) is a positive
@@ -315,11 +358,11 @@ likewise for \(G,D\). We need, for every \(z=(r,\tau)\) and \(y\in H\),
   a(r-y,\tau-j)b(y,j)
   \ind{F(r-y,\tau-j)+G(y,j)=D(z)}.
 \end{equation}
-The brackets denote an indicator. A vacant site may be represented by
-zero weight with any color. There are exactly \(N^{1+h}\) answers.
-In the application there can be many genuine summands in one cell.
+Brackets denote indicators. A zero weight and an arbitrary color
+suffice for a vacant site. There are \(N^{1+h}\) answers, and a
+single cell can contain many genuine summands.
 
-\begin{grid}
+\begin{grid}[G]\label{thm:G}
 For all sufficiently large primes \(p\), then all sufficiently large
 \(m\), and each fixed integer \(\lambda\ge0\), there are a positive
 stride and a deterministic short-word program for all legal \(s\)
@@ -337,14 +380,17 @@ ordering of \((z,y)\), starting at address \(N\). Input loading, clearing
 the workspace and reading the output are charged. We prove the
 proposition in Sections~\ref{sec:grid}--\ref{sec:fees}.
 
-\subsection{Three different sums}
-Introduce a row \(R=(z,u)\), \(u\in U\), and a point \(v=(R,y)\).
-There are \(N^V\) points, where \(V=1+h+t=1.814407\).
-We give each point a vector \(\Phi_v\) indexed by \(W\).
-Only one entry of one such vector is needed for each \((z,y)\).
+\subsection{From a requested cell to a signed sum}
+We temporarily allow the front and tail of the target color to
+vary. For the front, introduce a row \(R=(z,u)\) with \(u\in U\)
+and a point \(v=(R,y)\). There are \(N^V\) points, where
+\(V=1+h+t=1.814407\). For the tail, associate to \(v\) a vector
+\(\Phi_v\) indexed by \(W\). Each request \((z,y)\) will use
+only one point and one entry of its vector.
 
-Choose an affine map \(T:H\times E\to U\) with linear part \(T_0\).
-Replace front colors by
+The shifts chosen in Section~\ref{sec:filters} reduce the cost of
+corrections. For an affine map \(T:H\times E\to U\) with linear
+part \(T_0\), replace the front colors by
 \[
  \widehat F=F_U+T_0,\qquad \widehat G=G_U+T,\qquad \widehat D=D_U+T .
 \]
@@ -356,48 +402,50 @@ If \(\widehat F(A')+\widehat G(B')=u\), add \(a(A')b(B')\) to
 \[
        F_W(A')+G_W(B')+S(v).
 \]
-In particular the shift in the tail is separable on the two sources,
-since \(v=((A',\widehat F(A')),0)+((B',\widehat G(B')),y)\).
-At \(u=\widehat D(z)\) the entry \(D_W(z)+S(v)\) is precisely
-\eqref{eq:grid}. The affine offsets cancel in the front equality.
+The front equality gives
+\(v=((A',\widehat F(A')),0)+((B',\widehat G(B')),y)\), so linearity
+splits the tail shift \(S(v)\) into one contribution per source.
+Since \(A'+B'=z\), the front shifts obey \(T_0(A')+T(B')=T(z)\).
+Thus setting \(u=\widehat D(z)\) and reading the entry at
+\(D_W(z)+S(v)\) gives exactly \eqref{eq:grid}.
 
-The computation first forms a signed mixture
+The bilinear computation groups points and returns the mixture
 \begin{equation}\label{eq:shell}
        (\mathcal B \Phi)_v
        =\sum_{v':\,o(v')=o(v)}
        K(\ell(v')-\ell(v))\,\Phi_{v'} ,
 \end{equation}
-where \(o\) is an orbit number and \(\ell\) is a chosen group label.
-The kernel satisfies \(K(0)=1\). Distinct points in the same orbit
-have distinct labels. The desired summands are therefore present
-with their exact coefficients, including their signs. A second
-algorithm finds and subtracts the other summands in the requested
-entries. Finally, when we apply the table to integer lists, another
-test removes false matches introduced by projection. Correction in
-\eqref{eq:shell} and recovery from projection solve different problems.
+where \(o\) indexes orbits and \(\ell\) assigns distinct group
+labels to distinct points in one orbit. We will arrange that
+\(K(0)=1\). Consequently the diagonal term is exactly \(\Phi_v\),
+with all signs intact. Subtracting the other terms at the requested
+entries recovers the colored table. The table itself still counts
+projected matches. Section~\ref{sec:recovery} tests their integer
+errors separately.
 
-\subsection{Rate bookkeeping and row selection}\label{sec:menu}
-We give the leading exponents of intermediate counts before charging
-the following losses. A bound written \(N^{x+\delta}\) in a rate
-calculation means that the positive excess \(\delta\) can be made
-arbitrarily small by fixing the constants in order. Finitely many
-such excesses can be bounded simultaneously, and we reserve a
-strict margin for polynomial factors in \(s\). In particular
+\subsection{Exponents and the choice of rows}\label{sec:menu}
+We quote leading exponents in base \(N\). An excess \(\delta>0\)
+in \(N^{x+\delta}\) can be made arbitrarily small by fixing the
+constants in order. We will bound finitely many such losses
+simultaneously and reserve a strict margin for factors polynomial
+in \(s\). Two useful estimates are
 \[
  (2p-1)^{d}\le p^{d(1+1/\log_2 p)},\qquad
  C^s=N^{\log_P C}
 \]
-for any fixed \(C>0\) in the second identity. Dependence of \(C\)
-on \(m\) will be accounted for. A factor exponential in the
-\emph{fixed} block size paid once per arithmetic operation may
-enter the constant in a time bound. A factor paid multiplicatively
-on every tensor axis must be included in the rate.
+for any fixed \(C>0\) in the second identity. We account separately
+for dependence on \(m\). An operation on a fixed block can cost an
+exponential function of its size and still take constant time. A
+factor that multiplies the cost on every tensor axis contributes
+to the exponent.
 
-Both here and in the reduction we need a finite list of candidate
-linear functionals on \(\F_p^d\). For fixed \(k\ge1\), take any
-\(j\) independent vectors, \(1\le j\le2k\), with prescribed images. The
-fraction of candidates satisfying all \(j\) constraints will be
-at most \(2p^{-j}\). Take the least positive \(l\) with
+Both the table algorithm and the integer reduction select a linear
+map one row at a time. For fixed \(k\ge1\) we use a short list of
+linear functionals on \(\F_p^d\). Given any \(j\) independent vectors,
+\(1\le j\le2k\), and prescribed images, at most a fraction
+\(2p^{-j}\) of the list satisfies all \(j\) constraints.
+
+To construct the list, take the least positive \(l\) with
 \(p^l\ge p^{4k}(d+1)\). In \(K'=\F_{p^l}\) enumerate all ordered
 pairs \((\alpha,\beta)\) and use
 \begin{equation}\label{eq:menu}
@@ -421,19 +469,20 @@ Every row choice below tests actual counts and picks the first
 successful candidate. The probabilities only prove availability.
 
 \section{Seven positions and two moments}\label{sec:layout}
-We construct the orbits and the representation used to find extra
-summands. Three further parameters are
+To remove an extra term, we need information about two points in
+one orbit. We will store part of that information and query it with
+the rest. The way a displacement moves bits determines both sizes.
+We use He's family of masks and signed nested subgroups \cite{he},
+with the following parameters and frequencies to control both
+sizes when the high source coordinate can change. Set
 \begin{equation}\label{eq:design}
   \sigma=.046466,\qquad q=.371160,\qquad \beta=.184210 .
 \end{equation}
 Write \(\alpha=q-\beta=.186950\).
 Here \(\alpha,\beta\) are fixed exponents, unrelated to the field
-elements in \eqref{eq:menu}. The family of masks and the use of
-signed nested subgroups come from He \cite{he}. We will need the
-following frequencies and two estimates, even when the high
-coordinate of a source changes.
+elements in \eqref{eq:menu}.
 
-\subsection{Words and the action}
+\subsection{Encoding points and moving bits}
 Work first in a single block, using the same coordinate letters for
 one factor of each vector space. Put
 \[
@@ -451,7 +500,7 @@ of RAM words. Encode \(\sigma M\) of the row coordinates by a tag
 in base \(p\). Encode each remaining coordinate and each source
 coordinate in \(\lceil\log_2p\rceil\) bits, decoding modulo \(p\).
 Select the least encoding for each component. A point therefore
-has a unique selected word \(\word(v)\), with its row string
+has a unique selected encoding \(\word(v)\), with its row string
 determined by \(R\) alone. Every word, selected or otherwise, has
 a decoded point \(\pt(w)\).
 
@@ -479,6 +528,7 @@ There are \(.252563\Lambda\) groups, \(1.767941\Lambda\) binary positions in
 all, and exactly \(.628823\Lambda\) source positions. Fill the positions
 of each kind in a fixed order.
 
+\step{The displacement action}
 The displacement group is \(Q=\F_7^{k_q}\). Write
 \(d=(d_1,d_2)\), splitting after \(k_\sigma\) coordinates.
 Fix a linear map \(\psi\) from the second part to one rotation
@@ -490,51 +540,53 @@ It follows that the permutations \(\pi_d\) of all words form an
 action of \(Q\). We impose no freeness condition.
 
 \subsection{What a view determines}
-Write \(w=(a_0,b_0)\), \(\pi_dw=(a'_0,b'_0)\).
-The view is \(Z=(a_0,b'_0)\). It reveals the old row \(R\), the
-tag and the new source \(y'\). For a fixed tag and displacement let
-\(J_d(\theta)\) count row bits that land in source positions. The same
-number of source bits land in row positions, by equality of the two
-source lengths. The former bits are given twice by the view. The
-latter bits form a missing string \(m_0\).
+The correction algorithm needs the old row and the new source
+together. Write \(w=(a_0,b_0)\), \(\pi_dw=(a'_0,b'_0)\).
+The \emph{view} \(Z=(a_0,b'_0)\) reveals the old row \(R\),
+its tag and the new source \(y'\). For fixed \(d,\theta\), let
+\(J_d(\theta)\) count old row bits that land in source positions.
+The view shows each of these bits twice. Since the source strings
+have equal lengths, exactly as many old source bits land in row
+positions. The view omits these bits. Call their string \(m_0\).
+It follows that
 \begin{equation}\label{eq:views}
  \#\{\text{views}\}=2^{1.767941\Lambda-J_d(\theta)},\qquad
  \#\{\text{missing strings}\}=2^{J_d(\theta)}.
 \end{equation}
-An admissible view satisfies exactly the duplicated-bit equalities.
-There is a bijection from views times missing strings to words of
-this tag, with explicit enumeration of the free bits. Figure~\ref{fig:bits}
-shows a single group.
+The duplicated bits impose the only consistency conditions on a
+view. Enumerating its free bits and then \(m_0\) gives a bijection
+between admissible views paired with missing strings and all words
+of this tag. Figure~\ref{fig:bits} illustrates the tradeoff.
 
-\begin{figure}[tb]
+\begin{figure}[!htb]
 \centering
-\begin{tikzpicture}[x=1.18cm,y=.72cm,font=\small,
- seen/.style={draw=ink,fill=ink!6,rounded corners=1.5pt,minimum width=.85cm,minimum height=5mm},
- twice/.style={seen,draw=sea,fill=sea!11,very thick},
- miss/.style={seen,draw=rust,fill=rust!5,dashed,thick}]
-\node[anchor=east] at (-.66,1.66) {Old index};
-\node[anchor=east] at (-.66,.84) {Before};
-\node[anchor=east] at (-.66,-.84) {After};
-\node[anchor=east] at (-.66,-1.66) {New index};
-\foreach \i/\j/\a/\b/\style in
- {0/1/B/B/seen,1/2/B/A/miss,2/3/A/B/twice,3/4/B/A/miss,4/5/A/A/seen,5/6/A/A/seen,6/0/A/B/twice} {
- \node[text=slate] at (\i,1.66) {\(\i\)};
- \node[text=slate] at (\i,-1.66) {\(\j\)};
- \node[\style] at (\i,.84) {\(\a\)};
- \node[\style] at (\i,-.84) {\(\b\)};
- \draw[-{Stealth[length=1.4mm]},slate] (\i,.41) -- (\i,-.39);
+\begin{tikzpicture}[x=1.38cm,y=1cm,font=\small,
+  bit/.style={draw=black,minimum width=1.03cm,minimum height=6mm},
+  read/.style={bit,draw=black,thick},
+  skipbit/.style={bit,dashed,draw=black}]
+\node[anchor=east] at (-.55,1.35) {Old position};
+\node[anchor=east] at (-.55,.72) {Old role};
+\node[anchor=east] at (-.55,-.52) {New role};
+\node[anchor=east] at (-.55,-1.15) {New position};
+\node[anchor=east,font=\small\bfseries] at (-.55,-1.83) {Reads};
+\foreach \i/\j/\a/\b/\up/\down/\cnt in
+ {0/1/B/B/skipbit/read/1,1/2/B/A/skipbit/skipbit/0,
+  2/3/A/B/read/read/2,3/4/B/A/skipbit/skipbit/0,
+  4/5/A/A/read/skipbit/1,5/6/A/A/read/skipbit/1,6/0/A/B/read/read/2}{
+  \node at (\i,1.35) {\(\i\)};
+  \node[\up] at (\i,.72) {\(\a\)};
+  \draw[-{Stealth[length=1.6mm]}] (\i,.35) -- (\i,-.14);
+  \node[\down] at (\i,-.52) {\(\b\)};
+  \node at (\i,-1.15) {\(\j\)};
+  \node[font=\small\bfseries] at (\i,-1.83) {\cnt};
 }
-\node[seen] at (8.03,1.08) {\(A\)};
-\node[anchor=west] at (8.51,1.08) {Once};
-\node[twice] at (8.03,0) {\(A\)};
-\node[anchor=west] at (8.51,0) {Twice};
-\node[miss] at (8.03,-1.08) {\(B\)};
-\node[anchor=west] at (8.51,-1.08) {Missing};
+\draw[black] (-.42,-1.48) -- (6.42,-1.48);
 \end{tikzpicture}
-\caption{Follow each bit through a rotation by one with source mask
-\(\{0,1,3\}\) at both ends. The view reads old row bits \(A\) and
-new source bits \(B\). Old positions 2 and 6 are read twice. Positions
-1 and 3 are missing. Five free bits specify the view and two complete it.}
+\caption{Each column follows one bit through a rotation by one,
+with source mask \(\{0,1,3\}\) at both ends. Solid boxes mark the
+bits read by the view, namely old row bits \(A\) and new source
+bits \(B\). It reads old positions 2 and 6 twice and misses
+positions 1 and 3. Five free bits specify the view and two complete it.}
 \label{fig:bits}
 \end{figure}
 
@@ -543,26 +595,31 @@ fixed, the contributions of known and missing bits separate as
 \begin{equation}\label{eq:split}
  R'=L_1(m_0)+B_1(Z),\qquad y=L_0(m_0)+B_0(Z).
 \end{equation}
-Indeed each coordinate is a sum of bit weights modulo \(p\), and
-the new tag is known. Its contribution goes into \(B_1\).
-The functions in \eqref{eq:split} need only be additively separable.
-These statements extend by direct product to \(s\) blocks.
+Each coordinate is a sum of bit weights modulo \(p\). The known
+new tag contributes to \(B_1\). This additive separation is all
+we need from the functions in \eqref{eq:split}. Taking direct
+products gives the same description for \(s\) blocks.
 
 \subsection{Choosing the local layout}
-Let \(\mathcal A\) be the 56 masks, and \(\mu_S\) the relative
-frequency of mask \(S\) among the \(.252563\Lambda\) groups.
-In this subsection a subscript \(S\) denotes a mask. Draw an
-independent uniform permutation of the prescribed multiset of
-masks for each tag. Draw \(\psi\) as a uniform matrix independently
-of those choices. We estimate \(2^{\nu J_d(\theta)}\) for each
-\(\nu\in\{-1,1\}\).
+By \eqref{eq:views}, the number of views decreases with \(J_d\)
+at the same rate as the number of completions increases. We need
+one layout that keeps both totals small. Let \(\mathcal A\) be
+the 56 masks and let \(\mu_S\) be the relative frequency of mask
+\(S\) among the \(.252563\Lambda\) groups. A subscript \(S\)
+in this calculation denotes a mask. Independently for each tag,
+uniformly permute the prescribed multiset of masks. Independently
+choose a uniform matrix for \(\psi\). We bound the expectation of
+\(2^{\nu J_d(\theta)}\) for \(\nu\in\{-1,1\}\).
 
+\step{Same tag}
 If \(d_1=0\) and \(d_2\ne0\), the rotation at each group is uniform
 and the rotations are independent. The moment is the product of
 the single-group factors
 \[
    I_\nu(S)=\frac17\sum_{i\in\F_7} 2^{\nu |S\setminus(S+i)|}.
 \]
+
+\step{Changed tag}
 If \(d_1\ne0\), fix the old layout and all rotations. The new layout
 is an independent uniform multiset permutation. To analyze it, first
 draw masks independently with probabilities \(\mu_B\), then condition
@@ -579,9 +636,10 @@ For a change from \(S\) to \(B\), multiply the local factor by
  w_-=(10000,15251,23428,36444),\qquad
  w_+=(10000,6233,3915,2471).
 \]
-On the conditioning event these multipliers have product one.
-Before conditioning, the local expectation, independent of the
-fixed rotation by invariance of \(\mu\), is
+On the conditioning event the old and new masks have the same
+multiplicities, so these multipliers have product one. Before
+conditioning, rotation invariance of \(\mu\) makes the local
+expectation independent of the fixed rotation. It equals
 \[
    II_\nu(S)=\sum_{B\in\mathcal A}
         \mu_B\,2^{\nu|B\setminus S|}\frac{w_\nu(|B|)}{w_\nu(|S|)} .
@@ -621,14 +679,13 @@ For reproducibility, the four columns of local factors are
  4&5/14&25/7&17782767295/64430841804&20638846234/4368582211
 \end{array}
 \]
-One can check \eqref{eq:dyad} using small mantissas.
-Represent \(a/b\) from above by
-\((\lfloor2^{96}a/b\rfloor+1)2^{-96}\). In multiplying two such
-dyadics, let \(v\) be the product of mantissas and put
+To check \eqref{eq:dyad} with small mantissas, round \(a/b\)
+up to \((\lfloor2^{96}a/b\rfloor+1)2^{-96}\). When multiplying
+two dyadics, let \(v\) be the product of the mantissas and put
 \(k=\max(0,\lfloor\log_2 v\rfloor-96)\). For \(k>0\) replace \(v\)
 by \(\lfloor v/2^k\rfloor+1\) and add \(k\) to the sum of the
-exponents. For \(k=0\) use the exact product. Recursively power the
-base to the half exponent rounded down, square, and multiply once
+exponents. For \(k=0\) use the exact product. Recursively raise the
+base to half the exponent rounded down, square, and multiply once
 more by the base if the exponent is odd. Start with one at exponent
 zero. Multiply the four results from left to right. In all four
 tests the resulting mantissa is at most \(2^{97}\) and the exponent
@@ -660,9 +717,10 @@ For the second sum the three contributions have rates at most
 \(\sigma,\ q+.4061845,\ q+\sigma+.4376540\), respectively,
 in base \(P\), up to the arbitrarily small losses already described.
 
-Divide each nonnegative quantity by its respective expectation
-upper bound. Some choice has sum at most two. Fix that one layout
-and matrix for all blocks. In particular
+Normalize each of the two nonnegative quantities by its own
+expectation bound. Their normalized sum has expectation at most
+two, so some layout and matrix give a sum at most two. Use that
+same choice on every block. In particular,
 \[
   W_0\le P^{V+\delta},\qquad
   \sum_d V_d\le 4W_0,\qquad
@@ -670,10 +728,11 @@ and matrix for all blocks. In particular
 \]
 for sufficiently large constants. The estimate \(4W_0\) uses the
 first expectation bound at most two.
-Each fixed word of \(\pi_d\) can be recovered from its view, which
-in that case contains both original strings. The orbit counting
-formula consequently gives at most
-\(4W_0/|Q|\le P^{V-q+\delta}\) orbits, with the loss enlarged if needed.
+
+The view of a fixed word of \(\pi_d\) contains both original
+strings. Thus \(V_d\) bounds the number of fixed words. The orbit
+counting formula gives at most
+\(4W_0/|Q|\le P^{V-q+\delta}\) orbits, enlarging the loss if necessary.
 
 Choose one representative per orbit. To each selected word assign
 one group element taking its representative to it.
@@ -684,6 +743,11 @@ stabilizer, the ordered pair of assigned labels gives exactly one
 difference to be used in correction.
 
 \section{Signed grouping and sparsity}\label{sec:group}
+The labels now let us group points by cosets. Coarser cosets reduce the number of groups but can mix more
+points into each answer. We combine several groupings with signs. We need
+bounds both on the groupings used in the product and on the
+differences that survive cancellation.
+
 Write \(v_*=k_q/J\) and \(b_*=J\beta/q\), so \(0<b_*<J\).
 Fix a flag
 \[
@@ -706,13 +770,15 @@ Use the signed combination of nested boxes from
               \prod_\nu[d_\nu\in C_{i_\nu}],\qquad d\in Q^s .
        \label{eq:kernel}
 \end{align}
-We distinguish the deficit \(\rho(\mathbf i)\) from
-a displacement \(d\). At \(s>0\) the truncation includes the
-all-\(J\) vector. Summing each group and distributing its total to
-its members with coefficient \(B_{\mathbf i}\) gives
-\eqref{eq:shell} by expansion. We will only read the requested
-entries. The coefficient and kernel magnitudes are bounded by
-\((J+1)^s\) and \((J+1)^{2s}\), respectively.
+Here \(\rho(\mathbf i)\) measures the deficit of a level vector,
+whereas \(d\) is a displacement. For each \(\mathbf i\), sum over
+each group and distribute the total to its members with coefficient
+\(B_{\mathbf i}\). Two points in the same orbit share a group
+exactly when their label difference belongs to the indicated
+product of subgroups. Expanding therefore gives \eqref{eq:shell}.
+We read only the requested entries. The absolute values of the
+coefficients and of the kernel are at most \((J+1)^s\) and
+\((J+1)^{2s}\), respectively.
 
 \step{Where nonzero coefficients can occur}
 If \(\rho(\mathbf i)<b_*s\), all terms with a nonzero product in
@@ -727,14 +793,19 @@ for any possible term. Consequently
 \end{equation}
 
 \step{Which differences survive}
-Substitute \eqref{eq:coeff} into \eqref{eq:kernel} and sum over
-\(\mathbf i\) first. A zero coordinate leaves only \(j_\nu=J\).
-For \(d_\nu\ne0\), put \(r_\nu=\min\{i:d_\nu\in C_i\}\).
-Only \(j_\nu=J\) and \(j_\nu=r_\nu-1\) remain, with opposite signs.
-This proves \(K(0)=1\) and \(K(-d)=K(d)\).
-For a nonzero displacement, if the largest possible reduced
-deficit is less than \(b_*s\), every choice survives the truncation
-and the sum cancels. Thus the active set
+Substitute \eqref{eq:coeff} into \eqref{eq:kernel} and sum first
+over \(\mathbf i\). In a coordinate with \(d_\nu=0\), consecutive
+indicators cancel except at \(j_\nu=J\). Since \(s>0\), the
+all-\(J\) vector survives the truncation, so \(K(0)=1\).
+For \(d_\nu\ne0\), let \(r_\nu=\min\{i:d_\nu\in C_i\}\).
+Only \(j_\nu=J\) and \(j_\nu=r_\nu-1\) remain, with opposite
+signs. The subgroup tests are invariant under negation, giving
+\(K(-d)=K(d)\).
+
+For \(d\ne0\), the sum cancels if the largest possible reduced
+deficit is less than \(b_*s\), since then every choice survives.
+The largest contribution to that deficit at a nonzero coordinate
+comes from \(j_\nu=r_\nu-1\). Thus the active set
 \(\cD=\{d\ne0:K(d)\ne0\}\) satisfies
 \begin{equation}\label{eq:active}
        d\in\cD\quad\Longrightarrow\quad
@@ -752,13 +823,17 @@ with probability \((7^{v_*i}-1)/(7^{v_*J}-1)\le7^{-v_*(J-i)}\).
 Hence \(\EE\sum_x A_1(x)\le(J+2)\sum_x A_0(x)\).
 Apply the normalized sum argument to \(A_0(x)=1,V_x,M_x\).
 A single flag works for all three, with factor \(3(J+2)\).
-For this flag \eqref{eq:active} implies
+For this flag, each active \(d\) supplies a factor of at least
+\(7^{v_* b_*s}\) in the product of the parenthesized terms
+defining \(A_1\), by taking \(i=r_\nu\) at nonzero coordinates
+in \eqref{eq:active}. Extending the sum of these nonnegative
+products to all of \(Q^s\) gives
 \[
  \sum_{d\in\cD}\prod_{\nu=1}^s A_0(d_\nu)
     \le\left(7^{-v_* b_*}\sum_{x\in Q} A_1(x)\right)^s .
 \]
-Only one choice for the fixed small block is needed. In particular
-we have not assumed independence between coordinates of an active
+We choose the flag only once for the fixed block. The estimate
+uses no independence assumption on coordinates of an active
 displacement.
 
 Since \(v_*b_*\log_P7\) approaches \(\beta\) up to the bit-length
@@ -780,24 +855,24 @@ Quantity & Definition & Leading exponent in \(N\)\\
 \end{tabular}
 \end{center}
 Each exponent admits the small excess from Section~\ref{sec:menu}.
-Testing displacements by scanning \(Q^s\) and evaluating \(K\)
-costs \(|Q|^s (J+1)^{O(s)}\) times a polynomial in \(s\).
-This is below the time bound. We can enumerate the Cartesian
-products of the local views and missing strings with a counter
-per block.
+Scanning \(Q^s\) and evaluating \(K\) takes
+\(|Q|^s (J+1)^{O(s)}\) times a polynomial in \(s\), within budget.
+One counter per block enumerates products of local views or missing
+strings. Of the \(V_1\) views scanned, we store only those that
+pass the front test (Section~\ref{sec:tail}).
 
 \section{Finding and removing the extra terms}\label{sec:filters}
-For a requested point \(v\), an off-diagonal contribution in
-\eqref{eq:shell} has some \(d\in\cD\) and \(w=\word(v)\). Its
-supplier has word \(\pi_d w=\word(v')\) and label
-\(\ell(v')=\ell(v)+d\). We can test these conditions cheaply on
-one pair. Testing every possible pair would be too expensive.
-We first count a larger, more structured set of candidates. The
-front shift \(T\) controls how many dictionary probes we need.
-The tail shift \(S\) controls how many records those probes must
-actually return.
+Let \(v\) be a requested point (the receiver) and \(w=\word(v)\).
+A supplier \(v'\) of an off-diagonal term in \eqref{eq:shell}
+satisfies \(\pi_dw=\word(v')\) and \(\ell(v')=\ell(v)+d\) for
+some \(d\in\cD\). Testing every possible pair would cost too much.
 
-\subsection{Front rows, including correlated trials}\label{sec:front}
+We first count a larger family. A view and a position \(j\) form
+a query, and a completion can yield a match. Before computing the
+grouped product, we choose \(T\) to limit queries and bound matches,
+then \(S\) to limit the matches we must enumerate.
+
+\subsection{Front rows and coincident sites}\label{sec:front}
 Let \(l_U=\dim U\). After selecting \(i\) rows of \(T\), impose
 the front equalities only on these coordinates. Use the following
 two unweighted integer counts, even for sites of weight zero.
@@ -815,25 +890,28 @@ holds on the prefix. Here
 Different completions of a view count separately.
 \end{itemize}
 In particular \(Y_0\le V_1\) and \(X_0\le D_0 V_0 |E|\).
-The next row imposes one affine test at \(z\) and, for \(X_i\),
-another at \(z'\). If \(z\ne z'\), the augmented vectors
-\((z,1),(z',1)\) are independent, giving a hit fraction at most
-\(2/p^2\) by \eqref{eq:menu}.
+The next row of \(T\) imposes an affine constraint at \(z\) for
+the receiver. For a triple in \(X_i\) it imposes a second one
+at \(z'\), since the two supplier shifts add to \(T(z')\).
+When \(z\ne z'\), the augmented vectors \((z,1),(z',1)\) are
+independent. The fraction of candidates satisfying both tests
+is at most \(2/p^2\) by \eqref{eq:menu}.
 
-If \(z=z'\), the fraction may instead be \(2/p\). At this stage
-the number of such triples counted by \(X_i\) is at most
+\step{A reverse view for the dependent tests}
+When \(z=z'\) we can only use \(2/p\). We compensate by bounding
+the number of such triples in \(X_i\) by
 \begin{equation}\label{eq:reverse}
               V_1 |E|\,p^{l_U-i}.
 \end{equation}
-To see this, give the reverse displacement \(-d\), the reverse view
-of \(\pi_dw\), the position \(j\) and the unfixed suffix of \(u\).
-That view contains the supplier row string and the original source
-string. The supplier row gives \(z'=z\), hence the prefix of \(u\)
-is already known. The suffix now completes the unique selected
-receiver row string. This recovers all of \(w\). The reverse view
-is in the counted universe because the active set is symmetric.
-This argument avoids charging for a second independent equation
-at the same site.
+Encode a triple by the reverse displacement \(-d\), the reverse
+view of \(\pi_dw\), the position \(j\) and the unfixed suffix of
+\(u\). The reverse view contains the supplier row string and
+the original source string. From the supplier row we recover
+\(z'=z\). The receiver test now determines the prefix of \(u\).
+Its suffix completes the unique selected receiver row string, so
+we have recovered \(w\). Symmetry of \(\cD\) puts every reverse
+view in the universe counted by \(V_1\). This proves the bound
+without a second independent test at the same site.
 
 Use \eqref{eq:menu} with \(k=1\) to find a row such that
 \begin{equation}\label{eq:rec}
@@ -850,21 +928,26 @@ Writing \(Y=Y_{l_U}\), \(X=X_{l_U}\), iteration yields
  X&\le(1+l_U)8^{l_U}
        \big(D_0V_0|E|/|U|^2+V_1 |E|\big).\label{eq:x}
 \end{align}
-In the second inequality an error term originating at step \(i\)
-carries the factor \(p^{l_U-i-1}\) and then at least that many
-powers of \(p^{-2}\). This explains the second summand in
-\eqref{eq:x}.
+In \eqref{eq:rec}, the term from coincident sites at step \(i\)
+contains \(p^{l_U-i-1}\). Each of the \(l_U-i-1\) later steps
+multiplies that term by \(8/p^2\), giving the second summand
+of \eqref{eq:x}.
 
 \subsection{Computing the counts without expanding the triples}
-Compute \(Y_i\) by scanning views. For \(X_i\) write \(F_0(a_0)\)
-for the selected-row and prefix test on the receiver row string,
-and \(G_0(R',y')\) for the number of \(j\)'s satisfying the supplier
-test. The latter number is a convolution in \(E\times U\).
-For each left site include a unit at every front color with the
-specified prefix of \(\widehat F\). For the right site use just
-the prefix of \(\widehat G\) padded by zeros. At a specified sum
-\(u'\), each admissible \(j\) now has exactly one compatible left
-color.
+A scan of views suffices for \(Y_i\). For \(X_i\) let \(F_0(a_0)\)
+indicate that the receiver row string is selected and passes the
+prefix test. Let \(G_0(R',y')\) count the \(j\)'s passing the
+supplier test. The scalar we seek is
+\(\sum_{d\in\cD,w} F_0(a_0)G_0(R',y')\).
+We first express \(G_0\) by convolution and then sum over the old
+source strings inside a fixed linear map.
+
+\step{Convolution over positions and front colors}
+For each left site put a unit at every front color with the
+specified prefix of \(\widehat F\). At a right site put a unit
+only at the prefix of \(\widehat G\) padded by zeros. For a given
+sum \(u'\), each admissible \(j\) has exactly one compatible
+left color. Thus convolution in \(E\times U\) counts it once.
 
 Use integer representatives \(0,\ldots,p-1\) as polynomial exponents
 in a coordinate. Evaluate at \(2p-1\) distinct integer nodes over
@@ -879,7 +962,7 @@ two evaluated tables, this gives
                     A_\eta(r'-y')B_\eta(y').
 \end{equation}
 
-We need the scalar \(\sum_{d\in\cD,w}F_0(a_0)G_0(R',y')\).
+\step{Summing over old source strings}
 Place \([d\in\cD]F_0(a_0)\) in an array indexed by \((d,a_0)\)
 over all displacements and row strings.
 On one block form a fixed matrix with those columns and rows
@@ -896,7 +979,7 @@ because the sum over all source strings factors for a fixed
 column. The array itself can have arbitrary dependence between
 blocks, including the global test for membership in \(\cD\).
 
-\step{Batching this linear transform}
+\step{Batching the linear transform}
 The input rate is \(1+t+q=1.556744\), the output rate is
 \(2h+e+t=V\), and each of the evaluated source tables has rate
 \(1+t\). For the latter tables one fills the indicated input
@@ -923,10 +1006,12 @@ integer scalar by exact division. Each candidate row is tested
 afresh, so denominators do not accumulate over the search.
 
 \subsection{Tail rows and the correction dictionary}\label{sec:tail}
-Fix \(T\). Work with one active \(d\) and one vector of old tags
-at a time. Write \(L_1=(L_r,L_\tau,L_u)\) and
-\(B_1=(B_r,B_\tau,B_u)\) in \eqref{eq:split}. Form the following
-two lists of keys. Only the left one needs to be stored.
+Fix \(T\). We now turn the count \(X\) into a bound on the number
+of records that the algorithm will inspect. For one active \(d\)
+and one vector of old tags, write \(L_1=(L_r,L_\tau,L_u)\) and
+\(B_1=(B_r,B_\tau,B_u)\) in \eqref{eq:split}. Pair each missing
+string with a left site and each qualifying view with a right
+position. Their keys separate the unknown and known bits. Only the left list needs storage.
 \begin{align*}
   \text{Left, for }(m_0,x_1,i_1):\quad&
    (x_1-L_r(m_0),\ i_1-L_\tau(m_0),\
@@ -942,37 +1027,39 @@ The right side takes only views counted by \(Y\), paired with all
  x_1=r'-y',\qquad i_1=\tau'-j,\qquad
  u'=\widehat F(x_1,i_1)+\widehat G(y',j).
 \]
-Thus the total number of matches, before adding tail conditions,
-is \(X\). The difference \(v'-v\) also splits between the two records.
-Its two parts are
+Before imposing tail conditions the total number of matches is
+therefore \(X\). To filter these matches, split \(v'-v\) between
+the two records as
 \[
  A_\Delta=(L_1(m_0),-L_0(m_0)),\qquad
  B_\Delta=(B_1(Z)-R,\ y'-B_0(Z)).
 \]
-Exclude \(A_\Delta=-B_\Delta\). A nonzero displacement can decode
-to the same point, but that point cannot have two different
-assigned labels. Excluding it therefore removes no required correction.
+Exclude \(A_\Delta=-B_\Delta\). Even a nonzero displacement may
+decode to the same point. Such a pair cannot require a correction,
+since the point has only one assigned label.
 
+\step{Counting by intervals}
 For any prefix \(S_i\) of \(i\) rows of \(S\), append to the keys
 the respective fields
 \begin{equation}\label{eq:tail}
    F_W(x_1,i_1)_{\pre}+S_i A_\Delta,\qquad
    (D_W(z)-G_W(y',j))_{\pre}-S_i B_\Delta .
 \end{equation}
-Equal fields are exactly the current tail test. To count matches
-without expanding them, order the left list by its extended key and
-then by \(A_\Delta\). Subtract the size of the subinterval
-\(A_\Delta=-B_\Delta\) from the entire matching interval. Both
-lengths can be found by binary search, counting repeated records.
-At each step a remaining pair imposes one equation on the nonzero
-vector \(A_\Delta+B_\Delta\). By \eqref{eq:menu} a row exists
-that leaves at most \(8/p\) times the current count. The row is
-common to all displacements and tags. Sum the counts across them
+Matching these fields imposes precisely the current tail test.
+Sort the left list by extended key and then by \(A_\Delta\).
+For a right probe, find the whole matching interval and its
+subinterval with \(A_\Delta=-B_\Delta\) by binary search. Subtract
+their lengths in that order, retaining multiplicities. Each
+remaining pair imposes one equation on the next row evaluated at
+the nonzero vector \(A_\Delta+B_\Delta\). By \eqref{eq:menu} there
+is a row leaving at most \(8/p\) times the current count. We need
+one row for all displacements and tags, so we sum their counts
 before accepting a candidate.
 
+\step{Expanding the surviving intervals}
 After all \(l_W=\dim W\) rows are chosen, rebuild the dictionaries
-and enumerate the surviving intervals, skipping the entire excluded
-subinterval in each. At most
+and enumerate the surviving intervals, skipping each excluded
+subinterval. At most
 \begin{equation}\label{eq:expanded}
                      8^{l_W}X/|W|
 \end{equation}
@@ -987,6 +1074,7 @@ selected word and \(j\) fix the entire record pair. Conversely
 each successful pair is such a summand. This proves exact removal
 once per occurrence, including negative coefficients and weights.
 
+
 \step{Space during matching}
 Stream through all views and store the \(Y\) qualifying views
 indexed by displacement and tag. Their leading exponent is at most
@@ -1000,31 +1088,36 @@ the left gives polynomial overhead in \(s\) per insertion, count
 or returned record. In the latter implementation one locates
 matches by rank after excluding the equal-difference subtree.
 Both versions charge for the final word tests, even on discarded
-records. The formulas describe the correction pass. Execute the
-actual subtractions after accumulating the dense answers below,
-using the same \(T,S\).
+records. In execution, the row searches determine \(T,S\) first.
+With those same shifts, accumulate the dense answers as described
+next and only then perform the subtractions.
 
 \section{Rectangular rank and a space bound}\label{sec:dense}
-We now compute the mixture \eqref{eq:shell} for the requested
-points. This calculation has two arbitrary weighted inputs and
-many outputs.
-Storing all rank terms for all tail frequencies would already
-exceed the intended space bound.
+We have chosen the shifts and bounded the work of correcting
+\eqref{eq:shell}. It remains to compute that mixture. For each
+level vector we encode the grouping by a bilinear map with two
+short axes for the weighted inputs and one long axis for the
+groups. We first bound the dimensions on every block of the map.
+We then turn an asymptotic rank estimate into one finite rational
+decomposition. The order in which we evaluate the decomposition
+will determine how much space we need.
 
 \subsection{Balancing the level vectors}
-Take \(s\) divisible by \(J\). Fix a level vector
-\(\mathbf i\) with nonzero coefficient. Put its deficits \(J-i_\nu\)
-in decreasing order, and deal them cyclically to \(s/J\) groups
-of \(J\) blocks each. The difference between the first and last
-group sums is at most \(J\). Indeed the difference in each round
-is bounded by the drop from its first entry to the first entry
-of the next round, with zero appended at the end. The drops
-telescope. By \eqref{eq:band} every group now has deficit at most
-\((b_*+2)J\). Permute every associated coordinate in the same way.
-This permutation depends only on the level vector, and can be
-inverted on readout.
+The band in \eqref{eq:band} controls the total deficit. For a
+bound on the long axis we also need a local cap. Take \(s\)
+divisible by \(J\). Fix a level vector \(\mathbf i\) with
+nonzero coefficient. Sort its deficits \(J-i_\nu\) in decreasing
+order and deal them cyclically to \(s/J\) groups of \(J\) blocks
+each. The group sums are nonincreasing. In each round
+the difference between the first and last entries is at most
+the drop from the first entry to the first entry of the next
+round, appending zero at the end. The drops telescope to at most
+\(J\). The average group sum is at most \((b_*+1)J\) by
+\eqref{eq:band}, so every group has deficit at most \((b_*+2)J\).
+Apply the same permutation to every associated coordinate. It
+depends only on \(\mathbf i\) and can be inverted at readout.
 
-One group has two input alphabets of size \((P^J)^{1+t}\).
+Each group has two input alphabets of size \((P^J)^{1+t}\).
 The output alphabet is the disjoint union, over \emph{all} allowed
 local level vectors, of their possible orbit and coset numbers.
 The level vector is part of the output letter. The orbit factor is
@@ -1036,8 +1129,8 @@ output rate in base \(P^J\) is bounded by
  V-q+\beta+2q/J+\delta=1.627457+2q/J+\delta ,
 \end{equation}
 where the last \(\delta\) includes the extra alphabet and rounding
-losses. The local cap holds for \emph{every} group. A bound on
-the global average alone would not suffice.
+losses. A global average alone would give no such bound for
+each group.
 
 For each pair of local input letters \((x,i,u_A)\), \((y,j,u_B)\),
 form the point
@@ -1047,20 +1140,20 @@ form the point
 For each allowed local level vector put a one in its output
 letter for this point, and zeros elsewhere. The resulting fixed
 three-dimensional array over \(\Q\) defines a bilinear map.
-Tensor powers compute every specified grouping by choosing the
-output level tags on each factor. All inputs need not be
-decomposable tensors, since equality of bilinear maps can be
-checked on pairs of basis vectors.
+On tensor powers we choose the level tags on each output factor
+to obtain the specified grouping. This works for arbitrary input
+arrays, since it suffices to check equality of bilinear maps on
+pairs of basis vectors.
 
 \subsection{One fixed rational decomposition}\label{sec:rank}
 For a tensor \(T_*\), let \(\rrk(T_*)\) be the infimum of
 \(\operatorname{rank}(T_*^{\otimes j})^{1/j}\) over positive
 integers \(j\). We use the following part of the theorem of Alman,
 Conner, Micha{\l}ek and Vassilevska Williams. It applies to arbitrary
-entries, so it requires no invariant header shared by the left
-input and the output.
+entries. In particular, the left input and the output need not
+share a coordinate that stays fixed under displacement.
 
-\begin{rankbound}[{\cite[Theorem 1.2]{acmv}}, specialized]
+\begin{rankbound}[R, {\cite[Theorem 1.2]{acmv}}, specialized]\label{thm:R}
 Let \(n_0\ge2\) and \(a\ge b>0\) be integers with \(a^2<2b^2\).
 For a rational tensor \(T_*\) with axes named so that their
 dimensions are bounded respectively by \(n_0^a,n_0^b,n_0^b\),
@@ -1078,7 +1171,7 @@ this rational case within the dependency tree.
 For our map choose the constants in \eqref{eq:long} so that the
 long rate is at most \(z_*=1.6274571\), and set \(x_*=1.185584\).
 The prescribed multiple \(M\) ensures that \(MJ\) clears all
-required denominators. Apply R with \(n_0=p\), \(a=MJz_*\), \(b=MJx_*\),
+required denominators. Apply \hyperref[thm:R]{R} with \(n_0=p\), \(a=MJz_*\), \(b=MJx_*\),
 after exchanging the first input and output axes. The exact checks for \(r_*=1.630203\) are
 \begin{equation}\label{eq:strict}
    z_*^2<2x_*^2,\qquad
@@ -1089,40 +1182,43 @@ right side of the second comparison exceeds the left by
 \(1619654991199598205163100\) in the scaled integers.
 Thus the asymptotic rank is strictly below \((P^J)^{r_*}\).
 
-The strict inequality gives a fixed positive power \(k_*\) whose
-ordinary rational rank is below
-\(R_*=(P^J)^{k_*r_*}\). Take \(s\) a multiple of \(Jk_*\).
-Pad the decomposition with zero terms to \(R_*\).
-This upper limit dominates each of the three individual alphabet
-sizes of a powered block. After clearing denominators the map
-on one such block has the form
+By the definition of the infimum, the strict inequality gives a
+fixed positive power \(k_*\) with ordinary rational rank below
+\(R_*=(P^J)^{k_*r_*}\). Take \(s\) divisible by \(Jk_*\) and
+pad the decomposition with zero terms to \(R_*\). Each of the
+three alphabet sizes of a powered block is at most \(R_*\).
+Clearing denominators gives the form
 \begin{equation}\label{eq:bilinear}
  Z_o=\frac1{B_*}\sum_{\ell=1}^{R_*}D_*[o,\ell]\,
        \left(\sum_i L_*[\ell,i]X_i\right)
        \left(\sum_j R_*'[\ell,j]Y_j\right)
 \end{equation}
 with fixed integer matrices and \(B_*>0\).
-Here \(D_*\) denotes the output matrix of this decomposition.
-The block and matrices are independent of \(n,s\) and all input
-values. One could enumerate powers and rational decompositions
-by increasing description length and check their coefficients.
-Existence alone suffices to put a single finite set of constants
-into the code. There is no search for a factorization at runtime.
+Here \(D_*\) is the output matrix of the decomposition, distinct
+from the decoder in \eqref{eq:frontsum}. The block and matrices
+are independent of \(n,s\) and the input values. One could
+enumerate powers and rational decompositions by increasing
+description length and check their coefficients. For existence of
+a finite program, we may fix these constants in the code. The
+program never searches for a factorization.
 
 \subsection{Computing just the requested entries}\label{sec:batch}
-Tensor \eqref{eq:bilinear} over the powered blocks.
-The number of complete rank indices is \(N^{r_*}\).
-As in \eqref{eq:frontsum}, evaluate the tail-color convolution at
-a product of \(2p-1\) nodes per coordinate. The number of
-frequencies is at most \(N^{c+1/\log_2p}\).
-For each frequency, put a source weight times its shifted
-tail evaluation factor at the actual \((x,i,\widehat F(x,i))\)
-or \((y,j,\widehat G(y,j))\) address. Fill other positions by
-zero. Use the two contributions to \(S\) specified after
-\eqref{eq:grid}. The product followed by interpolation supplies
-the sum in the tail group for each chosen output letter.
+Tensoring \eqref{eq:bilinear} over the powered blocks gives
+\(N^{r_*}\) full rank indices. For the tail-color convolution we
+use \(2p-1\) evaluation nodes per coordinate as in
+\eqref{eq:frontsum}, hence at most \(N^{c+1/\log_2p}\)
+frequencies. At each frequency, place the source weight times
+its shifted tail evaluation factor at
+\((x,i,\widehat F(x,i))\) or \((y,j,\widehat G(y,j))\).
+Fill the other entries with zero. The two factors use the two
+parts of \(S(v)\) from Section~\ref{sec:grid}. Interpolating
+the product recovers the tail group sums for each chosen output
+letter.
 
-Set
+The leading exponent for storing every product is \(r_*+c\),
+whereas the \(N^{1+h}\) requests already account for essentially
+all the space we can afford. The difference determines how much
+of the rank index to fix. Set
 \[
         p_0=r_*+c-(1+h)=.186973.
 \]
@@ -1132,16 +1228,19 @@ The cutoff uses integer powers, with only a fixed factor lost
 by rounding. Write \(o_1,o_2\) for the corresponding parts of
 an output letter string and \(\xi\) for a tail frequency.
 For that frequency let \(X'_{u_0v_0,\xi},Y'_{u_0v_0,\xi}\)
-be the two transformed inputs. Let \(D_1,D_2\) be the products
-of output matrices on the two parts and \(I\) the tail decoder,
-using a common integer scaling. The numerator contributed by
-a fixed prefix to output \((o_1,o_2,w)\) is
+be the transformed inputs. In the next formula \(D_1,D_2\) denote
+products of output matrices on the two parts, and \(I\) denotes
+the tail decoder. In particular \(D_1\) here is a matrix, distinct
+from the count in Section~\ref{sec:group}. With a common integer
+scaling, the contribution of one prefix to the numerator for
+\((o_1,o_2,w)\) is
 \begin{equation}\label{eq:look}
    D_1[o_1,u_0]\sum_{v_0}D_2[o_2,v_0]\!
              \sum_{\xi} I[w,\xi]X'_{u_0v_0,\xi}Y'_{u_0v_0,\xi}.
 \end{equation}
-All indices here refer to the same block permutation. The
-prefix multiplier lies outside both sums.
+All indices use the same block permutation. The factor depending
+on \(o_1\) lies outside both sums, so the following computation
+can share the inner sums among requests.
 
 \begin{enumerate}
 \item For a fixed prefix and frequency, contract the prefix
@@ -1163,28 +1262,29 @@ coefficient and add the contribution to the request accumulator.
 Discard the batch and reuse its storage.
 \end{enumerate}
 
-Step 3 has one lookup per request and prefix, with polynomial
-overhead in \(s\). A loop over all tail frequencies inside that
-lookup would invalidate the time estimate.
-Account for the transform work, rescans of both inputs and
-request lookups respectively. Their leading time exponents are
+The third step costs one lookup per request and prefix, up to
+polynomial work in \(s\). Looping over the tail frequencies at
+this step would exceed the time bound. In order, the transform
+work, the rescans of both inputs and the lookups have leading
+time exponents
 \begin{equation}\label{eq:batches}
   r_*+c=1.815796,\qquad
   p_0+1+t+c=1.558150,\qquad p_0+1+h=1.815796.
 \end{equation}
-The layer vectors can be processed successively, each with its
-coefficient from \eqref{eq:coeff}. They use the same padded map and
-the same number of factors, so the scaling is common. Divide out
-the product of the fixed denominators, which is positive. This
-recovers the mixture at the selected entries exactly. Applying
-Section~\ref{sec:tail} now leaves just \eqref{eq:grid}.
+Process the level vectors in sequence with the coefficients
+from \eqref{eq:coeff}. The padded map and number of factors stay
+fixed, so the scaling is common. Dividing by the product of the
+fixed positive denominators recovers the requested entries of
+the mixture exactly. The subtractions in Section~\ref{sec:tail}
+now leave \eqref{eq:grid}.
 
 \section{Paying for the grid program}\label{sec:fees}
-We collect all rates before moving to the original integers.
-The nontrivial time estimates are summarized in
-Table~\ref{tab:grid}. The two expansion terms follow by plugging
-\eqref{eq:x} into \eqref{eq:expanded}. In particular the term for
-a coincident site is divided by the tail-color size only.
+Table~\ref{tab:grid} separates the work of issuing probes from
+the work of expanding matches. The former uses \eqref{eq:y}.
+For the latter, substitute the two terms of \eqref{eq:x} into
+\eqref{eq:expanded}. The term for coincident sites gains only
+the divisor \(|W|\) from the tail test. The grouped product and
+its readout have the largest leading exponent.
 \begin{table}[htb]
 \centering\small
 \begin{tabular}{@{}llr@{}}
@@ -1219,34 +1319,35 @@ An arbitrary fixed table can be encoded by finitely many branches
 over its finite address set. This costs a constant depending on the
 table, even without a separate read-only table instruction.
 
-All local rational transforms admit fixed positive common
-denominators and fixed bounds on absolute row sums after clearing.
-The row sum of a tensor product is at most the product of these
-bounds. There are \(O(s)\) axes, with a constant number of stages of
-linear transformation and bilinear multiplication on each path.
-Bit lengths grow by \(O(s)\) in a linear stage and at most add at
-a product. Summing over rank prefixes, layer vectors and corrections
-adds \(O(s)\) further bits since their numbers and the scaled
-coefficients are at most constants to the power \(O(s)\).
-The unweighted scores count a polynomial number of records and can
-be computed using the same scaling bounds. New trials always start
-from original tables and integer row data. Thus for fixed weight
-degree all values and addresses use \(O(\log(N+2))\) bits. No
-asymptotic-rank value, real exponent or logarithm needs evaluation
-on the machine.
+Clearing fixed positive common denominators turns each local rational
+transform into an integer matrix with bounded absolute row sums.
+On a tensor product these bounds multiply. Along any computation
+path there are \(O(s)\) axes and a constant number of stages
+of linear transformation and bilinear multiplication. A linear
+stage adds \(O(s)\) bits. The bit length of a product is at most the sum
+of the operand bit lengths. Summing over rank prefixes, level vectors and
+corrections adds another \(O(s)\) bits, since their numbers and
+the scaled coefficients are bounded by constants to the power
+\(O(s)\). The unweighted scores count polynomially many records
+and obey the same scaling bounds. Each new trial starts from
+the original tables and integer row data. Thus for a fixed
+weight degree, \(O(\log(N+2))\) bits suffice for all values
+and addresses. The program never evaluates a real exponent, a
+logarithm or an asymptotic rank.
 
-\step{Choices of constants}
-We give the order of limits explicitly. In Section~\ref{sec:orbit}
-the nonzero terms in the first expectation have strict negative
-rates at zero rounding error. First choose \(p\) so large that this
-remains true. The losses from binary encoding, interpolation nodes
-and factors \(8^{l_U},8^{l_W}\) are bounded by fixed multiples of
-\(1/\log_2 p\). Next take an admissible \(J\) large enough to
-make \(2q/J\) as small as needed in \eqref{eq:long}.
-For fixed \(p,J\) the remaining size losses tend to zero with
-\(m\). More explicitly the tag and group dimensions cost at most
-\(1\) and \(J\) extra base-seven digits, respectively. The other
-per-block factors are bounded by products of fixed powers of
+\step{Choosing the constants}
+The constants must work for every aligned \(s\). First choose
+\(p\) large enough that the two nonzero-displacement terms in
+the first expectation of Section~\ref{sec:orbit} still have
+strictly negative rates after rounding. The losses from binary
+encoding, interpolation nodes and \(8^{l_U},8^{l_W}\) are bounded
+by fixed multiples of \(1/\log_2 p\). Next take an admissible
+\(J\) large enough to make \(2q/J\) as small as needed in
+\eqref{eq:long}. For fixed \(p,J\), the remaining size losses
+tend to zero as \(m\) grows. The tag and group dimensions cost
+at most \(1\) and \(J\) extra base-seven digits, respectively.
+The remaining factors per block are bounded by products of fixed
+powers of
 \[
    4,\qquad 3(J+2),\qquad J+1,\qquad 1+.252563\Lambda .
 \]
@@ -1255,8 +1356,8 @@ These include the conditioning penalty with power 56, computing
 iterating over layer vectors. Their base-\(P\) logarithms tend to
 zero. In \eqref{eq:long} the layer tags cost
 \(\log_P(J+1)\) after dividing by \(J\).
-These choices work for all sufficiently large \(m\), with the
-finite layout and flag fixed separately for each \(p,m\).
+These choices work for all sufficiently large \(m\). Fix the
+finite layout and flag separately for each \(p,m\).
 
 There are only finitely many rate sums above. We may therefore
 make the excess in \eqref{eq:long} over \(1.627457\) less than
@@ -1264,10 +1365,13 @@ make the excess in \eqref{eq:long} over \(1.627457\) less than
 estimate less than \(4\cdot10^{-8}\). The rank power \(k_*\) is
 selected \emph{after} the bound \eqref{eq:strict}. The fixed width
 roundings in the two batching procedures now cost constant factors.
-The algorithm processes candidates, layers and batches serially.
-Its space rate is at most \(1+h\) before the excess, by the bounds
-on the front transform, the dictionary, the output and the suffix
-arrays. Merely counting all views does not allocate all of them.
+
+\step{Peak space and total time}
+Process candidates, levels and batches serially. The bounds on
+the front transform, the resident dictionary, the output and the
+suffix arrays give a peak space rate of at most \(1+h\) before
+the excess. Counting views requires only a scan. The program
+stores only the qualifying views.
 
 The remaining factors polynomial in \(s\) include row trials,
 coordinate loops, bookkeeping and sorting. Since \(s=\log_P N\),
@@ -1275,22 +1379,27 @@ each combined polynomial is \(O(N^{5\cdot10^{-8}})\). Enlarging
 the stride by a fixed integer if needed accommodates the constant
 control region. Building the tape layout, clearing the span and
 reading all \(N^{1+h}\) answers fit the same bounds. This proves
-Proposition G, including its stated exponents without a remaining
+\hyperref[thm:G]{Proposition G}, including its stated exponents without a remaining
 logarithmic factor. The input numbering and the number of
 repetitions suffice to produce all larger arrays internally.
 
 \section{From integer keys to table calls}\label{sec:projection}
-We adapt the integer reduction and recovery of
-\cite[Sections 3--4]{first}. The choice of parameters and the
-charged table implementation above are essential to the new
-bounds. Write \(\eps=10^{-84}\) and \(k_0=10^{85}\).
-These constants are chosen for slack in a simple calculation,
-without any claim of practicality.
+We now use \hyperref[thm:G]{Proposition~G} to prove \hyperref[thm:B1]{Theorem~B1}. We adapt the reduction
+and recovery of \cite[Sections 3--4]{first}, using the parameters
+and the charged table computation above. First we express integer
+addition as a sequence of digit tests, one per choice of carries.
+For each test we project the digits into the sites and colors of
+the table. A projected cell can contain many pairs. The projection
+must keep the number of \emph{distinct errors} small enough for
+exact recovery.
+
+Set \(\eps=10^{-84}\) and \(k_0=10^{85}\). These constants provide
+slack in the exponent estimates. We make no claim of practicality.
 
 \subsection{Distinct keys and exact carries}
 Fix an integer base \(B\) with
 \(\log_2 B\ge(\kappa+2)10^{95}\) and take \(p>4B\), sufficiently
-large also for Proposition G and the estimates below. These are
+large also for \hyperref[thm:G]{Proposition G} and the estimates below. These are
 constants fixed before the input. Choose the least allowed
 positive \(s\) with \(N\ge n^{1+\eps}\). Multiplication by one
 stride changes \(N\) by only a constant, so eventually
@@ -1310,16 +1419,17 @@ Enumerate the binary carries \(q_1,\ldots,q_{d-1}\), with
 \[
                      z_i=z_i^0+Bq_{i+1}-q_i .
 \]
-Let \(a,b\) now denote the digit vectors of source keys. The
-vector of errors is
+From here on \(a,b\) denote source digit vectors and \(v\)
+denotes their error relative to this adjusted target,
 \begin{equation}\label{eq:res}
                      v=a+b-z .
 \end{equation}
-It vanishes for exactly one carry string for each true pair,
-by digitwise addition from low to high. Conversely, multiplying by
-the digit weights and summing cancels the carries and proves the
-original equality. A zero integer sum of weighted errors alone
-would not certify the chosen carry string.
+For a true pair, addition from low to high determines exactly one
+carry string with \(v=0\). Conversely, when \(v=0\), multiplying
+each coordinate by its digit weight and summing cancels the
+carries and proves the original equality. Testing only the
+weighted sum of the errors would lose the information about
+which carry string is correct.
 
 Every error coordinate has absolute value at most \(2B-1\).
 Consequently reduction modulo \(p\) is injective on the possible
@@ -1340,6 +1450,13 @@ high image \(y\), its current cell consists of pairs satisfying
 \begin{equation}\label{eq:cell}
                    L_H b=y,\qquad L(a+b-z)=0 .
 \end{equation}
+
+We need three controls. Few source keys should collide under the
+full map. Few keys should occupy each site by the time we start
+choosing colors. Finally, the retained pairs in a cell should have
+few distinct errors. The scores below address these requirements
+in order. The second and third detect independence through minors,
+which we can count using only selected digit coordinates.
 
 For a list of \(j\) column vectors define \(\nu\) as the number
 of nonzero \(j\)-row minors of their matrix. This is zero for
@@ -1370,19 +1487,22 @@ Front and tail & \(8/p\)&inactive&\(8p^{-k_0}\)\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\step{One row for all active scores}
 A collision requires a nonzero difference to map to zero.
-For a contributing \(P_2\) tuple all columns are independent and
-must take a common new value, giving \(p\) choices. At a high row
-a contributing \(P_3\) tuple has \(2k_0\) independent columns.
-All right-key images must agree and every error must map to zero.
-After the high stage only the \(k_0\) zero conditions on the
-independent errors remain. Thus each active score has mean at
-most one fourth of its allowance. Extension only refines cells
-and buckets, so zero scores stay zero. The union bound gives a
-common successful row.
+For a contributing \(P_2\) tuple, all columns are independent
+and must take a common new value, giving \(p\) choices. At a
+high row, a contributing \(P_3\) tuple has \(2k_0\) independent
+columns. All right-key images must agree, and every error must
+map to zero. After the high stage the only new constraints are the
+\(k_0\) zero conditions on the independent errors. Applying the
+fraction bound from \eqref{eq:menu} shows that each active score
+has mean at most one fourth of its allowance. Extending the map
+only refines cells and buckets, so zero scores stay zero. A union
+bound over the active scores gives a common successful row.
 
 \step{Why color rows can use bounded layers}
-After the high and position stages the integer \(P_2\) is at most
+After the position stage the integer \(P_2\) is at most
 \[
        3n^{k_0}\binom{d}{k_0}\,8^{\log_p N}N^{1-k_0}<1
 \]
@@ -1394,26 +1514,31 @@ because the field vectors of the keys are distinct.
 This bound is needed only once the position stage has ended.
 
 \subsection{Evaluating trial scores}\label{sec:trials}
-Every trial must be evaluated without enumerating pairs in large
-cells. First consider a weighted sum over \eqref{eq:cell} for an
-arbitrary tested prefix. Pad unchosen coordinates by zeros.
-While choosing high or position rows, combine source weights by
-their projected sites, using zero colors throughout. A target
-reads the entries of \eqref{eq:grid} for its site and all high
-images. Unused high coordinates are padded on both sources.
-Only the projected high images with those zero suffixes can
-have nonzero contributions. Repeated target sites can share a
-lookup while preserving the identity of every target key.
+The selection rule is useful only if we can evaluate a trial
+without enumerating the pairs in a large cell. We first show
+how to sum arbitrary products of source weights over
+\eqref{eq:cell} for a proposed prefix. Pad unchosen coordinates
+by zeros.
 
-During the color stages, number the keys within each high-position
-bucket, separately in all three lists. For each triple of layer
-numbers include just those keys at their sites with their current
-colors. Absent sources have weight zero. Read a target only in its
-own layer and sum over the two source layers. There are only
-constantly many layer triples. This computes the desired weighted
-cell sums, including target keys with coinciding projected sites
-and different colors.
+\step{Before the color rows}
+Combine source weights at each projected site and use zero colors.
+For a target, read \eqref{eq:grid} at its site for every high
+image. During the high stage both sources have zero padding on
+the unused high coordinates. Only high images with those zero
+suffixes can have nonzero contributions. Targets projecting to
+the same site may share the lookup while retaining their separate
+key identities.
 
+\step{During the color rows}
+Number the keys in each high-position bucket separately in each
+list. For every triple of layer numbers, include only the keys
+in the indicated layers at their sites with their current colors.
+Give absent sources weight zero. Read each target in its own
+layer and sum over both source layers. The \(P_2\) bound leaves
+only constantly many layer triples. This procedure distinguishes
+target keys that occupy the same site with different colors.
+
+\step{Counting minors}
 Sorting supplies \(P_1\). For \(P_2\), choose the \(k_0\) row
 coordinates of a minor, count key types on those coordinates
 within each bucket, and enumerate type tuples. Multiply the type
@@ -1446,6 +1571,12 @@ the two choices of columns on a fixed ordered input.
 Either layout is sufficient. They need not choose the same witness.
 
 \section{Exact answers from projected cells}\label{sec:recovery}
+After removing source keys involved in collisions, we bound the
+number of distinct error vectors in each retained cell. An
+unweighted test finds a list containing all their squared norms.
+The same list works for multiplicities and signed weights, even
+when the signed contributions at a given score cancel.
+
 \subsection{A bound on error support}
 At the end of the projection the third score is at most
 \begin{equation}\label{eq:p3}
@@ -1468,24 +1599,28 @@ at most
 \end{equation}
 This leaves both source projections injective.
 
-Fix a retained cell. It contains at most \(K=2p^{k_0}\)
-\emph{distinct} error vectors. Otherwise choose one pair per
-distinct error. Their right keys have distinct full projections,
-because a right projection together with the target determines
-the left projection. Greedily keep pairs whose errors are independent
-and whose right projections are independent. After fewer than
-\(k_0\) choices the two spans each forbid at most \(p^{k_0}\)
-of our pairs. Here we use injectivity on integer errors modulo \(p\).
-We can therefore keep \(k_0\) pairs. Any linear relation among
-their \(2k_0\) columns first loses all error columns on applying
-\(L\). Independence of the right projections forces the right-key
-coefficients to vanish, and independence of the errors forces
-the remaining coefficients to vanish. This gives a nonzero
-minor in a tuple counted by \(P_3\), a contradiction.
-The number of pairs sharing a single error may still be large.
+Fix a retained cell. We claim it contains at most \(K=2p^{k_0}\)
+distinct error vectors. Suppose otherwise and choose one pair
+per distinct error. Their right keys have distinct full projections.
+Indeed, the right projection and the fixed target determine the
+left projection, and both source projections are injective.
 
-\subsection{Find the support before applying signs}\label{sec:moments}
-Use the integer score
+Greedily keep pairs so that their errors are independent and their
+right projections are independent. After fewer than \(k_0\)
+choices each of the two spans excludes at most \(p^{k_0}\)
+pairs, using injectivity modulo \(p\) on integer errors. We can
+therefore keep \(k_0\) pairs. Apply \(L\) to any linear relation
+among their \(2k_0\) columns. The error columns vanish by
+\eqref{eq:cell}. Independence of the right projections forces
+all right-key coefficients to vanish. In the original relation,
+independence of the errors now forces the remaining coefficients
+to vanish as well. This gives a nonzero minor in a tuple counted
+by \(P_3\), a contradiction. The argument still permits many
+pairs with the same error.
+
+\subsection{Covering the scores before applying signs}\label{sec:moments}
+We only need to distinguish the zero error from all others. Use
+the integer score
 \[
      q(v)=\sum_i v_i^2,\qquad 0\le q(v)\le (2B-1)^2d.
 \]
@@ -1503,18 +1638,20 @@ right and target factor. Each term thus takes the weighted table
 calls of Section~\ref{sec:trials} and multiplication by the target
 factor at readout. Process the terms in sequence.
 
-Use unit weights on distinct source keys to find the support.
+\step{A list covering every score}
+Use unit weights on distinct source keys to cover the score support.
 Enumerate length-\(K\) lists of integers in the score range, allowing
 repetitions. For the candidate polynomial \(P_0(x)=\prod_i(x-r_i)\)
 test
 \begin{equation}\label{eq:squared}
             \sum_{j=0}^{2K} [x^j]P_0(x)^2\,\mu_j(1,1)=0.
 \end{equation}
-The left side is a sum of nonnegative squares, one per pair.
-A list covering the support exists by padding. Every accepted
-list covers the support, even in a cell where the signed sums
-cancel. This argument includes an empty cell.
+The left side sums one nonnegative square per pair. Padding gives
+a list that covers the support. Every accepted list contains all
+scores present, even when the signed sums cancel. It may also
+contain unused roots. This argument includes an empty cell.
 
+\step{Isolating zero}
 Delete every zero root from the list, forming \(Q_0\) with empty
 product one. Then \(Q_0(0)\ne0\), and the exact weighted sum on
 true matches for this pass is
@@ -1527,29 +1664,32 @@ factor is precisely the denominator, proving divisibility for
 signed inputs too. Unit weights in \eqref{eq:squared} cannot be
 replaced in general by the weights in \eqref{eq:quot}.
 
-Use \eqref{eq:quot} first with the original multiplicities as
-weights, then with the sums of the original signed weights within
-each source key. The distributive law gives exactly the requested
-position count and weight sum. This is the residual-moment method
-of \cite[Lemma 1]{first}. The support test uses only
+Use \eqref{eq:quot} first with the original multiplicities, then
+with the sums of signed weights within each source key. The
+distributive law gives the position count and the signed weight
+sum, respectively. This is the residual-moment method of
+\cite[Lemma 1]{first}. The support test takes at most
 \((1+(2B-1)^2d)^K\) trials per cell, a fixed polynomial in \(d\).
 
 \subsection{Removed keys, witnesses and storage}
-For each target, scan the removed left keys and look up their
-complements in the full right dictionary. Then scan removed
-right keys and require a retained left partner. Test the actual
-digit equality for this carry in both cases. This disjoint rule
-counts a pair with two removed endpoints once. For any success,
-add the two required products of stored aggregate fields and
-retain the original representative indices if a witness is
-still needed. By \eqref{eq:removed} the scan cost apart from
-logarithmic factors is
+\step{Pairs with a removed endpoint}
+For each target, scan removed left keys and look up their
+complements among all right keys. Then scan removed right keys
+and look up their complements among retained left keys alone.
+Both scans test the actual digit equality for the current carry
+string. This partitions the pairs with a removed endpoint, even
+when both endpoints were removed. On a match add the products of
+the stored multiplicities and of the stored weight sums to the
+respective totals. Keep the two original representative indices
+if a witness is still needed. By \eqref{eq:removed}, up to
+logarithmic factors the scans cost
 \[
       O\left(n^3 N^{-(1+e)}8^{(1+e)\log_p N}\right)=O(N^{1+h}).
 \]
 For the last inequality take \(p\) large enough that
 \(3/(1+\eps)+3(1+e)/\log_2 p\le3\), and use \(2-e=1+h\).
 
+\step{Pairs with two retained endpoints}
 For each target with a positive retained count choose one positive
 cell. For its high coordinate \(y\), enumerate the remaining right
 image in \(E\times U\times W\). The complementary full image is
@@ -1563,18 +1703,19 @@ has two zero words. Distinct lists can use the same numerical
 index on opposite sides.
 
 \subsection{Closing the three-list bounds}\label{sec:bill}
-Only \(O(1)\) moment arrays per target and high image need to coexist,
-where the constant depends on \(p,k_0\). The dictionaries, layer
-tables and trial buffers can be reused, and each grid invocation
-is complete before its successor starts. The other work is
-linear in the sizes just counted, up to fixed powers of \(d+1\).
+The moment arrays use \(O(1)\) words per target and high image,
+with a constant depending on \(p,k_0\). We reuse dictionaries,
+layer tables and trial buffers. Each grid invocation finishes
+before the next starts. The remaining work is linear in the
+sizes just counted up to fixed powers of \(d+1\).
+
 All trial counts are sums over bounded-length tuples of original
 keys and bounded-size minors. Their magnitudes are polynomial in
 \(n+2\). The moment coefficients involve fixed powers of digits
 and logarithmic score ranges. Multiplicities, weight aggregates,
 support polynomials and intermediate integer products have
 polynomial bounds, as do sums across passes. Thus some fixed
-polynomial weight bound suffices in every use of Proposition G,
+polynomial weight bound suffices in every use of \hyperref[thm:G]{Proposition G},
 including the indicator weights. Its stride and code can be fixed
 before any list is seen.
 
@@ -1589,11 +1730,12 @@ sizes, direct loops over positions have a fixed upper bound on
 time and use linear storage. Dispatch by comparison to a fixed
 threshold. This gives termination on every input.
 
+\step{Combining the passes}
 Per carry the total time is \(O(N^{1.8157961}\polylog(n+2))\).
 The large table workspace is reused across carries.
 One can accumulate the answers as the passes finish.
 The formal program keeps four words per original target position
-per carry and merges those summaries at the end. This requires
+per carry and merges the summaries at the end. Their storage takes
 \(O(n2^{d-1})\) extra words, within the same overall
 \(O(N^{1.6288231}\polylog(n+2))\) space bound.
 For sufficiently large \(n\) absorb each combined polylogarithm
@@ -1603,43 +1745,49 @@ in \(n^{10^{-8}}\). Using \eqref{eq:scale},
  1.6288231(1+2\eps)+10^{-8}&<1.628824.\label{eq:sslock}
 \end{align}
 These strict inequalities allow further logarithmic work and
-cover \eqref{eq:cost}. This proves Theorem B1.
+cover \eqref{eq:cost}. This proves \hyperref[thm:B1]{Theorem B1}.
 
+\clearpage
 \section{Three distinct positions in one list}\label{sec:single}
-The two tasks of counting and finding a witness require different
-reductions. For counting, first apply Theorem B1 with
-\(A=B=X\), \(C=-X\). For each fixed \(k\), subtract the contributions
-of each of \(i=j,\ i=k,\ j=k\) without restricting the other
-indices. For \(i=j\), use the bucket of \(2X_i=-X_k\) and sum
-\(f_i g_i\) there. For \(i=k\), use the bucket \(X_j=-2X_k\)
-and multiply its \(g\)-sum by \(f_k\). For \(j=k\) interchange
-the roles. The same operations with unit weights correct the
-counts. All three pairwise intersections and the triple intersection
-consist of \(i=j=k\) if \(X_k=0\), and are empty otherwise. Hence add
-back two copies of this contribution when \(X_k=0\).
+Applying \hyperref[thm:B1]{Theorem B1} to \(A=B=X\), \(C=-X\) allows the same
+position to play several roles. We can subtract its contribution
+from a count or a signed sum. A returned witness using a repeated
+position, however, gives no replacement pair. We therefore handle
+the totals and the witnesses separately.
+
+\step{Correcting the totals}
+For fixed \(k\), subtract each of the three contributions for
+\(i=j,\ i=k,\ j=k\), leaving the other indices unrestricted.
+For \(i=j\), sum \(f_i g_i\) in the bucket \(2X_i=-X_k\).
+For \(i=k\), multiply \(f_k\) by the \(g\)-sum in the bucket
+\(X_j=-2X_k\). For \(j=k\), interchange the roles. With unit
+weights the same operations correct the counts. Every pairwise
+intersection and the triple intersection consist of \(i=j=k\)
+if \(X_k=0\) and are empty otherwise. Inclusion--exclusion thus
+adds back two copies of this contribution when \(X_k=0\).
 Sorting and prefix sums suffice, also for odd or negative keys.
 
 \step{A valid pair in the original numbering}
-A witness for the unrestricted count might use a forbidden equality.
-Use the two-bit separation of \cite[Section 4.2]{liu} for witnesses.
-Among any three distinct binary position labels, some bit separates
-two. A second bit separates the two still in the same class. Enumerate
-ordered pairs of bit positions, giving at most four colors each time.
-For each ordered choice of different source colors \(a,b\), replace
-the left and right keys by
+Use the two-bit separation of \cite[Section 4.2]{liu}. For any
+three distinct binary position labels, some bit separates two
+of them. A second bit separates the two that still agree. Enumerate
+ordered pairs of bit positions, obtaining a coloring \(\chi\)
+with at most four colors each time. For distinct ordered source
+colors \(a,b\), replace the left and right keys by
 \[
      4X_i+[\chi(i)\ne a],\qquad 4X_j+[\chi(j)\ne b],
 \]
-and the targets by \(-4X_k\). Use a witness only at a target of
-color different from both \(a\) and \(b\). A uniform loop may
-try all 16 ordered color pairs and ignore equal-color choices. The two indicator bits added
-to the source values sum to at most two, so the equality forces
-both to be zero. Every returned witness used this way has three
-different positions and the correct sum. Conversely any legal
-triple is separated for some choice. Each call preserves array
-positions, and both witness indices are read from the same answer.
-Count and weight totals come only from the first calculation.
+and the targets by \(-4X_k\). Use a returned witness only at a
+target whose color differs from both \(a\) and \(b\). A uniform
+loop may try all 16 ordered color pairs and ignore equal-color
+choices. The two indicator bits sum to at most two. Equality
+modulo four therefore forces both to vanish. Each accepted witness
+uses three distinct positions and has the correct sum. Conversely,
+each legal triple is separated for some choice. The calls preserve
+array positions, and both witness indices come from the same
+answer. Only the first calculation supplies the totals.
 
+\step{Charging the calls on the compact input}
 There are \(O(\log^2(n+2))\) calls. The child programs can use
 capacity \(n+2\) and key exponent \(\kappa+3\).
 The upper bounds in \eqref{eq:tslack}--\eqref{eq:sslock} pay for
@@ -1648,15 +1796,16 @@ A constant number of child regions suffice, reused across masks.
 A sorting implementation needs linear additional space.
 The formal program budgets two child spans plus \(O(n\log(n+2))\)
 other words including its prefix trees.
-For example a fixed integer multiple of
+For example, a fixed integer multiple of
 \(\lceil(n+4)^{1628824/10^6}\rceil\) is a sufficient child span
 by the stronger three-list bound. Integer power comparisons
 and binary search determine such a ceiling within polynomial
 word magnitude. Its clearing time per call is below the time
 allowance. The source arrays and parent state can be kept outside
-this region. The parent can simulate its fixed instructions with a constant
-number of scratch words, translating work and input addresses
-by their respective base offsets. Each step costs constant time. This yields Theorem B2 on the compact tape.
+this region. The parent simulates the fixed child instructions
+with a constant number of scratch words, translating work and
+input addresses by their respective base offsets. Each step costs
+constant time. This proves \hyperref[thm:B2]{Theorem B2} on the compact tape.
 
 \step{Reading unordered counts}
 For fixed \(k\) the involution exchanging the two partners has no
@@ -1668,11 +1817,13 @@ These are identities on the returned rows. We require no symmetry
 of the weights for the ordered answers and claim no general
 division-by-six rule for the weights.
 
+\clearpage
 \section{Proof correspondence and scope}\label{sec:verification}
-This article gives an existence proof on the stated Word RAM. The
-\href{https://github.com/LamKappa/research-results/tree/3sum/word-ram/v2/results/3sum/word-ram/formal}{companion Lean project}
+This existence proof uses the Word RAM specified in
+Section~\ref{sec:results}. The
+\href{https://github.com/LamKappa/research-results/tree/3sum/word-ram/v2/results/3sum/word-ram/formal}{Version 2 Lean project}
 proves the joint bounds with explicit instruction semantics.
-The table uses names in the namespace \code{BOne.Verified}.
+The declarations below are in \code{BOne.Verified}.
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
@@ -1687,27 +1838,31 @@ Source exchange & \code{bothLayouts} & Separate executions and witness ports\\
 \bottomrule
 \end{tabular}
 \end{center}
-The formal proof of the rank input uses spectral duality,
-a geometric comparison and a finite Gaussian partition argument,
-following \cite{zhou,oai,acmv}. In the last step a penalized
-extremal sequence leads to a two-sided perturbation of the
-thresholds. The proof handles coincident and opposite directions,
-zero lengths and signed thresholds before eliminating the penalty.
-The declaration \code{BOne.Bend.curvature} supplies the final
-analytic input. The chain through \code{acute}, \code{rank} and
-\code{checked} leaves no unproved rank estimate in the program
-theorems. This check covers only the rank bound specified here.
 
+\step{The rank estimate}
+The paper cites \hyperref[thm:R]{Rank bound R}. The formal development proves the
+required rational case using spectral duality, a geometric
+comparison and a finite Gaussian partition argument, following
+\cite{zhou,oai,acmv}. A penalized extremal sequence leads to a
+two-sided perturbation of the thresholds. The proof treats
+coincident and opposite directions, zero lengths and signed
+thresholds before eliminating the penalty. The final analytic
+input is \code{BOne.Bend.curvature}. The chain through
+\code{acute}, \code{rank} and \code{checked} discharges the rank
+estimate used in the program theorems. The check extends only
+to the bound specified here.
+
+\step{The programs}
 The formal program uses counted prefix trees for correction
 intervals and a fixed finite-field row schedule. Some integer
 cutoffs, padding conventions and orders of commuting transforms
-differ from the presentation. Proposition G and the internal
+differ from the presentation. \hyperref[thm:G]{Proposition G} and the internal
 table calls share their evaluator. The standalone program enlarges
 the stride to fit its control region. The formal result concerns
 the stated outputs and costs. It does not certify every intermediate
 formula in this text, a native compiler or a practical implementation.
 
-\step{Verification}
+\step{Verification of Version 2}
 Non-author AI reviewers rebuilt the two overlapping source sets in
 separate clean project directories on the same machine, reusing
 fixed public dependency caches. Per-module kernel replay covered
@@ -1716,9 +1871,11 @@ the combined project. A separate replay of the combined target
 started from an empty kernel environment. All used the same
 Lean 4.35.0 kernel. The checked proof dependencies use only
 \code{propext}, \code{Classical.choice}, \code{Quot.sound} and
-built-in quotient primitives. The companion verification record
-distinguishes generated runtime implementations from logical
-declarations and identifies the checked versions.
+built-in quotient primitives. The
+\href{https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/verification.md}{Version 2 verification record}
+identifies the checked versions and distinguishes generated runtime
+implementations from logical declarations.
+Version 3 revises the exposition and reports no new Lean runs.
 
 \step{Disclosure}
 This is an AI research candidate. OpenAI models working through
@@ -1733,14 +1890,18 @@ Original text, figures and \LaTeX{} source are offered under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
 to the extent applicable rights are held. Original proof code
 and configuration use Apache License 2.0. The companion notices
-credit the adapted layout, earlier article and third-party sources.
+credit the earlier article, the layout adapted for Version 2
+and third-party sources. The
+\href{https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/LICENSE.md}{Version 2 license map}
+gives the sources and terms.
 
-\markright{References}
+\clearpage
 \begingroup
 \small
+\pdfbookmark[1]{References}{bibliography}
 \begin{thebibliography}{99}
 \raggedright
-\setlength{\itemsep}{4pt}
+\setlength{\itemsep}{3.5pt}
 \setlength{\parskip}{0pt}
 
 \bibitem{acmv} J.~Alman, A.~Conner, M.~Micha{\l}ek and

@@ -1,6 +1,25 @@
-# Verification of all-target integer 3SUM on the Word RAM
+# Verification of Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank
 
-**3sum/word-ram/v2 · AI research candidate · 31 December 2026.** The two algorithms are deterministic on the Word RAM with logarithmic words. They use no Real RAM operations. No human proof review is claimed. The main targets are B1 and B2 of the [paper](paper.pdf#page=1).
+**AI research candidate · 3sum/word-ram/v3 · 1 January 2027**
+
+The algorithms use the short-word Word RAM. The separate Real RAM paper has a different input and cost model. No human proof review is claimed.
+
+[Paper, version 3 (26 pages)](paper.pdf) · [TeX](paper.tex) · [Previous edition](https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/README.md)
+
+This revision changes the exposition only. The statements and arguments were compared with the preceding manuscript. The Lean sources, dependencies and computational evidence are unchanged. No new Lean build is claimed.
+
+| Current file | SHA-256 |
+| --- | --- |
+| `paper.tex` | `11df2a1dd65cfd33fafd57ecb459dcbb0b916a321c9f3606f4af34e03484b24a` |
+| `paper.pdf` | `2c34c6f991ce74e9e528634e6665cad4629b8b85f2aa199eab2bed44308e646f` |
+
+[B1, Theorem 1.1](paper.tex#L150) and [B2, Theorem 1.2](paper.tex#L164) are on [page 3](paper.pdf#page=3). Figure 1 and Table 1 are on pages 8 and 17. The grid equation is now (2.2). The final B1 estimates are (9.5)–(9.6) on page 23. The proof for B2 ends on page 24. The proof correspondence is on page 25.
+
+## Earlier verification record
+
+The checks, dates, hashes and manuscript locations below refer to [the preceding edition](https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/verification.md) or the earlier versions identified there. The new text retains the same mathematical claims.
+
+**3sum/word-ram/v2 · AI research candidate · 31 December 2026.** The two algorithms are deterministic on the Word RAM with logarithmic words. They use no Real RAM operations. No human proof review is claimed. The main targets are B1 and B2 of the [paper](https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/paper.pdf#page=1).
 
 [Expanded statements](formal/BOne/Concrete.lean#L17-L46) · [Main proof](formal/BOne/WordRAM.lean#L20-L24) · [Joint declaration](formal/BOne/Verification.lean#L17-L19) · [Build and replay](formal/README.md) · [Recorded scope and hashes](formal/replay.json) · [Research path](research/route.md)
 
@@ -44,7 +63,7 @@ The first versions of some downstream tests had parsing, type-inference or resou
 
 ## Fixed edition
 
-The [PDF](paper.pdf) has 23 pages. The [TeX source](paper.tex) was compiled in a clean directory with TeX Live 2026 and pdfLaTeX, with shell escape disabled. A second clean compilation produced the same PDF bytes. The [result page](README.md) gives the build command. The [license map](LICENSE.md) identifies the scope of reuse.
+The [PDF](https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/paper.pdf) has 23 pages. The [TeX source](https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/paper.tex) was compiled in a clean directory with TeX Live 2026 and pdfLaTeX, with shell escape disabled. A second clean compilation produced the same PDF bytes. The [result page](README.md) gives the build command. The [license map](LICENSE.md) identifies the scope of reuse.
 
 | Object | SHA-256 |
 | --- | --- |

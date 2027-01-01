@@ -4,13 +4,13 @@ Choose the model by the input representation. Both papers answer every target po
 
 ## Integer 3SUM on the Word RAM
 
-**[Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank](word-ram/README.md)** · v2 · AI research candidate
+**[Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank](word-ram/README.md)** · v3 · Paper v3 · AI research candidate
 
 **Short-word Word RAM.** For every target position in three integer lists, one deterministic run returns the number of matching index pairs, the sum of their signed weight products and a witness when a match exists. The keys and weights are polynomially bounded integers. The program uses no Real RAM operations.
 
 The worst-case bounds are $O(n^{1.8158})$ time and $O(n^{1.62883})$ writable words, including output. A separate program handles the single-list version with three distinct indices under the same bounds.
 
-[Paper (PDF)](word-ram/paper.pdf) · [Hexagon 2612.05326v2](https://hexagonmath.org/2612.05326v2) · [LaTeX](word-ram/paper.tex) · [Lean theorem](word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](word-ram/verification.md) · [Build](word-ram/formal/README.md) · [History](word-ram/CHANGELOG.md) · [Diagram](#path-word-ram)
+[Paper (PDF)](word-ram/paper.pdf) · [Earlier text · Hexagon 2612.05326v2](https://hexagonmath.org/2612.05326v2) · [LaTeX](word-ram/paper.tex) · [Lean theorem](word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](word-ram/verification.md) · [Build](word-ram/formal/README.md) · [History](word-ram/CHANGELOG.md) · [Diagram](#path-word-ram)
 
 The word length is $O(\log(n+2))$ with a fixed constant for the input bounds. Repeated values keep their positions. A zero weight sum can accompany a positive count. The second program excludes a target's own index and repeated source indices.
 
@@ -22,7 +22,7 @@ For sets, after negating targets, the flags give [All-Nums-3SUM](https://arxiv.o
 
 ### Earlier paper
 
-[W1 and its proof](https://github.com/LamKappa/research-results/blob/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1). This archive describes the first paper. It does not contain the v2 results.
+[W1 and its proof](https://github.com/LamKappa/research-results/blob/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1). This archive describes the first paper. It does not contain the results introduced in v2.
 
 ## Real 3SUM on the additive Real RAM
 

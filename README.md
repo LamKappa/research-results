@@ -121,7 +121,7 @@ If each list has at most **m** entries and the ratio of its largest to smallest 
 
 The worst-case bounds are $O(n^{1.8158})$ time and $O(n^{1.62883})$ writable words, including output. A separate program handles the single-list version with three distinct indices under the same bounds.
 
-[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [Hexagon 2612.05326v2](https://hexagonmath.org/2612.05326v2) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean theorem](results/3sum/word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Compare results](results/3sum/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1)
+[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [Earlier text · Hexagon 2612.05326v2](https://hexagonmath.org/2612.05326v2) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean theorem](results/3sum/word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Compare results](results/3sum/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1)
 
 ## [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)
 

@@ -1,8 +1,10 @@
 # Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank
 
-**3sum/word-ram/v2 · AI research candidate · 31 December 2026.** On the Word RAM with logarithmic words, this deterministic integer 3SUM algorithm needs no Real RAM operations. It computes a count, a signed weight sum and a witness or a negative answer at **every original target position**. The same run takes $O(n^{1.8158})$ worst-case time and $O(n^{1.62883})$ writable words including the output. The distinct-position version on one list has the same bounds.
+**AI research candidate · 3sum/word-ram/v3 · Manuscript version 3 · 1 January 2027** On the Word RAM with logarithmic words, this deterministic integer 3SUM algorithm needs no Real RAM operations. It computes a count, a signed weight sum and a witness or a negative answer at **every original target position**. The same run takes $O(n^{1.8158})$ worst-case time and $O(n^{1.62883})$ writable words including the output. The distinct-position version on one list has the same bounds.
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Main Lean statements](formal/BOne/WordRAM.lean#L20-L24) · [Build guide](formal/README.md) · [Verification](verification.md) · [Replay summary](formal/replay.json) · [Research path](research/route.md) · [Licenses](LICENSE.md)
+
+This revision changes the exposition only. The [previous text](https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/paper.pdf) and the [verification record](verification.md) distinguish the manuscript and evidence versions.
 
 ## What the program writes
 
@@ -30,12 +32,12 @@ We retain the projection, residual tests and output interpretation of v1. For th
 
 ## Building and citing the paper
 
-The paper uses pdfLaTeX with New PX and a native TikZ diagram. We used TeX Live 2026. In a fresh directory containing only `paper.tex`, run the following command three times to produce 23 pages.
+The [TeX source](paper.tex) is self-contained. Use pdfLaTeX with Latin Modern and the packages listed in the preamble. Compile in a clean directory until the references are stable. The resulting paper has 26 pages.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error paper.tex
 ```
 
-Cite by the title above, version 2, 31 December 2026 and tag `3sum/word-ram/v2`. OpenAI models working through Codex developed the arguments, wrote the paper and Lean sources, and performed verification. No human proof review is claimed. Chang Xu (LamKappa) maintains the release. [Original documents and data use CC BY 4.0, original code and configuration Apache-2.0](LICENSE.md), with third-party exceptions and notices.
+*Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank*. AI-generated research manuscript, version 3, 1 January 2027. [GitHub 3sum/word-ram/v3](https://github.com/LamKappa/research-results/tree/3sum/word-ram/v3/results/3sum/word-ram). OpenAI models working through Codex developed the arguments, wrote the paper and Lean sources, and performed verification. No human proof review is claimed. Chang Xu (LamKappa) maintains the release. [Original documents and data use CC BY 4.0, original code and configuration Apache-2.0](LICENSE.md), with third-party exceptions and notices.
 
 [Report errors](https://github.com/LamKappa/research-results/issues) with the version, statement and first disputed step. Please keep private data and sensitive details out of public reports.
