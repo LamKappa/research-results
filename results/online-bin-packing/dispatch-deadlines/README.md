@@ -91,3 +91,7 @@ When using the additional dispatch proofs, also cite *Lean evidence for Optimal 
 *Optimal Rules for Online Bin Packing with Dispatch Deadlines*. AI-generated research manuscript, version 3, 1 January 2027. [GitHub online-bin-packing/dispatch-deadlines/v6](https://github.com/LamKappa/research-results/tree/online-bin-packing/dispatch-deadlines/v6/results/online-bin-packing/dispatch-deadlines). For a particular result, append its claim suffix. Cite the original sources for their results. When discussing the Best-Fit value, preserve the attribution to the reported announcement and distinguish it from this proof.
 
 Report ordinary mathematical, citation or reproduction errors via [GitHub Issues](https://github.com/LamKappa/research-results/issues). Include the identifier, claim and first disputed step or a minimal non-sensitive reproduction. For sensitive, security or confidential attribution concerns, contact LamKappa through an established private channel. If you need a channel, request one without disclosing the matter or attaching material. Keep sensitive details out of public issues and pull requests.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

@@ -56,3 +56,7 @@ done
 Chang Xu (LamKappa) set the research goal, suggested the transfer from Steiner Forest and requested formal verification. He maintains this release. OpenAI models working through Codex developed the arguments, manuscript and code. Further AI checks, including reviews by models that did not write the manuscript, can share blind spots. No human proof review is claimed. No human mathematical authorship, peer review or priority claim is intended.
 
 The [first edition](https://github.com/LamKappa/research-results/tree/steiner-tree/group-rounding/v1/results/steiner-tree/group-rounding) supplies the original notices and the proof project. The same terms apply to this revision. Original text, figures and data are offered under CC BY 4.0 and original software under Apache-2.0, to the extent applicable rights are held. See [license scope](LICENSE.md). For corrections give the release identifier, exact claim and first disputed step in a [public issue](https://github.com/LamKappa/research-results/issues) without private material. Check the [current topic page](https://github.com/LamKappa/research-results/blob/main/results/steiner-tree/README.md) for updates.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

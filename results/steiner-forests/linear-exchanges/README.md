@@ -38,3 +38,7 @@ Use the [reproduction commands](verification.md#reproduction) for the formal pro
 Chang Xu maintains this release through the LamKappa account. See the [license terms](LICENSE.md) for CC BY 4.0 and Apache 2.0 coverage.
 
 *A Linear Lower Bound on Improving Exchanges in Steiner Forest*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub steiner-forests/linear-exchanges/v2](https://github.com/LamKappa/research-results/tree/steiner-forests/linear-exchanges/v2/results/steiner-forests/linear-exchanges). For corrections, identify the version and the theorem, formula or declaration in the repository issue tracker.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main construction behind the exchange lower bound. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

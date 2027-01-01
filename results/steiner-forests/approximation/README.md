@@ -65,3 +65,7 @@ pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
 Chang Xu maintains this release through the LamKappa account. See the [license terms](LICENSE.md) for CC BY 4.0 and Apache 2.0 coverage.
 
 *A 1.67835-Approximation for Steiner Forest*. AI-generated research manuscript, version 4, 1 January 2027. [GitHub steiner-forests/approximation/v4](https://github.com/LamKappa/research-results/tree/steiner-forests/approximation/v4/results/steiner-forests/approximation). For a [correction](https://github.com/LamKappa/research-results/issues), identify the version, claim and first disputed step. Keep private materials and logs out of public reports.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

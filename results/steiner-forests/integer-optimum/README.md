@@ -52,3 +52,7 @@ done
 Expect 108 pages. See the [release checksums](SHA256.json) and [evidence](verification.md) for the tested files and build environment.
 
 Cite *A Cost-Dependent LP Bound for the 1.6563-Approximation to Steiner Forest*, AI-generated research manuscript, version 2, 1 January 2027, `steiner-forests/integer-optimum/v2`, Theorem 1.1. Chang Xu maintains this release through the LamKappa account. [Report an error](https://github.com/LamKappa/research-results/issues) with the version, statement and first disputed step.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

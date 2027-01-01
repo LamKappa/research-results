@@ -70,3 +70,7 @@ done
 Suggested citation — *A Randomized 2.13-Competitive Algorithm for Closed Online TSP with Known Locations*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub online-rtsp/known-locations-expected/v2](https://github.com/LamKappa/research-results/tree/online-rtsp/known-locations-expected/v2/results/online-rtsp/known-locations-expected). Theorem T1, in expectation. Maintained by Chang Xu (LamKappa).
 
 [Rights and reuse](LICENSE.md) cover original text, figures and data under CC BY 4.0 and original code under Apache-2.0. To report a mathematical or reproduction issue, use the [repository issue channel](https://github.com/LamKappa/research-results/issues) with the version, claim, page or table, and a minimal reproducible discrepancy. Do not include private information.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. AI tools were used to develop technical proof details. The contributor did not independently check all of those details line by line. This result relies on a written proof and exact computational certificates. Lean formalization is incomplete. [Written proof and certificate checks](verification.md).

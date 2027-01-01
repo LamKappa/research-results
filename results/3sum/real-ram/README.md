@@ -50,3 +50,7 @@ For Lean 4.35.0, use the [locked build and replay instructions](formal/README.md
 For a non-sensitive correction, [open an issue](https://github.com/LamKappa/research-results/issues) with the version, claim and first disputed step. For a build issue, include tool versions and a minimal example. **Do not post details of sensitive problems publicly.** Use a private reporting channel and keep private logs, credentials, personal data and unpublished materials out of public reports.
 
 OpenAI models working through Codex developed the proofs and prepared the manuscript. A separate nonauthor AI reviewer checked the v2 statements against the paper and independently reran the Lean checks on the same machine. No human proof review is claimed. LamKappa is the release maintainer only. The original manuscript, figures, TeX and documentation use CC BY 4.0. Original Lean code and configuration use Apache-2.0. See [Rights and reuse](LICENSE.md) for attribution and third-party exclusions.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

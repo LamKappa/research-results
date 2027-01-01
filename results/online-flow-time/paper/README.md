@@ -60,3 +60,7 @@ For the formal proof, start with [the statement map and build guide](formal/READ
 Cite *Online Flow Time with Finite Lists of Processing Times*, AI-generated research manuscript, version 1, 23 December 2026, [`online-flow-time/paper/v1`](https://github.com/LamKappa/research-results/tree/online-flow-time/paper/v1/results/online-flow-time/paper), with the theorem number. To report a mathematical or reproduction issue, include the tag, the disputed step or declaration and a minimal example in the [repository issue tracker](https://github.com/LamKappa/research-results/issues). Keep confidential material out of public reports.
 
 Chang Xu (LamKappa) maintains this release. [Contributions and AI use](AI.md) explains how the paper and proofs were produced. No human proof review is claimed. Original text, figures, TeX and data use CC BY 4.0. Original Lean proofs and code use Apache-2.0. See [rights, adaptation credits and exceptions](LICENSE.md).
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

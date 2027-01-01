@@ -53,3 +53,7 @@ done
 *Integer Min-Plus Convolution with Unbounded Integer Registers*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub min-plus-convolution/integer-registers/v6](https://github.com/LamKappa/research-results/tree/min-plus-convolution/integer-registers/v6/results/min-plus-convolution/integer-registers). Cite `min-plus-convolution/integer-registers/v3` for the extended formal evidence. OpenAI models working through Codex developed the mathematics, proof code and manuscript. Separate AI reviewers checked the paper and the correspondence to Lean. No human proof review or peer review is claimed. LamKappa serves only as release maintainer. Original manuscript and documentation use CC BY 4.0. Original code and configuration use Apache-2.0. See the [rights map](LICENSE.md).
 
 For public corrections, [open an issue](https://github.com/LamKappa/research-results/issues) identifying the version, claim and disputed step. Use a private maintainer channel for sensitive reports. Keep unpublished material and private logs out of public issues.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

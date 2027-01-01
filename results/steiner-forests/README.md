@@ -42,7 +42,7 @@ The paper also treats metric links and shared physical paths. A separate constru
 
 **[Witness Exchanges for Steiner Forests with Component or Facility Budgets](paper/README.md)** · v5 · Paper v2 · AI research candidate
 
-[PDF, v2](paper/paper.pdf) · [Hexagon 2612.03282v2](https://hexagonmath.org/2612.03282v2) · [Research path](#path-paper) · [LaTeX, v2](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
+[PDF, v2](paper/paper.pdf) · [Hexagon 2612.03282v3](https://hexagonmath.org/2612.03282v3) · [Research path](#path-paper) · [LaTeX, v2](paper/paper.tex) · [Lean project](paper/formal/README.md) · [Statements](paper/formal/Steiner.lean) · [Verification](paper/verification.md)
 
 The budget $k$ has two different meanings. In the first problem it specifies the number of terminal groups. In the second it limits the facilities one may open. Neither problem prescribes demand pairs.
 

@@ -37,3 +37,7 @@ Cite [*A partition certificate for k-Sum-of-Steiner* (2026), tag `steiner-forest
 OpenAI Codex sessions developed the arguments, wrote the note and performed the checks. LamKappa maintains the release and claims no authorship. [AI disclosure](AI.md) · [Text and code licenses](LICENSE.md)
 
 For public corrections, [open an issue](https://github.com/LamKappa/research-results/issues) with the tag, claim and first disputed step. Keep sensitive information out of public reports.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Lean coverage in the joint paper](../paper/verification.md).

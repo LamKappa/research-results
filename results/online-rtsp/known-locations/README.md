@@ -73,3 +73,7 @@ The reference build has 57 A4 pages. Other TeX and font versions can change the 
 > *A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub online-rtsp/known-locations/v2](https://github.com/LamKappa/research-results/tree/online-rtsp/known-locations/v2/results/online-rtsp/known-locations). Theorem T1.
 
 Chang Xu (LamKappa) maintains this release. [AI contribution and review](AI.md) · [Rights and attribution](LICENSE.md). Original text, figures and data use CC BY 4.0 to the extent rights are held. Original Lean and supporting programs use Apache-2.0. No human proof review is claimed. To report an error, use the repository issue tracker with the version, the first disputed step and a minimal non-sensitive example.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

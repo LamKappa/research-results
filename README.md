@@ -49,7 +49,7 @@ The obstruction concerns the size of an exchange from that tree. An algorithm th
 
 Both problems allow shared edges and have no prescribed pairs. The [Lean project](results/steiner-forests/paper/formal/README.md) covers both algorithms and documents [differences from the paper](results/steiner-forests/paper/formal/README.md#how-the-proofs-differ-from-the-manuscript).
 
-[Joint paper (PDF)](results/steiner-forests/paper/paper.pdf) · [Hexagon 2612.03282v2](https://hexagonmath.org/2612.03282v2) · [LaTeX](results/steiner-forests/paper/paper.tex) · [Lean statements](results/steiner-forests/paper/formal/Steiner.lean) · [Verification](results/steiner-forests/paper/verification.md) · [Research path](results/steiner-forests/README.md#path-paper) · [Compare models](results/steiner-forests/README.md)
+[Joint paper (PDF)](results/steiner-forests/paper/paper.pdf) · [Hexagon 2612.03282v3](https://hexagonmath.org/2612.03282v3) · [LaTeX](results/steiner-forests/paper/paper.tex) · [Lean statements](results/steiner-forests/paper/formal/Steiner.lean) · [Verification](results/steiner-forests/paper/verification.md) · [Research path](results/steiner-forests/README.md#path-paper) · [Compare models](results/steiner-forests/README.md)
 
 ### [k-Sum-of-Steiner](results/steiner-forests/k-sum/README.md)
 
@@ -69,7 +69,7 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 
 **One tree.** The Steiner problem in graphs asks for a tree connecting all terminals, with other vertices allowed. For undirected graphs with nonnegative rational costs, the deterministic algorithm achieves a ratio strictly below **1.385** at positive optimum. The same tree satisfies the bound against the hypergraphic partition LP.
 
-[Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v2](https://hexagonmath.org/2612.02662v2) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#path-approximation)
+[Paper (PDF)](results/steiner-tree/approximation/paper.pdf) · [Hexagon 2612.02662v3](https://hexagonmath.org/2612.02662v3) · [LaTeX](results/steiner-tree/approximation/paper.tex) · [Certificate checker](results/steiner-tree/approximation/check_certificate.py) · [Verification](results/steiner-tree/README.md) · [Research path](results/steiner-tree/README.md#path-approximation)
 
 ## [A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations](results/offline-rtsp/three-windows/README.md)
 
@@ -83,7 +83,7 @@ Both problems allow shared edges and have no prescribed pairs. The [Lean project
 
 For this closed online traveling salesman problem (OLTSP), the return requirement matches the homing objective (H-OLTSP). A deterministic algorithm achieves **5/2** on arbitrary finite inputs in polynomial total bit time. A static approximation ratio ρ yields 1 + ρ under the paper's assumptions. A separate **29/12** guarantee requires at most two distinct release times.
 
-[Paper (PDF)](results/online-tsp/unknown-locations/paper.pdf) · [Earlier text · Hexagon 2612.07079v1](https://hexagonmath.org/2612.07079v1) · [LaTeX](results/online-tsp/unknown-locations/paper.tex) · [Lean theorem](results/online-tsp/unknown-locations/formal/Result.lean#L75) · [Verification](results/online-tsp/unknown-locations/verification.md) · [Research path](results/online-tsp/README.md#ai-research-path) · [Model and prior work](results/online-tsp/README.md)
+[Paper (PDF)](results/online-tsp/unknown-locations/paper.pdf) · [Hexagon 2612.07079v3](https://hexagonmath.org/2612.07079v3) · [LaTeX](results/online-tsp/unknown-locations/paper.tex) · [Lean theorem](results/online-tsp/unknown-locations/formal/Result.lean#L75) · [Verification](results/online-tsp/unknown-locations/verification.md) · [Research path](results/online-tsp/README.md#ai-research-path) · [Model and prior work](results/online-tsp/README.md)
 
 ## [A 2.19-Competitive Algorithm for Closed Online TSP with Known Locations](results/online-rtsp/known-locations/README.md)
 
@@ -113,7 +113,7 @@ If each list has at most **m** entries and the ratio of its largest to smallest 
 
 **Online decisions.** First-Fit is optimal among deterministic rules for OBP-DD at every item size cap. The unrestricted competitive ratio is **16/7**. It stays there for caps just above **1/3** and drops to **29/13** at **1/3**. The [parametric analysis for bounded item sizes](results/online-bin-packing/README.md#bounded-item-sizes) gives the full curve.
 
-[Paper (PDF)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [Earlier text · Hexagon 2612.03502v1](https://hexagonmath.org/2612.03502v1) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Verification](results/online-bin-packing/dispatch-deadlines/verification.md) · [Research path](results/online-bin-packing/README.md#ai-research-path) · [Prior work](results/online-bin-packing/README.md)
+[Paper (PDF)](results/online-bin-packing/dispatch-deadlines/paper.pdf) · [Hexagon 2612.03502v3](https://hexagonmath.org/2612.03502v3) · [LaTeX](results/online-bin-packing/dispatch-deadlines/paper.tex) · [Verification](results/online-bin-packing/dispatch-deadlines/verification.md) · [Research path](results/online-bin-packing/README.md#ai-research-path) · [Prior work](results/online-bin-packing/README.md)
 
 ## [Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank](results/3sum/word-ram/README.md)
 
@@ -121,7 +121,7 @@ If each list has at most **m** entries and the ratio of its largest to smallest 
 
 The worst-case bounds are $O(n^{1.8158})$ time and $O(n^{1.62883})$ writable words, including output. A separate program handles the single-list version with three distinct indices under the same bounds.
 
-[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [Hexagon 2612.05326v3](https://hexagonmath.org/2612.05326v3) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean theorem](results/3sum/word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Compare results](results/3sum/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1)
+[Paper (PDF)](results/3sum/word-ram/paper.pdf) · [Hexagon 2612.05326v4](https://hexagonmath.org/2612.05326v4) · [LaTeX](results/3sum/word-ram/paper.tex) · [Lean theorem](results/3sum/word-ram/formal/BOne/WordRAM.lean#L20) · [Verification](results/3sum/word-ram/verification.md) · [Research path](results/3sum/README.md#path-word-ram) · [Compare results](results/3sum/README.md) · [Earlier W1 paper on Hexagon](https://hexagonmath.org/2612.05326v1)
 
 ## [Real 3SUM on the Additive Real RAM via Prescribed Matrix Entries](results/3sum/real-ram/README.md)
 
@@ -129,7 +129,7 @@ The worst-case bounds are $O(n^{1.8158})$ time and $O(n^{1.62883})$ writable wor
 
 For every target, return original indices of a matching pair or report that none exists. The Las Vegas algorithm takes $n^{3/2}\exp(O(\sqrt{\log n}))$ expected time per input. The deterministic algorithm takes $n^{5/3}\exp(O(\sqrt{\log n}))$ worst-case time.
 
-[Paper (PDF)](results/3sum/real-ram/paper.pdf) · [Earlier text · Hexagon 2612.02188v1](https://hexagonmath.org/2612.02188v1) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Research path](results/3sum/README.md#path-real-ram) · [Real-All-Nums-3SUM and model](results/3sum/README.md)
+[Paper (PDF)](results/3sum/real-ram/paper.pdf) · [Hexagon 2612.02188v3](https://hexagonmath.org/2612.02188v3) · [LaTeX](results/3sum/real-ram/paper.tex) · [Lemma P](results/3sum/real-ram/formal/RealT4/PrescribedRam.lean#L39) · [Research path](results/3sum/README.md#path-real-ram) · [Real-All-Nums-3SUM and model](results/3sum/README.md)
 
 ## [Integer Min-Plus Convolution with Unbounded Integer Registers](results/min-plus-convolution/integer-registers/README.md)
 
@@ -137,9 +137,11 @@ For every target, return original indices of a matching pair or report that none
 
 For total length $L$ and width parameter $B$ covering input and address lengths, Theorem B gives deterministic worst-case time $O((L+1)^{3/2}\mathrm{poly}(B))$.
 
-[Paper (PDF)](results/min-plus-convolution/integer-registers/paper.pdf) · [Hexagon 2612.05420v2](https://hexagonmath.org/2612.05420v2) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Verification](results/min-plus-convolution/integer-registers/verification.md) · [Research path](results/min-plus-convolution/README.md#ai-research-path) · [Both time bounds](results/min-plus-convolution/README.md)
+[Paper (PDF)](results/min-plus-convolution/integer-registers/paper.pdf) · [Hexagon 2612.05420v3](https://hexagonmath.org/2612.05420v3) · [LaTeX](results/min-plus-convolution/integer-registers/paper.tex) · [Verification](results/min-plus-convolution/integer-registers/verification.md) · [Research path](results/min-plus-convolution/README.md#ai-research-path) · [Both time bounds](results/min-plus-convolution/README.md)
 
 ## Verification and credit
+
+**Human review.** As of 1 January 2027, the human contributor has reviewed and understood the main algorithmic framework or construction of each listed result. Each entry describes the scope of human review, AI assistance and formal verification.
 
 These are AI research candidates curated by LamKappa. Contributions vary by paper. Each record separates the mathematical argument, formal coverage and independent checks. No complete human proof review, peer review or priority is claimed. A model run alone cannot establish correctness, originality or the difficulty of a problem.
 

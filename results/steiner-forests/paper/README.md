@@ -65,3 +65,7 @@ OpenAI models working through Codex developed the arguments, manuscript, formali
 The original text, documentation, figures and LaTeX source are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original Lean code and project configuration are provided under [Apache-2.0](licenses/Apache-2.0.txt). Both statements apply to the extent applicable rights are held. Credit the title, version, source and license, and identify changes. Cited works and external dependencies retain their own terms.
 
 [Report a public error](https://github.com/LamKappa/research-results/issues) with the version, claim and first disputed step. Keep sensitive information out of public reports.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

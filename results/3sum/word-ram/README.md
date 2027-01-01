@@ -41,3 +41,7 @@ pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-err
 *Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular Tensor Rank*. AI-generated research manuscript, version 3, 1 January 2027. [GitHub 3sum/word-ram/v3](https://github.com/LamKappa/research-results/tree/3sum/word-ram/v3/results/3sum/word-ram). OpenAI models working through Codex developed the arguments, wrote the paper and Lean sources, and performed verification. No human proof review is claimed. Chang Xu (LamKappa) maintains the release. [Original documents and data use CC BY 4.0, original code and configuration Apache-2.0](LICENSE.md), with third-party exceptions and notices.
 
 [Report errors](https://github.com/LamKappa/research-results/issues) with the version, statement and first disputed step. Please keep private data and sensitive details out of public reports.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

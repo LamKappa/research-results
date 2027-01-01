@@ -101,3 +101,7 @@ OpenAI models working through Codex developed the argument, wrote the paper and 
 Original text, figures and TeX source are under CC BY 4.0. Original code and configuration are under Apache-2.0. See [licenses](LICENSE.md) and [upstream credit](NOTICE.txt).
 
 [Report a public error](https://github.com/LamKappa/research-results/issues) with the version, claim and first disputed step. For confidential concerns, use an established private channel to the maintainer. If none is available, request a private channel without posting sensitive details.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).

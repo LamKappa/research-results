@@ -64,3 +64,7 @@ The reference output is 36 A4 pages. Fonts and TeX versions can affect line brea
 > *A 2.087-Approximation for Closed Offline TSP with Release Times and Service Durations*. AI-generated research manuscript, version 2, 1 January 2027. [GitHub offline-rtsp/three-windows/v2](https://github.com/LamKappa/research-results/tree/offline-rtsp/three-windows/v2/results/offline-rtsp/three-windows). Theorem T1.
 
 Chang Xu (LamKappa) maintains this release. [AI contribution and review](AI.md) · [Rights and attribution](LICENSE.md). Original text, figures and data use CC BY 4.0 where rights apply. Original Lean and supporting code use Apache-2.0. No human proof review is claimed. [Report errors or missing references](https://github.com/LamKappa/research-results/issues) with the tag, claim and first disputed step. Please keep private data out of reports.
+
+## Human review and AI use
+
+**1 January 2027.** The human contributor has reviewed and understood the main algorithmic framework. Some technical proof details were developed using AI tools and verified in Lean. The contributor did not independently check those details line by line. [Scope of the Lean checks](verification.md).
