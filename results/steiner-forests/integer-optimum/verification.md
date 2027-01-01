@@ -1,6 +1,6 @@
 # Verification of the joint forest and LP guarantee
 
-**AI research candidate · steiner-forests/integer-optimum/v2 · 1 January 2027**
+**AI research candidate · steiner-forests/integer-optimum/v3 · Manuscript 2.4 · 1 January 2027**
 
 [Paper](paper.pdf) · [Theorem in Lean](formal/RP/SF165LP/Result.lean#L44-L57) · [Build instructions](formal/README.md) · [Numerical replay](numbers/README.md) · [Source and license notices](LICENSE.md)
 
@@ -8,7 +8,7 @@ No human proof review is claimed for the manuscript as a whole. Chang Xu has rev
 
 ## Theorem 1.1
 
-The [theorem on page 1](paper.pdf#page=1) concerns prescribed pairs in an undirected graph. The [model](model.md) fixes the input representation, the integer benchmark and the forest output. This edition adds the cost-dependent relaxation of [Section 3.2](paper.tex#L747-L812). The program writes this LP for the given input. It needs no LP solution.
+The [theorem on page 4](paper.pdf#page=4) concerns prescribed pairs in an undirected graph. The [model](model.md) fixes the input representation, the integer benchmark and the forest output. The algorithm uses the cost-dependent relaxation of [Section 3.2](paper.tex#L839-L912). The program writes this LP for the given input. It needs no LP solution.
 
 |What to verify|Formal statement or proof|
 |---|---|
@@ -18,9 +18,11 @@ The [theorem on page 1](paper.pdf#page=1) concerns prescribed pairs in an undire
 |Finite sparse output|[The dimensions](formal/RP/SF165LP/SparSystem.lean#L55) include the variable terms of the constraints and the objective, the rows and the distinct columns. See [the combined statement](formal/RP/SF165LP/Result.lean#L44-L57) for the original columns and the exclusion of zero terms.|
 |Time and output|[Forest only](formal/RP/SF165/App/Forest.lean#L11), [forest and matrix together](formal/RP/SF165LP/Print.lean#L25-L34), [every completed run](formal/RP/SF165LP/Termination.lean#L59) and [matrix printer](formal/RP/SF165LP/Result.lean#L60-L67) are distinct statements. The [independent specification](formal/Audit/SpecReview.lean#L191-L217) spells out the two accounts, termination and the bit bound.|
 
-For the joint computation, one fixed arithmetic program admits a single trace on each valid input with both polynomial bounds. The five-stack implementation terminates, and every completed execution has the required output. Its time includes the input length, transitions and output length. Both $B$ and the actual binary length $L$ give polynomial bounds with the exponent fixed before the input. The separate writer uses a self-delimiting table code. With dimensions fixed, the same table string cannot represent two different matrices. The [two encodings](paper.tex#L8659-L8678) need not coincide. The construction has very large fixed parameters.
+For the joint computation, one fixed arithmetic program admits a single trace on each valid input with both polynomial bounds. The five-stack implementation terminates, and every completed execution has the required output. Its time includes the input length, transitions and output length. Both $B$ and the actual binary length $L$ give polynomial bounds with the exponent fixed before the input. The separate writer uses a self-delimiting table code. With dimensions fixed, the same table string cannot represent two different matrices. The [two encodings](paper.tex#L9065-L9133) need not coincide. The construction has very large fixed parameters.
 
 ## What changed
+
+Manuscript 2.4 retains the result and proof of [v2](https://github.com/LamKappa/research-results/blob/0cc504a7d45b89c26b3a8f46c750895274fa22e1/results/steiner-forests/integer-optimum/README.md). The [derivation of rational minimizers](paper.tex#L998-L1005) supports the explicit statement in Theorem 1.1. We checked the correspondence with the same formal statements. This revision did not rebuild Lean.
 
 The [proof guide](proof.md) explains how the bound at an integer optimum becomes a pointwise bound for the new LP. It separately records [two clarifications](proof.md#scope-of-the-physical-comparison) to the physical comparison of version 1. The rate is fixed per block within a comparison. In the specified single-inside-end case the bound is to both endpoints of the first demand. The earlier applications already met both requirements. The original integer guarantee, algorithm, costs and resource bounds stand.
 
@@ -53,11 +55,13 @@ The ten entries queried in [Journal.lean](formal/Journal.lean#L20) use exactly `
 
 ## Numerical and document checks
 
-The [arithmetic guide](numbers/README.md) identifies the archived witness, the interpolation proof and six negative controls. The earlier [reconstruction](checker/README.md) reproduced the input files byte for byte. For this edition two readings of the printed price menus and subdivision strings agreed with the same [data](verification/lp/prices.json). The algorithms, rational witness and formal numerical proofs were retained. The calculation uses $141\sigma_c T$ for the structural allowance and a separate $(\sigma_c+\omega_c)Y$ for the response obtained by scanning maximum-weight closures. See [the constants](formal/Audit/SpecReview.lean#L176-L188) and [the strict bound](formal/Audit/Decimal.lean#L90-L94).
+The [arithmetic guide](numbers/README.md) identifies the archived witness, the interpolation proof and six negative controls. The earlier [reconstruction](checker/README.md) reproduced the input files byte for byte. For the v2 release, two readings of the printed price menus and subdivision strings agreed with the same [data](verification/lp/prices.json). The algorithms, rational witness and formal numerical proofs were retained. The calculation uses $141\sigma_c T$ for the structural allowance and a separate $(\sigma_c+\omega_c)Y$ for the response obtained by scanning maximum-weight closures. See [the constants](formal/Audit/SpecReview.lean#L176-L188) and [the strict bound](formal/Audit/Decimal.lean#L90-L94).
 
-Two clean builds of the one-file TeX source reproduced the same 108-page PDF on the tested installation. Passes two and three agreed in both directories. The review covered every rendered page, theorem and equation labels, internal destinations, text extraction and the printed numerical inputs. See the [edition record](verification/edition.json) and [full checksum list](SHA256.json).
+The source team and a separate AI reviewer each built the one-file TeX source in a clean directory. Both runs produced the same 114-page PDF with TeX Live 2026. The [article](paper.pdf) and [statement map](verification/theorems.md) refer to manuscript 2.4. Its equation numbers follow the sections. In particular, the clock inequality is now [equation (3.8)](paper.tex#L958-L962).
+
+The [edition record](verification/edition.json) and [price extraction record](verification/lp/prices.json) describe the [108-page text distributed with v2](https://github.com/LamKappa/research-results/blob/0cc504a7d45b89c26b3a8f46c750895274fa22e1/results/steiner-forests/integer-optimum/paper.pdf). They remain historical records. For 2.4, the unchanged [reconstruction program](checker/README.md) read the tables in Appendix G and regenerated all three [input files](numbers/checks) byte for byte. The exact arithmetic replay, six negative controls and final budget check passed. The [asset list](verification/assets.json) binds the current files used by the reader, including the article and statement index. The [full inventory](SHA256.json) also covers the guides.
 
 |File|SHA-256|
 |---|---|
-|[Source](paper.tex)|`261ca5d1039ff8fec80889e3145aa5c6aaa5e52860d6225c33b0d978ffd08a9e`|
-|[PDF](paper.pdf)|`c7814a52425fe251e6ce3cca3c62d320b939539bddd7326a29216c48bab5bfe5`|
+|[Source](paper.tex)|`5cb053f2120230be6359f36d05c5649d5c7e81ff577f69b2d47cec1436e727da`|
+|[PDF](paper.pdf)|`4b518f33c11dbfa0c2bb51cb95b4c4a37011e7e692274cecefaf513e46249891`|

@@ -12,8 +12,8 @@
   "numbers/lean.txt": "f3f445ed2bae185ed80e72460c2fcf8053e6061476985d9fb94a1e990164d357",
   "numbers/replay.json": "1c53f1fb856d54ee2bfb7e4ddb65ea1bbd2276ce70b1112a25c6f5912dbde0a7",
   "numbers/replay.py": "f36ed577bb5ad31781589bfa4425837cbb0b501eda623d57839fca63ea8072ef",
-  "paper.pdf": "c7814a52425fe251e6ce3cca3c62d320b939539bddd7326a29216c48bab5bfe5",
-  "paper.tex": "261ca5d1039ff8fec80889e3145aa5c6aaa5e52860d6225c33b0d978ffd08a9e",
+  "paper.pdf": "4b518f33c11dbfa0c2bb51cb95b4c4a37011e7e692274cecefaf513e46249891",
+  "paper.tex": "5cb053f2120230be6359f36d05c5649d5c7e81ff577f69b2d47cec1436e727da",
   "verification/audit_lp.py": "543526b42854483801b4bd93bab402bb959da663b3eed40837473e862d2efacc",
   "verification/axioms.json": "a0e3458b12fa4246a926064be8d0ef1444b5a9e1b942b3690295622d6dadee85",
   "verification/base-inputs.json": "e00786f051748d6c33c44795c364469bbf4a874fa08b1e01b6abf27e216fd95a",
@@ -38,6 +38,6 @@
   "verification/main.json": "14f2494acacd03001700aeebb3f3ca17ed32d581bc3590c79997d7c4442c6be3",
   "verification/scope.json": "15cff951eeed35fc726324080d5de6edb33b9b06215b6eb43f5f08f2732d4a77",
   "verification/signposts.json": "22d1368ff1d5b7c3637b32e76c0d28ef3dec257cd3bb70bce69a07bcfc740e39",
-  "verification/theorems.json": "b9c031993a07c163282806f38a050f4c68d573720656174db693a20f1883464d",
+  "verification/theorems.json": "1e431f7d705a040c9d12e385fb2fe1e5c33c365846ff78996358dc1df6f96a2e",
   "verify.py": "e50b0fc5cfe80a7186ce85da034a094019c5732a3f403c20424399d3783d3d2d"
 }

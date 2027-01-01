@@ -2,13 +2,15 @@
 
 ## Prescribed pairs and the LP guarantee
 
-**[A Cost-Dependent LP Bound for the 1.6563-Approximation to Steiner Forest](integer-optimum/README.md)** · v2 · AI research candidate
+**[A Cost-Dependent LP Bound for the 1.6563-Approximation to Steiner Forest](integer-optimum/README.md)** · v3 · Manuscript 2.4 · AI research candidate
 
 [Paper (PDF)](integer-optimum/paper.pdf) · [LaTeX](integer-optimum/paper.tex) · [Lean theorem](integer-optimum/formal/RP/SF165LP/Result.lean#L44) · [Verification](integer-optimum/verification.md) · [Statement map](integer-optimum/verification/theorems.md) · [Model](integer-optimum/model.md) · [Build](integer-optimum/formal/README.md) · [Contributions](integer-optimum/AI.md) · [History](integer-optimum/CHANGELOG.md) · [Diagram](#path-integer-optimum)
 
 Given an undirected multigraph with nonnegative rational edge costs, connect every prescribed pair. Different pairs may share a tree and each edge is paid for once. This is the **minimum-cost requirement join** problem with unit requirements.
 
-**What changed.** [Version 1](https://github.com/LamKappa/research-results/blob/03d4fbccdef1dbe5c5ece6f3e296a72478c46071/results/steiner-forests/integer-optimum/README.md) bounded the cost of a deterministic forest by **1.6563** times the integer optimum. The same forest now satisfies this bound against every real feasible point of an explicit cost-dependent LP. The program outputs the forest and the sparse LP in polynomial bit time. If a demand cannot be connected, it reports infeasibility and the LP is infeasible.
+**Manuscript 2.4.** The [main theorem](integer-optimum/paper.pdf#page=4) now includes the existence of rational minimizers. A [worked example](integer-optimum/paper.pdf#page=5) explains the test for deleting several edges at once. The algorithm and guarantee are unchanged from [v2](https://github.com/LamKappa/research-results/blob/0cc504a7d45b89c26b3a8f46c750895274fa22e1/results/steiner-forests/integer-optimum/README.md).
+
+**Which guarantee?** [Version 1](https://github.com/LamKappa/research-results/blob/03d4fbccdef1dbe5c5ece6f3e296a72478c46071/results/steiner-forests/integer-optimum/README.md) bounded the cost of a deterministic forest by **1.6563** times the integer optimum. The same forest satisfies this bound against every real feasible point of an explicit cost-dependent LP. The program outputs the forest and the sparse LP in polynomial bit time. If a demand cannot be connected, it reports infeasibility and the LP is infeasible.
 
 **Which LP?** The LP keeps the original edge coordinates. All branches of a recursive call use the same vector of savings, though each may remove different edges. A binary edge vector lifts exactly when its edges serve all the demands. On feasible inputs, the [ordered bounds](integer-optimum/formal/RP/SF165LP/Result.lean#L25) are
 

@@ -2,7 +2,7 @@
 
 [Theorem and corollaries](RP/SF165LP/Result.lean) · [Input and output contracts](RP/SF165LP/Quality.lean) · [Top-level checks](Journal.lean) · [Proof correspondence](../verification/theorems.md) · [Audit summary](../verification.md)
 
-The [joint statement](../paper.pdf#page=1) connects the returned edge indices to the sparse linear program. It gives a program for the joint output. [Appendix F.6](../paper.pdf#page=103) and [write_matrix](RP/SF165LP/Result.lean#L60-L67) also give a separate matrix writer with unique decoding at fixed dimensions. The original forest-only entry point [Candidate.lean](Candidate.lean) is unchanged.
+The [joint statement](../paper.pdf#page=4) connects the returned edge indices to the sparse linear program. It gives a program for the joint output. [Appendix F.6](../paper.pdf#page=109) and [write_matrix](RP/SF165LP/Result.lean#L60-L67) also give a separate matrix writer with unique decoding at fixed dimensions. The original forest-only entry point [Candidate.lean](Candidate.lean) is unchanged.
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ These direct commands do not perform the inventory, axiom and dependency compari
 
 For the exact import plan see the [base inventory](../verification/main.json), [extension order](../verification/lp/order.json) and [all source and configuration inputs](../verification/inputs.json). The historical checks used two incremental builds over previously checked copies of the base. See the [evidence record](../verification/lp/replay.json) for these scopes and the [verification guide](../verification.md) for their limits. An independent fresh build can take considerable time and memory.
 
-Section and equation numbers in some proof comments predate this edition. Use the [statement map](../verification/theorems.md) to locate the current text. In particular, the [comment in Pooling.lean](RP/SF165LP/Pooling.lean#L4) refers to the argument in [Section 6.1.2 and Lemma 6.2](../paper.pdf#page=28) and its use in [Section 3.3](../paper.pdf#page=9). The [clock check](Audit/Decimal.lean#L67-L81) concerns [inequality (11)](../paper.tex#L852-L856).
+Section and equation numbers in some proof comments predate this edition. Use the [statement map](../verification/theorems.md) to locate the current text. In particular, the [comment in Pooling.lean](RP/SF165LP/Pooling.lean#L4) refers to the argument in [Section 6.1.2](../paper.pdf#page=32) and [Lemma 6.2](../paper.pdf#page=33) and its use in [Section 3.3](../paper.pdf#page=13). The [clock check](Audit/Decimal.lean#L67-L81) concerns [inequality (3.8)](../paper.tex#L958-L962).
 
 ## What to inspect
 

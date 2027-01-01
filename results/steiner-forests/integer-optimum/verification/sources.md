@@ -1,6 +1,6 @@
 # References and mathematical dependencies
 
-The numbers below match [the bibliography](../paper.pdf#page=108). We distinguish results quoted for comparison, ideas developed further here and arguments or code carried over from earlier versions. The local proofs and implementations are part of this article and its [formal sources](../formal/README.md). The notes record the evidence available for each attribution. They do not constitute a priority survey.
+The numbers below match [the bibliography](../paper.pdf#page=114). We distinguish results quoted for comparison, ideas developed further here and arguments or code carried over from earlier versions. The local proofs and implementations are part of this article and its [formal sources](../formal/README.md). The notes record the evidence available for each attribution. They do not constitute a priority survey.
 
 ## Historical comparisons
 

@@ -1,3 +1,9 @@
+## v3 · exposition · 1 January 2027
+
+Manuscript **2.4** revises the [v2 article](https://github.com/LamKappa/research-results/blob/0cc504a7d45b89c26b3a8f46c750895274fa22e1/results/steiner-forests/integer-optimum/paper.pdf). Theorem 1.1 now spells out that both LPs have rational minimizers. See the [example of simultaneous deletion](paper.pdf#page=5), the [proof outline](paper.pdf#page=7) and the [two minimizers](paper.pdf#page=14). The algorithm, the cost-dependent LP, the approximation guarantee and the proof inputs are unchanged.
+
+The [45 statements](verification/theorems.md) retain their numbers. The [verification guide](verification.md) lists the checks for this text and links to the earlier build records. The [contribution statement](paper.pdf#page=113) describes the scope of human review.
+
 ## v2 · improvement · 1 January 2027
 
 The deterministic forest from [v1](https://github.com/LamKappa/research-results/blob/03d4fbccdef1dbe5c5ece6f3e296a72478c46071/results/steiner-forests/integer-optimum/README.md) now has a 1.6563 guarantee against the cost-dependent LP in Theorem 1.1. The program writes the forest and a sparse LP together. The proof gives the exact binary projection, the bound at every real feasible point and the polynomial bit cost of both outputs.
